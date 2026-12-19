@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DealerEvaluateRequest",
+  "description": "POST /v1/dealer/evaluate body (quote Worker): a dealer's own prices while configuring, for a signed-in dealer member or a dealer's secret key. The reply is the engine's reply of POST /v1/evaluate under the price list of the caller's link, with `price.recommended`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalog_id",
+    "request"
+  ],
+  "properties": {
+    "catalog_id": {
+      "$ref": "common.schema.json#/$defs/CatalogId",
+      "description": "UUID of the manufacturer's catalog the caller's dealer organization is linked to."
+    },
+    "request": {
+      "type": "object",
+      "description": "An evaluation request exactly as for POST /v1/evaluate (`evaluate-request.schema.json`); the engine checks it and refuses unknown members, so it cannot name a price list."
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DealerQuoteRequest",
+  "description": "POST /v1/dealer/quotes body (quote Worker): a dealer's retail quote to its customer or its purchase document from the manufacturer, on a catalog the dealer is linked to. The price list is fixed by the caller's link and never named here. Inputs only, as for POST /v1/quotes, without deal-desk discounts, approvals or revisions. At most 64 KiB.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalog_id",
+    "ruleset_version",
+    "request",
+    "customer"
+  ],
+  "properties": {
+    "catalog_id": {
+      "$ref": "common.schema.json#/$defs/CatalogId",
+      "description": "UUID of the manufacturer's catalog the caller's dealer organization is linked to."
+    },
+    "ruleset_version": {
+      "$ref": "common.schema.json#/$defs/RulesetVersion",
+      "description": "The published version to quote. It stays pinned: later publications never change the quote."
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "context"
+      ],
+      "description": "The configuration to price, as for POST /v1/evaluate. It must be complete and valid. With `positions` it holds only `context` and `today`; without `positions` it also holds `selections` (and the optional answers).",
+      "properties": {
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Commercial evaluation context (region and currency).",
+          "required": [
+            "region",
+            "currency"
+          ],
+          "properties": {
+            "region": {
+              "$ref": "common.schema.json#/$defs/RegionCode",
+              "description": "ISO-style region code selecting regional availability and pricing."
+            },
+            "currency": {
+              "$ref": "common.schema.json#/$defs/CurrencyCode",
+              "description": "Three-letter uppercase ISO 4217 currency code."
+            }
+          }
+        },
+        "selections": {
+          "type": "array",
+          "maxItems": 2048,
+          "description": "Chosen options as [feature_idx, option_idx] pairs.",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Selection"
+          }
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000,
+          "default": 1,
+          "description": "Whole-unit order quantity count (integer >= 1) read by tier and block price nodes."
+        },
+        "finished": {
+          "type": "array",
+          "maxItems": 2048,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/FeatureIdx"
+          },
+          "description": "Multiple-choice features the customer declared final, as in the evaluation request (`finished`): every option of such a feature that is not in `selections` is off, so its minimum is checked and the configuration can be complete below the set's maximum. Order does not matter: it is sorted and de-duplicated before anything is priced, bound to an approval or recorded. An empty list is the same as leaving it out. A feature that is not a multiple-choice feature is refused (CONFIGURATION_NOT_QUOTABLE, reason INDEX_OUT_OF_RANGE, field finished[i]); a duplicate index is MALFORMED_REQUEST. Without it a set is complete only at its maximum."
+        },
+        "numbers": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/NumberAnswer"
+          },
+          "description": "Answers to number questions, as in the evaluation request (`numbers`). Sorted by index and de-duplicated checks: a repeated index is MALFORMED_REQUEST; a value outside the question's bounds or off its step is refused with the engine's reason. An empty list is the same as leaving it out. Bound to an approval and recorded in the quote."
+        },
+        "today": {
+          "$ref": "common.schema.json#/$defs/Today",
+          "description": "The calendar day the quote is priced for. The quote service refuses it when it is more than one day from its own date, and records it only when the catalog depends on it."
+        },
+        "texts": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "common.schema.json#/$defs/TextAnswer"
+          },
+          "description": "Answers to free-text questions, as in the evaluation request (`texts`). Bound to an approval and recorded in the quote when present."
+        }
+      }
+    },
+    "positions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "$ref": "#/$defs/DealerPosition"
+      },
+      "description": "The positions of a quote of several configurations, 1 to 200, of the quote's catalog and of other catalogs of the same organization (at most 8 catalogs in all, each position naming its own with `catalog_id` and `ruleset_version`). Each is priced by the engine of its catalog as a single-configuration quote is; the order section of each catalog covers that catalog's positions only. Use this or `request.selections`, never both."
+    },
+    "customer": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Recipient customer details printed on the quote PDF.",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Customer or company display name."
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Lines separated by a line feed."
+        }
+      }
+    },
+    "valid_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365,
+      "description": "How long the offer is valid, counted from the issue date. Default: the organization's setting."
+    },
+    "document": {
+      "type": "string",
+      "enum": [
+        "retail",
+        "purchase"
+      ],
+      "description": "retail (default): the dealer's quote to its customer, at retail prices, with the dealer's legal details. purchase: the dealer's order from the manufacturer, at the dealer's net prices, naming the manufacturer as seller and the dealer as buyer."
+    },
+    "retail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "bps"
+      ],
+      "description": "Required for a retail document, refused for a purchase document: how every line's retail price follows from the engine's net or recommended price.",
+      "properties": {
+        "basis": {
+          "type": "string",
+          "enum": [
+            "markup_on_net",
+            "discount_from_recommended"
+          ],
+          "description": "markup_on_net: the dealer's net price plus `bps`; discount_from_recommended: the recommended (base) price minus `bps`."
+        },
+        "bps": {
+          "type": "integer",
+          "minimum": -9500,
+          "maximum": 100000,
+          "description": "Basis points (100 = 1%), rounded half-up once per line. Any result above zero is accepted, also below the recommended or the net price: a dealer's resale price is never limited (EU VBER 2022/720 article 4(a))."
+        }
+      }
+    },
+    "retail_positions": {
+      "type": "array",
+      "maxItems": 50,
+      "description": "A retail document only: a retail rule for some positions, in place of `retail`.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "position",
+          "basis",
+          "bps"
+        ],
+        "properties": {
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 199,
+            "description": "The position (0-based) this rule is for."
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "markup_on_net",
+              "discount_from_recommended"
+            ],
+            "description": "markup_on_net: the dealer's net price plus `bps`; discount_from_recommended: the recommended (base) price minus `bps`."
+          },
+          "bps": {
+            "type": "integer",
+            "minimum": -9500,
+            "maximum": 100000,
+            "description": "Basis points (100 = 1%), rounded half-up once per line. Any result above zero is accepted, also below the recommended or the net price: a dealer's resale price is never limited (EU VBER 2022/720 article 4(a))."
+          }
+        }
+      }
+    },
+    "order_discount_minor": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "A retail document only: a flat amount off the order, in minor units, subtracted after the line rules."
+    }
+  },
+  "$defs": {
+    "DealerPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selections"
+      ],
+      "description": "One position of a dealer's document: as a position of POST /v1/quotes, on the dealer's linked catalog only.",
+      "properties": {
+        "catalog_id": {
+          "$ref": "common.schema.json#/$defs/CatalogId",
+          "description": "The catalog this position is priced by (a quote may use several catalogs). Give it together with `ruleset_version`, or give neither: the position then uses the quote's own catalog. The catalog must belong to the same organization and offer the quote's currency and region."
+        },
+        "ruleset_version": {
+          "$ref": "common.schema.json#/$defs/RulesetVersion",
+          "description": "The published version of that catalog to price this position with; it stays pinned like the quote's own."
+        },
+        "selections": {
+          "type": "array",
+          "maxItems": 2048,
+          "description": "Chosen options as [feature_idx, option_idx] pairs.",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Selection"
+          }
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000,
+          "default": 1,
+          "description": "How many identical items the position stands for. In a catalog whose quantity mode is per_item the position's amount is its price times this quantity; in an order catalog it is read only by tier and block prices."
+        },
+        "finished": {
+          "type": "array",
+          "maxItems": 2048,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/FeatureIdx"
+          },
+          "description": "Multiple-choice features the customer declared final, as in `request.finished`."
+        },
+        "numbers": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/NumberAnswer"
+          },
+          "description": "Answers to number questions of this position, as in `request.numbers`."
+        },
+        "texts": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "common.schema.json#/$defs/TextAnswer"
+          },
+          "description": "Answers to free-text questions of this position, as in `request.texts`."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "A name the caller gives this position, printed in its title on the quote, for example \"Вікно у вітальні\". One line of 1 to 80 characters with no leading or trailing white space, from the characters a quote can show (Latin and Cyrillic letters, digits and common punctuation; refused with TEXT_NOT_SUPPORTED otherwise). It changes no price, is never sent to the engine, and is bound to an approval when present."
+        }
+      }
+    }
+  }
+}

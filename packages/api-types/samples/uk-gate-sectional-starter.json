@@ -1,0 +1,539 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "panel",
+      "name": "Панель",
+      "options": [
+        {
+          "code": "p40",
+          "name": "Сендвіч-панель 40 мм",
+          "default": true
+        },
+        {
+          "code": "p45",
+          "name": "Сендвіч-панель 45 мм"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Колір",
+      "options": [
+        {
+          "code": "white",
+          "name": "Білий",
+          "default": true
+        },
+        {
+          "code": "brown",
+          "name": "Коричневий"
+        },
+        {
+          "code": "anthracite",
+          "name": "Антрацит"
+        }
+      ]
+    },
+    {
+      "code": "drive",
+      "name": "Привід",
+      "options": [
+        {
+          "code": "motor",
+          "name": "Електропривід",
+          "default": true
+        },
+        {
+          "code": "none",
+          "name": "Без приводу"
+        }
+      ]
+    },
+    {
+      "code": "remotes",
+      "name": "Пульти",
+      "options": [
+        {
+          "code": "two",
+          "name": "2 пульти в комплекті",
+          "default": true
+        },
+        {
+          "code": "four",
+          "name": "4 пульти"
+        }
+      ]
+    },
+    {
+      "code": "photocells",
+      "name": "Фотоелементи безпеки",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без фотоелементів",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "З фотоелементами"
+        }
+      ]
+    },
+    {
+      "code": "lamp",
+      "name": "Сигнальна лампа",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без лампи",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "Із сигнальною лампою"
+        }
+      ]
+    },
+    {
+      "code": "keypad",
+      "name": "Кодова клавіатура",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без клавіатури",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "З клавіатурою"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Ширина отвору",
+      "unit": "мм",
+      "min": 2000,
+      "max": 6000,
+      "default": 3000
+    },
+    {
+      "code": "h",
+      "name": "Висота отвору",
+      "unit": "мм",
+      "min": 1800,
+      "max": 3500,
+      "default": 2250
+    },
+    {
+      "code": "headroom",
+      "name": "Перемичка над отвором",
+      "unit": "мм",
+      "min": 50,
+      "max": 2000,
+      "default": 350
+    },
+    {
+      "code": "sideroom_l",
+      "name": "Лівий пристінок (з двору)",
+      "unit": "мм",
+      "min": 50,
+      "max": 2000,
+      "default": 300
+    },
+    {
+      "code": "sideroom_r",
+      "name": "Правий пристінок (з двору)",
+      "unit": "мм",
+      "min": 50,
+      "max": 2000,
+      "default": 300
+    },
+    {
+      "code": "backroom",
+      "name": "Глибина гаража під напрямні",
+      "unit": "мм",
+      "min": 500,
+      "max": 8000,
+      "default": 3500
+    },
+    {
+      "code": "sections",
+      "name": "Кількість секцій",
+      "unit": "шт.",
+      "min": 3,
+      "max": 7,
+      "default": 4
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "remotes"
+      },
+      "when": {
+        "options": [
+          [
+            "drive",
+            "motor"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "photocells"
+      },
+      "when": {
+        "options": [
+          [
+            "drive",
+            "motor"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "lamp"
+      },
+      "when": {
+        "options": [
+          [
+            "drive",
+            "motor"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "keypad"
+      },
+      "when": {
+        "options": [
+          [
+            "drive",
+            "motor"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_motor",
+      "name": "Електропривід із пультами",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "motor"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "980000"
+      }
+    },
+    {
+      "code": "p_remotes",
+      "name": "Ще два пульти",
+      "kind": "fixed",
+      "when": [
+        "remotes",
+        "four"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "140000"
+      }
+    },
+    {
+      "code": "p_photocells",
+      "name": "Фотоелементи безпеки",
+      "kind": "fixed",
+      "when": [
+        "photocells",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "290000"
+      }
+    },
+    {
+      "code": "p_lamp",
+      "name": "Сигнальна лампа",
+      "kind": "fixed",
+      "when": [
+        "lamp",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "160000"
+      }
+    },
+    {
+      "code": "p_keypad",
+      "name": "Кодова клавіатура",
+      "kind": "fixed",
+      "when": [
+        "keypad",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "330000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Отвір і приміщення",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Отвір і приміщення",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Отвір і приміщення",
+                "features": [
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "h"
+                  },
+                  {
+                    "number": "headroom"
+                  },
+                  {
+                    "number": "sideroom_l"
+                  },
+                  {
+                    "number": "sideroom_r"
+                  },
+                  {
+                    "number": "backroom"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leaf",
+        "title": "Полотно та привід",
+        "sections": [
+          {
+            "id": "leaf",
+            "title": "Полотно та привід",
+            "groups": [
+              {
+                "id": "leaf",
+                "title": "Полотно та привід",
+                "features": [
+                  {
+                    "feature": "panel"
+                  },
+                  {
+                    "number": "sections"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "drive"
+                  },
+                  {
+                    "feature": "remotes"
+                  },
+                  {
+                    "feature": "photocells"
+                  },
+                  {
+                    "feature": "lamp"
+                  },
+                  {
+                    "feature": "keypad"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "drive",
+      "code": "min_head",
+      "name": "Найменша перемичка",
+      "unit": "мм",
+      "values": {
+        "motor": "250",
+        "none": "200"
+      }
+    },
+    {
+      "feature": "drive",
+      "code": "min_side",
+      "name": "Найменший пристінок",
+      "unit": "мм",
+      "values": {
+        "motor": "80",
+        "none": "80"
+      }
+    },
+    {
+      "feature": "drive",
+      "code": "extra_depth",
+      "name": "Запас глибини понад висоту",
+      "unit": "мм",
+      "values": {
+        "motor": "900",
+        "none": "500"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Площа отвору",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "w * h / 1000000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "drive.min_head - headroom",
+      "op": "le",
+      "right": "0",
+      "message": "Замало перемички над отвором для цієї комплектації."
+    },
+    {
+      "left": "drive.min_side - sideroom_l",
+      "op": "le",
+      "right": "0",
+      "message": "Лівий пристінок замалий: потрібно щонайменше 80 мм."
+    },
+    {
+      "left": "drive.min_side - sideroom_r",
+      "op": "le",
+      "right": "0",
+      "message": "Правий пристінок замалий: потрібно щонайменше 80 мм."
+    },
+    {
+      "left": "h + drive.extra_depth - backroom",
+      "op": "le",
+      "right": "0",
+      "message": "Глибини гаража замало для напрямних і приводу."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "m_p40",
+      "name": "Полотно 40 мм з напрямними",
+      "formula": "area_m2",
+      "when": [
+        "panel",
+        "p40"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "430000000000"
+      }
+    },
+    {
+      "code": "m_p45",
+      "name": "Полотно 45 мм з напрямними",
+      "formula": "area_m2",
+      "when": [
+        "panel",
+        "p45"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "490000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Монтаж",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "350000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "gate",
+    "gen": 1,
+    "bindings": {
+      "backroom": {
+        "number": "backroom"
+      },
+      "color": {
+        "feature": "color"
+      },
+      "drive": {
+        "feature": "drive"
+      },
+      "h": {
+        "number": "h"
+      },
+      "headroom": {
+        "number": "headroom"
+      },
+      "sections": {
+        "number": "sections"
+      },
+      "sideroom_l": {
+        "number": "sideroom_l"
+      },
+      "sideroom_r": {
+        "number": "sideroom_r"
+      },
+      "type": {
+        "constant": "sectional"
+      },
+      "w": {
+        "number": "w"
+      }
+    }
+  }
+}

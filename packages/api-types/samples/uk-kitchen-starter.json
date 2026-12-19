@@ -1,0 +1,747 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "preset",
+      "name": "Компонування кухні",
+      "options": [
+        {
+          "code": "straight_classic",
+          "name": "Пряма класична (5 модулів із холодильником)",
+          "default": true
+        },
+        {
+          "code": "straight_compact",
+          "name": "Пряма компактна (3 модулі)"
+        },
+        {
+          "code": "l_left_classic",
+          "name": "Г-подібна ліва (7 модулів)"
+        },
+        {
+          "code": "l_right_classic",
+          "name": "Г-подібна права (7 модулів)"
+        }
+      ]
+    },
+    {
+      "code": "turn",
+      "name": "Поворот крила b (обличчям до стіни a)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "facade_series",
+      "name": "Серія фасадів",
+      "options": [
+        {
+          "code": "classic",
+          "name": "Класик (ЛДСП 18 мм, модулі до 800 мм)"
+        },
+        {
+          "code": "mdf_matt",
+          "name": "МДФ матовий (модулі до 900 мм)",
+          "default": true
+        },
+        {
+          "code": "acrylic",
+          "name": "Акрил глянець (модулі до 900 мм)"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Колір фасадів",
+      "options": [
+        {
+          "code": "white",
+          "name": "Білий",
+          "default": true
+        },
+        {
+          "code": "grey",
+          "name": "Сірий"
+        },
+        {
+          "code": "oak",
+          "name": "Дуб"
+        },
+        {
+          "code": "walnut",
+          "name": "Горіх"
+        },
+        {
+          "code": "graphite",
+          "name": "Графіт"
+        },
+        {
+          "code": "beige",
+          "name": "Бежевий"
+        }
+      ]
+    },
+    {
+      "code": "countertop_mat",
+      "name": "Стільниця",
+      "options": [
+        {
+          "code": "hpl_38",
+          "name": "Пластик HPL 38 мм",
+          "default": true
+        },
+        {
+          "code": "quartz_20",
+          "name": "Кварц 20 мм"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "a_len",
+      "name": "Стіна a: довжина",
+      "unit": "мм",
+      "min": 2400,
+      "max": 6000,
+      "default": 3200
+    },
+    {
+      "code": "b_len",
+      "name": "Стіна b: довжина (з кутом)",
+      "unit": "мм",
+      "min": 2400,
+      "max": 6000,
+      "default": 2600
+    },
+    {
+      "code": "plinth_h",
+      "name": "Висота цоколя",
+      "unit": "мм",
+      "min": 100,
+      "max": 150,
+      "default": 100
+    },
+    {
+      "code": "counter_h",
+      "name": "Висота стільниці від підлоги",
+      "unit": "мм",
+      "min": 820,
+      "max": 920,
+      "default": 860
+    },
+    {
+      "code": "apron_h",
+      "name": "Висота фартуха",
+      "unit": "мм",
+      "min": 500,
+      "max": 700,
+      "default": 600
+    },
+    {
+      "code": "upper_h",
+      "name": "Висота верхніх шаф",
+      "unit": "мм",
+      "min": 600,
+      "max": 920,
+      "default": 720
+    },
+    {
+      "code": "ceiling_h",
+      "name": "Висота стелі",
+      "unit": "мм",
+      "min": 2400,
+      "max": 3500,
+      "default": 2700
+    },
+    {
+      "code": "m1_w",
+      "name": "Зона 1 (мийка / шафа): ширина",
+      "unit": "мм",
+      "min": 600,
+      "max": 800,
+      "default": 800
+    },
+    {
+      "code": "m2_w",
+      "name": "Зона 2 (шухляди / робоча зона): ширина",
+      "unit": "мм",
+      "min": 450,
+      "max": 800,
+      "default": 600
+    },
+    {
+      "code": "m3_w",
+      "name": "Зона 3 (плита / мийка): ширина",
+      "unit": "мм",
+      "min": 600,
+      "max": 900,
+      "default": 600
+    },
+    {
+      "code": "m4_w",
+      "name": "Зона 4 (шафа): ширина",
+      "unit": "мм",
+      "min": 450,
+      "max": 600,
+      "default": 600
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "preset",
+        "l_left_classic"
+      ],
+      "then": [
+        "turn",
+        "right"
+      ],
+      "message": "Ліве компонування потребує повороту крила b ліворуч."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "preset",
+        "l_right_classic"
+      ],
+      "then": [
+        "turn",
+        "left"
+      ],
+      "message": "Праве компонування потребує повороту крила b праворуч."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "turn"
+      },
+      "when": {
+        "options": [
+          [
+            "preset",
+            "l_left_classic"
+          ],
+          [
+            "preset",
+            "l_right_classic"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "b_len"
+      },
+      "when": {
+        "options": [
+          [
+            "preset",
+            "l_left_classic"
+          ],
+          [
+            "preset",
+            "l_right_classic"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "m1_w"
+      },
+      "when": {
+        "options": [
+          [
+            "preset",
+            "straight_classic"
+          ],
+          [
+            "preset",
+            "straight_compact"
+          ],
+          [
+            "preset",
+            "l_right_classic"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "m4_w"
+      },
+      "when": {
+        "options": [
+          [
+            "preset",
+            "straight_classic"
+          ],
+          [
+            "preset",
+            "l_left_classic"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_l_corner_l",
+      "name": "Кутовий модуль і стикування стільниці",
+      "kind": "fixed",
+      "when": [
+        "preset",
+        "l_left_classic"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "650000"
+      }
+    },
+    {
+      "code": "p_l_corner_r",
+      "name": "Кутовий модуль і стикування стільниці",
+      "kind": "fixed",
+      "when": [
+        "preset",
+        "l_right_classic"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "650000"
+      }
+    },
+    {
+      "code": "p_quartz",
+      "name": "Доплата за кварцову стільницю",
+      "kind": "fixed",
+      "when": [
+        "countertop_mat",
+        "quartz_20"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1400000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "plan",
+        "title": "Планування",
+        "sections": [
+          {
+            "id": "plan",
+            "title": "Планування",
+            "groups": [
+              {
+                "id": "plan",
+                "title": "Планування",
+                "features": [
+                  {
+                    "feature": "preset"
+                  },
+                  {
+                    "feature": "turn"
+                  },
+                  {
+                    "number": "a_len"
+                  },
+                  {
+                    "number": "b_len"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "zones",
+        "title": "Ширини зон",
+        "sections": [
+          {
+            "id": "zones",
+            "title": "Ширини зон",
+            "groups": [
+              {
+                "id": "zones",
+                "title": "Ширини зон",
+                "features": [
+                  {
+                    "number": "m1_w"
+                  },
+                  {
+                    "number": "m2_w"
+                  },
+                  {
+                    "number": "m3_w"
+                  },
+                  {
+                    "number": "m4_w"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heights",
+        "title": "Висоти",
+        "sections": [
+          {
+            "id": "heights",
+            "title": "Висоти",
+            "groups": [
+              {
+                "id": "heights",
+                "title": "Висоти",
+                "features": [
+                  {
+                    "number": "plinth_h"
+                  },
+                  {
+                    "number": "counter_h"
+                  },
+                  {
+                    "number": "apron_h"
+                  },
+                  {
+                    "number": "upper_h"
+                  },
+                  {
+                    "number": "ceiling_h"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "title": "Матеріали",
+        "sections": [
+          {
+            "id": "finish",
+            "title": "Матеріали",
+            "groups": [
+              {
+                "id": "finish",
+                "title": "Матеріали",
+                "features": [
+                  {
+                    "feature": "facade_series"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "countertop_mat"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "preset",
+      "code": "extra_m",
+      "name": "Довжина додаткових модулів, мм",
+      "values": {
+        "l_left_classic": "2800",
+        "l_right_classic": "2800",
+        "straight_classic": "600",
+        "straight_compact": "0"
+      }
+    },
+    {
+      "feature": "preset",
+      "code": "other_max",
+      "name": "Макс. ширина інших модулів стіни a, мм",
+      "values": {
+        "l_left_classic": "1600",
+        "l_right_classic": "1800",
+        "straight_classic": "2000",
+        "straight_compact": "800"
+      }
+    },
+    {
+      "feature": "preset",
+      "code": "min_a",
+      "name": "Мінімальна довжина стіни a для пресету, мм",
+      "values": {
+        "l_left_classic": "2800",
+        "l_right_classic": "3000",
+        "straight_classic": "3200",
+        "straight_compact": "2400"
+      }
+    },
+    {
+      "feature": "facade_series",
+      "code": "max_w",
+      "name": "Найбільша ширина модуля серії, мм",
+      "values": {
+        "acrylic": "900",
+        "classic": "800",
+        "mdf_matt": "900"
+      }
+    },
+    {
+      "feature": "facade_series",
+      "code": "min_work",
+      "name": "Мінімальна відстань між мийкою і плитою, мм",
+      "values": {
+        "acrylic": "600",
+        "classic": "450",
+        "mdf_matt": "450"
+      }
+    },
+    {
+      "feature": "facade_series",
+      "code": "top_gap",
+      "name": "Мінімальний зазор до стелі, мм",
+      "values": {
+        "acrylic": "0",
+        "classic": "0",
+        "mdf_matt": "0"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "run_m",
+      "name": "Погонна довжина кухні",
+      "unit": "м",
+      "scale": 2,
+      "expression": "(a_len + preset.extra_m) / 1000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "counter_h + apron_h + upper_h + facade_series.top_gap - ceiling_h",
+      "op": "le",
+      "right": "0",
+      "message": "Сумарна висота стільниці, фартуха й верхніх шаф перевищує стелю."
+    },
+    {
+      "left": "m3_w - facade_series.max_w",
+      "op": "le",
+      "right": "0",
+      "message": "Ширина зони 3 перевищує максимальну ширину обраної серії фасадів."
+    },
+    {
+      "left": "facade_series.min_work - m2_w",
+      "op": "le",
+      "right": "0",
+      "message": "Замала робоча зона між мийкою та плитою для обраної серії."
+    },
+    {
+      "left": "preset.min_a - a_len",
+      "op": "le",
+      "right": "0",
+      "message": "Стіна a закоротка для обраного компонування."
+    },
+    {
+      "left": "m2_w + m3_w + preset.other_max - a_len",
+      "op": "le",
+      "right": "0",
+      "message": "Модулі не вміщуються в довжину стіни a: збільште стіну a або зменште ширину зон."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_classic",
+      "name": "Кухня, серія Класик (ЛДСП)",
+      "formula": "run_m",
+      "when": [
+        "facade_series",
+        "classic"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "1250000000000"
+      }
+    },
+    {
+      "code": "r_mdf",
+      "name": "Кухня, серія МДФ матовий",
+      "formula": "run_m",
+      "when": [
+        "facade_series",
+        "mdf_matt"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "1650000000000"
+      }
+    },
+    {
+      "code": "r_acrylic",
+      "name": "Кухня, серія Акрил глянець",
+      "formula": "run_m",
+      "when": [
+        "facade_series",
+        "acrylic"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "2100000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "200000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Монтаж кухні",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "550000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "kitchen",
+    "gen": 1,
+    "bindings": {
+      "a_base": {
+        "feature": "preset",
+        "options": {
+          "l_left_classic": "corner:1000 sink drawers door",
+          "l_right_classic": "door drawers sink corner:1000",
+          "straight_classic": "sink drawers oven_hob door tall_fridge:600",
+          "straight_compact": "sink drawers oven_hob"
+        }
+      },
+      "a_len": {
+        "number": "a_len"
+      },
+      "a_upper": {
+        "feature": "preset",
+        "options": {
+          "l_left_classic": "corner:1000 door lift_up open_shelf",
+          "l_right_classic": "door lift_up open_shelf corner:1000",
+          "straight_classic": "door lift_up hood open_shelf",
+          "straight_compact": "door lift_up hood"
+        }
+      },
+      "apron_h": {
+        "number": "apron_h"
+      },
+      "b_base": {
+        "feature": "preset",
+        "options": {
+          "l_left_classic": "tall_fridge:600 oven_hob:600 door:600",
+          "l_right_classic": "door:600 oven_hob:600 tall_fridge:600",
+          "straight_classic": "none",
+          "straight_compact": "none"
+        }
+      },
+      "b_len": {
+        "number": "b_len"
+      },
+      "b_upper": {
+        "feature": "preset",
+        "options": {
+          "l_left_classic": "gap:600 hood:600 door:600",
+          "l_right_classic": "door:600 hood:600",
+          "straight_classic": "none",
+          "straight_compact": "none"
+        }
+      },
+      "ceiling_h": {
+        "number": "ceiling_h"
+      },
+      "color": {
+        "feature": "color"
+      },
+      "counter_h": {
+        "number": "counter_h"
+      },
+      "layout": {
+        "feature": "preset",
+        "options": {
+          "l_left_classic": "L",
+          "l_right_classic": "L",
+          "straight_classic": "straight",
+          "straight_compact": "straight"
+        }
+      },
+      "m1_w": {
+        "number": "m1_w"
+      },
+      "m2_w": {
+        "number": "m2_w"
+      },
+      "m3_w": {
+        "number": "m3_w"
+      },
+      "m4_w": {
+        "number": "m4_w"
+      },
+      "plinth_h": {
+        "number": "plinth_h"
+      },
+      "preset": {
+        "feature": "preset"
+      },
+      "turn": {
+        "feature": "turn"
+      },
+      "u1_w": {
+        "number": "m1_w"
+      },
+      "u2_w": {
+        "number": "m2_w"
+      },
+      "u3_w": {
+        "number": "m3_w"
+      },
+      "u4_w": {
+        "number": "m4_w"
+      },
+      "upper_h": {
+        "number": "upper_h"
+      }
+    }
+  }
+}

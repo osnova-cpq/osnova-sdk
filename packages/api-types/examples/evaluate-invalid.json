@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "status": "invalid",
+  "can_finalize": false,
+  "conflicts": [
+    {
+      "severity": "error",
+      "selections": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "rules": [
+        3,
+        7
+      ],
+      "empty_feature": 3,
+      "truncated": false
+    }
+  ],
+  "truncated": false
+}

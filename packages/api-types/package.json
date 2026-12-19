@@ -1,0 +1,49 @@
+{
+  "name": "@osnova-cpq/api-types",
+  "version": "1.0.0",
+  "private": false,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Typed contract of the Osnova CPQ public API: JSON Schemas, OpenAPI, generated TypeScript types and precompiled validators.",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/osnova-cpq/osnova-sdk.git",
+    "directory": "packages/api-types"
+  },
+  "homepage": "https://docs.osnovacpq.com/docs",
+  "bugs": "https://github.com/osnova-cpq/osnova-sdk/issues",
+  "keywords": [
+    "osnova",
+    "cpq",
+    "openapi",
+    "json-schema",
+    "api-types"
+  ],
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./source": "./src/source/canonical.ts"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "check:generated": "node scripts/generate.mjs && git diff --exit-code -- src/generated",
+    "typecheck": "tsc --noEmit",
+    "lint:openapi": "redocly lint openapi/openapi.yaml openapi/quote-api.yaml openapi/asset-api.yaml",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.0.0",
+    "json-schema-to-typescript": "^15.0.4",
+    "typescript": "~6.0",
+    "@types/node": "^22.0.0",
+    "vitest": "^4.1.12"
+  }
+}

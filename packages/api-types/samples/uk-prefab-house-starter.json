@@ -1,0 +1,767 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "storeys",
+      "name": "Поверховість",
+      "options": [
+        {
+          "code": "s1",
+          "name": "Один поверх",
+          "default": true
+        },
+        {
+          "code": "s2",
+          "name": "Два поверхи"
+        }
+      ]
+    },
+    {
+      "code": "ceiling",
+      "name": "Висота стелі",
+      "options": [
+        {
+          "code": "h2500",
+          "name": "2,5 м",
+          "default": true
+        },
+        {
+          "code": "h2700",
+          "name": "2,7 м"
+        }
+      ]
+    },
+    {
+      "code": "wall",
+      "name": "Склад стіни",
+      "options": [
+        {
+          "code": "frame150",
+          "name": "Каркасна стіна, 150 мм",
+          "default": true
+        },
+        {
+          "code": "frame200",
+          "name": "Каркасна стіна, 200 мм"
+        }
+      ]
+    },
+    {
+      "code": "finish",
+      "name": "Зовнішнє оздоблення",
+      "options": [
+        {
+          "code": "plaster",
+          "name": "Штукатурка",
+          "default": true
+        },
+        {
+          "code": "siding",
+          "name": "Сайдинг"
+        },
+        {
+          "code": "wood",
+          "name": "Фасадні дошки під дерево"
+        }
+      ]
+    },
+    {
+      "code": "roof_pitch",
+      "name": "Нахил даху",
+      "options": [
+        {
+          "code": "low",
+          "name": "Невеликий (близько 15°)",
+          "default": true
+        },
+        {
+          "code": "mid",
+          "name": "Середній (близько 30°)"
+        }
+      ]
+    },
+    {
+      "code": "roof",
+      "name": "Покрівля",
+      "options": [
+        {
+          "code": "metal",
+          "name": "Металочерепиця",
+          "default": true
+        },
+        {
+          "code": "shingle",
+          "name": "Бітумна черепиця"
+        }
+      ]
+    },
+    {
+      "code": "win_size",
+      "name": "Розмір вікон",
+      "options": [
+        {
+          "code": "small",
+          "name": "1200 × 1400 мм",
+          "default": true
+        },
+        {
+          "code": "large",
+          "name": "1500 × 1500 мм"
+        }
+      ]
+    },
+    {
+      "code": "door_size",
+      "name": "Розмір дверей",
+      "options": [
+        {
+          "code": "std",
+          "name": "900 × 2100 мм",
+          "default": true
+        },
+        {
+          "code": "wide",
+          "name": "1000 × 2100 мм"
+        }
+      ]
+    },
+    {
+      "code": "completion",
+      "name": "Рівень готовності",
+      "options": [
+        {
+          "code": "shell",
+          "name": "Коробка (стіни, дах, вікна та двері)",
+          "default": true
+        },
+        {
+          "code": "turnkey",
+          "name": "Під ключ (внутрішнє оздоблення та інженерні системи)"
+        }
+      ]
+    },
+    {
+      "code": "extras",
+      "name": "Додатково",
+      "kind": "multi_choice",
+      "min": 0,
+      "max": 3,
+      "options": [
+        {
+          "code": "terrace",
+          "name": "Тераса, 18 м²"
+        },
+        {
+          "code": "porch",
+          "name": "Навіс над ґанком"
+        },
+        {
+          "code": "warm_floor",
+          "name": "Тепла підлога"
+        }
+      ]
+    },
+    {
+      "code": "stairs",
+      "name": "Сходи",
+      "options": [
+        {
+          "code": "straight",
+          "name": "Прямі",
+          "default": true
+        },
+        {
+          "code": "turned",
+          "name": "Поворотні"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "length",
+      "name": "Довжина будинку",
+      "unit": "мм",
+      "min": 6000,
+      "max": 14000,
+      "step": 500,
+      "default": 9000,
+      "help": "Зовнішній розмір стін."
+    },
+    {
+      "code": "width",
+      "name": "Ширина будинку",
+      "unit": "мм",
+      "min": 5000,
+      "max": 10000,
+      "step": 500,
+      "default": 7000,
+      "help": "Зовнішній розмір стін."
+    },
+    {
+      "code": "windows",
+      "name": "Вікна",
+      "unit": "шт.",
+      "min": 0,
+      "max": 16,
+      "default": 6
+    },
+    {
+      "code": "doors",
+      "name": "Зовнішні двері",
+      "unit": "шт.",
+      "min": 1,
+      "max": 4,
+      "default": 1
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "completion",
+        "shell"
+      ],
+      "then": [
+        "extras",
+        "warm_floor"
+      ],
+      "message": "Тепла підлога монтується лише на рівні «під ключ»."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "stairs"
+      },
+      "when": {
+        "options": [
+          [
+            "storeys",
+            "s2"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_terrace",
+      "name": "Тераса, 18 м²",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "terrace"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "8600000"
+      }
+    },
+    {
+      "code": "p_porch",
+      "name": "Навіс над ґанком",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "porch"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "2450000"
+      }
+    },
+    {
+      "code": "p_stairs_straight",
+      "name": "Прямі сходи",
+      "kind": "fixed",
+      "when": [
+        "stairs",
+        "straight"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "2900000"
+      }
+    },
+    {
+      "code": "p_stairs_turned",
+      "name": "Поворотні сходи",
+      "kind": "fixed",
+      "when": [
+        "stairs",
+        "turned"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "4150000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Розміри",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Розміри",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Розміри",
+                "features": [
+                  {
+                    "number": "length"
+                  },
+                  {
+                    "number": "width"
+                  },
+                  {
+                    "feature": "storeys"
+                  },
+                  {
+                    "feature": "ceiling"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shell",
+        "title": "Стіни та дах",
+        "sections": [
+          {
+            "id": "shell",
+            "title": "Стіни та дах",
+            "groups": [
+              {
+                "id": "shell",
+                "title": "Стіни та дах",
+                "features": [
+                  {
+                    "feature": "wall"
+                  },
+                  {
+                    "feature": "finish"
+                  },
+                  {
+                    "feature": "roof_pitch"
+                  },
+                  {
+                    "feature": "roof"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "openings",
+        "title": "Вікна та двері",
+        "sections": [
+          {
+            "id": "openings",
+            "title": "Вікна та двері",
+            "groups": [
+              {
+                "id": "openings",
+                "title": "Вікна та двері",
+                "features": [
+                  {
+                    "number": "windows"
+                  },
+                  {
+                    "feature": "win_size"
+                  },
+                  {
+                    "number": "doors"
+                  },
+                  {
+                    "feature": "door_size"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "completion",
+        "title": "Готовність і додатки",
+        "sections": [
+          {
+            "id": "completion",
+            "title": "Готовність і додатки",
+            "groups": [
+              {
+                "id": "completion",
+                "title": "Готовність і додатки",
+                "features": [
+                  {
+                    "feature": "completion"
+                  },
+                  {
+                    "feature": "extras"
+                  },
+                  {
+                    "feature": "stairs"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "storeys",
+      "code": "floors",
+      "name": "Поверхів",
+      "values": {
+        "s1": "1",
+        "s2": "2"
+      }
+    },
+    {
+      "feature": "ceiling",
+      "code": "h_mm",
+      "name": "Висота стелі, мм",
+      "unit": "мм",
+      "values": {
+        "h2500": "2500",
+        "h2700": "2700"
+      }
+    },
+    {
+      "feature": "roof_pitch",
+      "code": "slope",
+      "name": "Коефіцієнт нахилу даху",
+      "scale": 2,
+      "values": {
+        "low": "104",
+        "mid": "115"
+      }
+    },
+    {
+      "feature": "win_size",
+      "code": "area",
+      "name": "Площа одного вікна",
+      "unit": "м²",
+      "scale": 2,
+      "values": {
+        "large": "225",
+        "small": "168"
+      }
+    },
+    {
+      "feature": "door_size",
+      "code": "area",
+      "name": "Площа одних дверей",
+      "unit": "м²",
+      "scale": 2,
+      "values": {
+        "std": "189",
+        "wide": "210"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "floor_area",
+      "name": "Площа підлоги",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "length * width * storeys.floors / 1000000",
+      "shown": true
+    },
+    {
+      "code": "wall_gross",
+      "name": "Площа стін до вирізів",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "2 * (length + width) * ceiling.h_mm * storeys.floors / 1000000"
+    },
+    {
+      "code": "openings",
+      "name": "Площа вікон і дверей",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "windows * win_size.area + doors * door_size.area",
+      "shown": true
+    },
+    {
+      "code": "wall_net",
+      "name": "Площа стін для панелей",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "max(wall_gross - openings, 0)",
+      "shown": true
+    },
+    {
+      "code": "panels",
+      "name": "Стінових панелей (1200 × 2400 мм)",
+      "unit": "шт.",
+      "expression": "div(wall_net, 2.88, 0, up)",
+      "shown": true
+    },
+    {
+      "code": "roof_area",
+      "name": "Площа даху",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "(length + 600) * (width + 600) * roof_pitch.slope / 1000000",
+      "shown": true
+    },
+    {
+      "code": "win_count",
+      "name": "Вікон",
+      "unit": "шт.",
+      "expression": "windows"
+    },
+    {
+      "code": "door_count",
+      "name": "Зовнішніх дверей",
+      "unit": "шт.",
+      "expression": "doors"
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "openings * 100",
+      "op": "le",
+      "right": "wall_gross * 35",
+      "message": "Цей комплект передбачає вікна й двері до 35% площі стін. Оберіть менше або менші, чи більший будинок."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_floor",
+      "name": "Конструкція підлоги",
+      "formula": "floor_area",
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "235000000000"
+      }
+    },
+    {
+      "code": "r_panel_150",
+      "name": "Стінові панелі, каркас 150 мм",
+      "formula": "panels",
+      "when": [
+        "wall",
+        "frame150"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "185000000000"
+      }
+    },
+    {
+      "code": "r_panel_200",
+      "name": "Стінові панелі, каркас 200 мм",
+      "formula": "panels",
+      "when": [
+        "wall",
+        "frame200"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "224000000000"
+      }
+    },
+    {
+      "code": "r_roof_metal",
+      "name": "Дах із металочерепицею",
+      "formula": "roof_area",
+      "when": [
+        "roof",
+        "metal"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "84000000000"
+      }
+    },
+    {
+      "code": "r_roof_shingle",
+      "name": "Дах із бітумною черепицею",
+      "formula": "roof_area",
+      "when": [
+        "roof",
+        "shingle"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "76000000000"
+      }
+    },
+    {
+      "code": "r_finish_plaster",
+      "name": "Зовнішнє оздоблення: штукатурка",
+      "formula": "wall_net",
+      "when": [
+        "finish",
+        "plaster"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "48000000000"
+      }
+    },
+    {
+      "code": "r_finish_siding",
+      "name": "Зовнішнє оздоблення: сайдинг",
+      "formula": "wall_net",
+      "when": [
+        "finish",
+        "siding"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "41000000000"
+      }
+    },
+    {
+      "code": "r_finish_wood",
+      "name": "Зовнішнє оздоблення: дошки під дерево",
+      "formula": "wall_net",
+      "when": [
+        "finish",
+        "wood"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "69000000000"
+      }
+    },
+    {
+      "code": "r_win_small",
+      "name": "Вікна 1200 × 1400 мм",
+      "formula": "win_count",
+      "when": [
+        "win_size",
+        "small"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "980000000000"
+      }
+    },
+    {
+      "code": "r_win_large",
+      "name": "Вікна 1500 × 1500 мм",
+      "formula": "win_count",
+      "when": [
+        "win_size",
+        "large"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "1420000000000"
+      }
+    },
+    {
+      "code": "r_door_std",
+      "name": "Зовнішні двері 900 × 2100 мм",
+      "formula": "door_count",
+      "when": [
+        "door_size",
+        "std"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "1850000000000"
+      }
+    },
+    {
+      "code": "r_door_wide",
+      "name": "Зовнішні двері 1000 × 2100 мм",
+      "formula": "door_count",
+      "when": [
+        "door_size",
+        "wide"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "2290000000000"
+      }
+    },
+    {
+      "code": "r_turnkey",
+      "name": "Внутрішнє оздоблення та інженерні системи",
+      "formula": "floor_area",
+      "when": [
+        "completion",
+        "turnkey"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "740000000000"
+      }
+    },
+    {
+      "code": "r_warm_floor",
+      "name": "Тепла підлога",
+      "formula": "floor_area",
+      "when": [
+        "extras",
+        "warm_floor"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "125000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка комплекту",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "3800000000000"
+      }
+    },
+    {
+      "code": "assembly",
+      "name": "Монтаж за площею підлоги",
+      "kind": "rate_on_total",
+      "formula": "floor_area",
+      "amounts": {
+        "UAH": "190000000000"
+      }
+    }
+  ]
+}

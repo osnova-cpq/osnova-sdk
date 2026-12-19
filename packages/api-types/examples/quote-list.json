@@ -1,0 +1,28 @@
+{
+  "quotes": [
+    {
+      "id": "8a1f2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
+      "number": "Q-2026-00012",
+      "status": "issued",
+      "catalog_id": "3f2c4e1a-b07d-4c58-a61f-0a2b4d7c9e13",
+      "catalog_name": "Windows Starter",
+      "ruleset_version": "383da39d762feb0e8f594793bca84c19",
+      "issued_on": "2026-11-25",
+      "valid_until": "2026-12-25",
+      "customer_name": "TOV Sontse",
+      "currency": "UAH",
+      "region": "UA",
+      "quantity": 2,
+      "total_minor": 1670000,
+      "vat_minor": 334000,
+      "gross_minor": 2004000,
+      "position_count": 1,
+      "order_line_count": 1,
+      "replaces": "Q-2026-00011",
+      "has_active_share_link": true,
+      "pdf_url": "/v1/quotes/8a1f2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5c/pdf"
+    }
+  ],
+  "next_cursor": null,
+  "truncated": false
+}

@@ -1,0 +1,75 @@
+{
+  "v": 1,
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "status": "valid",
+  "complete": false,
+  "can_finalize": false,
+  "defaults_applied": [
+    [
+      3,
+      7
+    ]
+  ],
+  "notices": {
+    "entries": [],
+    "truncated": false
+  },
+  "nested": [],
+  "domains": [
+    [
+      0,
+      [
+        1
+      ]
+    ],
+    [
+      1,
+      [
+        2
+      ]
+    ],
+    [
+      2,
+      [
+        4,
+        5
+      ]
+    ],
+    [
+      3,
+      [
+        7
+      ]
+    ]
+  ],
+  "chosen": [
+    [
+      2,
+      [
+        4,
+        5
+      ]
+    ]
+  ],
+  "why": {
+    "entries": [
+      {
+        "feature": 2,
+        "option": 6,
+        "reason": "MAX_REACHED",
+        "by_feature": 2,
+        "by_option": null,
+        "rule": null
+      },
+      {
+        "feature": 1,
+        "option": 3,
+        "reason": "EXCLUDED_BY_SELECTION",
+        "by_feature": 0,
+        "by_option": 1,
+        "rule": 0
+      }
+    ],
+    "truncated": false
+  }
+}

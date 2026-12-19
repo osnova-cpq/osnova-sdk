@@ -1,0 +1,63 @@
+{
+  "quote_id": "3f2c4e1a-b07d-4c58-a61f-0a2b4d7c9e13",
+  "number": "Q-2026-00042",
+  "positions": [
+    {
+      "index": 0,
+      "catalog_name": "Windows",
+      "label": "Kitchen",
+      "quantity": 3,
+      "parts": [
+        {
+          "code": "HANDLE",
+          "name": "Handle",
+          "quantity_each": 1,
+          "quantity": 3
+        },
+        {
+          "code": "SCREW",
+          "name": "Screw 4 x 40",
+          "quantity_each": 24,
+          "quantity": 72,
+          "unit": "pcs"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "catalog_name": "Windows",
+      "label": null,
+      "quantity": 2,
+      "parts": [
+        {
+          "code": "HANDLE",
+          "name": "Handle",
+          "quantity_each": 2,
+          "quantity": 4
+        },
+        {
+          "code": "SCREW",
+          "name": "Screw 4 x 40",
+          "quantity_each": 40,
+          "quantity": 80,
+          "unit": "pcs"
+        }
+      ]
+    }
+  ],
+  "total": [
+    {
+      "catalog_name": "Windows",
+      "code": "HANDLE",
+      "name": "Handle",
+      "quantity": 7
+    },
+    {
+      "catalog_name": "Windows",
+      "code": "SCREW",
+      "name": "Screw 4 x 40",
+      "quantity": 152,
+      "unit": "pcs"
+    }
+  ]
+}

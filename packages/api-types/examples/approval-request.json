@@ -1,0 +1,41 @@
+{
+  "catalog_id": "3f2c4e1a-b07d-4c58-a61f-0a2b4d7c9e13",
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "request": {
+    "context": {
+      "region": "EU",
+      "currency": "EUR"
+    },
+    "selections": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "quantity": 250
+  },
+  "customer": {
+    "name": "Example Ltd",
+    "address": "1 High Street\nLondon"
+  },
+  "valid_days": 30,
+  "replaces": "Q-2026-00031",
+  "discounts": {
+    "lines": [
+      {
+        "idx": 1,
+        "bps": 1000
+      }
+    ],
+    "order_minor": 10000
+  },
+  "reason": "Strategic customer, competitor quote attached"
+}

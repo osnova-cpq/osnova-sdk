@@ -1,0 +1,48 @@
+{
+  "name": "@osnova-cpq/cli",
+  "version": "1.0.0",
+  "private": false,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "CLI tooling for Osnova CPQ (typegen, drift check)",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/osnova-cpq/osnova-sdk.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://docs.osnovacpq.com/docs",
+  "bugs": "https://github.com/osnova-cpq/osnova-sdk/issues",
+  "keywords": ["osnova", "cpq", "cli", "typegen", "schema"],
+  "sideEffects": false,
+  "bin": {
+    "osnova": "./bin/osnova.js"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@osnova-cpq/api-types": "*",
+    "@osnova-cpq/client": "*"
+  },
+  "devDependencies": {
+    "@osnova-cpq/client-react": "*",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "jsdom": "^31.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~6.0",
+    "vite": "^8.3.6",
+    "vitest": "^4.1.12"
+  }
+}

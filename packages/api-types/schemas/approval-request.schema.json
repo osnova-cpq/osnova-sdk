@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ApprovalRequest",
+  "description": "POST /v1/approvals body: the same inputs as a quote plus the reason for the exception. An approval request cannot name another approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalog_id",
+    "ruleset_version",
+    "request",
+    "customer",
+    "reason"
+  ],
+  "properties": {
+    "catalog_id": {
+      "$ref": "common.schema.json#/$defs/CatalogId",
+      "description": "UUID of the catalog being quoted."
+    },
+    "ruleset_version": {
+      "$ref": "common.schema.json#/$defs/RulesetVersion",
+      "description": "The published version to quote. It stays pinned: later publications never change the quote."
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "context",
+        "selections"
+      ],
+      "description": "The configuration to price, as for POST /v1/evaluate. It must be complete and valid.",
+      "properties": {
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Commercial evaluation context (region and currency).",
+          "required": [
+            "region",
+            "currency"
+          ],
+          "properties": {
+            "region": {
+              "$ref": "common.schema.json#/$defs/RegionCode",
+              "description": "ISO-style region code selecting regional availability and pricing."
+            },
+            "currency": {
+              "$ref": "common.schema.json#/$defs/CurrencyCode",
+              "description": "Three-letter uppercase ISO 4217 currency code."
+            }
+          }
+        },
+        "selections": {
+          "type": "array",
+          "maxItems": 2048,
+          "description": "Chosen options as [feature_idx, option_idx] pairs.",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Selection"
+          }
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000,
+          "default": 1,
+          "description": "Whole-unit order quantity count (integer >= 1) read by tier and block price nodes."
+        },
+        "finished": {
+          "type": "array",
+          "maxItems": 2048,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/FeatureIdx"
+          },
+          "description": "Multiple-choice features the customer declared final, as in the evaluation request (`finished`): every option of such a feature that is not in `selections` is off, so its minimum is checked and the configuration can be complete below the set's maximum. Order does not matter: it is sorted and de-duplicated before anything is priced, bound to an approval or recorded. An empty list is the same as leaving it out. A feature that is not a multiple-choice feature is refused (CONFIGURATION_NOT_QUOTABLE, reason INDEX_OUT_OF_RANGE, field finished[i]); a duplicate index is MALFORMED_REQUEST. Without it a set is complete only at its maximum."
+        },
+        "numbers": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/NumberAnswer"
+          },
+          "description": "Answers to number questions, as in the evaluation request (`numbers`). Sorted by index and de-duplicated checks: a repeated index is MALFORMED_REQUEST; a value outside the question's bounds or off its step is refused with the engine's reason. An empty list is the same as leaving it out. Bound to an approval and recorded in the quote."
+        },
+        "today": {
+          "$ref": "common.schema.json#/$defs/Today",
+          "description": "The calendar day the quote is priced for. The quote service refuses it when it is more than one day from its own date, and records it only when the catalog depends on it."
+        },
+        "texts": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "common.schema.json#/$defs/TextAnswer"
+          },
+          "description": "Answers to free-text questions, as in the evaluation request (`texts`). Bound to the approval and recorded in the quote when present."
+        }
+      }
+    },
+    "customer": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Recipient customer details for the approval-bound quote.",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Customer or company display name."
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Lines separated by a line feed."
+        }
+      }
+    },
+    "valid_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365,
+      "description": "How long the offer is valid, counted from the issue date. Default: the organization's setting."
+    },
+    "replaces": {
+      "type": "string",
+      "pattern": "^Q-[0-9]{4}-[0-9]{5,}$",
+      "description": "Number of an earlier quote of the same organization that this one replaces. The earlier quote is unchanged."
+    },
+    "discounts": {
+      "$ref": "common.schema.json#/$defs/Discounts",
+      "description": "Optional line and order discounts requiring approval."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Business justification explaining why the policy exception is requested."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- The whole integration: one script tag and one element. Replace the three addresses, the catalog id and the key with yours
+     (a publishable key, osn_pk_…). Nothing else is needed; no build step, no account for the buyer. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configure and request a quote</title>
+  <link rel="stylesheet" href="page.css">
+  <script src="__SCRIPT__/osnova-configurator.classic.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Our solar plants</h1>
+    <osnova-configurator
+      catalog="__CATALOG__"
+      key="__KEY__"
+      api="__API__"
+      assets="__ASSETS__"
+      quotes="__QUOTES__"
+      locale="en"></osnova-configurator>
+    <p id="log" aria-live="polite"></p>
+  </main>
+  <script src="page.js"></script>
+</body>
+</html>

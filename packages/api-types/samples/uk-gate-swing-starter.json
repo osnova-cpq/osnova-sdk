@@ -1,0 +1,743 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "product",
+      "name": "Виріб",
+      "options": [
+        {
+          "code": "gate",
+          "name": "Розпашні ворота",
+          "default": true
+        },
+        {
+          "code": "gate_wicket",
+          "name": "Розпашні ворота з хвірткою поруч"
+        },
+        {
+          "code": "wicket",
+          "name": "Окрема хвіртка"
+        },
+        {
+          "code": "fence",
+          "name": "Секція паркану"
+        }
+      ]
+    },
+    {
+      "code": "infill",
+      "name": "Заповнення",
+      "options": [
+        {
+          "code": "slats",
+          "name": "Горизонтальні ламелі 100 мм",
+          "default": true
+        },
+        {
+          "code": "picket",
+          "name": "Вертикальний штахет 100 мм"
+        },
+        {
+          "code": "rancho",
+          "name": "Ранчо: дошка 150 мм"
+        },
+        {
+          "code": "corrugated",
+          "name": "Профлист"
+        },
+        {
+          "code": "panel",
+          "name": "Суцільна панель"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Колір",
+      "options": [
+        {
+          "code": "anthracite",
+          "name": "Антрацит",
+          "default": true
+        },
+        {
+          "code": "brown",
+          "name": "Коричневий"
+        },
+        {
+          "code": "green",
+          "name": "Зелений"
+        },
+        {
+          "code": "grey",
+          "name": "Сірий"
+        },
+        {
+          "code": "black",
+          "name": "Чорний"
+        }
+      ]
+    },
+    {
+      "code": "swing",
+      "name": "Відчиняється",
+      "options": [
+        {
+          "code": "inward",
+          "name": "У двір",
+          "default": true
+        },
+        {
+          "code": "outward",
+          "name": "На вулицю"
+        }
+      ]
+    },
+    {
+      "code": "hinge",
+      "name": "Петлі хвіртки (з двору)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "wicket_side",
+      "name": "Хвіртка поруч: за яким стовпом (з двору)",
+      "options": [
+        {
+          "code": "right",
+          "name": "Праворуч",
+          "default": true
+        },
+        {
+          "code": "left",
+          "name": "Ліворуч"
+        }
+      ]
+    },
+    {
+      "code": "drive",
+      "name": "Привід",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без приводу",
+          "default": true
+        },
+        {
+          "code": "motor",
+          "name": "Електропривід"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Ширина отвору (довжина секції)",
+      "unit": "мм",
+      "min": 800,
+      "max": 6000,
+      "default": 3500
+    },
+    {
+      "code": "h",
+      "name": "Висота від землі до верху полотна",
+      "unit": "мм",
+      "min": 1000,
+      "max": 2500,
+      "default": 2000
+    },
+    {
+      "code": "wicket_w",
+      "name": "Ширина хвіртки",
+      "unit": "мм",
+      "min": 800,
+      "max": 1200,
+      "default": 1000
+    },
+    {
+      "code": "wicket_h",
+      "name": "Висота полотна хвіртки",
+      "unit": "мм",
+      "min": 1000,
+      "max": 2400,
+      "default": 1900
+    },
+    {
+      "code": "posts",
+      "name": "Кількість стовпів секції",
+      "unit": "шт.",
+      "min": 2,
+      "max": 4,
+      "default": 2
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "swing"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "gate"
+          ],
+          [
+            "product",
+            "gate_wicket"
+          ],
+          [
+            "product",
+            "wicket"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "hinge"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "gate_wicket"
+          ],
+          [
+            "product",
+            "wicket"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "wicket_side"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "gate_wicket"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "drive"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "gate"
+          ],
+          [
+            "product",
+            "gate_wicket"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "wicket_w"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "gate_wicket"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "wicket_h"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "gate_wicket"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "posts"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "fence"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_gate",
+      "name": "Стовпи й завіси воріт",
+      "kind": "fixed",
+      "when": [
+        "product",
+        "gate"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "680000"
+      }
+    },
+    {
+      "code": "p_gate_wicket",
+      "name": "Стовпи, завіси та хвіртка поруч",
+      "kind": "fixed",
+      "when": [
+        "product",
+        "gate_wicket"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1590000"
+      }
+    },
+    {
+      "code": "p_wicket",
+      "name": "Стовпи, завіси й замок хвіртки",
+      "kind": "fixed",
+      "when": [
+        "product",
+        "wicket"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "460000"
+      }
+    },
+    {
+      "code": "p_fence",
+      "name": "Стовпи секції",
+      "kind": "fixed",
+      "when": [
+        "product",
+        "fence"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "180000"
+      }
+    },
+    {
+      "code": "p_motor",
+      "name": "Приводи двох стулок",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "motor"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1850000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Виріб і розміри",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Виріб і розміри",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Виріб і розміри",
+                "features": [
+                  {
+                    "feature": "product"
+                  },
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "h"
+                  },
+                  {
+                    "number": "posts"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leaf",
+        "title": "Заповнення",
+        "sections": [
+          {
+            "id": "leaf",
+            "title": "Заповнення",
+            "groups": [
+              {
+                "id": "leaf",
+                "title": "Заповнення",
+                "features": [
+                  {
+                    "feature": "infill"
+                  },
+                  {
+                    "feature": "color"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "move",
+        "title": "Відчинення, хвіртка, привід",
+        "sections": [
+          {
+            "id": "move",
+            "title": "Відчинення, хвіртка, привід",
+            "groups": [
+              {
+                "id": "move",
+                "title": "Відчинення, хвіртка, привід",
+                "features": [
+                  {
+                    "feature": "swing"
+                  },
+                  {
+                    "feature": "hinge"
+                  },
+                  {
+                    "number": "wicket_w"
+                  },
+                  {
+                    "number": "wicket_h"
+                  },
+                  {
+                    "feature": "wicket_side"
+                  },
+                  {
+                    "feature": "drive"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "product",
+      "code": "is_gate",
+      "name": "Розпашні ворота",
+      "values": {
+        "fence": "0",
+        "gate": "1",
+        "gate_wicket": "1",
+        "wicket": "0"
+      }
+    },
+    {
+      "feature": "product",
+      "code": "is_wicket",
+      "name": "Окрема хвіртка",
+      "values": {
+        "fence": "0",
+        "gate": "0",
+        "gate_wicket": "0",
+        "wicket": "1"
+      }
+    },
+    {
+      "feature": "product",
+      "code": "is_fence",
+      "name": "Секція паркану",
+      "values": {
+        "fence": "1",
+        "gate": "0",
+        "gate_wicket": "0",
+        "wicket": "0"
+      }
+    },
+    {
+      "feature": "product",
+      "code": "with_wicket",
+      "name": "З хвірткою поруч",
+      "values": {
+        "fence": "0",
+        "gate": "0",
+        "gate_wicket": "1",
+        "wicket": "0"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Площа отвору (секції)",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "w * h / 1000000",
+      "shown": true
+    },
+    {
+      "code": "leaf_mm",
+      "name": "Ширина однієї стулки",
+      "unit": "мм",
+      "expression": "product.is_gate * div(w - 20, 2, 0, down)",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "product.is_gate * (2400 - w)",
+      "op": "le",
+      "right": "0",
+      "message": "Двостулкові ворота — від 2400 мм завширшки."
+    },
+    {
+      "left": "product.is_wicket * (w - 1500)",
+      "op": "le",
+      "right": "0",
+      "message": "Окрема хвіртка — не ширша за 1500 мм."
+    },
+    {
+      "left": "product.is_fence * (w - 3000)",
+      "op": "le",
+      "right": "0",
+      "message": "Секція паркану — не довша за 3000 мм."
+    },
+    {
+      "left": "product.with_wicket * (wicket_h + 80 - h - 300)",
+      "op": "le",
+      "right": "0",
+      "message": "Хвіртка поруч не може бути вищою за ворота більш як на 300 мм."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "i_slats",
+      "name": "Заповнення з рамою: горизонтальні ламелі 100 мм",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "slats"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "i_picket",
+      "name": "Заповнення з рамою: вертикальний штахет 100 мм",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "picket"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "290000000000"
+      }
+    },
+    {
+      "code": "i_rancho",
+      "name": "Заповнення з рамою: ранчо: дошка 150 мм",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "rancho"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "420000000000"
+      }
+    },
+    {
+      "code": "i_corrugated",
+      "name": "Заповнення з рамою: профлист",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "corrugated"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "220000000000"
+      }
+    },
+    {
+      "code": "i_panel",
+      "name": "Заповнення з рамою: суцільна панель",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "panel"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "480000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Монтаж",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "350000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "gate",
+    "gen": 1,
+    "bindings": {
+      "color": {
+        "feature": "color"
+      },
+      "drive": {
+        "feature": "drive"
+      },
+      "frame_w": {
+        "feature": "product",
+        "options": {
+          "fence": "0",
+          "gate": "50",
+          "gate_wicket": "50",
+          "wicket": "40"
+        }
+      },
+      "gap": {
+        "feature": "infill",
+        "options": {
+          "corrugated": "0",
+          "panel": "0",
+          "picket": "40",
+          "rancho": "10",
+          "slats": "20"
+        }
+      },
+      "ground_gap": {
+        "constant": 80
+      },
+      "h": {
+        "number": "h"
+      },
+      "hinge": {
+        "feature": "hinge"
+      },
+      "infill": {
+        "feature": "infill"
+      },
+      "leaf1_w": {
+        "formula": "leaf_mm"
+      },
+      "leaf2_w": {
+        "formula": "leaf_mm"
+      },
+      "pillar_w": {
+        "constant": 80
+      },
+      "posts": {
+        "number": "posts"
+      },
+      "slat": {
+        "feature": "infill",
+        "options": {
+          "corrugated": "200",
+          "panel": "0",
+          "picket": "100",
+          "rancho": "150",
+          "slats": "100"
+        }
+      },
+      "swing": {
+        "feature": "swing"
+      },
+      "type": {
+        "feature": "product",
+        "options": {
+          "fence": "fence_section",
+          "gate": "swing",
+          "gate_wicket": "swing",
+          "wicket": "wicket"
+        }
+      },
+      "w": {
+        "number": "w"
+      },
+      "wicket": {
+        "feature": "product",
+        "options": {
+          "fence": "none",
+          "gate": "none",
+          "gate_wicket": "beside",
+          "wicket": "none"
+        }
+      },
+      "wicket_h": {
+        "number": "wicket_h"
+      },
+      "wicket_side": {
+        "feature": "wicket_side"
+      },
+      "wicket_w": {
+        "number": "wicket_w"
+      }
+    }
+  }
+}

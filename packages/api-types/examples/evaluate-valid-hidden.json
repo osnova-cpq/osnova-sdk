@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "status": "valid",
+  "complete": false,
+  "can_finalize": false,
+  "defaults_applied": [],
+  "notices": {
+    "entries": [],
+    "truncated": false
+  },
+  "nested": [],
+  "domains": [
+    [
+      0,
+      [
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        3
+      ]
+    ]
+  ],
+  "why": {
+    "entries": [],
+    "truncated": false
+  },
+  "missing": {
+    "features": [
+      2
+    ],
+    "truncated": false
+  },
+  "alternatives": [
+    {
+      "feature": 0,
+      "domain": [
+        0,
+        1
+      ],
+      "entries": [],
+      "truncated": false
+    },
+    {
+      "feature": 1,
+      "domain": [
+        3
+      ],
+      "entries": [
+        {
+          "feature": 1,
+          "option": 2,
+          "reason": "EXCLUDED_BY_SELECTION",
+          "by_feature": 0,
+          "by_option": 0,
+          "rule": 0
+        }
+      ],
+      "truncated": false
+    }
+  ],
+  "hidden": {
+    "features": [
+      2
+    ],
+    "numbers": [
+      0
+    ]
+  }
+}

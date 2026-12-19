@@ -1,0 +1,1298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvaluateResponse",
+  "description": "HTTP 200 body of POST /v1/evaluate. A reply is exactly one of ValidReply and InvalidReply, told apart by `status`. At most 48 KiB.",
+  "type": "object",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ValidReply"
+    },
+    {
+      "$ref": "#/$defs/InvalidReply"
+    }
+  ],
+  "discriminator": {
+    "propertyName": "status"
+  },
+  "$defs": {
+    "ValidReply": {
+      "type": "object",
+      "required": [
+        "v",
+        "ruleset_version",
+        "status",
+        "complete",
+        "can_finalize",
+        "defaults_applied",
+        "notices",
+        "nested"
+      ],
+      "properties": {
+        "v": {
+          "const": 1,
+          "description": "Wire contract version, fixed to integer 1."
+        },
+        "ruleset_version": {
+          "$ref": "common.schema.json#/$defs/RulesetVersion",
+          "description": "Compiled ruleset version identifier (positive integer) that produced this reply."
+        },
+        "status": {
+          "type": "string",
+          "const": "valid",
+          "description": "Configuration status: `valid` when consistent with all rules."
+        },
+        "domains": {
+          "type": "array",
+          "description": "Present when requested: [feature_idx, [option_idx, ...]] per feature, ascending: the options that may still be chosen. For a multiple-choice feature the list can be empty (every member is off). A fixed two-element shape so every typed consumer can model it.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "common.schema.json#/$defs/FeatureIdx"
+              },
+              {
+                "type": "array",
+                "minItems": 0,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/OptionIdx"
+                }
+              }
+            ]
+          }
+        },
+        "chosen": {
+          "type": "array",
+          "description": "Present with domains when the ruleset has multiple-choice features: [feature_idx, [option_idx, ...]] per multiple-choice feature, ascending: the options that are certainly chosen (possibly none).",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "common.schema.json#/$defs/FeatureIdx"
+              },
+              {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/OptionIdx"
+                }
+              }
+            ]
+          }
+        },
+        "bom": {
+          "type": "array",
+          "description": "Present when `bom`, `price`, `price_detail`, or `price_trace` is requested and the configuration is complete: [part_idx, quantity count] pairs.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "common.schema.json#/$defs/PartIdx"
+              },
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4294967295
+              }
+            ]
+          }
+        },
+        "price": {
+          "$ref": "#/$defs/Price",
+          "description": "Present when `price`, `price_detail`, or `price_trace` is requested and the configuration is complete: total and itemized price lines in minor currency units."
+        },
+        "why": {
+          "$ref": "#/$defs/Why",
+          "description": "Present when `why` is requested: reasons individual options are unavailable."
+        },
+        "hidden": {
+          "type": "object",
+          "required": [
+            "features",
+            "numbers"
+          ],
+          "properties": {
+            "features": {
+              "type": "array",
+              "description": "Hidden feature indices, ascending.",
+              "items": {
+                "$ref": "common.schema.json#/$defs/FeatureIdx"
+              }
+            },
+            "numbers": {
+              "type": "array",
+              "maxItems": 64,
+              "description": "Hidden number question indices, ascending.",
+              "items": {
+                "$ref": "common.schema.json#/$defs/NumberIdx"
+              }
+            },
+            "texts": {
+              "type": "array",
+              "maxItems": 16,
+              "items": {
+                "$ref": "common.schema.json#/$defs/TextIdx"
+              },
+              "description": "Present only when the catalog also has free-text questions: hidden text questions, ascending."
+            }
+          },
+          "description": "Present only for a catalog with conditional questions: the questions that do not apply to this request, ascending. Their answers were ignored.",
+          "x-documented-members": true
+        },
+        "missing": {
+          "type": "object",
+          "required": [
+            "features",
+            "truncated"
+          ],
+          "properties": {
+            "features": {
+              "type": "array",
+              "maxItems": 1024,
+              "description": "Dense 0-based indices of features that still have more than one possible option, ascending.",
+              "items": {
+                "$ref": "common.schema.json#/$defs/FeatureIdx"
+              }
+            },
+            "truncated": {
+              "type": "boolean",
+              "description": "True when more missing features exist than listed (capped at 1024)."
+            }
+          },
+          "description": "Present when `bom`, `price`, `price_detail`, or `price_trace` was requested and the configuration is not complete: the features that still have several options (required numbers stay in `missing_numbers` and required texts stay in `missing_texts`).",
+          "x-documented-members": true
+        },
+        "alternatives": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/Alternative"
+          },
+          "description": "Present only when `alternatives_for` named features: one entry per name, in request order."
+        },
+        "complete": {
+          "type": "boolean",
+          "description": "True when every feature has exactly one possible option."
+        },
+        "can_finalize": {
+          "type": "boolean",
+          "description": "True when complete and no error applies. Always false for an invalid reply (see InvalidReply). Warnings and info never block."
+        },
+        "defaults_applied": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Selection"
+          },
+          "description": "Default selections that were applied, ascending by feature; empty when not requested or none fit. With `fill_defaults`: the defaults filled into visible unanswered questions, which a caller records as its own answers."
+        },
+        "notices": {
+          "$ref": "#/$defs/Notices",
+          "description": "Advisory, warning, or error notices emitted by catalog rules for the current configuration."
+        },
+        "nested": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NestedResult"
+          },
+          "description": "Reserved (nested bundles): results of configurable sub-products. Always empty in this slice."
+        },
+        "missing_numbers": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/NumberIdx"
+          },
+          "description": "Present only for a catalog with number questions: required numbers with no answer and no default. While any is missing `complete` and `can_finalize` are false."
+        },
+        "uses_today": {
+          "const": true,
+          "description": "Present (true) only when the catalog's date bounds or prices depend on `today`: a caller that records the request must then keep the day it sent."
+        },
+        "texts": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "common.schema.json#/$defs/TextAnswer"
+          },
+          "description": "Present only for a catalog with free-text questions: effective trimmed text `[text_idx, value]` for each visible text question that has an answer or a default, ascending."
+        },
+        "missing_texts": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "common.schema.json#/$defs/TextIdx"
+          },
+          "description": "Present only for a catalog with free-text questions: visible required text questions with no answer and no default, ascending. While any is missing `complete` and `can_finalize` are false."
+        },
+        "values": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "common.schema.json#/$defs/FormulaValue"
+          },
+          "description": "Present only for a catalog with at least one shown formula, also when empty: each shown formula that has a value for this configuration, `[formula_idx, value]`, ascending. A formula has no value while an input it reads is unanswered without a default, hidden, or not yet decided. Name, unit and scale are in the catalog document's `formulas`."
+        },
+        "refused": {
+          "$ref": "#/$defs/Refused",
+          "description": "Present only with `set_aside_refused` when an answer was set aside."
+        }
+      },
+      "x-documented-members": true
+    },
+    "InvalidReply": {
+      "type": "object",
+      "required": [
+        "v",
+        "ruleset_version",
+        "status",
+        "conflicts",
+        "truncated",
+        "can_finalize"
+      ],
+      "properties": {
+        "v": {
+          "const": 1,
+          "description": "Wire contract version, fixed to integer 1."
+        },
+        "ruleset_version": {
+          "$ref": "common.schema.json#/$defs/RulesetVersion",
+          "description": "Compiled ruleset version identifier (positive integer) that produced this reply."
+        },
+        "status": {
+          "type": "string",
+          "const": "invalid",
+          "description": "Configuration status: `invalid` when one or more rules are violated."
+        },
+        "conflicts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "Minimal conflicting selection/number/text sets explaining why the configuration is invalid.",
+          "items": {
+            "$ref": "#/$defs/Conflict"
+          }
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "True when more conflicts exist than listed, or the explanation work budget ran out."
+        },
+        "can_finalize": {
+          "const": false,
+          "description": "An invalid configuration can never be finalized."
+        },
+        "refused": {
+          "$ref": "#/$defs/Refused",
+          "description": "Present only with `set_aside_refused` when an answer was set aside."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Conflict": {
+      "type": "object",
+      "required": [
+        "severity",
+        "selections",
+        "rules",
+        "empty_feature",
+        "truncated"
+      ],
+      "properties": {
+        "selections": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 16,
+          "items": {
+            "$ref": "common.schema.json#/$defs/Selection"
+          },
+          "description": "A minimal set of the caller's chosen options that cannot coexist, ascending by feature then option (several per multiple-choice feature). Empty when the catalog has no valid configuration even with nothing selected, or when the conflict is formed solely by number rules."
+        },
+        "finished": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/FeatureIdx"
+          },
+          "description": "Multiple-choice features whose finishing statement is part of the conflict. The chosen options of such a feature are all listed in selections and stand or fall together with the statement."
+        },
+        "limits": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/FeatureIdx"
+          },
+          "description": "Multiple-choice features whose minimum or maximum took part in the conflict."
+        },
+        "rules": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/RuleIdx"
+          },
+          "description": "Error-severity rules on the chain that makes the conflict, ascending; indexes of the catalog document."
+        },
+        "empty_feature": {
+          "$ref": "common.schema.json#/$defs/FeatureIdx",
+          "description": "The feature whose choices ran out."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "True when this conflict has more selections or rules than listed."
+        },
+        "severity": {
+          "type": "string",
+          "const": "error",
+          "description": "Always `error` for a blocking conflict."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Alternative": {
+      "type": "object",
+      "required": [
+        "feature",
+        "domain",
+        "entries",
+        "truncated"
+      ],
+      "properties": {
+        "feature": {
+          "$ref": "common.schema.json#/$defs/FeatureIdx",
+          "description": "Dense 0-based index of the feature whose alternatives were evaluated."
+        },
+        "domain": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/OptionIdx"
+          },
+          "description": "The feature's options still possible when its own selection is removed."
+        },
+        "entries": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/Unavailable"
+          },
+          "description": "Why the feature's other options are not possible then."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "True when more unavailability reasons exist than listed."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Why": {
+      "type": "object",
+      "required": [
+        "entries",
+        "truncated"
+      ],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "maxItems": 128,
+          "description": "Reasons unavailable options cannot be chosen, capped at 128.",
+          "items": {
+            "$ref": "#/$defs/Unavailable"
+          }
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "True when more unavailable options exist than listed."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Unavailable": {
+      "type": "object",
+      "required": [
+        "feature",
+        "option",
+        "reason",
+        "by_feature",
+        "by_option",
+        "rule"
+      ],
+      "properties": {
+        "feature": {
+          "$ref": "common.schema.json#/$defs/FeatureIdx",
+          "description": "Dense 0-based index of the feature containing the unavailable option."
+        },
+        "option": {
+          "$ref": "common.schema.json#/$defs/OptionIdx",
+          "description": "Dense 0-based index of the unavailable option."
+        },
+        "reason": {
+          "$ref": "common.schema.json#/$defs/ReasonCode",
+          "description": "Machine-readable reason code explaining why the option is unavailable."
+        },
+        "by_feature": {
+          "$ref": "common.schema.json#/$defs/FeatureIdx",
+          "description": "The feature whose state removes the option (for EXCLUDED_BY_NUMBER and REQUIRED_BY_NUMBER it is the option's own feature)."
+        },
+        "by_option": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/OptionIdx"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The culprit option for EXCLUDED_BY_SELECTION and REQUIRED_BY_SELECTION (for a member it is the member's own option, chosen or not); null for NO_COMPATIBLE_OPTION, MAX_REACHED, EXCLUDED_BY_NUMBER, and REQUIRED_BY_NUMBER."
+        },
+        "rule": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/RuleIdx"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The responsible rule; null when no single rule is responsible."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Price": {
+      "type": "object",
+      "required": [
+        "currency",
+        "lines",
+        "total",
+        "recurring"
+      ],
+      "properties": {
+        "currency": {
+          "$ref": "common.schema.json#/$defs/CurrencyCode",
+          "description": "Three-letter uppercase ISO 4217 currency code for all minor-unit amounts in this price."
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000,
+          "description": "The order quantity that was priced. Present only when the ruleset has tier or block price nodes."
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "common.schema.json#/$defs/PriceLineIdx"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "description": "[price_line_idx, amount in minor units], evaluation order."
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minor units, floored at zero."
+        },
+        "recurring": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecurringTotal"
+          },
+          "description": "Reserved (recurring pricing): totals per billing period. Always empty in this slice; `total` is the one-time total."
+        },
+        "detail": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PriceDetail"
+          },
+          "description": "Present only when price_detail was requested and the ruleset has tier or block price nodes: one entry per tier or block line, in line order."
+        },
+        "trace": {
+          "$ref": "#/$defs/PriceTrace",
+          "description": "Present only when price_trace was requested: bounded derivation of active price nodes in topological order."
+        },
+        "recommended": {
+          "$ref": "#/$defs/RecommendedPrice",
+          "description": "Present only when the caller's access carries a dealer price list: the base list's lines and total, which serve as the recommended retail price. `lines` and `total` above are then the caller's own (net) prices. Never present for callers without a price list."
+        }
+      },
+      "x-documented-members": true
+    },
+    "PriceTrace": {
+      "type": "object",
+      "required": [
+        "entries",
+        "total",
+        "truncated"
+      ],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "maxItems": 256,
+          "description": "Active price node derivations in evaluation order, capped at 256.",
+          "items": {
+            "$ref": "#/$defs/TraceEntry"
+          }
+        },
+        "total": {
+          "$ref": "#/$defs/TraceTotal",
+          "description": "Derivation of the final total from active total-input nodes."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "True when more than 256 active nodes exist or the 24 KiB trace byte budget was reached."
+        }
+      },
+      "x-documented-members": true
+    },
+    "TraceTotal": {
+      "type": "object",
+      "required": [
+        "of",
+        "floored",
+        "truncated"
+      ],
+      "properties": {
+        "of": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "common.schema.json#/$defs/PriceLineIdx"
+          },
+          "description": "Active nodes marked as total inputs, capped at 256."
+        },
+        "floored": {
+          "type": "boolean",
+          "description": "True when the unfloored sum of total inputs was negative and floored to zero."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "True when more than 256 active total-input nodes exist."
+        }
+      },
+      "x-documented-members": true
+    },
+    "TraceCause": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "always"
+          ],
+          "properties": {
+            "always": {
+              "const": true,
+              "description": "True when the price node is unconditionally active."
+            },
+            "region": {
+              "const": true,
+              "description": "True when the price node is scoped to the request region."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "option"
+          ],
+          "properties": {
+            "option": {
+              "$ref": "common.schema.json#/$defs/OptionIdx",
+              "description": "Dense 0-based index of the selected option that activated the price node."
+            },
+            "region": {
+              "const": true,
+              "description": "True when the price node is also scoped to the request region."
+            }
+          },
+          "x-documented-members": true
+        }
+      ]
+    },
+    "TraceEntry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "line",
+            "amount",
+            "cause"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price node index in the ruleset."
+            },
+            "kind": {
+              "const": "fixed",
+              "description": "Fixed-amount price node."
+            },
+            "line": {
+              "type": "boolean",
+              "description": "True when this node contributes directly to an itemized price line."
+            },
+            "amount": {
+              "type": "integer",
+              "description": "Computed amount in minor currency units."
+            },
+            "cause": {
+              "$ref": "#/$defs/TraceCause",
+              "description": "Rule condition that activated this price node."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "line",
+            "amount",
+            "bps",
+            "of",
+            "base",
+            "cause"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price node index in the ruleset."
+            },
+            "kind": {
+              "const": "percent",
+              "description": "Percentage-of-base price node."
+            },
+            "line": {
+              "type": "boolean",
+              "description": "True when this node contributes directly to an itemized price line."
+            },
+            "amount": {
+              "type": "integer",
+              "description": "Computed amount in minor currency units."
+            },
+            "bps": {
+              "type": "integer",
+              "description": "Percentage rate in basis points (1000 is 10.00%)."
+            },
+            "of": {
+              "type": "array",
+              "maxItems": 1,
+              "description": "0-based index of the target price node whose amount forms the base.",
+              "items": {
+                "$ref": "common.schema.json#/$defs/PriceLineIdx"
+              }
+            },
+            "base": {
+              "type": "integer",
+              "description": "Base amount in minor currency units before applying `bps`."
+            },
+            "cause": {
+              "$ref": "#/$defs/TraceCause",
+              "description": "Rule condition that activated this price node."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "line",
+            "amount",
+            "of",
+            "cause"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price node index in the ruleset."
+            },
+            "kind": {
+              "const": "sum",
+              "description": "Sum-of-nodes price node."
+            },
+            "line": {
+              "type": "boolean",
+              "description": "True when this node contributes directly to an itemized price line."
+            },
+            "amount": {
+              "type": "integer",
+              "description": "Computed sum in minor currency units."
+            },
+            "of": {
+              "type": "array",
+              "description": "0-based indices of the summed price nodes.",
+              "items": {
+                "$ref": "common.schema.json#/$defs/PriceLineIdx"
+              }
+            },
+            "cause": {
+              "$ref": "#/$defs/TraceCause",
+              "description": "Rule condition that activated this price node."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "line",
+            "amount",
+            "mode",
+            "band",
+            "cause"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price node index in the ruleset."
+            },
+            "kind": {
+              "const": "tier",
+              "description": "Tiered (slab or range) price node."
+            },
+            "line": {
+              "type": "boolean",
+              "description": "True when this node contributes directly to an itemized price line."
+            },
+            "amount": {
+              "type": "integer",
+              "description": "Computed amount in minor currency units."
+            },
+            "mode": {
+              "type": "string",
+              "description": "Tier evaluation mode (`slab` or `range`).",
+              "x-known-values": [
+                "slab",
+                "range"
+              ]
+            },
+            "band": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "0-based band index that priced the quantity (slab) or last band reached (range)."
+            },
+            "number": {
+              "$ref": "common.schema.json#/$defs/NumberIdx",
+              "description": "0-based number question index when reading a number instead of order quantity."
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000,
+              "description": "The quantity the line read; present with `number` or `formula`."
+            },
+            "way": {
+              "const": "lead",
+              "description": "Present when the tier node reads lead-time days from a date question."
+            },
+            "cause": {
+              "$ref": "#/$defs/TraceCause",
+              "description": "Rule condition that activated this price node."
+            },
+            "formula": {
+              "$ref": "common.schema.json#/$defs/FormulaIdx",
+              "description": "Present when the line reads a formula as its quantity."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "line",
+            "amount",
+            "included",
+            "extra",
+            "blocks",
+            "cause"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price node index in the ruleset."
+            },
+            "kind": {
+              "const": "block",
+              "description": "Block-overage price node."
+            },
+            "line": {
+              "type": "boolean",
+              "description": "True when this node contributes directly to an itemized price line."
+            },
+            "amount": {
+              "type": "integer",
+              "description": "Computed amount in minor currency units."
+            },
+            "included": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Included unit allowance count before overage applies."
+            },
+            "extra": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Whole-unit count above the included allowance."
+            },
+            "blocks": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Billed overage block or unit count."
+            },
+            "number": {
+              "$ref": "common.schema.json#/$defs/NumberIdx",
+              "description": "0-based number question index when reading a number instead of order quantity."
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000,
+              "description": "The quantity the line read; present with `number` or `formula`."
+            },
+            "way": {
+              "const": "lead",
+              "description": "Present when the block node reads lead-time days from a date question."
+            },
+            "cause": {
+              "$ref": "#/$defs/TraceCause",
+              "description": "Rule condition that activated this price node."
+            },
+            "formula": {
+              "$ref": "common.schema.json#/$defs/FormulaIdx",
+              "description": "Present when the line reads a formula as its quantity."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "x-unknown-variant": true,
+          "description": "A variant this release does not know: any object with a `kind` that is not listed above. Clients must show or skip it, never fail.",
+          "type": "object",
+          "required": [
+            "node",
+            "kind"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price node index in the ruleset."
+            },
+            "kind": {
+              "type": "string",
+              "description": "Price node kind discriminator.",
+              "not": {
+                "enum": [
+                  "fixed",
+                  "percent",
+                  "sum",
+                  "tier",
+                  "block",
+                  "rate"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "line",
+            "amount",
+            "formula",
+            "value",
+            "cause"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price node index in the ruleset."
+            },
+            "kind": {
+              "const": "rate",
+              "description": "Rate times a formula price node."
+            },
+            "line": {
+              "type": "boolean",
+              "description": "True when this node contributes directly to an itemized price line."
+            },
+            "amount": {
+              "type": "integer",
+              "description": "Computed amount in minor currency units: the rate times the value, rounded half-up once."
+            },
+            "formula": {
+              "$ref": "common.schema.json#/$defs/FormulaIdx",
+              "description": "The formula the node multiplies its rate by."
+            },
+            "value": {
+              "type": "integer",
+              "minimum": -1000000000000000000,
+              "maximum": 1000000000000000000,
+              "description": "The formula's value as a whole number in its scale."
+            },
+            "cause": {
+              "$ref": "#/$defs/TraceCause",
+              "description": "Rule condition that activated this price node."
+            }
+          },
+          "x-documented-members": true
+        }
+      ]
+    },
+    "PriceDetail": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "band"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price line index in the ruleset."
+            },
+            "kind": {
+              "description": "Tier mode (`slab` or `range`).",
+              "enum": [
+                "slab",
+                "range"
+              ]
+            },
+            "band": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Zero-based band that priced the quantity (slab) or the last band that held units (range)."
+            },
+            "number": {
+              "$ref": "common.schema.json#/$defs/NumberIdx",
+              "description": "Present when the line reads a number question instead of the order quantity."
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000,
+              "description": "The quantity the line read; present with `number` or `formula`."
+            },
+            "way": {
+              "const": "lead",
+              "description": "Present when the line reads the lead time of a date question: its day count minus `today`."
+            },
+            "formula": {
+              "$ref": "common.schema.json#/$defs/FormulaIdx",
+              "description": "Present when the line reads a formula as its quantity."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "included",
+            "extra",
+            "blocks"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price line index in the ruleset."
+            },
+            "kind": {
+              "const": "block",
+              "description": "Block-overage detail kind."
+            },
+            "included": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Included unit allowance count before overage applies."
+            },
+            "extra": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Units above the included allowance."
+            },
+            "blocks": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Billed overage units: the extra units when charged per unit, the started blocks otherwise."
+            },
+            "number": {
+              "$ref": "common.schema.json#/$defs/NumberIdx",
+              "description": "Present when the line reads a number question instead of the order quantity."
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000,
+              "description": "The quantity the line read; present with `number` or `formula`."
+            },
+            "way": {
+              "const": "lead",
+              "description": "Present when the line reads the lead time of a date question: its day count minus `today`."
+            },
+            "formula": {
+              "$ref": "common.schema.json#/$defs/FormulaIdx",
+              "description": "Present when the line reads a formula as its quantity."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "x-unknown-variant": true,
+          "description": "A variant this release does not know: any object with a `kind` that is not listed above. Clients must show or skip it, never fail.",
+          "type": "object",
+          "required": [
+            "node",
+            "kind"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price line index in the ruleset."
+            },
+            "kind": {
+              "type": "string",
+              "description": "Price detail kind discriminator.",
+              "not": {
+                "enum": [
+                  "slab",
+                  "range",
+                  "block",
+                  "rate"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "node",
+            "kind",
+            "formula",
+            "value"
+          ],
+          "properties": {
+            "node": {
+              "$ref": "common.schema.json#/$defs/PriceLineIdx",
+              "description": "0-based price line index in the ruleset."
+            },
+            "kind": {
+              "const": "rate",
+              "description": "A rate per unit times a formula's value."
+            },
+            "formula": {
+              "$ref": "common.schema.json#/$defs/FormulaIdx",
+              "description": "The formula the line multiplies its rate by."
+            },
+            "value": {
+              "type": "integer",
+              "minimum": -1000000000000000000,
+              "maximum": 1000000000000000000,
+              "description": "The formula's value as a whole number in its scale (catalog document `formulas`)."
+            }
+          },
+          "x-documented-members": true
+        }
+      ]
+    },
+    "Notices": {
+      "type": "object",
+      "required": [
+        "entries",
+        "truncated"
+      ],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/Notice"
+          },
+          "description": "Advisories that currently apply, most severe first then by rule index."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "True when more than 64 notices apply."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Notice": {
+      "type": "object",
+      "required": [
+        "rule",
+        "severity"
+      ],
+      "properties": {
+        "rule": {
+          "$ref": "common.schema.json#/$defs/RuleIdx",
+          "description": "Index into the catalog document's rules; its message is there."
+        },
+        "severity": {
+          "type": "string",
+          "description": "Notice severity level (`warning` or `info`).",
+          "x-known-values": [
+            "warning",
+            "info"
+          ]
+        }
+      },
+      "x-documented-members": true
+    },
+    "NestedResult": {
+      "type": "object",
+      "required": [
+        "option",
+        "ruleset_version",
+        "status"
+      ],
+      "description": "Reserved (nested bundles). Never emitted in this slice.",
+      "properties": {
+        "option": {
+          "$ref": "common.schema.json#/$defs/OptionIdx",
+          "description": "Dense 0-based index of the option owning the nested bundle."
+        },
+        "ruleset_version": {
+          "$ref": "common.schema.json#/$defs/RulesetVersion",
+          "description": "Compiled ruleset version identifier (positive integer) of the sub-product."
+        },
+        "status": {
+          "description": "Evaluation status of the nested sub-product (`valid` or `invalid`).",
+          "enum": [
+            "valid",
+            "invalid"
+          ]
+        }
+      },
+      "x-documented-members": true
+    },
+    "RecurringTotal": {
+      "type": "object",
+      "required": [
+        "period",
+        "total"
+      ],
+      "properties": {
+        "period": {
+          "$ref": "common.schema.json#/$defs/BillingPeriod",
+          "description": "Billing cadence for this recurring subtotal."
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Recurring subtotal in minor currency units per billing period."
+        }
+      },
+      "x-documented-members": true
+    },
+    "RecommendedPrice": {
+      "type": "object",
+      "required": [
+        "lines",
+        "total"
+      ],
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "common.schema.json#/$defs/PriceLineIdx"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "description": "[price_line_idx, base amount in minor units], evaluation order, as in `lines`."
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Base (recommended) total in minor units, floored at zero."
+        }
+      },
+      "x-documented-members": true,
+      "description": "The base-list price of the same configuration."
+    },
+    "Refused": {
+      "type": "object",
+      "description": "Present only when the request had `set_aside_refused: true` and something was set aside: answers treated as unanswered in this reply, with the code each would have been refused with.",
+      "properties": {
+        "numbers": {
+          "type": "array",
+          "description": "[number_idx, code] pairs, ascending by index: the number answers set aside and why.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "common.schema.json#/$defs/NumberIdx"
+              },
+              {
+                "type": "string",
+                "description": "The code the engine would have refused the answer with.",
+                "x-known-values": [
+                  "NUMBER_OUT_OF_RANGE",
+                  "NUMBER_OFF_STEP"
+                ]
+              }
+            ]
+          }
+        },
+        "texts": {
+          "type": "array",
+          "description": "[text_idx, code] pairs, ascending by index: the text answers set aside and why.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "common.schema.json#/$defs/TextIdx"
+              },
+              {
+                "type": "string",
+                "description": "The code the engine would have refused the answer with.",
+                "x-known-values": [
+                  "TEXT_TOO_LONG",
+                  "TEXT_INVALID"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "x-documented-members": true
+    }
+  }
+}

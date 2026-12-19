@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvaluateRequest",
+  "description": "POST /v1/evaluate body. At most 16 KiB. Unknown properties are rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "ruleset_version",
+    "context",
+    "selections"
+  ],
+  "properties": {
+    "v": {
+      "const": 1,
+      "description": "Wire contract version, fixed to integer 1."
+    },
+    "ruleset_version": {
+      "$ref": "common.schema.json#/$defs/RulesetVersion",
+      "description": "Compiled ruleset version identifier (positive integer) to evaluate against."
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Commercial evaluation context (region and currency) used for pricing and regional availability.",
+      "required": [
+        "region",
+        "currency"
+      ],
+      "properties": {
+        "region": {
+          "$ref": "common.schema.json#/$defs/RegionCode",
+          "description": "ISO-style region code (e.g. EU, US) selecting regional availability and pricing."
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/CurrencyCode",
+          "description": "Three-letter uppercase ISO 4217 currency code (e.g. EUR, USD)."
+        }
+      }
+    },
+    "selections": {
+      "type": "array",
+      "maxItems": 2048,
+      "description": "Chosen options as [feature_idx, option_idx]. A single-choice feature or checkbox takes at most one; a multiple-choice feature takes several (one pair per chosen option, each at most once).",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Selection"
+      }
+    },
+    "finished": {
+      "type": "array",
+      "maxItems": 2048,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/FeatureIdx"
+      },
+      "description": "Multiple-choice features whose chosen set is final: every option of such a feature that is not in selections is off, so the minimum can be checked. A feature that is not multiple choice is INDEX_OUT_OF_RANGE (field finished[i]). Without it a set stays open: the engine only rejects too many, never too few."
+    },
+    "want": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "domains",
+          "why",
+          "bom",
+          "price",
+          "price_detail",
+          "price_trace"
+        ]
+      },
+      "default": [
+        "domains"
+      ],
+      "description": "Independent outputs to include in the reply: `domains` returns per-feature option availability; `why` adds reasons options are unavailable; `bom` returns the bill of materials without price when the configuration is complete; `price` returns `bom` plus the priced total and lines when complete; `price_detail` includes `price` (and `bom`) and adds tier/block breakdown counts; `price_trace` includes `price` (and `bom`) and adds `price.trace`. When `bom`, `price`, `price_detail`, or `price_trace` is requested for an incomplete valid configuration, the engine returns HTTP 200 with `complete: false`, omits `bom` and `price`, and lists what is missing (`missing`, `missing_numbers`, `missing_texts`)."
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000000,
+      "default": 1,
+      "description": "Whole-unit order quantity count (integer >= 1) read by tier and block price nodes. A value outside the range is QUANTITY_OUT_OF_RANGE (field quantity). Catalogs without tier or block nodes ignore it."
+    },
+    "apply_defaults": {
+      "type": "boolean",
+      "default": false,
+      "description": "Apply the catalog's default options to features without a selection, only where that keeps the configuration valid. Caller selections are never changed."
+    },
+    "fill_defaults": {
+      "type": "boolean",
+      "default": false,
+      "description": "Fill the catalog's defaults into every visible question without an answer, in the same call, settling conditions: a default that shows further questions lets those take their defaults too. The reply is the reply to this request with `defaults_applied` added to `selections` (and `apply_defaults` false), except `defaults_applied` itself, which lists what was filled, ascending. A default is skipped where it would clash, never replaces an answer and never fills a question named in `left_empty`. Not combined with `apply_defaults: true` (MALFORMED_REQUEST, field fill_defaults)."
+    },
+    "left_empty": {
+      "type": "array",
+      "maxItems": 2048,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/FeatureIdx"
+      },
+      "description": "Features the caller leaves without an answer on purpose, for example a multiple-choice question the buyer emptied: `fill_defaults` never fills them. Only with `fill_defaults: true` (otherwise MALFORMED_REQUEST, field left_empty); a repeat is MALFORMED_REQUEST (field left_empty) and a feature the ruleset does not have is INDEX_OUT_OF_RANGE (field left_empty[i]). A feature that also has a selection is simply answered."
+    },
+    "set_aside_refused": {
+      "type": "boolean",
+      "default": false,
+      "description": "Treat a number that would be NUMBER_OUT_OF_RANGE or NUMBER_OFF_STEP, and a text that would be TEXT_TOO_LONG or TEXT_INVALID, as unanswered instead of refusing the request. The reply lists those answers in `refused`; everything else in it is the reply to the request without them. An unknown index or a malformed answer is still refused."
+    },
+    "numbers": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "common.schema.json#/$defs/NumberAnswer"
+      },
+      "description": "Answers to number questions, each question at most once (a repeat is MALFORMED_REQUEST, field numbers). A value below the minimum or above the maximum is NUMBER_OUT_OF_RANGE and one off the step counted from the minimum is NUMBER_OFF_STEP (field numbers[i]); an unknown number index is INDEX_OUT_OF_RANGE. Values are never clipped. A tier or block price may read a number instead of `quantity`."
+    },
+    "today": {
+      "$ref": "common.schema.json#/$defs/Today",
+      "description": "Optional civil-day override for scheduled rules, expressed as integer days since 1970-01-01 (UTC)."
+    },
+    "alternatives_for": {
+      "type": "array",
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/FeatureIdx"
+      },
+      "description": "Single-choice or checkbox features the request has a selection for. The reply's `alternatives` then says, for each, what its options would be if its own selection alone were removed. A name that is not a feature is INDEX_OUT_OF_RANGE (field alternatives_for[i]); a multiple-choice feature, a feature without a selection or a duplicate is ALTERNATIVES_INVALID; more than 12 names is REQUEST_TOO_LARGE (field alternatives_for). With `fill_defaults`, a named feature only needs an answer once the defaults are filled; one still without an answer gets no entry."
+    },
+    "texts": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "common.schema.json#/$defs/TextAnswer"
+      },
+      "description": "Answers to free-text questions, each question at most once (a repeat is DUPLICATE_SELECTION, field texts[i]). Leading and trailing spaces and line feeds are trimmed by the engine; an answer above `max_length` or the byte budget is TEXT_TOO_LONG, and an empty, non-Latin or constraint-failing answer is TEXT_INVALID (field texts[i])."
+    }
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "code": "en-solar-starter",
+    "title": "Solar power plant — starter catalog (example)",
+    "summary": "Starter catalog for a solar installer (2026 example data, UAH, region UA): on-grid and hybrid plants, panels, inverters, LFP batteries, mounting, protection and installation.",
+    "position": 104
+  },
+  {
+    "code": "en-solar-starter-dealers",
+    "title": "Solar power plants — dealer price lists (example)",
+    "summary": "Solar plant with two dealer levels (2026 example, UAH, UA): level 1 — 15% off, level 2 — 25%, 30% on inverters, 28% on panels, fixed delivery within the region.",
+    "position": 109
+  },
+  {
+    "code": "en-windows-starter-v3",
+    "title": "uPVC windows — drawing v3 (example)",
+    "summary": "Windows, balcony doors and units with a parametric drawing and technical sheet (2026 example, UAH, UA): section widths from formulas, French casement, sliding, transom, insect screen, glazing bars.",
+    "position": 111
+  },
+  {
+    "code": "en-shade-starter",
+    "title": "Roller shutters, blinds and insect screens — drawing (example)",
+    "summary": "Roller shutters and blinds, day and night blinds, venetian blinds and insect screens: elevation, side section and technical sheet (2026 example, UAH, UA); in the opening, on the wall, on the sash.",
+    "position": 112
+  },
+  {
+    "code": "en-mirror-starter",
+    "title": "LED mirrors — drawing (example)",
+    "summary": "Mirrors in six shapes with front and backlight, touch sensor, clock, lens and demister: face, back with fixings and the 230 V outlet, a note for the electrician (2026 example, UAH, UA).",
+    "position": 113
+  },
+  {
+    "code": "en-door-starter",
+    "title": "Entrance and interior doors — drawing (example)",
+    "summary": "Interior, concealed-frame and entrance doors, single, leaf-and-a-half and double: elevation and plan with the opening, frame, extension, opening direction and hinge side (2026 example, UAH, UA).",
+    "position": 114
+  },
+  {
+    "code": "en-glazing-starter",
+    "title": "Balcony glazing and sliding systems — drawing (example)",
+    "summary": "Straight, L- and U-shaped balconies and loggias, sliding and side-hung or fixed sections: plan with tracks, unfolded sides with the parapet and a track section (2026 example, UAH, UA).",
+    "position": 115
+  },
+  {
+    "code": "en-shower-starter",
+    "title": "Shower enclosures and glass partitions — drawing (example)",
+    "summary": "Walk-in, recess with hinged or sliding doors, 90° corner, bath screen and partition: unfolded panels, plan with the swing arc or track, clear passage and glass table (2026 example, UAH, UA).",
+    "position": 116
+  },
+  {
+    "code": "en-countertop-starter",
+    "title": "Straight worktops, splashbacks and window sills — drawing (example)",
+    "summary": "Straight worktop, glass splashback with sockets, window sill with horns: plan or elevation, edge section, cut-outs, bridges and upstand (2026 example, UAH, UA).",
+    "position": 117
+  },
+  {
+    "code": "en-countertop-l-starter",
+    "title": "L-shaped worktops and splashbacks — drawing (example)",
+    "summary": "L-shaped worktop (wing to the left or right) and a two-part splashback with sockets: plan or elevation, edge section (2026 example, UAH, UA).",
+    "position": 118
+  },
+  {
+    "code": "en-countertop-u-starter",
+    "title": "U-shaped worktops — drawing (example)",
+    "summary": "U-shaped worktop with two wings: plan, edge section, cut-out, bridges and upstand (2026 example, UAH, UA).",
+    "position": 119
+  },
+  {
+    "code": "en-gate-sliding-starter",
+    "title": "Sliding gate with a wicket — drawing (example)",
+    "summary": "Sliding gate, wicket in the leaf or beside it: elevation from the yard, sliding plan with the room needed and available, counterweight, foundation (2026 example, UAH, UA).",
+    "position": 120
+  },
+  {
+    "code": "en-gate-swing-starter",
+    "title": "Swing gates, wickets, fences — drawing (example)",
+    "summary": "Double-leaf gate with a wicket beside it, a separate wicket and a fence section: elevation from the yard, opening plan, posts (2026 example, UAH, UA).",
+    "position": 121
+  },
+  {
+    "code": "en-gate-sectional-starter",
+    "title": "Sectional garage door — drawing (example)",
+    "summary": "Sectional door: elevation with headroom and side room, and a lifting section with the garage depth (2026 example, UAH, UA).",
+    "position": 122
+  },
+  {
+    "code": "en-carport-mono-starter",
+    "title": "Lean-to carport — drawing (example)",
+    "summary": "Carport against a wall or free-standing: elevation, side profile with the slope, post plan, clear drive-through (2026 example, UAH, UA). Not a structural calculation.",
+    "position": 123
+  },
+  {
+    "code": "en-carport-gable-starter",
+    "title": "Gable carport — drawing (example)",
+    "summary": "Gable carport: elevation, profile with two slopes, post plan, clear drive-through (2026 example, UAH, UA). Not a structural calculation.",
+    "position": 124
+  },
+  {
+    "code": "en-pergola-starter",
+    "title": "Wall-mounted pergola — drawing (example)",
+    "summary": "Pergola against a wall: elevation, side profile, post plan, drainage direction (2026 example, UAH, UA). Not a structural calculation.",
+    "position": 125
+  },
+  {
+    "code": "en-awning-starter",
+    "title": "Entrance canopy on tie rods — drawing (example)",
+    "summary": "Canopy over an entrance on tie rods: elevation, side profile with the slope, plan (2026 example, UAH, UA). Not a structural calculation.",
+    "position": 126
+  },
+  {
+    "code": "en-wardrobe-starter",
+    "title": "Sliding-door wardrobe — drawing (example)",
+    "summary": "Free-standing or built-in sliding-door wardrobe: elevation with doors, interior without doors, plan with tracks (2026 example, UAH, UA).",
+    "position": 127
+  },
+  {
+    "code": "en-kitchen-starter",
+    "title": "Straight and L-shaped kitchen — drawing (example)",
+    "summary": "Straight and L-shaped kitchens from presets: wall elevations, plan, height section, module table (2026 example, UAH, UA).",
+    "position": 128
+  }
+]

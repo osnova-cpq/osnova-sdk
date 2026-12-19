@@ -1,0 +1,134 @@
+{
+  "description": "Shared character repertoire and constraint conformance table for wasm-solver and quote-renderer (feature 019).",
+  "allowed_ranges": [
+    { "from": 32, "to": 126, "note": "Basic Latin printable ASCII" },
+    { "from": 160, "to": 172, "note": "Latin-1 Supplement before soft hyphen" },
+    { "from": 174, "to": 255, "note": "Latin-1 Supplement after soft hyphen" },
+    { "from": 256, "to": 383, "note": "Latin Extended-A" },
+    { "from": 1024, "to": 1119, "note": "Basic Cyrillic U+0400..U+045F (includes Є, І, Ї)" },
+    { "from": 1168, "to": 1169, "note": "Ukrainian Ґ and ґ (U+0490..U+0491)" }
+  ],
+  "allowed_extras": [
+    { "codepoint": 700, "char": "ʼ", "name": "modifier letter apostrophe" },
+    { "codepoint": 8211, "char": "–", "name": "en dash" },
+    { "codepoint": 8212, "char": "—", "name": "em dash" },
+    { "codepoint": 8216, "char": "‘", "name": "left single quotation mark" },
+    { "codepoint": 8217, "char": "’", "name": "right single quotation mark" },
+    { "codepoint": 8220, "char": "“", "name": "left double quotation mark" },
+    { "codepoint": 8221, "char": "”", "name": "right double quotation mark" },
+    { "codepoint": 8226, "char": "•", "name": "bullet" },
+    { "codepoint": 8230, "char": "…", "name": "horizontal ellipsis" },
+    { "codepoint": 8364, "char": "€", "name": "euro sign" },
+    { "codepoint": 8470, "char": "№", "name": "numero sign" }
+  ],
+  "refused_codepoints": [
+    { "codepoint": 0, "note": "NUL" },
+    { "codepoint": 9, "note": "TAB" },
+    { "codepoint": 13, "note": "CR" },
+    { "codepoint": 31, "note": "control US" },
+    { "codepoint": 127, "note": "DEL" },
+    { "codepoint": 128, "note": "C1 control" },
+    { "codepoint": 159, "note": "C1 control end" },
+    { "codepoint": 173, "note": "soft hyphen U+00AD" },
+    { "codepoint": 384, "note": "Latin Extended-B start U+0180" },
+    { "codepoint": 913, "note": "Greek Alpha Α" },
+    { "codepoint": 1120, "note": "Extended Cyrillic U+0460" },
+    { "codepoint": 1488, "note": "Hebrew א" },
+    { "codepoint": 1575, "note": "Arabic ا" },
+    { "codepoint": 8372, "note": "Hryvnia sign ₴ U+20B4" },
+    { "codepoint": 20013, "note": "CJK 中" },
+    { "codepoint": 128512, "note": "Emoji 😀 U+1F600" }
+  ],
+  "constraints": {
+    "none": {
+      "accept_short": [
+        "Hello, world!",
+        "Café München — 100 €",
+        "Quote “A” • item #1…",
+        "a*b_c$d[e]#f<g>@h~i`j\\k\"l",
+        "Привіт",
+        "Київ, вул. Хрещатик, 1 — підʼїзд №2"
+      ],
+      "accept_long": [
+        "First line\nSecond line — 50 €",
+        "Line 1\n\nLine 3"
+      ],
+      "reject_short": [
+        "",
+        "   ",
+        "Line 1\nLine 2",
+        "😀"
+      ]
+    },
+    "alphanumeric": {
+      "accept_short": [
+        "OSNOVA 2026",
+        "René Müller 42",
+        "Łódź ß 7",
+        "Иван 1",
+        "Ігор Ґалаґан 2026"
+      ],
+      "accept_long": [
+        "Line one 1\nLine two éü"
+      ],
+      "reject_short": [
+        "OSNOVA-2026",
+        "Hello!",
+        "10 × 20",
+        "10 ÷ 2",
+        "¿Que?",
+        "Ігор-2026",
+        "Привіт!"
+      ]
+    },
+    "code": {
+      "accept_short": [
+        "PO-2026/04_A.1",
+        "A",
+        "9Z",
+        "SN:100-200/3"
+      ],
+      "reject_short": [
+        "-PO",
+        "_PO",
+        "PO-",
+        "PO/",
+        "PO 2026",
+        "ÉR-1"
+      ]
+    },
+    "digits": {
+      "accept_short": [
+        "0",
+        "004219",
+        "9876543210"
+      ],
+      "reject_short": [
+        "12 34",
+        "12-34",
+        "+123",
+        "12a"
+      ]
+    },
+    "email": {
+      "accept_short": [
+        "buyer@example.com",
+        "first.last+tag_1-2@sub.domain-name.co.uk",
+        "a@b.cd"
+      ],
+      "reject_short": [
+        "buyer",
+        "buyer@@example.com",
+        ".buyer@example.com",
+        "buyer.@example.com",
+        "buy..er@example.com",
+        "buyer@example",
+        "buyer@-example.com",
+        "buyer@example-.com",
+        "buyer@example.c",
+        "buyer@example.12",
+        "buyer name@example.com"
+      ]
+    }
+  }
+}

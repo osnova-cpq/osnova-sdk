@@ -1,0 +1,10 @@
+# Severity levels for `oasdiff --severity-levels` (feature 027). oasdiff's defaults treat a reply as a thing clients may ignore; our promise
+# (docs/reference/compatibility.md) does not: removing a member from a reply is a break even when the member was optional.
+response-optional-property-removed err
+response-required-property-removed err
+# a value added to a reply list is exactly what open lists allow (the lists that are NOT open are documented in contracts/open-closed-lists.md
+# and are checked by scripts/contract-surface.mjs, which sees them as `enum`)
+response-property-enum-value-added info
+# a new variant of a tagged union in a reply (TraceEntry, PriceDetail) is allowed: those unions are open (`x-unknown-variant`)
+response-property-one-of-added info
+response-property-any-of-added info

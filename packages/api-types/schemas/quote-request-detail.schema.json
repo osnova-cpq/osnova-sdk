@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuoteRequestDetail",
+  "description": "200 reply of GET /v1/quote-requests/{id} and item shape of GET /v1/quote-requests. Canonical view of one buyer quote request; never contains cost, margin, or internal policy data.",
+  "type": "object",
+  "required": [
+    "id",
+    "catalog_id",
+    "catalog_name",
+    "ruleset_version",
+    "currency",
+    "region",
+    "positions",
+    "total_minor",
+    "buyer",
+    "comment",
+    "status",
+    "quote_id",
+    "quote_number",
+    "dismiss_reason",
+    "status_at",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Unique UUID of the quote request."
+    },
+    "catalog_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "UUID of the primary catalog the buyer configured."
+    },
+    "catalog_name": {
+      "type": "string",
+      "description": "Display name of the primary catalog at submission time."
+    },
+    "ruleset_version": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "32-character hex ruleset version evaluated for the primary catalog."
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code of the request."
+    },
+    "region": {
+      "type": "string",
+      "description": "Pricing region code of the request."
+    },
+    "positions": {
+      "type": "array",
+      "description": "One or more validated configuration positions submitted by the buyer.",
+      "items": {
+        "type": "object",
+        "required": ["catalog_id", "catalog_name", "ruleset_version", "label", "quantity", "request"],
+        "properties": {
+          "catalog_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "description": "UUID of this position's catalog."
+          },
+          "catalog_name": {
+            "type": "string",
+            "description": "Display name of this position's catalog."
+          },
+          "ruleset_version": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "description": "32-character hex ruleset version of this position."
+          },
+          "label": {
+            "type": ["string", "null"],
+            "description": "Optional buyer-provided label for this position, or null."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Whole-unit quantity of this position (integer units)."
+          },
+          "request": {
+            "type": "object",
+            "required": ["selections"],
+            "properties": {
+              "selections": {
+                "type": "array",
+                "description": "Selected [feature_idx, option_idx] dense integer index pairs.",
+                "items": {
+                  "type": "array",
+                  "description": "One [feature_idx, option_idx] dense integer index pair.",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "integer", "minimum": 0, "description": "Non-negative dense integer index." }
+                }
+              },
+              "finished": {
+                "type": "array",
+                "description": "Optional dense feature indexes of multiple-choice questions declared final.",
+                "items": { "type": "integer", "minimum": 0, "description": "Non-negative dense feature index." }
+              },
+              "numbers": {
+                "type": "array",
+                "description": "Optional [number_question_idx, scaled_value] pairs in integer scaled units.",
+                "items": {
+                  "type": "array",
+                  "description": "One [number_question_idx, scaled_value] pair.",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "integer", "description": "Integer index or scaled numeric value." }
+                }
+              },
+              "texts": {
+                "type": "array",
+                "description": "Optional [text_question_idx, value] pairs.",
+                "items": {
+                  "type": "array",
+                  "description": "One [text_question_idx, value] pair.",
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "today": {
+                "type": "integer",
+                "description": "Optional evaluation date as integer days since 1970-01-01 UTC."
+              }
+            },
+            "x-documented-members": true,
+            "description": "Stored solver input payload for this position."
+          }
+        },
+        "x-documented-members": true,
+        "description": "One stored configuration position of the quote request."
+      }
+    },
+    "total_minor": {
+      "type": "integer",
+      "description": "Engine-computed indicative net total in integer minor units of currency."
+    },
+    "erased": {
+      "type": "boolean",
+      "description": "True once the buyer's data was erased: buyer.name is empty, phone, email and comment are null."
+    },
+    "buyer": {
+      "type": "object",
+      "required": ["name", "phone", "email"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Buyer name as submitted."
+        },
+        "phone": {
+          "type": ["string", "null"],
+          "description": "Buyer phone number, or null if omitted."
+        },
+        "email": {
+          "type": ["string", "null"],
+          "description": "Buyer email address, or null if omitted."
+        }
+      },
+      "x-documented-members": true,
+      "description": "Buyer contact details submitted with the request."
+    },
+    "comment": {
+      "type": ["string", "null"],
+      "description": "Optional buyer note or delivery comment, or null."
+    },
+    "status": {
+      "type": "string",
+      "x-known-values": ["new", "quoted", "dismissed"],
+      "description": "Current lifecycle status of the quote request (open list)."
+    },
+    "quote_id": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "UUID of the issued quote if status is `quoted`, otherwise null."
+    },
+    "quote_number": {
+      "type": ["string", "null"],
+      "description": "Gapless organization quote number (for example Q-2026-00001) if status is `quoted`, otherwise null."
+    },
+    "dismiss_reason": {
+      "type": ["string", "null"],
+      "description": "Optional reason recorded when the request was dismissed, otherwise null."
+    },
+    "status_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp of the latest status event."
+    },
+    "environment": {
+      "type": "string",
+      "x-known-values": ["live", "test"],
+      "description": "live, or test for a request sent with a test publishable key (own daily cap; hidden from the list unless asked for; open list)."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when the quote request was submitted."
+    }
+  },
+  "x-documented-members": true
+}

@@ -1,0 +1,346 @@
+openapi: 3.1.0
+info:
+  title: Osnova CPQ public API
+  version: "1.0.0"
+  summary: Evaluate configurations, read published catalogs, discover the current version.
+  contact: { name: Osnova CPQ, url: "https://docs.osnovacpq.com/docs" }
+  license: { name: Apache-2.0, identifier: Apache-2.0 }
+  description: |
+    Every schema is a `$ref` into `schemas/` (JSON Schema 2020-12), which is the single source of truth;
+    this file only describes routes, statuses and headers. Contract version 1 only.
+    Every response of this service, success or failure, carries a fresh `x-request-id` header (an opaque value to quote to support; never taken from the request, not part of any body). It is listed in `access-control-expose-headers`, so browsers can read it.
+    Compatibility: see `docs/reference/compatibility.md`. A list of values in a reply (`x-known-values`) is open: a later release may add values, and a client must tolerate an unknown one.
+security: []
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+servers:
+  - url: http://127.0.0.1:8787
+    description: Local `wrangler dev`
+paths:
+  /v1/evaluate:
+    post:
+      operationId: evaluate
+      summary: Validate a configuration and optionally price it.
+      description: |
+        Evaluates caller selections, numbers, and text answers against a compiled ruleset version.
+        Returns HTTP 200 with `status: "valid"` (and any requested `domains`, `why`, `bom`, `price`, `price_detail`, or `price_trace`,
+        or `complete: false` with `missing` when an output requiring completeness is requested on an incomplete configuration)
+        or `status: "invalid"` with minimal `conflicts`.
+      security:
+        - {}
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: ../schemas/evaluate-request.schema.json }
+            examples:
+              withReasons:
+                externalValue: "../examples/evaluate-request.json"
+              multipleChoice:
+                summary: Several options of one feature, declared final with `finished`.
+                externalValue: "../examples/evaluate-request-multi.json"
+              orderQuantity:
+                summary: Order quantity for tier and block prices, with the explanation of each band.
+                externalValue: "../examples/evaluate-request-quantity.json"
+              oneRequest:
+                summary: The choices, the alternatives of two chosen features and the price detail when complete, in one request.
+                externalValue: "../examples/evaluate-request-alternatives.json"
+              fillDefaults:
+                summary: Defaults filled into the unanswered questions in the same request, one question left empty on purpose, alternatives of questions a default may answer.
+                externalValue: "../examples/evaluate-request-fill-defaults.json"
+              setAsideRefused:
+                summary: A number outside its range set aside instead of refusing the request.
+                externalValue: "../examples/evaluate-request-set-aside.json"
+              withBom:
+                summary: Request only the bill of materials without pricing.
+                externalValue: "../examples/evaluate-request-bom.json"
+              withTexts:
+                summary: Free-text answers validated and trimmed by the engine.
+                externalValue: "../examples/evaluate-request-texts.json"
+              withTrace:
+                summary: Request the bounded price derivation trace.
+                externalValue: "../examples/evaluate-request-trace.json"
+      responses:
+        "200":
+          description: A valid or an invalid (but well-formed) configuration. Business outcomes are not errors.
+          content:
+            application/json:
+              schema: { $ref: ../schemas/evaluate-response.schema.json }
+              examples:
+                invalid: { externalValue: "../examples/evaluate-invalid.json" }
+                validWithReasons: { externalValue: "../examples/evaluate-valid-why.json" }
+                validWithAlternatives: { summary: "Alternatives of two chosen features and what is missing for a price", externalValue: "../examples/evaluate-valid-alternatives.json" }
+                validWithDefaultsFilled: { summary: "Defaults filled in the same request, listed in defaults_applied, with the alternatives of the questions they answered", externalValue: "../examples/evaluate-valid-fill-defaults.json" }
+                validWithRefused: { summary: "A number set aside: the reply is the reply without it, and refused lists it", externalValue: "../examples/evaluate-valid-refused.json" }
+                validMultipleChoice: { summary: "A set with its maximum reached (chosen and MAX_REACHED)", externalValue: "../examples/evaluate-valid-multi.json" }
+                validWithSchedules: { summary: "Volume (slab and range) and block prices for an order quantity, with details", externalValue: "../examples/evaluate-valid-schedules.json" }
+                validWithNumberRule: { summary: "Option excluded by a rule over a number and notice for an advisory number rule", externalValue: "../examples/evaluate-response-number-rule.json" }
+                invalidLimit: { summary: "A conflict that involves the limit of a set and its finishing statement", externalValue: "../examples/evaluate-invalid-limit.json" }
+                validWithTrace: { summary: "Price derivation trace with fixed, sum, percent, and tier nodes", externalValue: "../examples/evaluate-valid-trace.json" }
+                validWithBom: { summary: "Bill of materials returned when only `bom` is requested", externalValue: "../examples/evaluate-valid-bom.json" }
+                validIncomplete: { summary: "Incomplete configuration when price is requested: HTTP 200 with `complete: false` and `missing`", externalValue: "../examples/evaluate-valid-incomplete.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "415": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "500": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+    options:
+      operationId: evaluatePreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/evaluate`.
+      responses:
+        "204":
+          description: Allowed methods POST, OPTIONS; allows content-type and authorization; exposes x-request-id and retry-after.
+  /v1/orders/evaluate:
+    post:
+      operationId: evaluateOrder
+      summary: Evaluate the positions of one order and compute its order section.
+      description: |
+        Evaluates each position (one configuration with its own quantity) against one ruleset version exactly as `POST /v1/evaluate`
+        evaluates a configuration, then computes the order section of the same ruleset (order-level prices from the totals of the positions) in the
+        engine. Admission, access records and rate limiting are those of `/v1/evaluate` (one decision and one rate-limiter unit per call). Nothing is
+        written. In a catalog whose quantity mode is `per_item` the engine prices one item per position and the position's amount is that price times
+        its quantity. The `order` member is present only when every position is valid and complete. A position the engine refuses is an error reply with
+        the engine's code and a `field` beginning `positions[i]`; at most 200 positions, 8 ruleset versions and 256 KiB. A position may name its own `ruleset_version` (another catalog of the order): it is evaluated by that ruleset, every version must be reachable by the caller (one admission decision and one rate-limiter unit for the call), and the order section of each version covers that version's positions only (`order` for the order's own version, `order_groups` for the others).
+      security:
+        - {}
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: ../schemas/orders-evaluate-request.schema.json }
+            examples:
+              threeWindowsAndADoor: { externalValue: "../examples/orders-evaluate-request.json" }
+              oneConfiguratorRequest: { summary: "A configurator page's one request: one position with its defaults filled, alternatives and the price trace", externalValue: "../examples/orders-evaluate-request-fill-defaults.json" }
+      responses:
+        "200":
+          description: Every position evaluated. Business outcomes (an invalid or incomplete position) are not errors.
+          content:
+            application/json:
+              schema: { $ref: ../schemas/orders-evaluate-response.schema.json }
+              examples:
+                valid: { externalValue: "../examples/orders-evaluate-valid.json" }
+                incomplete: { summary: "A position is incomplete: no order section", externalValue: "../examples/orders-evaluate-incomplete.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "415": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "500": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+    options:
+      operationId: evaluateOrderPreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/orders/evaluate`.
+      responses:
+        "204":
+          description: Allowed methods POST, OPTIONS; allows content-type and authorization.
+  /v1/catalogs:
+    get:
+      operationId: listCatalogs
+      summary: The catalogs an owner chose to make public.
+      description: |
+        Read from the serving plane's key-value store only: one small entry per listed catalog, written by the publish worker next to
+        the current-version pointer. A catalog appears after its owner lists it and it is published, and disappears after it is unlisted and published
+        again. Short-cached (about 30 s) and eventually consistent across regions. Open one with `GET /v1/catalog/current/{catalog_id}`.
+      responses:
+        "200":
+          description: The list, sorted by name then id.
+          headers:
+            Cache-Control: { schema: { const: "public, max-age=30" } }
+            Access-Control-Allow-Origin: { schema: { const: "*" } }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/catalog-list.schema.json }
+              examples:
+                demo: { externalValue: "../examples/catalog-list.json" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+    head:
+      operationId: headCatalogs
+      summary: Same headers as GET, no body.
+      description: Checks existence and cache headers for the public catalog list without returning a body.
+      responses:
+        "200": { description: "The list exists." }
+    options:
+      operationId: catalogsPreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/catalogs`.
+      responses:
+        "204": { description: "Allowed methods: GET, HEAD, OPTIONS." }
+  /v1/catalog/{version}:
+    parameters:
+      - name: version
+        in: path
+        required: true
+        schema: { $ref: "../schemas/common.schema.json#/$defs/RulesetVersion" }
+    get:
+      operationId: getCatalog
+      summary: The immutable catalog document of a published version.
+      security:
+        - {}
+        - bearerAuth: []
+      description: |
+        Cacheable forever. `ETag` equals the quoted version. Send `If-None-Match` to get 304.
+        A catalog with pictures also carries an optional `visuals` section: the media library and the combination views (a photograph
+        chosen by a combination of answers). Resolve it for a selection with `@osnova-cpq/visual-resolver` (browser, no call to this API); the
+        verified copy of each of our own pictures is at the deployment's public assets address plus `assets/v1/` and its `sha256`. The
+        evaluation replies never mention visuals.
+      parameters:
+        - name: If-None-Match
+          in: header
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: The catalog document.
+          headers:
+            ETag: { schema: { type: string }, description: The quoted version. }
+            Cache-Control: { schema: { const: "public, max-age=31536000, immutable" } }
+            X-Ruleset-Version: { schema: { $ref: "../schemas/common.schema.json#/$defs/RulesetVersion" } }
+            Access-Control-Allow-Origin: { schema: { const: "*" } }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/catalog-document.schema.json }
+              examples:
+                small: { externalValue: "../examples/catalog-document.json" }
+                withNumberRules: { summary: "Catalog with rules comparing number questions with thresholds", externalValue: "../examples/catalog-document-number-rules.json" }
+        "304": { description: "The client's copy is current; no body." }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+    head:
+      operationId: headCatalog
+      summary: Same headers as GET, no body.
+      description: Checks existence and ETag headers for an immutable catalog document without returning a body.
+      responses:
+        "200": { description: "Exists." }
+        "304": { description: "The client's copy is current." }
+        "400": { description: "Malformed version." }
+        "404": { description: "Unknown version." }
+    options:
+      operationId: catalogPreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/catalog/{version}`.
+      responses:
+        "204": { description: "Allowed methods: GET, HEAD, OPTIONS." }
+  /v1/catalog/current/{catalog_id}:
+    get:
+      operationId: getCurrent
+      summary: The version clients should use for a catalog now.
+      security:
+        - {}
+        - bearerAuth: []
+      description: Short-cached (about 30 s) and eventually consistent across regions; a slightly stale value is still a valid, immutable version.
+      parameters:
+        - name: catalog_id
+          in: path
+          required: true
+          schema: { $ref: "../schemas/common.schema.json#/$defs/CatalogId" }
+      responses:
+        "200":
+          description: The pointer.
+          headers:
+            Cache-Control: { schema: { const: "public, max-age=30" } }
+            Access-Control-Allow-Origin: { schema: { const: "*" } }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/current-pointer.schema.json }
+              examples:
+                current: { externalValue: "../examples/current-pointer.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+    options:
+      operationId: currentPointerPreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/catalog/current/{catalog_id}`.
+      parameters:
+        - name: catalog_id
+          in: path
+          required: true
+          schema: { $ref: "../schemas/common.schema.json#/$defs/CatalogId" }
+      responses:
+        "204":
+          description: Allowed methods GET, HEAD, OPTIONS; allows authorization; exposes x-request-id and retry-after.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Evaluation API key (osn_pk_* or osn_sk_*). Optional only for listed or storefront-released catalogs.
+  headers:
+    RequestId:
+      description: An opaque identifier of this response, to quote to support. A fresh value each time; never read from the request.
+      schema: { type: string, format: uuid }
+    RetryAfter:
+      description: Whole seconds to wait before retrying.
+      schema: { type: integer, minimum: 1 }
+  responses:
+    Error:
+      description: A coded error. HTTP status per code in errors.md.
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/RequestId" }
+      content:
+        application/json:
+          schema: { $ref: ../schemas/error-response.schema.json }
+          examples:
+            unsupportedVersion: { externalValue: "../examples/error-unsupported-version.json" }
+    Unauthorized:
+      description: Missing, invalid, revoked, or expired API key.
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/RequestId" }
+        WWW-Authenticate:
+          schema: { type: string, example: 'Bearer realm="osnova"' }
+      content:
+        application/json:
+          schema: { $ref: ../schemas/error-response.schema.json }
+          examples:
+            keyRequired: { externalValue: "../examples/error-key-required.json" }
+            keyInvalid: { externalValue: "../examples/error-key-invalid.json" }
+            keyRevoked: { externalValue: "../examples/error-key-revoked.json" }
+            keyExpired: { externalValue: "../examples/error-key-expired.json" }
+    Forbidden:
+      description: Key kind not allowed for this operation.
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/RequestId" }
+      content:
+        application/json:
+          schema: { $ref: ../schemas/error-response.schema.json }
+          examples:
+            keyKindNotAllowed: { externalValue: "../examples/error-key-kind-not-allowed.json" }
+    TooManyRequests:
+      description: Rate limit exceeded.
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/RequestId" }
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+      content:
+        application/json:
+          schema: { $ref: ../schemas/error-response.schema.json }
+          examples:
+            rateLimited: { externalValue: "../examples/error-rate-limited.json" }
+    ServiceUnavailable:
+      description: Access verification is temporarily unavailable.
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/RequestId" }
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+      content:
+        application/json:
+          schema: { $ref: ../schemas/error-response.schema.json }
+          examples:
+            accessUnavailable: { externalValue: "../examples/error-access-unavailable.json" }

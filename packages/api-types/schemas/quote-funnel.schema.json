@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuoteFunnel",
+  "description": "200 reply of GET /v1/quotes/funnel: how a period converted, from a buyer's request to an accepted quote. Counts and median hours only; never an amount, cost or margin. A revised quote counts once, as its latest revision.",
+  "type": "object",
+  "required": [
+    "from",
+    "to",
+    "environment",
+    "requests",
+    "requests_quoted",
+    "issued",
+    "opened",
+    "accepted",
+    "changes_requested",
+    "expired",
+    "hours_issue_to_open",
+    "hours_open_to_response"
+  ],
+  "properties": {
+    "from": {
+      "type": ["string", "null"],
+      "description": "First day of the period (YYYY-MM-DD, UTC, inclusive) as asked, or null for no start."
+    },
+    "to": {
+      "type": ["string", "null"],
+      "description": "Last day of the period (YYYY-MM-DD, UTC, inclusive) as asked, or null for no end."
+    },
+    "environment": {
+      "type": "string",
+      "x-known-values": ["live", "test"],
+      "description": "live, or test when only items made with test keys are counted (open list)."
+    },
+    "requests": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of quote requests buyers sent in the period."
+    },
+    "requests_quoted": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of those requests that were answered with a quote."
+    },
+    "issued": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of quotes issued in the period; opened, accepted, changes_requested and expired are parts of it."
+    },
+    "opened": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of quotes whose buyer page was opened at least once."
+    },
+    "accepted": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of quotes the buyer accepted."
+    },
+    "changes_requested": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of quotes the buyer asked to change."
+    },
+    "expired": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of quotes past their valid_until date without an answer from the buyer."
+    },
+    "hours_issue_to_open": {
+      "type": ["number", "null"],
+      "description": "Median hours from issuing a quote to its first open, one decimal, or null when none was opened."
+    },
+    "hours_open_to_response": {
+      "type": ["number", "null"],
+      "description": "Median hours from the first open to the buyer's answer, one decimal, or null when none was answered."
+    }
+  },
+  "x-documented-members": true
+}

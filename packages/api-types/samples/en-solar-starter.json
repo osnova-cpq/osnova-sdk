@@ -1,0 +1,1648 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "system_type",
+      "name": "Station type",
+      "options": [
+        {
+          "code": "grid",
+          "name": "On-grid solar plant",
+          "default": true
+        },
+        {
+          "code": "hybrid",
+          "name": "Hybrid solar plant with batteries"
+        }
+      ]
+    },
+    {
+      "code": "phase_network",
+      "name": "Site grid",
+      "options": [
+        {
+          "code": "p1",
+          "name": "Single phase 230 V",
+          "default": true
+        },
+        {
+          "code": "p3",
+          "name": "Three phase 400 V"
+        }
+      ]
+    },
+    {
+      "code": "panel",
+      "name": "Solar panel",
+      "options": [
+        {
+          "code": "p450",
+          "name": "450 W panel, monocrystalline PERC",
+          "default": true
+        },
+        {
+          "code": "p500",
+          "name": "500 W panel, monocrystalline N-type"
+        },
+        {
+          "code": "p550",
+          "name": "550 W panel, bifacial N-type"
+        },
+        {
+          "code": "p600",
+          "name": "600 W panel, high-power N-type"
+        }
+      ]
+    },
+    {
+      "code": "inverter",
+      "name": "Inverter",
+      "options": [
+        {
+          "code": "i3_1p",
+          "name": "On-grid inverter 3 kW, 1 phase"
+        },
+        {
+          "code": "i5_1p",
+          "name": "On-grid inverter 5 kW, 1 phase"
+        },
+        {
+          "code": "i6_1p_hyb",
+          "name": "Hybrid inverter 6 kW, 1 phase"
+        },
+        {
+          "code": "i10_3p",
+          "name": "On-grid inverter 10 kW, 3 phases"
+        },
+        {
+          "code": "i10_3p_hyb",
+          "name": "Hybrid inverter 10 kW, 3 phases"
+        },
+        {
+          "code": "i15_3p_hyb",
+          "name": "Hybrid inverter 15 kW, 3 phases"
+        }
+      ]
+    },
+    {
+      "code": "battery",
+      "name": "LFP battery module",
+      "options": [
+        {
+          "code": "bat_5",
+          "name": "LFP battery module 5.12 kWh (51.2 V)",
+          "default": true
+        },
+        {
+          "code": "bat_10",
+          "name": "LFP battery module 10.24 kWh (51.2 V)"
+        }
+      ]
+    },
+    {
+      "code": "roof_type",
+      "name": "Roof type and mounting",
+      "options": [
+        {
+          "code": "metal",
+          "name": "Pitched roof — metal tiles / profiled sheet",
+          "default": true
+        },
+        {
+          "code": "tile",
+          "name": "Pitched roof — ceramic / bitumen tiles"
+        },
+        {
+          "code": "flat",
+          "name": "Flat roof — ballasted aluminium system"
+        },
+        {
+          "code": "ground",
+          "name": "Ground mount (galvanised profile)"
+        }
+      ]
+    },
+    {
+      "code": "dc_protection",
+      "name": "DC protection",
+      "options": [
+        {
+          "code": "dc_1str",
+          "name": "DC box for 1 string (SPD type II + fuses)",
+          "default": true
+        },
+        {
+          "code": "dc_2str",
+          "name": "DC box for 2 strings (SPD type I+II + isolator)"
+        },
+        {
+          "code": "dc_4str",
+          "name": "DC box for 3–4 strings (SPD type I+II + isolator)"
+        }
+      ]
+    },
+    {
+      "code": "ac_protection",
+      "name": "AC protection",
+      "options": [
+        {
+          "code": "ac_1p",
+          "name": "AC box, 1 phase (breaker + SPD + RCD)",
+          "default": true
+        },
+        {
+          "code": "ac_3p",
+          "name": "AC box, 3 phases (breaker + SPD + voltage relay)"
+        },
+        {
+          "code": "ac_1p_avr",
+          "name": "AC box, 1 phase + automatic backup transfer switch"
+        },
+        {
+          "code": "ac_3p_avr",
+          "name": "AC box, 3 phases + automatic backup transfer switch"
+        }
+      ]
+    },
+    {
+      "code": "cabling",
+      "name": "Solar cable and connectors",
+      "options": [
+        {
+          "code": "cab_4",
+          "name": "4 mm² cable (2×50 m per string) + MC4 set",
+          "default": true
+        },
+        {
+          "code": "cab_6",
+          "name": "6 mm² cable (2×50 m per string) + MC4 set"
+        },
+        {
+          "code": "cab_10",
+          "name": "10 mm² cable (2×50 m per string) + heavy-duty MC4"
+        }
+      ]
+    },
+    {
+      "code": "earthing",
+      "name": "Earthing and lightning protection",
+      "options": [
+        {
+          "code": "earth_std",
+          "name": "Standard earthing of the structure",
+          "default": true
+        },
+        {
+          "code": "earth_deep",
+          "name": "Deep earthing loop (6 m)"
+        },
+        {
+          "code": "earth_lps",
+          "name": "Earthing loop + external lightning protection"
+        }
+      ]
+    },
+    {
+      "code": "monitoring",
+      "name": "Monitoring and control",
+      "options": [
+        {
+          "code": "mon_wifi",
+          "name": "Wi-Fi monitoring module (basic)",
+          "default": true
+        },
+        {
+          "code": "mon_lan",
+          "name": "Ethernet/LAN gateway for a stable connection"
+        },
+        {
+          "code": "mon_smart_1p",
+          "name": "Smart meter 1-phase (export limiting)"
+        },
+        {
+          "code": "mon_smart_3p",
+          "name": "Smart meter 3-phase (export limiting)"
+        }
+      ]
+    },
+    {
+      "code": "backup_box",
+      "name": "Backup loads connection",
+      "options": [
+        {
+          "code": "bkp_none",
+          "name": "No separate line",
+          "default": true
+        },
+        {
+          "code": "bkp_essential",
+          "name": "Separate circuit for critical loads"
+        },
+        {
+          "code": "bkp_whole",
+          "name": "Whole-house backup (load transfer switch)"
+        }
+      ]
+    },
+    {
+      "code": "battery_rack",
+      "name": "Battery rack / cabinet",
+      "options": [
+        {
+          "code": "rack_wall",
+          "name": "Wall-mounted modules",
+          "default": true
+        },
+        {
+          "code": "rack_floor",
+          "name": "Floor-standing modular rack"
+        },
+        {
+          "code": "rack_cabinet",
+          "name": "Closed steel cabinet with ventilation"
+        }
+      ]
+    },
+    {
+      "code": "installation",
+      "name": "Installation and commissioning",
+      "options": [
+        {
+          "code": "inst_turnkey",
+          "name": "Turnkey installation (price per kW)",
+          "default": true
+        },
+        {
+          "code": "inst_supervision",
+          "name": "Supervised installation and start-up (price per kW)"
+        }
+      ]
+    },
+    {
+      "code": "commissioning",
+      "name": "Commissioning and documents",
+      "options": [
+        {
+          "code": "comm_std",
+          "name": "Basic setup and briefing",
+          "default": true
+        },
+        {
+          "code": "comm_green",
+          "name": "Document pack for net billing"
+        },
+        {
+          "code": "comm_audit",
+          "name": "Thermal imaging check and report after start-up"
+        }
+      ]
+    },
+    {
+      "code": "warranty",
+      "name": "Extended service support",
+      "options": [
+        {
+          "code": "war_std",
+          "name": "Standard 2-year installation warranty",
+          "default": true
+        },
+        {
+          "code": "war_5y",
+          "name": "Extended 5-year service (yearly check)"
+        },
+        {
+          "code": "war_10y",
+          "name": "Premium 10-year service + priority call-out"
+        }
+      ]
+    },
+    {
+      "code": "delivery",
+      "name": "Equipment delivery",
+      "options": [
+        {
+          "code": "del_pickup",
+          "name": "Pickup from the warehouse (Kyiv / Lviv)"
+        },
+        {
+          "code": "del_region",
+          "name": "Delivery within the region",
+          "default": true
+        },
+        {
+          "code": "del_ua",
+          "name": "Delivery to an address anywhere in Ukraine"
+        }
+      ]
+    },
+    {
+      "code": "roof_slope",
+      "name": "Mounting tilt angle",
+      "options": [
+        {
+          "code": "slope_15",
+          "name": "15° (low angle)"
+        },
+        {
+          "code": "slope_30",
+          "name": "30° (best for a roof)",
+          "default": true
+        },
+        {
+          "code": "slope_35",
+          "name": "35° (all-round)"
+        },
+        {
+          "code": "slope_45",
+          "name": "45° (winter emphasis)"
+        }
+      ]
+    },
+    {
+      "code": "optimizer",
+      "name": "Power optimisers",
+      "options": [
+        {
+          "code": "opt_none",
+          "name": "No optimisers",
+          "default": true
+        },
+        {
+          "code": "opt_partial",
+          "name": "Partly, on the shaded area"
+        },
+        {
+          "code": "opt_full",
+          "name": "On every panel"
+        }
+      ]
+    },
+    {
+      "code": "surge_ext",
+      "name": "Grid surge protection",
+      "options": [
+        {
+          "code": "surge_std",
+          "name": "Standard AC box protection",
+          "default": true
+        },
+        {
+          "code": "surge_relay",
+          "name": "Programmable voltage control relay"
+        },
+        {
+          "code": "surge_stab",
+          "name": "Ready for a voltage stabiliser"
+        }
+      ]
+    },
+    {
+      "code": "fasteners",
+      "name": "Fixing kit",
+      "options": [
+        {
+          "code": "fast_std",
+          "name": "A2 stainless steel (standard)",
+          "default": true
+        },
+        {
+          "code": "fast_a4",
+          "name": "A4 stainless steel (marine grade)"
+        },
+        {
+          "code": "fast_anti_theft",
+          "name": "Anti-theft fixing kit"
+        }
+      ]
+    },
+    {
+      "code": "cable_tray",
+      "name": "Cable duct and route",
+      "options": [
+        {
+          "code": "tray_pvc",
+          "name": "UV-resistant PVC corrugated conduit",
+          "default": true
+        },
+        {
+          "code": "tray_metal",
+          "name": "Perforated steel cable tray"
+        },
+        {
+          "code": "tray_underground",
+          "name": "Underground in PE pipe"
+        }
+      ]
+    },
+    {
+      "code": "inverter_mount",
+      "name": "Inverter location",
+      "options": [
+        {
+          "code": "loc_tech",
+          "name": "Plant room / boiler room",
+          "default": true
+        },
+        {
+          "code": "loc_garage",
+          "name": "Garage or utility room"
+        },
+        {
+          "code": "loc_outdoor",
+          "name": "Outside wall under a cover (IP65)"
+        }
+      ]
+    },
+    {
+      "code": "label_kit",
+      "name": "Labelling and box diagram",
+      "options": [
+        {
+          "code": "lbl_std",
+          "name": "Basic DC/AC line labelling",
+          "default": true
+        },
+        {
+          "code": "lbl_eng",
+          "name": "Full single-line diagram and labels"
+        }
+      ]
+    },
+    {
+      "code": "distance_zone",
+      "name": "Site distance",
+      "options": [
+        {
+          "code": "dist_30",
+          "name": "Up to 30 km from the regional centre",
+          "default": true
+        },
+        {
+          "code": "dist_60",
+          "name": "30–60 km"
+        },
+        {
+          "code": "dist_100",
+          "name": "60–100 km"
+        },
+        {
+          "code": "dist_150",
+          "name": "Over 100 km"
+        }
+      ]
+    },
+    {
+      "code": "prep_works",
+      "name": "Preparatory work",
+      "options": [
+        {
+          "code": "prep_none",
+          "name": "Not needed",
+          "default": true
+        },
+        {
+          "code": "prep_trench",
+          "name": "Digging for the cable route"
+        },
+        {
+          "code": "prep_frame",
+          "name": "Strengthening the rafters"
+        }
+      ]
+    },
+    {
+      "code": "meter_prep",
+      "name": "Metering point preparation",
+      "options": [
+        {
+          "code": "mtr_none",
+          "name": "Existing meter",
+          "default": true
+        },
+        {
+          "code": "mtr_bidir",
+          "name": "Ready for a bidirectional meter"
+        },
+        {
+          "code": "mtr_modem",
+          "name": "Smart metering modem for data transfer"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "panels_per_string",
+      "name": "Panels per string",
+      "unit": "pcs",
+      "min": 4,
+      "max": 24,
+      "default": 10
+    },
+    {
+      "code": "strings",
+      "name": "Number of strings",
+      "unit": "pcs",
+      "min": 1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "code": "battery_modules",
+      "name": "Number of battery modules",
+      "unit": "pcs",
+      "min": 1,
+      "max": 6,
+      "default": 2
+    },
+    {
+      "code": "cable_extra_m",
+      "name": "Extra cable route length",
+      "unit": "m",
+      "min": 1,
+      "max": 100,
+      "default": 10
+    }
+  ],
+  "rules": [],
+  "conditions": [
+    {
+      "target": {
+        "feature": "battery"
+      },
+      "when": {
+        "options": [
+          [
+            "system_type",
+            "hybrid"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "battery_modules"
+      },
+      "when": {
+        "options": [
+          [
+            "system_type",
+            "hybrid"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "backup_box"
+      },
+      "when": {
+        "options": [
+          [
+            "system_type",
+            "hybrid"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "battery_rack"
+      },
+      "when": {
+        "options": [
+          [
+            "system_type",
+            "hybrid"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "inv_i3_1p",
+      "name": "On-grid inverter 3 kW (1-phase)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i3_1p"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1850000"
+      }
+    },
+    {
+      "code": "inv_i5_1p",
+      "name": "On-grid inverter 5 kW (1-phase)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i5_1p"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "2450000"
+      }
+    },
+    {
+      "code": "inv_i6_1p_hyb",
+      "name": "Hybrid inverter 6 kW (1-phase)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i6_1p_hyb"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "4600000"
+      }
+    },
+    {
+      "code": "inv_i10_3p",
+      "name": "On-grid inverter 10 kW (3-phase)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i10_3p"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "4100000"
+      }
+    },
+    {
+      "code": "inv_i10_3p_hyb",
+      "name": "Hybrid inverter 10 kW (3-phase)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i10_3p_hyb"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "7800000"
+      }
+    },
+    {
+      "code": "inv_i15_3p_hyb",
+      "name": "Hybrid inverter 15 kW (3-phase)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i15_3p_hyb"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "9800000"
+      }
+    },
+    {
+      "code": "mount_metal",
+      "name": "Metal tile roof mounting",
+      "kind": "tier_slab",
+      "when": [
+        "roof_type",
+        "metal"
+      ],
+      "line": true,
+      "total_input": true,
+      "bands": [
+        {
+          "from": 1,
+          "to": 20,
+          "rates": {
+            "UAH": "120000000000"
+          }
+        },
+        {
+          "from": 21,
+          "rates": {
+            "UAH": "105000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "mount_tile",
+      "name": "Tile roof mounting",
+      "kind": "tier_slab",
+      "when": [
+        "roof_type",
+        "tile"
+      ],
+      "line": true,
+      "total_input": true,
+      "bands": [
+        {
+          "from": 1,
+          "to": 20,
+          "rates": {
+            "UAH": "145000000000"
+          }
+        },
+        {
+          "from": 21,
+          "rates": {
+            "UAH": "130000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "mount_flat",
+      "name": "Ballasted flat roof system",
+      "kind": "tier_slab",
+      "when": [
+        "roof_type",
+        "flat"
+      ],
+      "line": true,
+      "total_input": true,
+      "bands": [
+        {
+          "from": 1,
+          "to": 20,
+          "rates": {
+            "UAH": "195000000000"
+          }
+        },
+        {
+          "from": 21,
+          "rates": {
+            "UAH": "175000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "mount_ground",
+      "name": "Ground mount",
+      "kind": "tier_slab",
+      "when": [
+        "roof_type",
+        "ground"
+      ],
+      "line": true,
+      "total_input": true,
+      "bands": [
+        {
+          "from": 1,
+          "to": 20,
+          "rates": {
+            "UAH": "240000000000"
+          }
+        },
+        {
+          "from": 21,
+          "rates": {
+            "UAH": "215000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "dc_1str",
+      "name": "DC protection box (1 string)",
+      "kind": "fixed",
+      "when": [
+        "dc_protection",
+        "dc_1str"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "420000"
+      }
+    },
+    {
+      "code": "dc_2str",
+      "name": "DC protection box (2 strings)",
+      "kind": "fixed",
+      "when": [
+        "dc_protection",
+        "dc_2str"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "780000"
+      }
+    },
+    {
+      "code": "dc_4str",
+      "name": "DC protection box (3–4 strings)",
+      "kind": "fixed",
+      "when": [
+        "dc_protection",
+        "dc_4str"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1250000"
+      }
+    },
+    {
+      "code": "ac_1p",
+      "name": "AC protection box (1 phase)",
+      "kind": "fixed",
+      "when": [
+        "ac_protection",
+        "ac_1p"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "380000"
+      }
+    },
+    {
+      "code": "ac_3p",
+      "name": "AC protection box (3 phases)",
+      "kind": "fixed",
+      "when": [
+        "ac_protection",
+        "ac_3p"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "640000"
+      }
+    },
+    {
+      "code": "ac_1p_avr",
+      "name": "AC box 1-phase with transfer switch",
+      "kind": "fixed",
+      "when": [
+        "ac_protection",
+        "ac_1p_avr"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "890000"
+      }
+    },
+    {
+      "code": "ac_3p_avr",
+      "name": "AC box 3-phase with transfer switch",
+      "kind": "fixed",
+      "when": [
+        "ac_protection",
+        "ac_3p_avr"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1350000"
+      }
+    },
+    {
+      "code": "cab_4",
+      "name": "4 mm² cable + MC4 (per string)",
+      "kind": "tier_slab",
+      "when": [
+        "cabling",
+        "cab_4"
+      ],
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "strings"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "rates": {
+            "UAH": "350000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "cab_6",
+      "name": "6 mm² cable + MC4 (per string)",
+      "kind": "tier_slab",
+      "when": [
+        "cabling",
+        "cab_6"
+      ],
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "strings"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "rates": {
+            "UAH": "490000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "cab_10",
+      "name": "10 mm² cable + MC4 (per string)",
+      "kind": "tier_slab",
+      "when": [
+        "cabling",
+        "cab_10"
+      ],
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "strings"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "rates": {
+            "UAH": "720000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "cable_extra_tier",
+      "name": "Extra route cable",
+      "kind": "tier_slab",
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "cable_extra_m"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "to": 20,
+          "rates": {
+            "UAH": "12000000000"
+          }
+        },
+        {
+          "from": 21,
+          "rates": {
+            "UAH": "10000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "earth_std",
+      "name": "Earthing of the structure",
+      "kind": "fixed",
+      "when": [
+        "earthing",
+        "earth_std"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "250000"
+      }
+    },
+    {
+      "code": "earth_deep",
+      "name": "Deep earthing loop",
+      "kind": "fixed",
+      "when": [
+        "earthing",
+        "earth_deep"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "680000"
+      }
+    },
+    {
+      "code": "earth_lps",
+      "name": "Earthing + lightning protection",
+      "kind": "fixed",
+      "when": [
+        "earthing",
+        "earth_lps"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1650000"
+      }
+    },
+    {
+      "code": "del_region",
+      "name": "Delivery within the region",
+      "kind": "fixed",
+      "when": [
+        "delivery",
+        "del_region"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "250000"
+      }
+    },
+    {
+      "code": "del_ua",
+      "name": "Delivery to an address anywhere in Ukraine",
+      "kind": "fixed",
+      "when": [
+        "delivery",
+        "del_ua"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "550000"
+      }
+    },
+    {
+      "code": "equipment_subtotal",
+      "name": "Equipment (panels and inverter)",
+      "kind": "sum",
+      "line": false,
+      "total_input": false,
+      "inputs": [
+        "panel_p450",
+        "panel_p500",
+        "panel_p550",
+        "panel_p600",
+        "inv_i3_1p",
+        "inv_i5_1p",
+        "inv_i6_1p_hyb",
+        "inv_i10_3p",
+        "inv_i10_3p_hyb",
+        "inv_i15_3p_hyb"
+      ]
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "system",
+        "title": "System",
+        "sections": [
+          {
+            "id": "system",
+            "title": "System",
+            "groups": [
+              {
+                "id": "system",
+                "title": "System",
+                "features": [
+                  {
+                    "feature": "system_type"
+                  },
+                  {
+                    "feature": "phase_network"
+                  },
+                  {
+                    "feature": "panel"
+                  },
+                  {
+                    "number": "panels_per_string"
+                  },
+                  {
+                    "number": "strings"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "inverter",
+        "title": "Inverter and battery",
+        "sections": [
+          {
+            "id": "inverter",
+            "title": "Inverter and battery",
+            "groups": [
+              {
+                "id": "inverter",
+                "title": "Inverter and battery",
+                "features": [
+                  {
+                    "feature": "inverter"
+                  },
+                  {
+                    "feature": "inverter_mount"
+                  },
+                  {
+                    "feature": "optimizer"
+                  },
+                  {
+                    "feature": "battery"
+                  },
+                  {
+                    "number": "battery_modules"
+                  },
+                  {
+                    "feature": "battery_rack"
+                  },
+                  {
+                    "feature": "backup_box"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "roof",
+        "title": "Roof and mounting",
+        "sections": [
+          {
+            "id": "roof",
+            "title": "Roof and mounting",
+            "groups": [
+              {
+                "id": "roof",
+                "title": "Roof and mounting",
+                "features": [
+                  {
+                    "feature": "roof_type"
+                  },
+                  {
+                    "feature": "roof_slope"
+                  },
+                  {
+                    "feature": "fasteners"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "protection",
+        "title": "Protection and cables",
+        "sections": [
+          {
+            "id": "protection",
+            "title": "Protection and cables",
+            "groups": [
+              {
+                "id": "protection",
+                "title": "Protection and cables",
+                "features": [
+                  {
+                    "feature": "dc_protection"
+                  },
+                  {
+                    "feature": "ac_protection"
+                  },
+                  {
+                    "feature": "surge_ext"
+                  },
+                  {
+                    "feature": "earthing"
+                  },
+                  {
+                    "feature": "cabling"
+                  },
+                  {
+                    "number": "cable_extra_m"
+                  },
+                  {
+                    "feature": "cable_tray"
+                  },
+                  {
+                    "feature": "label_kit"
+                  },
+                  {
+                    "feature": "monitoring"
+                  },
+                  {
+                    "feature": "meter_prep"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "service",
+        "title": "Installation and service",
+        "sections": [
+          {
+            "id": "service",
+            "title": "Installation and service",
+            "groups": [
+              {
+                "id": "service",
+                "title": "Installation and service",
+                "features": [
+                  {
+                    "feature": "installation"
+                  },
+                  {
+                    "feature": "prep_works"
+                  },
+                  {
+                    "feature": "commissioning"
+                  },
+                  {
+                    "feature": "distance_zone"
+                  },
+                  {
+                    "feature": "delivery"
+                  },
+                  {
+                    "feature": "warranty"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "panel",
+      "code": "power_w",
+      "name": "Panel power",
+      "unit": "W",
+      "values": {
+        "p450": "450",
+        "p500": "500",
+        "p550": "550",
+        "p600": "600"
+      }
+    },
+    {
+      "feature": "panel",
+      "code": "voc_v",
+      "name": "Open-circuit voltage (Voc)",
+      "unit": "V",
+      "scale": 1,
+      "values": {
+        "p450": "395",
+        "p500": "420",
+        "p550": "495",
+        "p600": "518"
+      }
+    },
+    {
+      "feature": "inverter",
+      "code": "max_voc_v",
+      "name": "Max. DC input voltage",
+      "unit": "V",
+      "values": {
+        "i10_3p": "1000",
+        "i10_3p_hyb": "1000",
+        "i15_3p_hyb": "1100",
+        "i3_1p": "550",
+        "i5_1p": "550",
+        "i6_1p_hyb": "550"
+      }
+    },
+    {
+      "feature": "inverter",
+      "code": "rated_kw",
+      "name": "Rated AC power",
+      "unit": "kW",
+      "scale": 1,
+      "values": {
+        "i10_3p": "100",
+        "i10_3p_hyb": "100",
+        "i15_3p_hyb": "150",
+        "i3_1p": "30",
+        "i5_1p": "50",
+        "i6_1p_hyb": "60"
+      }
+    },
+    {
+      "feature": "inverter",
+      "code": "phases",
+      "name": "Number of phases",
+      "values": {
+        "i10_3p": "3",
+        "i10_3p_hyb": "3",
+        "i15_3p_hyb": "3",
+        "i3_1p": "1",
+        "i5_1p": "1",
+        "i6_1p_hyb": "1"
+      }
+    },
+    {
+      "feature": "inverter",
+      "code": "supports_battery",
+      "name": "Battery support",
+      "values": {
+        "i10_3p": "0",
+        "i10_3p_hyb": "1",
+        "i15_3p_hyb": "1",
+        "i3_1p": "0",
+        "i5_1p": "0",
+        "i6_1p_hyb": "1"
+      }
+    },
+    {
+      "feature": "battery",
+      "code": "cap_kwh",
+      "name": "Module capacity",
+      "unit": "kWh",
+      "scale": 2,
+      "values": {
+        "bat_10": "1024",
+        "bat_5": "512"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "total_panels",
+      "name": "Total number of panels",
+      "unit": "pcs",
+      "expression": "panels_per_string * strings",
+      "shown": true
+    },
+    {
+      "code": "dc_kw",
+      "name": "Array power (DC)",
+      "unit": "kW",
+      "scale": 2,
+      "expression": "total_panels * panel.power_w / 1000",
+      "shown": true
+    },
+    {
+      "code": "string_voc",
+      "name": "String voltage (Voc)",
+      "unit": "V",
+      "scale": 1,
+      "expression": "panels_per_string * panel.voc_v",
+      "shown": true
+    },
+    {
+      "code": "dc_ac_ratio",
+      "name": "DC/AC ratio",
+      "scale": 2,
+      "expression": "dc_kw / inverter.rated_kw",
+      "shown": true
+    },
+    {
+      "code": "battery_kwh",
+      "name": "Total battery capacity",
+      "unit": "kWh",
+      "scale": 2,
+      "expression": "battery_modules * battery.cap_kwh",
+      "shown": true
+    },
+    {
+      "code": "battery_count",
+      "name": "Number of battery modules (for the price)",
+      "expression": "battery_modules"
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "string_voc",
+      "op": "le",
+      "right": "inverter.max_voc_v",
+      "message": "The string voltage is above the inverter's maximum input voltage."
+    },
+    {
+      "left": "inverter.supports_battery",
+      "op": "eq",
+      "right": "0",
+      "kind": "excludes",
+      "then": [
+        "system_type",
+        "hybrid"
+      ],
+      "message": "The chosen inverter does not support batteries."
+    },
+    {
+      "left": "inverter.phases",
+      "op": "eq",
+      "right": "1",
+      "kind": "excludes",
+      "then": [
+        "phase_network",
+        "p3"
+      ],
+      "message": "A single-phase inverter does not suit a three-phase 400 V grid."
+    },
+    {
+      "left": "inverter.phases",
+      "op": "eq",
+      "right": "3",
+      "kind": "excludes",
+      "then": [
+        "phase_network",
+        "p1"
+      ],
+      "message": "A three-phase inverter needs a three-phase 400 V grid."
+    },
+    {
+      "left": "dc_ac_ratio",
+      "op": "le",
+      "right": "1.50",
+      "message": "The panel power is more than 1.5 times the inverter power. Choose a stronger inverter or fewer panels."
+    },
+    {
+      "left": "dc_ac_ratio",
+      "op": "le",
+      "right": "1.35",
+      "severity": "warning",
+      "message": "The DC/AC ratio is above 1.35: generation may be clipped at peak hours."
+    },
+    {
+      "left": "dc_ac_ratio",
+      "op": "ge",
+      "right": "0.85",
+      "severity": "warning",
+      "message": "The DC/AC ratio is below 0.85: the inverter is underused."
+    },
+    {
+      "left": "battery_kwh",
+      "op": "lt",
+      "right": "dc_kw",
+      "kind": "excludes",
+      "then": [
+        "system_type",
+        "hybrid"
+      ],
+      "severity": "warning",
+      "message": "The battery capacity is below the plant's rated power: backup time may be limited."
+    },
+    {
+      "left": "strings",
+      "op": "ge",
+      "right": "2",
+      "kind": "excludes",
+      "then": [
+        "dc_protection",
+        "dc_1str"
+      ],
+      "message": "A DC box for 1 string does not suit several panel strings."
+    },
+    {
+      "left": "strings",
+      "op": "ge",
+      "right": "3",
+      "kind": "excludes",
+      "then": [
+        "dc_protection",
+        "dc_2str"
+      ],
+      "message": "3–4 panel strings need a DC box for 3–4 strings."
+    }
+  ],
+  "formula_prices": [
+    {
+      "price": "mount_metal",
+      "quantity": "total_panels"
+    },
+    {
+      "price": "mount_tile",
+      "quantity": "total_panels"
+    },
+    {
+      "price": "mount_flat",
+      "quantity": "total_panels"
+    },
+    {
+      "price": "mount_ground",
+      "quantity": "total_panels"
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "panel_p450",
+      "name": "450 W panels",
+      "formula": "total_panels",
+      "when": [
+        "panel",
+        "p450"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "panel_p500",
+      "name": "500 W panels",
+      "formula": "total_panels",
+      "when": [
+        "panel",
+        "p500"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "430000000000"
+      }
+    },
+    {
+      "code": "panel_p550",
+      "name": "550 W panels",
+      "formula": "total_panels",
+      "when": [
+        "panel",
+        "p550"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "490000000000"
+      }
+    },
+    {
+      "code": "panel_p600",
+      "name": "600 W panels",
+      "formula": "total_panels",
+      "when": [
+        "panel",
+        "p600"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "550000000000"
+      }
+    },
+    {
+      "code": "bat_5_rate",
+      "name": "LFP battery modules 5.12 kWh",
+      "formula": "battery_count",
+      "when": [
+        "battery",
+        "bat_5"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "4200000000000"
+      }
+    },
+    {
+      "code": "bat_10_rate",
+      "name": "LFP battery modules 10.24 kWh",
+      "formula": "battery_count",
+      "when": [
+        "battery",
+        "bat_10"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "7900000000000"
+      }
+    },
+    {
+      "code": "inst_turnkey",
+      "name": "Turnkey installation",
+      "formula": "dc_kw",
+      "when": [
+        "installation",
+        "inst_turnkey"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "650000000000"
+      }
+    },
+    {
+      "code": "inst_supervision",
+      "name": "Supervised installation and start-up",
+      "formula": "dc_kw",
+      "when": [
+        "installation",
+        "inst_supervision"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    }
+  ]
+}

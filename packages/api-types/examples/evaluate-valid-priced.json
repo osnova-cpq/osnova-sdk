@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "ruleset_version": "f54bf164934d54fecbb777f4502d9115",
+  "status": "valid",
+  "complete": true,
+  "can_finalize": true,
+  "defaults_applied": [
+    [
+      3,
+      8
+    ],
+    [
+      4,
+      10
+    ]
+  ],
+  "notices": {
+    "entries": [],
+    "truncated": false
+  },
+  "nested": [],
+  "chosen": [
+    [
+      2,
+      [
+        5
+      ]
+    ]
+  ],
+  "bom": [],
+  "price": {
+    "currency": "EUR",
+    "quantity": 1,
+    "lines": [
+      [
+        0,
+        1000
+      ],
+      [
+        1,
+        10000
+      ],
+      [
+        2,
+        300
+      ],
+      [
+        3,
+        190000
+      ],
+      [
+        10,
+        50000
+      ]
+    ],
+    "total": 251300,
+    "recurring": []
+  }
+}

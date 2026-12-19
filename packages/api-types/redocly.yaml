@@ -1,0 +1,5 @@
+extends:
+  - recommended
+rules:
+  # a CORS pre-flight answers 204 and has no failure mode of its own
+  operation-4xx-response: off

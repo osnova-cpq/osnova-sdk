@@ -1,0 +1,14 @@
+[
+  {
+    "code": "uk-prefab-house-starter",
+    "title": "Каркасний будинок із заводських панелей (приклад)",
+    "summary": "Невеликий каркасний будинок: розміри, поверхи, стіни, дах, вікна й двері, готовність; ціни за площею (приклад 2026 р., гривні, регіон UA).",
+    "position": 133
+  },
+  {
+    "code": "en-prefab-house-starter",
+    "title": "Prefabricated frame house (example)",
+    "summary": "A small frame house: size, storeys, walls, roof, windows and doors, completion level; prices by area (2026 example, hryvnia, region UA).",
+    "position": 134
+  }
+]

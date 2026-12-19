@@ -1,0 +1,14 @@
+{
+  "error": "APPROVAL_REQUIRED",
+  "reason": "POLICY",
+  "message": "This quote is outside the organization's policy and needs an approved request first.",
+  "violations": [
+    {
+      "rule": "MARGIN_BELOW_FLOOR",
+      "limit": 3000,
+      "actual": 2443,
+      "role": "approver",
+      "line": null
+    }
+  ]
+}

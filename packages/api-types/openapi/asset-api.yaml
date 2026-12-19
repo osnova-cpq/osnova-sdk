@@ -1,0 +1,90 @@
+openapi: 3.1.0
+info:
+  title: Osnova CPQ asset API
+  version: "1.0.0"
+  summary: Public, read-only access to the verified copies of a published catalog's pictures.
+  contact: { name: Osnova CPQ, url: "https://docs.osnovacpq.com/docs" }
+  license: { name: Apache-2.0, identifier: Apache-2.0 }
+  description: |
+    Served by its own Worker, which holds one read-only binding: the bucket the publish worker mirrors verified assets into. A catalog
+    document lists each asset with its SHA-256 (`sha256`) and its mirror key (`assets/v1/<sha256>`); this route serves exactly those bytes, so a
+    browser can draw a catalog's pictures without the author's own server allowing cross-origin reads, and the pictures stay available if the source goes away.
+    Check the bytes against the fingerprint before use: the address is public, the document is the authority.
+    Every response of this service, success or failure, carries a fresh `x-request-id` header (an opaque value to quote to support; never taken from the request, not part of any body). It is listed in `access-control-expose-headers`, so browsers can read it. A copy kept by a browser or proxy carries the identifier of the response that was cached.
+security: []
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+servers:
+  - url: http://127.0.0.1:8789
+    description: Local `wrangler dev` of apps/asset-api
+paths:
+  /v1/assets/{sha256}:
+    parameters:
+      - name: sha256
+        in: path
+        required: true
+        description: The full SHA-256 of the file, 64 lower-case hexadecimal characters.
+        schema: { type: string, pattern: "^[0-9a-f]{64}$" }
+    get:
+      operationId: getAsset
+      summary: The mirrored file with this fingerprint, byte for byte.
+      description: |
+        The type is the one recorded when the file was published (`image/png`, `image/jpeg`, `image/webp`, `image/svg+xml`, `model/gltf-binary`, `model/gltf+json`),
+        sent with `Content-Disposition: inline`. A file with no recorded type, or another one, is `application/octet-stream` with `Content-Disposition: attachment`
+        and `Cache-Control: public, max-age=300`. The type is never guessed from the bytes.
+        Every reply carries `X-Content-Type-Options: nosniff` and a content security policy that forbids everything and sandboxes the document, so a file opened
+        directly in a tab cannot run a script. Files never change (the key is the hash of the content): a file with a recorded type is cached forever.
+      parameters:
+        - name: If-None-Match
+          in: header
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: The file.
+          headers:
+            ETag: { schema: { type: string }, description: The quoted fingerprint. }
+            Cache-Control: { schema: { type: string }, description: "`public, max-age=31536000, immutable`, or `public, max-age=300` for a file without a listed type." }
+            Access-Control-Allow-Origin: { schema: { const: "*" } }
+            Cross-Origin-Resource-Policy: { schema: { const: cross-origin } }
+            X-Content-Type-Options: { schema: { const: nosniff } }
+          content:
+            image/svg+xml: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
+            model/gltf+json: { schema: { type: string, format: binary } }
+            model/gltf-binary: { schema: { type: string, format: binary } }
+            application/octet-stream: { schema: { type: string, format: binary } }
+        "304": { description: "The client's copy is current; no body." }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "500": { $ref: "#/components/responses/Error" }
+    head:
+      operationId: headAsset
+      summary: Same headers as GET, no body.
+      description: Checks existence and cache headers for a content-addressed asset without returning a body.
+      responses:
+        "200": { description: "Exists." }
+        "400": { description: "Malformed fingerprint." }
+        "404": { description: "Unknown asset." }
+    options:
+      operationId: assetPreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/assets/{sha256}`.
+      responses:
+        "204": { description: "Allowed methods: GET, HEAD, OPTIONS." }
+components:
+  headers:
+    RequestId:
+      description: An opaque identifier of this response, to quote to support. A fresh value each time; never read from the request.
+      schema: { type: string, format: uuid }
+  responses:
+    Error:
+      description: A coded error.
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/RequestId" }
+      content:
+        application/json:
+          schema: { $ref: ../schemas/asset-error.schema.json }
+          examples:
+            unknown: { externalValue: "../examples/asset-error.json" }

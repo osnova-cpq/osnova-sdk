@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuoteLinkRevokeReply",
+  "description": "200 reply of POST /v1/quote-links/{id}/revoke.",
+  "type": "object",
+  "required": [
+    "id",
+    "quote_id",
+    "revoked_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Unique quote link UUID that was revoked."
+    },
+    "quote_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "UUID of the quote the revoked link belonged to."
+    },
+    "revoked_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when the link was revoked."
+    }
+  },
+  "x-documented-members": true
+}

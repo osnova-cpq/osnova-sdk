@@ -1,0 +1,14 @@
+{
+  "from": "2026-11-12",
+  "to": "2026-12-11",
+  "environment": "live",
+  "requests": 18,
+  "requests_quoted": 15,
+  "issued": 24,
+  "opened": 17,
+  "accepted": 6,
+  "changes_requested": 2,
+  "expired": 4,
+  "hours_issue_to_open": 5.5,
+  "hours_open_to_response": 26.0
+}

@@ -1,0 +1,1087 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "shape",
+      "name": "Shape",
+      "options": [
+        {
+          "code": "rounded_rect",
+          "name": "Rectangular with rounded corners",
+          "default": true
+        },
+        {
+          "code": "rect",
+          "name": "Rectangular"
+        },
+        {
+          "code": "circle",
+          "name": "Round"
+        },
+        {
+          "code": "capsule_v",
+          "name": "Vertical capsule"
+        },
+        {
+          "code": "capsule_h",
+          "name": "Horizontal capsule"
+        },
+        {
+          "code": "arch",
+          "name": "Arch"
+        }
+      ]
+    },
+    {
+      "code": "radius",
+      "name": "Corner radius",
+      "options": [
+        {
+          "code": "r30",
+          "name": "30 mm",
+          "default": true
+        },
+        {
+          "code": "r60",
+          "name": "60 mm"
+        },
+        {
+          "code": "r100",
+          "name": "100 mm"
+        }
+      ]
+    },
+    {
+      "code": "light",
+      "name": "Lighting",
+      "options": [
+        {
+          "code": "front",
+          "name": "Front",
+          "default": true
+        },
+        {
+          "code": "back",
+          "name": "Backlight"
+        },
+        {
+          "code": "both",
+          "name": "Front and backlight"
+        },
+        {
+          "code": "none",
+          "name": "No lighting"
+        }
+      ]
+    },
+    {
+      "code": "sensor",
+      "name": "Touch button",
+      "options": [
+        {
+          "code": "yes",
+          "name": "Yes",
+          "default": true
+        },
+        {
+          "code": "no",
+          "name": "No"
+        }
+      ]
+    },
+    {
+      "code": "clock",
+      "name": "Clock",
+      "options": [
+        {
+          "code": "no",
+          "name": "No clock",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "With a clock"
+        }
+      ]
+    },
+    {
+      "code": "magnifier",
+      "name": "Magnifying lens",
+      "options": [
+        {
+          "code": "no",
+          "name": "No lens",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "Lens Ø 150 mm"
+        }
+      ]
+    },
+    {
+      "code": "defogger",
+      "name": "Demister heating",
+      "options": [
+        {
+          "code": "small",
+          "name": "300 × 250 mm",
+          "default": true
+        },
+        {
+          "code": "large",
+          "name": "500 × 400 mm"
+        },
+        {
+          "code": "none",
+          "name": "No heating"
+        }
+      ]
+    },
+    {
+      "code": "frame",
+      "name": "Frame",
+      "options": [
+        {
+          "code": "none",
+          "name": "No frame",
+          "default": true
+        },
+        {
+          "code": "black_20",
+          "name": "Black 20 mm"
+        },
+        {
+          "code": "silver_20",
+          "name": "Silver 20 mm"
+        }
+      ]
+    },
+    {
+      "code": "mounts",
+      "name": "Fixings",
+      "options": [
+        {
+          "code": "two",
+          "name": "Two",
+          "default": true
+        },
+        {
+          "code": "four",
+          "name": "Four"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "width",
+      "name": "Width (for a round mirror, the diameter)",
+      "unit": "mm",
+      "min": 400,
+      "max": 2000,
+      "default": 800
+    },
+    {
+      "code": "height",
+      "name": "Height (not for a round mirror)",
+      "unit": "mm",
+      "min": 400,
+      "max": 2000,
+      "default": 1000,
+      "help": "Not used for a round mirror: its height equals the diameter."
+    },
+    {
+      "code": "outlet",
+      "name": "230 V outlet: distance from the top",
+      "unit": "mm",
+      "min": 100,
+      "max": 1500,
+      "default": 150,
+      "help": "From the top edge of the mirror to the centre of the outlet in the wall."
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "mounts",
+        "four"
+      ],
+      "then": [
+        "defogger",
+        "large"
+      ],
+      "message": "Four fixings cannot be combined with the large heating pad."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "radius"
+      },
+      "when": {
+        "options": [
+          [
+            "shape",
+            "rounded_rect"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_front",
+      "name": "Front lighting with power supply",
+      "kind": "fixed",
+      "when": [
+        "light",
+        "front"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_back",
+      "name": "Backlight with power supply",
+      "kind": "fixed",
+      "when": [
+        "light",
+        "back"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_both",
+      "name": "Front and backlight with power supply",
+      "kind": "fixed",
+      "when": [
+        "light",
+        "both"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "160000"
+      }
+    },
+    {
+      "code": "p_sensor",
+      "name": "Touch button",
+      "kind": "fixed",
+      "when": [
+        "sensor",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "25000"
+      }
+    },
+    {
+      "code": "p_clock",
+      "name": "Clock",
+      "kind": "fixed",
+      "when": [
+        "clock",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    },
+    {
+      "code": "p_magnifier",
+      "name": "Magnifying lens",
+      "kind": "fixed",
+      "when": [
+        "magnifier",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "110000"
+      }
+    },
+    {
+      "code": "p_defog_s",
+      "name": "Heating 300 × 250",
+      "kind": "fixed",
+      "when": [
+        "defogger",
+        "small"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "p_defog_l",
+      "name": "Heating 500 × 400",
+      "kind": "fixed",
+      "when": [
+        "defogger",
+        "large"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "130000"
+      }
+    },
+    {
+      "code": "p_frame_b",
+      "name": "Black frame",
+      "kind": "fixed",
+      "when": [
+        "frame",
+        "black_20"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "p_frame_s",
+      "name": "Silver frame",
+      "kind": "fixed",
+      "when": [
+        "frame",
+        "silver_20"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "p_four",
+      "name": "Extra fixings",
+      "kind": "fixed",
+      "when": [
+        "mounts",
+        "four"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "15000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Shape and size",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Shape and size",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Shape and size",
+                "features": [
+                  {
+                    "feature": "shape"
+                  },
+                  {
+                    "number": "width"
+                  },
+                  {
+                    "number": "height"
+                  },
+                  {
+                    "feature": "radius"
+                  },
+                  {
+                    "feature": "frame"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "light",
+        "title": "Lighting and functions",
+        "sections": [
+          {
+            "id": "light",
+            "title": "Lighting and functions",
+            "groups": [
+              {
+                "id": "light",
+                "title": "Lighting and functions",
+                "features": [
+                  {
+                    "feature": "light"
+                  },
+                  {
+                    "feature": "sensor"
+                  },
+                  {
+                    "feature": "clock"
+                  },
+                  {
+                    "feature": "magnifier"
+                  },
+                  {
+                    "feature": "defogger"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wall",
+        "title": "Mounting and power",
+        "sections": [
+          {
+            "id": "wall",
+            "title": "Mounting and power",
+            "groups": [
+              {
+                "id": "wall",
+                "title": "Mounting and power",
+                "features": [
+                  {
+                    "feature": "mounts"
+                  },
+                  {
+                    "number": "outlet"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "shape",
+      "code": "is_circle",
+      "name": "Round",
+      "values": {
+        "arch": "0",
+        "capsule_h": "0",
+        "capsule_v": "0",
+        "circle": "1",
+        "rect": "0",
+        "rounded_rect": "0"
+      }
+    },
+    {
+      "feature": "shape",
+      "code": "is_capsule_v",
+      "name": "Vertical capsule",
+      "values": {
+        "arch": "0",
+        "capsule_h": "0",
+        "capsule_v": "1",
+        "circle": "0",
+        "rect": "0",
+        "rounded_rect": "0"
+      }
+    },
+    {
+      "feature": "shape",
+      "code": "is_capsule_h",
+      "name": "Horizontal capsule",
+      "values": {
+        "arch": "0",
+        "capsule_h": "1",
+        "capsule_v": "0",
+        "circle": "0",
+        "rect": "0",
+        "rounded_rect": "0"
+      }
+    },
+    {
+      "feature": "shape",
+      "code": "is_arch",
+      "name": "Arch",
+      "values": {
+        "arch": "1",
+        "capsule_h": "0",
+        "capsule_v": "0",
+        "circle": "0",
+        "rect": "0",
+        "rounded_rect": "0"
+      }
+    },
+    {
+      "feature": "clock",
+      "code": "min_w",
+      "name": "Smallest mirror width with a clock, mm",
+      "values": {
+        "no": "0",
+        "yes": "500"
+      }
+    },
+    {
+      "feature": "clock",
+      "code": "min_h",
+      "name": "Smallest mirror height with a clock, mm",
+      "values": {
+        "no": "0",
+        "yes": "600"
+      }
+    },
+    {
+      "feature": "magnifier",
+      "code": "has",
+      "name": "Has a lens",
+      "values": {
+        "no": "0",
+        "yes": "1"
+      }
+    },
+    {
+      "feature": "magnifier",
+      "code": "min_w",
+      "name": "Smallest mirror width with a lens, mm",
+      "values": {
+        "no": "0",
+        "yes": "700"
+      }
+    },
+    {
+      "feature": "magnifier",
+      "code": "min_h",
+      "name": "Smallest mirror height with a lens, mm",
+      "values": {
+        "no": "0",
+        "yes": "900"
+      }
+    },
+    {
+      "feature": "defogger",
+      "code": "has",
+      "name": "Has heating",
+      "values": {
+        "large": "1",
+        "none": "0",
+        "small": "1"
+      }
+    },
+    {
+      "feature": "defogger",
+      "code": "large",
+      "name": "Large heating pad",
+      "values": {
+        "large": "1",
+        "none": "0",
+        "small": "0"
+      }
+    },
+    {
+      "feature": "defogger",
+      "code": "fh",
+      "name": "Heating film height, mm",
+      "values": {
+        "large": "400",
+        "none": "0",
+        "small": "250"
+      }
+    },
+    {
+      "feature": "defogger",
+      "code": "min_w",
+      "name": "Smallest mirror width with heating, mm",
+      "values": {
+        "large": "700",
+        "none": "0",
+        "small": "500"
+      }
+    },
+    {
+      "feature": "defogger",
+      "code": "min_h",
+      "name": "Smallest mirror height with heating, mm",
+      "values": {
+        "large": "900",
+        "none": "0",
+        "small": "800"
+      }
+    },
+    {
+      "feature": "mounts",
+      "code": "four",
+      "name": "Four fixings",
+      "values": {
+        "four": "1",
+        "two": "0"
+      }
+    },
+    {
+      "feature": "mounts",
+      "code": "min_w",
+      "name": "Smallest mirror width, mm",
+      "values": {
+        "four": "800",
+        "two": "0"
+      }
+    },
+    {
+      "feature": "mounts",
+      "code": "min_h",
+      "name": "Smallest mirror height, mm",
+      "values": {
+        "four": "800",
+        "two": "0"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "mirror_h",
+      "name": "Mirror height",
+      "unit": "mm",
+      "expression": "if(shape.is_circle > 0, width, height)",
+      "shown": true
+    },
+    {
+      "code": "area_m2",
+      "name": "Overall area",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "div(width * mirror_h, 1000000, 2, half_up)",
+      "shown": true
+    },
+    {
+      "code": "mount_inset",
+      "name": "Fixings: from the side edges",
+      "unit": "mm",
+      "expression": "div(width, 4, 0, down)",
+      "shown": true
+    },
+    {
+      "code": "mount_top",
+      "name": "Fixings: from the top",
+      "unit": "mm",
+      "expression": "if(shape.is_arch > 0, max(div(mirror_h, 5, 0, down), div(width, 8, 0, down) + 50), div(mirror_h, 5, 0, down))",
+      "shown": true
+    },
+    {
+      "code": "mount_bottom",
+      "name": "Bottom fixings: from the bottom",
+      "unit": "mm",
+      "expression": "div(mirror_h, 3, 0, down)",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "shape.is_capsule_v * width",
+      "op": "le",
+      "right": "shape.is_capsule_v * mirror_h",
+      "message": "Vertical capsule: the height must be at least the width."
+    },
+    {
+      "left": "shape.is_capsule_h * mirror_h",
+      "op": "le",
+      "right": "shape.is_capsule_h * width",
+      "message": "Horizontal capsule: the width must be at least the height."
+    },
+    {
+      "left": "shape.is_arch * width",
+      "op": "le",
+      "right": "2 * shape.is_arch * mirror_h",
+      "message": "Arch: the height must be at least half the width."
+    },
+    {
+      "left": "clock.min_w",
+      "op": "le",
+      "right": "width",
+      "message": "A clock needs a width from 500 mm."
+    },
+    {
+      "left": "clock.min_h",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "A clock needs a height from 600 mm."
+    },
+    {
+      "left": "magnifier.min_w",
+      "op": "le",
+      "right": "width",
+      "message": "A lens needs a width from 700 mm."
+    },
+    {
+      "left": "magnifier.min_h",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "A lens needs a height from 900 mm."
+    },
+    {
+      "left": "defogger.min_w",
+      "op": "le",
+      "right": "width",
+      "message": "The mirror is too narrow for this heating pad."
+    },
+    {
+      "left": "defogger.min_h",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "The mirror is too low for this heating pad."
+    },
+    {
+      "left": "(magnifier.has + defogger.large) * 500",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "A lens with the large heating pad needs a height from 1000 mm."
+    },
+    {
+      "left": "(magnifier.has + mounts.four) * 500",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "A lens with four fixings needs a height from 1000 mm."
+    },
+    {
+      "left": "mounts.min_w",
+      "op": "le",
+      "right": "width",
+      "message": "Four fixings need a width from 800 mm."
+    },
+    {
+      "left": "mounts.min_h",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "Four fixings need a height from 800 mm."
+    },
+    {
+      "left": "outlet + 210",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "The power outlet is too low: leave at least 210 mm to the bottom."
+    },
+    {
+      "left": "defogger.has * (outlet + 40)",
+      "op": "le",
+      "right": "defogger.has * div(mirror_h - defogger.fh, 2, 0, down)",
+      "message": "The power outlet falls under the heating film. Raise the outlet or choose a smaller heating pad."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "m_rounded_rect",
+      "name": "Mirror glass: rectangular with rounded corners",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "rounded_rect"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "240000000000"
+      }
+    },
+    {
+      "code": "m_rect",
+      "name": "Mirror glass: rectangular",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "rect"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "240000000000"
+      }
+    },
+    {
+      "code": "m_circle",
+      "name": "Mirror glass: round",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "circle"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "m_capsule_v",
+      "name": "Mirror glass: vertical capsule",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "capsule_v"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "m_capsule_h",
+      "name": "Mirror glass: horizontal capsule",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "capsule_h"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "m_arch",
+      "name": "Mirror glass: arch",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "arch"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "30000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "mirror",
+    "gen": 1,
+    "bindings": {
+      "clock_h": {
+        "feature": "clock",
+        "options": {
+          "no": "0",
+          "yes": "50"
+        }
+      },
+      "clock_w": {
+        "feature": "clock",
+        "options": {
+          "no": "0",
+          "yes": "120"
+        }
+      },
+      "clock_x": {
+        "constant": 150
+      },
+      "clock_x_from": {
+        "constant": "center"
+      },
+      "clock_y": {
+        "constant": 200
+      },
+      "clock_y_from": {
+        "constant": "bottom"
+      },
+      "color": {
+        "feature": "frame",
+        "options": {
+          "black_20": "black",
+          "none": "black",
+          "silver_20": "silver"
+        }
+      },
+      "defogger_h": {
+        "feature": "defogger",
+        "options": {
+          "large": "400",
+          "none": "0",
+          "small": "250"
+        }
+      },
+      "defogger_w": {
+        "feature": "defogger",
+        "options": {
+          "large": "500",
+          "none": "0",
+          "small": "300"
+        }
+      },
+      "defogger_x": {
+        "constant": 0
+      },
+      "defogger_x_from": {
+        "constant": "center"
+      },
+      "defogger_y": {
+        "constant": 0
+      },
+      "defogger_y_from": {
+        "constant": "center"
+      },
+      "frame_w": {
+        "feature": "frame",
+        "options": {
+          "black_20": "20",
+          "none": "0",
+          "silver_20": "20"
+        }
+      },
+      "h": {
+        "formula": "mirror_h"
+      },
+      "light": {
+        "feature": "light"
+      },
+      "light_inset": {
+        "constant": 40
+      },
+      "light_w": {
+        "constant": 20
+      },
+      "magnifier_d": {
+        "feature": "magnifier",
+        "options": {
+          "no": "0",
+          "yes": "150"
+        }
+      },
+      "magnifier_x": {
+        "constant": -200
+      },
+      "magnifier_x_from": {
+        "constant": "center"
+      },
+      "magnifier_y": {
+        "constant": 220
+      },
+      "magnifier_y_from": {
+        "constant": "bottom"
+      },
+      "mount_x": {
+        "formula": "mount_inset"
+      },
+      "mount_y": {
+        "formula": "mount_top"
+      },
+      "mount_y_bottom": {
+        "formula": "mount_bottom"
+      },
+      "mounts": {
+        "feature": "mounts",
+        "options": {
+          "four": "4",
+          "two": "2"
+        }
+      },
+      "power_x": {
+        "constant": 0
+      },
+      "power_x_from": {
+        "constant": "center"
+      },
+      "power_y": {
+        "number": "outlet"
+      },
+      "psu_h": {
+        "feature": "light",
+        "options": {
+          "back": "60",
+          "both": "60",
+          "front": "60",
+          "none": "0"
+        }
+      },
+      "psu_w": {
+        "feature": "light",
+        "options": {
+          "back": "200",
+          "both": "200",
+          "front": "200",
+          "none": "0"
+        }
+      },
+      "psu_x": {
+        "constant": 0
+      },
+      "psu_x_from": {
+        "constant": "center"
+      },
+      "psu_y": {
+        "constant": 120
+      },
+      "psu_y_from": {
+        "constant": "bottom"
+      },
+      "radius": {
+        "feature": "radius",
+        "options": {
+          "r100": "100",
+          "r30": "30",
+          "r60": "60"
+        }
+      },
+      "shape": {
+        "feature": "shape"
+      },
+      "switch_d": {
+        "feature": "sensor",
+        "options": {
+          "no": "0",
+          "yes": "40"
+        }
+      },
+      "switch_x": {
+        "constant": 0
+      },
+      "switch_x_from": {
+        "constant": "center"
+      },
+      "switch_y": {
+        "constant": 80
+      },
+      "switch_y_from": {
+        "constant": "bottom"
+      },
+      "w": {
+        "number": "width"
+      }
+    }
+  }
+}

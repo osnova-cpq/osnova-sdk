@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlanUsage",
+  "description": "200 reply of GET /v1/plan: the plan of the secret key's organization, its limits and this UTC month's usage.",
+  "type": "object",
+  "required": [
+    "organization_id",
+    "plan_code",
+    "display_name",
+    "status",
+    "limit_tier",
+    "max_live_catalogs",
+    "live_catalogs_used",
+    "max_quotes_per_month",
+    "quotes_this_month_used",
+    "month_utc"
+  ],
+  "properties": {
+    "organization_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The organization the key belongs to (UUID)."
+    },
+    "plan_code": {
+      "type": "string",
+      "description": "Code of the current plan, for example free, pro or scale (the codes of /pricing.json on the docs site)."
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Name of the current plan as shown to people."
+    },
+    "status": {
+      "type": "string",
+      "description": "Subscription status code: active, past_due (a payment failed, the plan is kept) or canceled. New values may be added."
+    },
+    "limit_tier": {
+      "type": "string",
+      "description": "Rate limit tier code the plan sets for the organization's keys: std or raised. New values may be added."
+    },
+    "max_live_catalogs": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many catalogs may be live (published) at once: a count."
+    },
+    "live_catalogs_used": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many catalogs are live now: a count."
+    },
+    "max_quotes_per_month": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many quotes the plan allows per UTC calendar month: a count."
+    },
+    "quotes_this_month_used": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many quotes were issued in the UTC calendar month month_utc: a count."
+    },
+    "month_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}$",
+      "description": "The UTC calendar month the quote count covers (YYYY-MM)."
+    },
+    "onboarding": {
+      "type": "object",
+      "description": "Onboarding milestones completed by the organization, derived from stored catalog, publish attempt, and API key state.",
+      "required": [
+        "catalog_created",
+        "preview_prepared",
+        "check_clean",
+        "published",
+        "key_synced"
+      ],
+      "properties": {
+        "catalog_created": {
+          "type": "boolean",
+          "description": "True when the organization has at least one catalog (created from a sample, from scratch, or imported)."
+        },
+        "preview_prepared": {
+          "type": "boolean",
+          "description": "True when any catalog of the organization has a succeeded or unchanged stage or publish attempt."
+        },
+        "check_clean": {
+          "type": "boolean",
+          "description": "True when any catalog of the organization has a succeeded or unchanged check or publish attempt."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "True when at least one catalog of the organization is published (has a live ruleset version)."
+        },
+        "key_synced": {
+          "type": "boolean",
+          "description": "True when the organization has at least one active (non-revoked, non-expired) API key synced to the edge."
+        },
+        "first_call": {
+          "type": "boolean",
+          "description": "True when a recorded day holds at least one evaluation call made with one of the organization's API keys."
+        }
+      },
+      "x-documented-members": true
+    },
+    "evaluations": {
+      "type": "object",
+      "description": "Evaluation calls of the organization's API keys, counted after the fact from the evaluation Worker's logs and recorded once per closed UTC day. Anonymous calls are not counted.",
+      "required": [
+        "yesterday",
+        "last_30_days"
+      ],
+      "properties": {
+        "yesterday": {
+          "type": "object",
+          "description": "The previous UTC day.",
+          "required": [
+            "day",
+            "recorded",
+            "calls",
+            "rate_limited",
+            "budget_exceeded",
+            "errors"
+          ],
+          "properties": {
+            "day": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "description": "The UTC day (YYYY-MM-DD)."
+            },
+            "recorded": {
+              "type": "boolean",
+              "description": "False until the day has been counted (an hour or so after it ends); the counts are then zero."
+            },
+            "calls": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Evaluation calls (POST /v1/evaluate and POST /v1/orders/evaluate) made with the organization's API keys: a count."
+            },
+            "rate_limited": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Calls refused with 429 RATE_LIMITED: a count."
+            },
+            "budget_exceeded": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Calls answered with BUDGET_EXCEEDED: a count."
+            },
+            "errors": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Calls answered with any other 4xx or 5xx error: a count."
+            }
+          },
+          "x-documented-members": true
+        },
+        "last_30_days": {
+          "type": "object",
+          "description": "The recorded days of the last 30 UTC days, summed.",
+          "required": [
+            "calls",
+            "rate_limited",
+            "budget_exceeded",
+            "errors"
+          ],
+          "properties": {
+            "calls": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Evaluation calls (POST /v1/evaluate and POST /v1/orders/evaluate) made with the organization's API keys: a count."
+            },
+            "rate_limited": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Calls refused with 429 RATE_LIMITED: a count."
+            },
+            "budget_exceeded": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Calls answered with BUDGET_EXCEEDED: a count."
+            },
+            "errors": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Calls answered with any other 4xx or 5xx error: a count."
+            }
+          },
+          "x-documented-members": true
+        },
+        "recorded_through": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The newest recorded UTC day, or null before the first."
+        }
+      },
+      "x-documented-members": true
+    }
+  },
+  "x-documented-members": true
+}

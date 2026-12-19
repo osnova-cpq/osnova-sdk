@@ -1,0 +1,64 @@
+{
+  "id": "8a1f2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
+  "number": "Q-2026-00012",
+  "status": "issued",
+  "catalog_id": "3f2c4e1a-b07d-4c58-a61f-0a2b4d7c9e13",
+  "catalog_name": "Windows Starter",
+  "ruleset_version": "383da39d762feb0e8f594793bca84c19",
+  "issued_on": "2026-11-25",
+  "valid_until": "2026-12-25",
+  "currency": "UAH",
+  "region": "UA",
+  "customer": {
+    "name": "TOV Sontse",
+    "address": "Kyiv, Peremohy Ave 10"
+  },
+  "replaces": "Q-2026-00011",
+  "share_url": null,
+  "has_active_share_link": true,
+  "positions": [
+    {
+      "index": 0,
+      "catalog_id": "3f2c4e1a-b07d-4c58-a61f-0a2b4d7c9e13",
+      "catalog_name": "Windows Starter",
+      "ruleset_version": "383da39d762feb0e8f594793bca84c19",
+      "label": "Kitchen window",
+      "quantity": 2,
+      "properties": [
+        { "kind": "option", "name": "Profile", "value": "5-chamber", "unit": null },
+        { "kind": "number", "name": "Width", "value": "1200", "unit": "mm" }
+      ],
+      "request": {
+        "selections": [[0, 1]],
+        "numbers": [[0, 1200]]
+      },
+      "lines": [
+        { "idx": 0, "name": "Base window", "list_minor": 1600000, "discount_bps": 500, "discount_minor": 80000, "net_minor": 1520000 }
+      ],
+      "total_minor": 1520000
+    }
+  ],
+  "order_lines": [
+    {
+      "catalog_name": "Windows Starter",
+      "idx": 0,
+      "name": "Delivery",
+      "list_minor": 150000,
+      "discount_bps": 0,
+      "discount_minor": 0,
+      "net_minor": 150000
+    }
+  ],
+  "totals": {
+    "currency": "UAH",
+    "list_minor": 1750000,
+    "discount_minor": 80000,
+    "order_discount_minor": 0,
+    "net_minor": 1670000,
+    "vat_minor": 334000,
+    "gross_minor": 2004000
+  },
+  "pdf_url": "/v1/quotes/8a1f2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5c/pdf",
+  "snapshot_hash": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "pdf_hash": "1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e"
+}

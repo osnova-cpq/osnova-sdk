@@ -1,0 +1,19 @@
+{
+  "organization_id": "0f100000-0000-4000-8000-000000000010",
+  "plan_code": "free",
+  "display_name": "Free",
+  "status": "active",
+  "limit_tier": "std",
+  "max_live_catalogs": 1,
+  "live_catalogs_used": 1,
+  "max_quotes_per_month": 25,
+  "quotes_this_month_used": 0,
+  "month_utc": "2026-11",
+  "onboarding": {
+    "catalog_created": true,
+    "preview_prepared": true,
+    "check_clean": true,
+    "published": true,
+    "key_synced": true
+  }
+}

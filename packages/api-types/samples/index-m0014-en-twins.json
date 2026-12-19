@@ -1,0 +1,14 @@
+[
+  {
+    "code": "en-chairs",
+    "title": "Chairs (in English)",
+    "summary": "Chairs with upholstery and extras; prices in hryvnias, region UA.",
+    "position": 129
+  },
+  {
+    "code": "en-solar-starter-orders",
+    "title": "Solar power plant — quote of several positions (example)",
+    "summary": "Solar plant for a quote of several positions (2026 example, UAH, UA): installation by the total power of all plants, commissioning, delivery, design documentation.",
+    "position": 130
+  }
+]

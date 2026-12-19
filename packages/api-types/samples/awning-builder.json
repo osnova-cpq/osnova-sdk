@@ -1,0 +1,344 @@
+{
+  "format": 1,
+  "currencies": [
+    "EUR",
+    "UAH"
+  ],
+  "regions": [
+    "EU",
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "model",
+      "name": "Model",
+      "options": [
+        {
+          "code": "open",
+          "name": "Open",
+          "default": true
+        },
+        {
+          "code": "semi",
+          "name": "Semi-cassette"
+        },
+        {
+          "code": "cassette",
+          "name": "Full cassette"
+        }
+      ]
+    },
+    {
+      "code": "colour",
+      "name": "Colour",
+      "options": [
+        {
+          "code": "black",
+          "name": "Black",
+          "default": true
+        },
+        {
+          "code": "red",
+          "name": "Red"
+        }
+      ]
+    },
+    {
+      "code": "extras",
+      "name": "Extras",
+      "kind": "multi_choice",
+      "min": 0,
+      "max": 3,
+      "options": [
+        {
+          "code": "hood",
+          "name": "Rain hood"
+        },
+        {
+          "code": "lights",
+          "name": "Lights"
+        },
+        {
+          "code": "sensor",
+          "name": "Wind sensor"
+        }
+      ]
+    },
+    {
+      "code": "engraving",
+      "name": "Engraving",
+      "kind": "boolean",
+      "options": [
+        {
+          "code": "no",
+          "name": "No"
+        },
+        {
+          "code": "yes",
+          "name": "Yes"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "remotes",
+      "name": "Remote controls",
+      "unit": "pcs",
+      "min": 1,
+      "max": 50,
+      "default": 1
+    },
+    {
+      "code": "delivery",
+      "name": "Delivery date",
+      "display": "date",
+      "min": 3,
+      "max": 120,
+      "default": 14,
+      "required": false,
+      "relative": true
+    }
+  ],
+  "texts": [
+    {
+      "code": "engraving_text",
+      "name": "Engraving text",
+      "max_length": 30,
+      "constraint": "alphanumeric",
+      "help": "Latin letters and digits, up to 30 characters."
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "model",
+        "cassette"
+      ],
+      "then": [
+        "extras",
+        "hood"
+      ],
+      "message": "A full cassette awning has no room for a rain hood."
+    }
+  ],
+  "number_rules": [
+    {
+      "number": "remotes",
+      "op": "ge",
+      "value": 10,
+      "kind": "requires",
+      "then": [
+        "extras",
+        "lights"
+      ],
+      "severity": "warning",
+      "message": "Orders with ten remote controls or more usually include lights."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "text": "engraving_text"
+      },
+      "when": {
+        "options": [
+          [
+            "engraving",
+            "yes"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "awning",
+      "name": "Awning",
+      "kind": "tier_slab",
+      "line": true,
+      "total_input": true,
+      "bands": [
+        {
+          "from": 1,
+          "to": 9,
+          "rates": {
+            "EUR": "45000000000",
+            "UAH": "1900000000000"
+          }
+        },
+        {
+          "from": 10,
+          "rates": {
+            "EUR": "42000000000",
+            "UAH": "1800000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "cassette",
+      "name": "Full cassette",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "cassette"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "12000",
+        "UAH": "480000"
+      }
+    },
+    {
+      "code": "engraving",
+      "name": "Engraving",
+      "kind": "fixed",
+      "when": [
+        "engraving",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "1500",
+        "UAH": "60000"
+      }
+    },
+    {
+      "code": "hood",
+      "name": "Rain hood",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "hood"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "3000",
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "lights",
+      "name": "Lights",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "lights"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "2500",
+        "UAH": "100000"
+      }
+    },
+    {
+      "code": "remotes",
+      "name": "Remote controls",
+      "kind": "tier_range",
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "remotes"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "to": 4,
+          "rates": {
+            "EUR": "3000000000",
+            "UAH": "120000000000"
+          }
+        },
+        {
+          "from": 5,
+          "rates": {
+            "EUR": "2500000000",
+            "UAH": "100000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "semi",
+      "name": "Semi-cassette",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "semi"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "8000",
+        "UAH": "320000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "awning",
+        "title": "Your awning",
+        "sections": [
+          {
+            "id": "build",
+            "title": "Build",
+            "groups": [
+              {
+                "id": "main",
+                "title": "Model and colour",
+                "features": [
+                  {
+                    "feature": "model"
+                  },
+                  {
+                    "feature": "colour"
+                  },
+                  {
+                    "feature": "extras"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "order",
+        "title": "Order",
+        "sections": [
+          {
+            "id": "details",
+            "title": "Details",
+            "groups": [
+              {
+                "id": "people",
+                "title": "Remotes and delivery",
+                "features": [
+                  {
+                    "number": "remotes"
+                  },
+                  {
+                    "number": "delivery"
+                  },
+                  {
+                    "feature": "engraving"
+                  },
+                  {
+                    "text": "engraving_text"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

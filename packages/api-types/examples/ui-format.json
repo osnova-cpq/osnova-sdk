@@ -1,0 +1,639 @@
+{
+ "description": "Shared interface format table (feature 050, FR-002, contracts/format.md): every formatter of @osnova-cpq/client/format is tested against it character for character. U+00A0 groups thousands (from four digits) and separates a number from ₴ € $ %, units and code; U+2212 is the minus; U+00D7 joins dimensions; U+2013 is the English range dash. The quote PDF keeps its own frozen table, quote-format-uk.json (it prints грн; its font has no ₴), and Money.formatted keeps money-format.json.",
+ "cases": [
+  {
+   "kind": "money",
+   "minor": "0",
+   "decimals": 2,
+   "currency": "UAH",
+   "en": "UAH 0.00",
+   "uk": "0,00 ₴"
+  },
+  {
+   "kind": "money",
+   "minor": "123450",
+   "decimals": 2,
+   "currency": "UAH",
+   "en": "UAH 1,234.50",
+   "uk": "1 234,50 ₴"
+  },
+  {
+   "kind": "money",
+   "minor": "123456750",
+   "decimals": 2,
+   "currency": "UAH",
+   "en": "UAH 1,234,567.50",
+   "uk": "1 234 567,50 ₴"
+  },
+  {
+   "kind": "money",
+   "minor": "99999",
+   "decimals": 2,
+   "currency": "UAH",
+   "en": "UAH 999.99",
+   "uk": "999,99 ₴"
+  },
+  {
+   "kind": "money",
+   "minor": "-50000",
+   "decimals": 2,
+   "currency": "UAH",
+   "en": "−UAH 500.00",
+   "uk": "−500,00 ₴"
+  },
+  {
+   "kind": "money",
+   "minor": "123450",
+   "decimals": 2,
+   "currency": "EUR",
+   "en": "€1,234.50",
+   "uk": "1 234,50 €"
+  },
+  {
+   "kind": "money",
+   "minor": "-50000",
+   "decimals": 2,
+   "currency": "EUR",
+   "en": "−€500.00",
+   "uk": "−500,00 €"
+  },
+  {
+   "kind": "money",
+   "minor": "123450",
+   "decimals": 2,
+   "currency": "USD",
+   "en": "$1,234.50",
+   "uk": "1 234,50 $"
+  },
+  {
+   "kind": "money",
+   "minor": "123450",
+   "decimals": 2,
+   "currency": "PLN",
+   "en": "PLN 1,234.50",
+   "uk": "1 234,50 PLN"
+  },
+  {
+   "kind": "money",
+   "minor": "1234567",
+   "decimals": 0,
+   "currency": "JPY",
+   "en": "JPY 1,234,567",
+   "uk": "1 234 567 JPY"
+  },
+  {
+   "kind": "money",
+   "minor": "1",
+   "decimals": 2,
+   "currency": "EUR",
+   "en": "€0.01",
+   "uk": "0,01 €"
+  },
+  {
+   "kind": "money",
+   "minor": "1000000000000000",
+   "decimals": 2,
+   "currency": "UAH",
+   "en": "UAH 10,000,000,000,000.00",
+   "uk": "10 000 000 000 000,00 ₴"
+  },
+  {
+   "kind": "money",
+   "minor": "123450",
+   "decimals": 2,
+   "currency": "UAH",
+   "en": "UAH 1,234.50",
+   "uk": "1 234,50 UAH",
+   "code": true
+  },
+  {
+   "kind": "money",
+   "minor": "123450",
+   "decimals": 2,
+   "currency": "EUR",
+   "en": "EUR 1,234.50",
+   "uk": "1 234,50 EUR",
+   "code": true
+  },
+  {
+   "kind": "number",
+   "scaled": "0",
+   "scale": 0,
+   "en": "0",
+   "uk": "0"
+  },
+  {
+   "kind": "number",
+   "scaled": "999",
+   "scale": 0,
+   "en": "999",
+   "uk": "999"
+  },
+  {
+   "kind": "number",
+   "scaled": "1000",
+   "scale": 0,
+   "en": "1,000",
+   "uk": "1 000"
+  },
+  {
+   "kind": "number",
+   "scaled": "25",
+   "scale": 1,
+   "en": "2.5",
+   "uk": "2,5"
+  },
+  {
+   "kind": "number",
+   "scaled": "12345",
+   "scale": 1,
+   "en": "1,234.5",
+   "uk": "1 234,5"
+  },
+  {
+   "kind": "number",
+   "scaled": "-25",
+   "scale": 1,
+   "en": "−2.5",
+   "uk": "−2,5"
+  },
+  {
+   "kind": "number",
+   "scaled": "5",
+   "scale": 2,
+   "en": "0.05",
+   "uk": "0,05"
+  },
+  {
+   "kind": "percent",
+   "bps": 2000,
+   "en": "20%",
+   "uk": "20 %"
+  },
+  {
+   "kind": "percent",
+   "bps": 250,
+   "en": "2.5%",
+   "uk": "2,5 %"
+  },
+  {
+   "kind": "percent",
+   "bps": 1234,
+   "en": "12.34%",
+   "uk": "12,34 %"
+  },
+  {
+   "kind": "percent",
+   "bps": -1500,
+   "en": "−15%",
+   "uk": "−15 %"
+  },
+  {
+   "kind": "percent",
+   "bps": 0,
+   "en": "0%",
+   "uk": "0 %"
+  },
+  {
+   "kind": "percent",
+   "bps": 1,
+   "en": "0.01%",
+   "uk": "0,01 %"
+  },
+  {
+   "kind": "percent",
+   "scaled": "75",
+   "scale": 1,
+   "en": "7.5%",
+   "uk": "7,5 %"
+  },
+  {
+   "kind": "date",
+   "days": 20833,
+   "style": "short",
+   "en": "01/15/2027",
+   "uk": "15.01.2027"
+  },
+  {
+   "kind": "date",
+   "days": 20833,
+   "style": "long",
+   "en": "January 15, 2027",
+   "uk": "15 січня 2027 р."
+  },
+  {
+   "kind": "date",
+   "days": 0,
+   "style": "long",
+   "en": "January 1, 1970",
+   "uk": "1 січня 1970 р."
+  },
+  {
+   "kind": "date",
+   "days": 2932896,
+   "style": "short",
+   "en": "12/31/9999",
+   "uk": "31.12.9999"
+  },
+  {
+   "kind": "date",
+   "days": 20877,
+   "style": "long",
+   "en": "February 28, 2027",
+   "uk": "28 лютого 2027 р."
+  },
+  {
+   "kind": "time",
+   "minutes": 870,
+   "en": "2:30 PM",
+   "uk": "14:30"
+  },
+  {
+   "kind": "time",
+   "minutes": 0,
+   "en": "12:00 AM",
+   "uk": "00:00"
+  },
+  {
+   "kind": "time",
+   "minutes": 720,
+   "en": "12:00 PM",
+   "uk": "12:00"
+  },
+  {
+   "kind": "time",
+   "minutes": 545,
+   "en": "9:05 AM",
+   "uk": "09:05"
+  },
+  {
+   "kind": "time",
+   "minutes": 1439,
+   "en": "11:59 PM",
+   "uk": "23:59"
+  },
+  {
+   "kind": "range",
+   "lo": 300,
+   "hi": 6000,
+   "unit_en": "mm",
+   "unit_uk": "мм",
+   "en": "300–6,000 mm",
+   "uk": "від 300 до 6 000 мм"
+  },
+  {
+   "kind": "range",
+   "lo": {
+    "scaled": "5",
+    "scale": 1
+   },
+   "hi": {
+    "scaled": "125",
+    "scale": 1
+   },
+   "unit_en": "",
+   "unit_uk": "",
+   "en": "0.5–12.5",
+   "uk": "від 0,5 до 12,5"
+  },
+  {
+   "kind": "dimensions",
+   "w": 1200,
+   "h": 1400,
+   "unit_en": "mm",
+   "unit_uk": "мм",
+   "en": "1,200 × 1,400 mm",
+   "uk": "1 200 × 1 400 мм"
+  },
+  {
+   "kind": "bytes",
+   "n": 0,
+   "en": "0 B",
+   "uk": "0 Б"
+  },
+  {
+   "kind": "bytes",
+   "n": 512,
+   "en": "512 B",
+   "uk": "512 Б"
+  },
+  {
+   "kind": "bytes",
+   "n": 1024,
+   "en": "1 KB",
+   "uk": "1 КБ"
+  },
+  {
+   "kind": "bytes",
+   "n": 1536,
+   "en": "1.5 KB",
+   "uk": "1,5 КБ"
+  },
+  {
+   "kind": "bytes",
+   "n": 1536000,
+   "en": "1.5 MB",
+   "uk": "1,5 МБ"
+  },
+  {
+   "kind": "bytes",
+   "n": 2147483648,
+   "en": "2 GB",
+   "uk": "2 ГБ"
+  },
+  {
+   "kind": "bytes",
+   "n": 2000000,
+   "en": "1.9 MB",
+   "uk": "1,9 МБ"
+  },
+  {
+   "kind": "plural",
+   "value": 0,
+   "en": "0 catalogs",
+   "uk": "0 каталогів"
+  },
+  {
+   "kind": "plural",
+   "value": 1,
+   "en": "1 catalog",
+   "uk": "1 каталог"
+  },
+  {
+   "kind": "plural",
+   "value": 2,
+   "en": "2 catalogs",
+   "uk": "2 каталоги"
+  },
+  {
+   "kind": "plural",
+   "value": 4,
+   "en": "4 catalogs",
+   "uk": "4 каталоги"
+  },
+  {
+   "kind": "plural",
+   "value": 5,
+   "en": "5 catalogs",
+   "uk": "5 каталогів"
+  },
+  {
+   "kind": "plural",
+   "value": 11,
+   "en": "11 catalogs",
+   "uk": "11 каталогів"
+  },
+  {
+   "kind": "plural",
+   "value": 12,
+   "en": "12 catalogs",
+   "uk": "12 каталогів"
+  },
+  {
+   "kind": "plural",
+   "value": 14,
+   "en": "14 catalogs",
+   "uk": "14 каталогів"
+  },
+  {
+   "kind": "plural",
+   "value": 21,
+   "en": "21 catalogs",
+   "uk": "21 каталог"
+  },
+  {
+   "kind": "plural",
+   "value": 22,
+   "en": "22 catalogs",
+   "uk": "22 каталоги"
+  },
+  {
+   "kind": "plural",
+   "value": 25,
+   "en": "25 catalogs",
+   "uk": "25 каталогів"
+  },
+  {
+   "kind": "plural",
+   "value": 101,
+   "en": "101 catalogs",
+   "uk": "101 каталог"
+  },
+  {
+   "kind": "plural",
+   "value": 111,
+   "en": "111 catalogs",
+   "uk": "111 каталогів"
+  },
+  {
+   "kind": "plural",
+   "value": 1000,
+   "en": "1,000 catalogs",
+   "uk": "1 000 каталогів"
+  },
+  {
+   "kind": "plural",
+   "value": 1001,
+   "en": "1,001 catalogs",
+   "uk": "1 001 каталог"
+  },
+  {
+   "kind": "plural",
+   "value": {
+    "scaled": "5",
+    "scale": 1
+   },
+   "en": "0.5 catalogs",
+   "uk": "0,5 каталогу"
+  },
+  {
+   "kind": "plural",
+   "value": {
+    "scaled": "15",
+    "scale": 1
+   },
+   "en": "1.5 catalogs",
+   "uk": "1,5 каталогу"
+  },
+  {
+   "kind": "plural",
+   "value": {
+    "scaled": "25",
+    "scale": 1
+   },
+   "en": "2.5 catalogs",
+   "uk": "2,5 каталогу"
+  },
+  {
+   "kind": "plural",
+   "value": {
+    "scaled": "10",
+    "scale": 1
+   },
+   "en": "1.0 catalogs",
+   "uk": "1,0 каталогу"
+  },
+  {
+   "kind": "plural",
+   "value": 3,
+   "forms": {
+    "en": [
+     "Published catalogs: {n}",
+     "Published catalogs: {n}"
+    ],
+    "uk": [
+     "Опубліковані каталоги: {n}",
+     "Опубліковані каталоги: {n}",
+     "Опубліковані каталоги: {n}",
+     "Опубліковані каталоги: {n}"
+    ]
+   },
+   "en": "Published catalogs: 3",
+   "uk": "Опубліковані каталоги: 3"
+  },
+  {
+   "kind": "plural",
+   "value": 2,
+   "forms": {
+    "en": [
+     "day",
+     "days"
+    ],
+    "uk": [
+     "день",
+     "дні",
+     "днів",
+     "дня"
+    ]
+   },
+   "en": "2 days",
+   "uk": "2 дні"
+  },
+  {
+   "kind": "parse",
+   "text": "2,5",
+   "scale": 1,
+   "lang": "uk",
+   "scaled": "25"
+  },
+  {
+   "kind": "parse",
+   "text": "2.5",
+   "scale": 1,
+   "lang": "uk",
+   "scaled": "25"
+  },
+  {
+   "kind": "parse",
+   "text": "1 234,5",
+   "scale": 1,
+   "lang": "uk",
+   "scaled": "12345"
+  },
+  {
+   "kind": "parse",
+   "text": "1 234,5",
+   "scale": 1,
+   "lang": "uk",
+   "scaled": "12345"
+  },
+  {
+   "kind": "parse",
+   "text": "−3",
+   "scale": 0,
+   "lang": "uk",
+   "scaled": "-3"
+  },
+  {
+   "kind": "parse",
+   "text": "-3",
+   "scale": 0,
+   "lang": "en",
+   "scaled": "-3"
+  },
+  {
+   "kind": "parse",
+   "text": "2,55",
+   "scale": 1,
+   "lang": "uk",
+   "error": "too_precise"
+  },
+  {
+   "kind": "parse",
+   "text": "",
+   "scale": 1,
+   "lang": "uk",
+   "error": "empty"
+  },
+  {
+   "kind": "parse",
+   "text": "  ",
+   "scale": 1,
+   "lang": "en",
+   "error": "empty"
+  },
+  {
+   "kind": "parse",
+   "text": "2.5",
+   "scale": 2,
+   "lang": "en",
+   "scaled": "250"
+  },
+  {
+   "kind": "parse",
+   "text": "1,234.5",
+   "scale": 1,
+   "lang": "en",
+   "scaled": "12345"
+  },
+  {
+   "kind": "parse",
+   "text": "2,5",
+   "scale": 1,
+   "lang": "en",
+   "scaled": "25"
+  },
+  {
+   "kind": "parse",
+   "text": "1,23,4",
+   "scale": 0,
+   "lang": "en",
+   "error": "syntax"
+  },
+  {
+   "kind": "parse",
+   "text": "abc",
+   "scale": 0,
+   "lang": "uk",
+   "error": "syntax"
+  },
+  {
+   "kind": "parse",
+   "text": "1,2,3",
+   "scale": 1,
+   "lang": "uk",
+   "error": "syntax"
+  },
+  {
+   "kind": "parse",
+   "text": "12",
+   "scale": 2,
+   "lang": "uk",
+   "scaled": "1200"
+  },
+  {
+   "kind": "parse",
+   "text": ",5",
+   "scale": 1,
+   "lang": "uk",
+   "scaled": "5"
+  },
+  {
+   "kind": "parse",
+   "text": "5,",
+   "scale": 1,
+   "lang": "uk",
+   "error": "syntax"
+  }
+ ]
+}

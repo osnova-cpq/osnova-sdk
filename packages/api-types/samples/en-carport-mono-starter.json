@@ -1,0 +1,550 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "product",
+      "name": "Placement",
+      "options": [
+        {
+          "code": "wall",
+          "name": "Against the house wall",
+          "default": true
+        },
+        {
+          "code": "free",
+          "name": "Free-standing"
+        }
+      ]
+    },
+    {
+      "code": "roof",
+      "name": "Roofing",
+      "options": [
+        {
+          "code": "polycarbonate",
+          "name": "Multiwall polycarbonate",
+          "default": true
+        },
+        {
+          "code": "metal_sheet",
+          "name": "Profiled sheet"
+        }
+      ]
+    },
+    {
+      "code": "post",
+      "name": "Posts",
+      "options": [
+        {
+          "code": "p100",
+          "name": "100 × 100 tube",
+          "default": true
+        },
+        {
+          "code": "p80",
+          "name": "80 × 80 tube"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Frame colour",
+      "options": [
+        {
+          "code": "anthracite",
+          "name": "Anthracite",
+          "default": true
+        },
+        {
+          "code": "brown",
+          "name": "Brown"
+        },
+        {
+          "code": "white",
+          "name": "White"
+        },
+        {
+          "code": "grey",
+          "name": "Grey"
+        },
+        {
+          "code": "black",
+          "name": "Black"
+        }
+      ]
+    },
+    {
+      "code": "base",
+      "name": "Post foundations",
+      "options": [
+        {
+          "code": "anchors",
+          "name": "Anchor plates on existing concrete",
+          "default": true
+        },
+        {
+          "code": "piles",
+          "name": "Screw piles"
+        },
+        {
+          "code": "concrete",
+          "name": "Concrete sockets"
+        }
+      ]
+    },
+    {
+      "code": "gutter",
+      "name": "Drainage",
+      "options": [
+        {
+          "code": "none",
+          "name": "No gutters",
+          "default": true
+        },
+        {
+          "code": "gutter",
+          "name": "Gutters and downpipes"
+        }
+      ]
+    },
+    {
+      "code": "led",
+      "name": "Lighting",
+      "options": [
+        {
+          "code": "none",
+          "name": "No lighting",
+          "default": true
+        },
+        {
+          "code": "led",
+          "name": "LED under the roof"
+        }
+      ]
+    },
+    {
+      "code": "snow",
+      "name": "Snow guards",
+      "options": [
+        {
+          "code": "none",
+          "name": "No snow guards",
+          "default": true
+        },
+        {
+          "code": "snow",
+          "name": "With snow guards"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Roof width",
+      "unit": "mm",
+      "min": 3000,
+      "max": 9000,
+      "default": 6000
+    },
+    {
+      "code": "d",
+      "name": "Roof depth",
+      "unit": "mm",
+      "min": 3000,
+      "max": 7000,
+      "default": 5500
+    },
+    {
+      "code": "h_front",
+      "name": "Headroom under the roof at the front",
+      "unit": "mm",
+      "min": 2100,
+      "max": 3500,
+      "default": 2400
+    },
+    {
+      "code": "h_back",
+      "name": "Headroom under the roof at the back",
+      "unit": "mm",
+      "min": 2200,
+      "max": 4000,
+      "default": 3100,
+      "help": "Water runs to the front, so the back edge is higher."
+    },
+    {
+      "code": "posts",
+      "name": "Posts per row",
+      "unit": "pcs",
+      "min": 2,
+      "max": 4,
+      "default": 3
+    }
+  ],
+  "conditions": [],
+  "prices": [
+    {
+      "code": "p_gutter",
+      "name": "Gutters and downpipes",
+      "kind": "fixed",
+      "when": [
+        "gutter",
+        "gutter"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1180000"
+      }
+    },
+    {
+      "code": "p_led",
+      "name": "LED lighting under the roof",
+      "kind": "fixed",
+      "when": [
+        "led",
+        "led"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "890000"
+      }
+    },
+    {
+      "code": "p_snow",
+      "name": "Snow guards",
+      "kind": "fixed",
+      "when": [
+        "snow",
+        "snow"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "520000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Placement and size",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Placement and size",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Placement and size",
+                "features": [
+                  {
+                    "feature": "product"
+                  },
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "d"
+                  },
+                  {
+                    "number": "h_front"
+                  },
+                  {
+                    "number": "h_back"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "frame",
+        "title": "Roof and posts",
+        "sections": [
+          {
+            "id": "frame",
+            "title": "Roof and posts",
+            "groups": [
+              {
+                "id": "frame",
+                "title": "Roof and posts",
+                "features": [
+                  {
+                    "feature": "roof"
+                  },
+                  {
+                    "number": "posts"
+                  },
+                  {
+                    "feature": "post"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "base"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "extras",
+        "title": "Extras",
+        "sections": [
+          {
+            "id": "extras",
+            "title": "Extras",
+            "groups": [
+              {
+                "id": "extras",
+                "title": "Extras",
+                "features": [
+                  {
+                    "feature": "gutter"
+                  },
+                  {
+                    "feature": "led"
+                  },
+                  {
+                    "feature": "snow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "product",
+      "code": "rows",
+      "name": "Rows of posts",
+      "values": {
+        "free": "2",
+        "wall": "1"
+      }
+    },
+    {
+      "feature": "roof",
+      "code": "min_slope",
+      "name": "Smallest slope, %",
+      "values": {
+        "metal_sheet": "8",
+        "polycarbonate": "10"
+      }
+    },
+    {
+      "feature": "post",
+      "code": "max_bay",
+      "name": "Largest post spacing, mm",
+      "unit": "mm",
+      "values": {
+        "p100": "3000",
+        "p80": "2500"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Roof area in plan",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "w * d / 1000000",
+      "shown": true
+    },
+    {
+      "code": "posts_total",
+      "name": "Posts in total",
+      "unit": "pcs",
+      "expression": "posts * product.rows",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "d * roof.min_slope - (h_back - h_front) * 100",
+      "op": "le",
+      "right": "0",
+      "message": "The slope is too small for this roofing: raise the back edge."
+    },
+    {
+      "left": "w - 500 - post.max_bay * (posts - 1)",
+      "op": "le",
+      "right": "0",
+      "message": "The posts are too far apart: add a post to the row or reduce the width."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_polycarbonate",
+      "name": "Roof with frame: polycarbonate",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "polycarbonate"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "210000000000"
+      }
+    },
+    {
+      "code": "r_metal_sheet",
+      "name": "Roof with frame: profiled sheet",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "metal_sheet"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "185000000000"
+      }
+    },
+    {
+      "code": "post_each",
+      "name": "Post with foundation part",
+      "formula": "posts_total",
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "190000000000"
+      }
+    },
+    {
+      "code": "r_piles",
+      "name": "Screw pile for a post",
+      "formula": "posts_total",
+      "when": [
+        "base",
+        "piles"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "260000000000"
+      }
+    },
+    {
+      "code": "r_concrete",
+      "name": "Concrete socket for a post",
+      "formula": "posts_total",
+      "when": [
+        "base",
+        "concrete"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "340000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Mounting",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "350000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "canopy",
+    "gen": 1,
+    "bindings": {
+      "beam_h": {
+        "constant": 150
+      },
+      "color": {
+        "feature": "color"
+      },
+      "d": {
+        "number": "d"
+      },
+      "drain": {
+        "constant": "front"
+      },
+      "h_back": {
+        "number": "h_back"
+      },
+      "h_front": {
+        "number": "h_front"
+      },
+      "overhang_back": {
+        "feature": "product",
+        "options": {
+          "free": "300",
+          "wall": "0"
+        }
+      },
+      "overhang_front": {
+        "constant": 300
+      },
+      "overhang_side": {
+        "constant": 200
+      },
+      "post_d": {
+        "feature": "post",
+        "options": {
+          "p100": "100",
+          "p80": "80"
+        }
+      },
+      "post_w": {
+        "feature": "post",
+        "options": {
+          "p100": "100",
+          "p80": "80"
+        }
+      },
+      "posts_per_side": {
+        "number": "posts"
+      },
+      "roof": {
+        "feature": "roof"
+      },
+      "type": {
+        "constant": "carport_mono"
+      },
+      "w": {
+        "number": "w"
+      },
+      "wall": {
+        "feature": "product",
+        "options": {
+          "free": "none",
+          "wall": "back"
+        }
+      }
+    }
+  }
+}

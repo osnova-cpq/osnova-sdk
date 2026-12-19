@@ -1,0 +1,1187 @@
+openapi: 3.1.0
+info:
+  title: Osnova CPQ quote API
+  version: "1.0.0"
+  summary: Issue immutable quotes and download their deterministic PDFs.
+  contact: { name: Osnova CPQ, url: "https://docs.osnovacpq.com/docs" }
+  license: { name: Apache-2.0, identifier: Apache-2.0 }
+  description: |
+    The document plane, served by its own Worker, never by the public evaluation Worker. Every route needs
+    a Supabase access token (`Authorization: Bearer ...`); the Worker acts with that same token, so an organization's
+    quotes are visible to its members only. Every schema is a `$ref` into `schemas/`, the single source of truth.
+    Every response of this service, success or failure, carries a fresh `x-request-id` header (an opaque value to quote to support; never taken from the request, not part of any body). It is listed in `access-control-expose-headers`, so browsers can read it.
+security:
+  - bearer: []
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+servers:
+  - url: http://127.0.0.1:8788
+    description: Local `wrangler dev` of apps/quote-api
+paths:
+  /v1/quote-requests:
+    get:
+      operationId: listQuoteRequests
+      summary: List buyer quote requests of the caller's organization, newest first.
+      description: |
+        Returns buyer quote requests belonging to the caller's organization, newest first, together with `new_count`
+        (the count of unhandled `new` requests over the whole organization, not only this page), and `next_cursor` when more
+        requests follow. Authenticated by an organization member's access token (under row level
+        security) or an organization secret key allowed to issue quotes (`osn_sk_*`). Never returns cost or margin fields.
+      parameters:
+        - name: environment
+          in: query
+          required: false
+          description: Which series to list. `live` (the default) shows live items; `test` shows only items made with test keys (TEST- quotes, requests sent with an `osn_pk_test_` key).
+          schema:
+            type: string
+            enum: [live, test]
+            default: live
+        - name: status
+          in: query
+          required: false
+          description: Filter by lifecycle status (`new`, `quoted`, or `dismissed`).
+          schema: { type: string, enum: [new, quoted, dismissed] }
+        - name: limit
+          in: query
+          required: false
+          description: Maximum number of quote requests to return (1 to 50, default 50).
+          schema: { type: integer, minimum: 1, maximum: 50 }
+        - name: cursor
+          in: query
+          required: false
+          description: The opaque `next_cursor` of the previous page (keyset on creation time, newest first). Keep `status`, `environment` and `limit` the same from page to page. A malformed value is refused with `MALFORMED_REQUEST` (field `cursor`).
+          schema: { type: string }
+        - name: organization_id
+          in: query
+          required: false
+          description: Optional organization UUID filter when a signed-in member belongs to multiple organizations.
+          schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+      responses:
+        "200":
+          description: Quote requests matching the filters and the count of unhandled (`new`) requests.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-request-list.schema.json }
+              examples:
+                list: { summary: "One new buyer quote request", externalValue: "../examples/quote-request-list.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+    post:
+      operationId: createQuoteRequest
+      summary: Submit an anonymous buyer quote request using a publishable API key.
+      description: |
+        Public route authenticated with an organization's publishable key (`Authorization: Bearer osn_pk_...`).
+        IP rate-limited before key hashing or database access. The catalog must be released to publishable keys
+        (`storefront_released`), the configuration is re-evaluated by the solver and refused unless valid and complete,
+        and each organization has a daily request cap. Quote requests never count toward the monthly quote quota and
+        never return cost, margin, or internal policy figures.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: ../schemas/quote-request-create-request.schema.json }
+            examples:
+              single: { summary: "A single-item buyer quote request", externalValue: "../examples/quote-request-create-request.json" }
+      responses:
+        "201":
+          description: The quote request was validated and recorded.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-request-create-reply.schema.json }
+              examples:
+                created: { externalValue: "../examples/quote-request-create-reply.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/quote-requests/{id}:
+    get:
+      operationId: getQuoteRequest
+      summary: Fetch one buyer quote request by UUID.
+      description: |
+        Returns the full stored view of one buyer quote request belonging to the caller's organization, including
+        its validated positions, indicative total, buyer contact details, and latest status event. Authenticated by
+        an organization member's access token or an organization secret key allowed to issue quotes (`osn_sk_*`).
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: UUID of the quote request.
+          schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+      responses:
+        "200":
+          description: The buyer quote request.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-request-detail.schema.json }
+              examples:
+                detail: { summary: "A buyer quote request with one position", externalValue: "../examples/quote-request-detail.json" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/quote-requests/{id}/dismiss:
+    post:
+      operationId: dismissQuoteRequest
+      summary: Dismiss a buyer quote request with an optional reason.
+      description: |
+        Appends a `dismissed` event to a buyer quote request. Callable by an organization editor or owner, or by a
+        secret key allowed to issue quotes (`osn_sk_*`). Refused with `409 QUOTE_REQUEST_CLOSED` if the request has
+        already been quoted or dismissed. The JSON body is optional; an empty body dismisses without a reason.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: UUID of the quote request to dismiss.
+          schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: ../schemas/quote-request-dismiss-request.schema.json }
+            examples:
+              withReason: { summary: "Dismiss a duplicate buyer quote request", externalValue: "../examples/quote-request-dismiss-request.json" }
+      responses:
+        "200":
+          description: The quote request was dismissed.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-request-dismiss-reply.schema.json }
+              examples:
+                dismissed: { summary: "Dismissed confirmation", externalValue: "../examples/quote-request-dismiss-reply.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/quotes:
+    get:
+      operationId: listQuotes
+      summary: List issued quotes of the caller's organization with cursor pagination and filters.
+      description: |
+        Returns issued quotes belonging to the caller's organization, newest first (ordered by `issued_on` desc, `seq` desc).
+        Authenticated by an organization secret API key (`osn_sk_*`) or an organization member's session token. Never returns cost or margin fields.
+      parameters:
+        - name: environment
+          in: query
+          required: false
+          description: Which series to list. `live` (the default) shows live items; `test` shows only items made with test keys (TEST- quotes, requests sent with an `osn_pk_test_` key).
+          schema:
+            type: string
+            enum: [live, test]
+            default: live
+        - name: from
+          in: query
+          required: false
+          description: Inclusive start date filter (YYYY-MM-DD, UTC).
+          schema: { type: string, pattern: "^\\d{4}-\\d{2}-\\d{2}$" }
+        - name: to
+          in: query
+          required: false
+          description: Inclusive end date filter (YYYY-MM-DD, UTC).
+          schema: { type: string, pattern: "^\\d{4}-\\d{2}-\\d{2}$" }
+        - name: status
+          in: query
+          required: false
+          description: "Filter by the derived status: `issued`, `opened` (the buyer opened a share link), `accepted` or `changes_requested` (the buyer answered on the shared page), `expired` (past `valid_until`) or `revoked`."
+          schema: { type: string, enum: [issued, opened, accepted, changes_requested, expired, revoked] }
+        - name: q
+          in: query
+          required: false
+          description: Substring search across quote number, customer name, and catalog name.
+          schema: { type: string }
+        - name: cursor
+          in: query
+          required: false
+          description: Opaque pagination cursor returned in `next_cursor` of the previous page.
+          schema: { type: string }
+        - name: limit
+          in: query
+          required: false
+          description: Maximum number of quotes to return per page (1 to 50, default 20).
+          schema: { type: integer, minimum: 1, maximum: 50 }
+      responses:
+        "200":
+          description: A page of quotes matching the filters.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-list.schema.json }
+              examples:
+                one: { externalValue: "../examples/quote-list.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+    post:
+      operationId: issueQuote
+      summary: Issue a quote from a configuration, with optional discounts. The server re-prices it; prices in the request are refused.
+      description: |
+        `request.finished` lists the multiple-choice features the customer declared final, as in the evaluation request, so a set below its maximum can be quoted; the
+        server prices exactly what `POST /v1/evaluate` returns for the same request. A quote without it is unchanged in every byte. An approval covers exactly the finished sets it was asked for.
+        A quote outside the organization's policy is refused (422 APPROVAL_REQUIRED, naming the broken rules) until an approved request covering exactly
+        these inputs is named in `approval_request_id`.
+        When the catalog shows pictures on quotes, the snapshot records which pictures and which resolved operations, and the PDF embeds the
+        result; if a picture is not available the answer is 503 `VISUAL_UNAVAILABLE` and nothing is issued.
+        Stores the snapshot and the PDF first, then records the quote under the next number of the organization. Either the
+        quote exists completely or nothing is visible and no number is used.
+
+        **Retrying.** Send the same `Idempotency-Key` with the same request and a timeout or a lost reply can never issue a second quote: the
+        reply is the quote that was already issued (same id, same number, status 201, header `Idempotent-Replayed: true`) and no number is consumed. The
+        same key with different inputs is refused (422 `IDEMPOTENCY_KEY_REUSED`). A key is remembered for 24 hours and belongs to the organization. An attempt
+        that failed records nothing, so its retry is a first attempt. A request without the header behaves as before.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: ../schemas/quote-issue-request.schema.json }
+            examples:
+              revision: { externalValue: "../examples/quote-issue-request.json" }
+              withFinishedSets: { summary: "A multiple-choice set the customer declared final (`request.finished`)", externalValue: "../examples/quote-issue-request-finished.json" }
+              withPositions: { summary: "A quote of several positions (`positions`), with a discount on a position line and on an order line", externalValue: "../examples/quote-issue-request-positions.json" }
+              withLabels: { summary: "Positions with the names the buyer gave them (`positions[].label`)", externalValue: "../examples/quote-issue-request-labels.json" }
+      responses:
+        "201":
+          description: "The quote was issued, or (with the header `Idempotent-Replayed: true`) it had already been issued under this key."
+          headers:
+            Idempotent-Replayed: { $ref: "#/components/headers/IdempotentReplayed" }
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-issue-reply.schema.json }
+              examples:
+                issued: { externalValue: "../examples/quote-issue-reply.json" }
+                offer: { summary: "A quote of several positions for a VAT payer", externalValue: "../examples/quote-issue-reply-offer.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+        "502": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/Error" }
+    options:
+      operationId: issueQuotePreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/quotes`.
+      security: []
+      responses:
+        "204": { description: Allowed methods and headers. }
+  /v1/quotes/follow-up:
+    get:
+      operationId: listQuotesToFollowUp
+      summary: List the quotes that need a call.
+      description: |
+        Returns the issued quotes a seller should chase: the buyer has not answered, the quote has not expired, and either the buyer opened
+        the quote page or the quote expires within `within_days` days. Only the latest revision of a quote is listed. The most recently
+        opened quote comes first; quotes nobody opened come after the opened ones. It is the list of the Follow up view in the Admin UI.
+        Authenticated by an organization secret API key (`osn_sk_*`) or an organization member's session token; a member names the
+        organization in `organization_id`. Items are those of `GET /v1/quotes`; never cost or margin.
+      parameters:
+        - name: within_days
+          in: query
+          required: false
+          description: List a quote nobody opened when it expires within this many days (0 to 365, default 7). Opened quotes are listed whatever their date.
+          schema: { type: integer, minimum: 0, maximum: 365, default: 7 }
+        - name: environment
+          in: query
+          required: false
+          description: "`live` (the default) lists live quotes; `test` lists only quotes issued with test keys (TEST- numbers)."
+          schema:
+            type: string
+            enum: [live, test]
+            default: live
+        - name: cursor
+          in: query
+          required: false
+          description: Opaque pagination cursor returned in `next_cursor` of the previous page.
+          schema: { type: string }
+        - name: limit
+          in: query
+          required: false
+          description: Maximum number of quotes to return per page (1 to 50, default 20).
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+        - name: organization_id
+          in: query
+          required: false
+          description: UUID of the member's organization. Required with a session token; a secret key always reads its own organization and this is ignored.
+          schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+      responses:
+        "200":
+          description: A page of quotes to follow up.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-list.schema.json }
+              examples:
+                opened: { summary: "A quote the buyer opened and has not answered", externalValue: "../examples/quote-list-follow-up.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/quotes/funnel:
+    get:
+      operationId: getQuoteFunnel
+      summary: Read how a period converted, from request to accepted quote.
+      description: |
+        Counts the quote requests that came in a period and the quotes issued in it: how many were opened, accepted, sent back for changes or
+        expired without an answer, and the median hours between those steps. A revised quote counts once, as its latest revision. It is the
+        funnel of the Follow up view in the Admin UI. Authenticated by an organization secret API key (`osn_sk_*`) or an organization
+        member's session token; a member names the organization in `organization_id`. Counts and hours only: no amount, cost or margin.
+      parameters:
+        - name: from
+          in: query
+          required: false
+          description: First day of the period (YYYY-MM-DD, UTC, inclusive). Requests count by the day they came, quotes by the day they were issued.
+          schema: { type: string, pattern: "^\\d{4}-\\d{2}-\\d{2}$" }
+        - name: to
+          in: query
+          required: false
+          description: Last day of the period (YYYY-MM-DD, UTC, inclusive), not before `from`.
+          schema: { type: string, pattern: "^\\d{4}-\\d{2}-\\d{2}$" }
+        - name: catalog_id
+          in: query
+          required: false
+          description: UUID of one catalog to count; without it, every catalog of the organization.
+          schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+        - name: environment
+          in: query
+          required: false
+          description: "`live` (the default) counts live items; `test` counts only items made with test keys."
+          schema:
+            type: string
+            enum: [live, test]
+            default: live
+        - name: organization_id
+          in: query
+          required: false
+          description: UUID of the member's organization. Required with a session token; a secret key always reads its own organization and this is ignored.
+          schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+      responses:
+        "200":
+          description: The counts of the period.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-funnel.schema.json }
+              examples:
+                month: { summary: "Thirty days of one organization", externalValue: "../examples/quote-funnel.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/deals/evaluate:
+    post:
+      operationId: evaluateDeal
+      summary: The price with discounts applied, the margin and the policy verdict, while composing a quote. Changes nothing.
+      description: |
+        Editors, approvers and owners only: the reply carries cost and margin. Discounts are whole basis points per price line and a flat order amount;
+        the server re-prices the configuration with the engine and works out every figure with integer arithmetic.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: ../schemas/quote-issue-request.schema.json }
+            examples:
+              discounted: { externalValue: "../examples/quote-issue-request.json" }
+      responses:
+        "200":
+          description: The figures and the verdict.
+          content:
+            application/json:
+              schema: { $ref: ../schemas/deal-evaluation.schema.json }
+              examples:
+                outsidePolicy: { externalValue: "../examples/deal-evaluation.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+    options:
+      operationId: evaluateDealPreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/deals/evaluate`.
+      security: []
+      responses:
+        "204": { description: Allowed methods and headers. }
+  /v1/approvals:
+    post:
+      operationId: requestApproval
+      summary: Ask for approval of a quote that breaks the organization's policy.
+      description: |
+        The verdict is recomputed by the server; a quote within policy answers 409 APPROVAL_NOT_NEEDED. An approver or owner decides in the Admin UI
+        (never the person who asked). An approval covers exactly these inputs, is valid for the policy's period and can be used once.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: ../schemas/approval-request.schema.json }
+            examples:
+              exception: { externalValue: "../examples/approval-request.json" }
+      responses:
+        "201":
+          description: The request is pending.
+          content:
+            application/json:
+              schema: { $ref: ../schemas/approval-reply.schema.json }
+              examples:
+                pending: { externalValue: "../examples/approval-reply.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+        "502": { $ref: "#/components/responses/Error" }
+    options:
+      operationId: requestApprovalPreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/approvals`.
+      security: []
+      responses:
+        "204": { description: Allowed methods and headers. }
+  /v1/approvals/{id}:
+    get:
+      operationId: getApproval
+      summary: Read one approval request's state and decision.
+      description: |
+        Returns the state of an approval request (`pending`, `approved`, `rejected`, `withdrawn` or `expired`) and, once a person
+        has decided, `decided_at` and `decision_reason`. Authenticated by an organization member (an approver or owner, or the editor
+        who asked) or by an organization secret key allowed to issue quotes (`osn_sk_*`) of the same organization; an unknown id, another
+        organization's id, and an id a member may not read answer 404. A secret key never receives cost or margin: the `limit` and
+        `actual` of a `MARGIN_BELOW_FLOOR` violation are null. Nothing here decides an approval; that stays a person's act in the Admin UI.
+        The same facts arrive as the webhook events `approval.requested` and `approval.decided`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: UUID of the approval request, as POST /v1/approvals returned it.
+          schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+      responses:
+        "200":
+          description: The approval request.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/approval-detail.schema.json }
+              examples:
+                rejected: { summary: "A rejected request with its reason", externalValue: "../examples/approval-detail.json" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+  /v1/dealer/evaluate:
+    post:
+      operationId: evaluateDealerPrice
+      summary: A dealer's own prices while configuring, under the price list of its link.
+      description: |
+        For a signed-in member of a dealer organization or a dealer's secret key. The database tells this Worker which price list the caller's
+        active dealer link carries; the request never names it. The reply is the engine's reply of `POST /v1/evaluate` for the same request,
+        with the dealer's net lines and total in `price` and the base list in `price.recommended`. A caller without an active link to the
+        catalog, or a version of another catalog, is "not found".
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: ../schemas/dealer-evaluate-request.schema.json }
+            examples:
+              door: { externalValue: "../examples/dealer-evaluate-request.json" }
+      responses:
+        "200":
+          description: The engine's reply under the dealer's price list.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/evaluate-response.schema.json }
+              examples:
+                dealer: { externalValue: "../examples/evaluate-valid-dealer.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+  /v1/dealer/quotes:
+    post:
+      operationId: issueDealerQuote
+      summary: Issue a dealer's retail quote to its customer, or its purchase document from the manufacturer.
+      description: |
+        Issued by the dealer organization (its numbers, its plan allowance, its legal details) on the manufacturer's catalog it is linked to,
+        under the price list of the link; the request never names a list. A retail document sets each line's price as a markup on the
+        dealer's net price or a discount from the recommended price, per quote or per position, then a flat amount off the order. **A retail
+        price below the recommended price, or below the dealer's net price, is issued without any approval:** the system never limits a
+        dealer's resale price (EU VBER 2022/720 article 4(a)); the only refusal is a total of zero or less (`RETAIL_INVALID`). The customer's
+        document never shows the net price, the list or the recommended price; the purchase document shows net prices only. Retries with
+        `Idempotency-Key` behave as for `POST /v1/quotes`.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: ../schemas/dealer-quote-request.schema.json }
+            examples:
+              retail: { externalValue: "../examples/dealer-quote-request.json" }
+      responses:
+        "201":
+          description: "The document was issued, or (with the header `Idempotent-Replayed: true`) it had already been issued under this key."
+          headers:
+            Idempotent-Replayed: { $ref: "#/components/headers/IdempotentReplayed" }
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-issue-reply.schema.json }
+              examples:
+                issued: { externalValue: "../examples/quote-issue-reply.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+        "502": { $ref: "#/components/responses/Error" }
+  /v1/quotes/{id}/pdf:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+    get:
+      operationId: getQuotePdf
+      summary: The PDF of an issued quote. The same bytes every time.
+      description: A quote of another organization answers exactly like a quote that does not exist.
+      parameters:
+        - name: If-None-Match
+          in: header
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: The PDF.
+          headers:
+            ETag: { schema: { type: string }, description: The quoted PDF hash. }
+            Content-Disposition: { schema: { type: string }, description: 'attachment; filename="<number>.pdf"' }
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        "304": { description: The client's copy is current. }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/quotes/{id}/drawings.pdf:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+    get:
+      operationId: getQuoteDrawingsPdf
+      summary: The technical drawing sheets of an issued quote, A4 or A3 landscape, one page per position.
+      description: >-
+        Made from the stored snapshot on every request and stored nowhere. Only positions recorded with a parametric drawing
+        (snapshot format 15) have a sheet. The same sign-in, key and rate limits as the quote PDF; a quote of another
+        organization answers exactly like a quote that does not exist. A quote with no such position, or a `position` that has
+        none, answers `NOT_FOUND`. A request for more than 20 sheets at once answers `LIMIT_EXCEEDED`: ask for one position.
+      parameters:
+        - name: size
+          in: query
+          required: false
+          description: The sheet, `a4` (default) or `a3`, both landscape.
+          schema: { type: string, enum: [a4, a3] }
+        - name: position
+          in: query
+          required: false
+          description: One position, counted from 1. Without it, every position that has a drawing.
+          schema: { type: integer, minimum: 1, maximum: 200 }
+        - name: If-None-Match
+          in: header
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: The sheets.
+          headers:
+            ETag: { schema: { type: string }, description: 'A tag of the stored snapshot, the drawing generator, the sheet and the position.' }
+            Content-Disposition: { schema: { type: string }, description: 'attachment; filename="<number>-drawings.pdf"' }
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        "304": { description: The client's copy is current. }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/quotes/{id}/parts:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+    get:
+      operationId: getQuoteParts
+      summary: The parts an issued quote needs, by position and for the whole order.
+      description: >-
+        Worked out on every request from the quote's stored positions and the catalog versions they were priced with, and stored
+        nowhere: each position's bill of materials times its quantity, and the totals over the order. The same code in two
+        catalogs is two parts. The same sign-in, key and rate limits as the quote PDF, and never on a buyer's link; a quote of
+        another organization answers exactly like a quote that does not exist. A catalog without parts gives empty lists.
+        No price, cost or stock. A quantity above 2^53 - 1 answers `LIMIT_EXCEEDED`.
+      responses:
+        "200":
+          description: The parts list.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-parts.schema.json }
+              examples:
+                two_positions: { summary: "Three windows and two balcony doors", externalValue: "../examples/quote-parts.json" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/quotes/{id}/snapshot:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+    get:
+      operationId: getQuoteSnapshot
+      summary: The stored snapshot the PDF is a pure function of (canonical JSON).
+      description: Returns the immutable canonical JSON snapshot recorded when the quote was issued.
+      responses:
+        "200":
+          description: The snapshot.
+          content:
+            application/json:
+              schema: { type: object, description: "Canonical JSON; its first 32 hex SHA-256 characters are the snapshot hash." }
+              examples:
+                snapshot: { externalValue: "../examples/quote-snapshot-reply.json" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/catalogs/{catalog_id}/documents/{version}:
+    parameters:
+      - name: catalog_id
+        in: path
+        required: true
+        description: The catalog whose document is read.
+        schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
+      - name: version
+        in: path
+        required: true
+        description: A version this catalog published or staged (32 lowercase hex characters).
+        schema: { $ref: "../schemas/common.schema.json#/$defs/RulesetVersion" }
+    get:
+      operationId: getCatalogDocumentForMember
+      summary: The catalog document of a published or staged version, for a member of the catalog's organization.
+      description: Returns the stored catalog document unchanged, authenticated by the caller's Supabase token and without an API key, so authoring tools can read catalogs that are not listed publicly. Any member may read it. A catalog of another organization, a missing catalog and a version the catalog never published or staged all answer the same 404. Writes no store.
+      responses:
+        "200":
+          description: The catalog document, the same bytes the evaluation Worker serves for this version.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+            Cache-Control: { schema: { const: "private, max-age=3600, immutable" }, description: A version's document never changes. }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/catalog-document.schema.json }
+              examples:
+                small: { externalValue: "../examples/catalog-document.json" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "502": { $ref: "#/components/responses/Error" }
+  /v1/replays:
+    post:
+      operationId: replayQuotes
+      summary: Shadow replay recent historical quotes of a catalog against a staged ruleset version.
+      description: Replays up to 100 quotes per call under row-level security as the caller and returns a deterministic impact report.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: ../schemas/replay-request.schema.json }
+            examples:
+              sample: { externalValue: "../examples/replay-request.json" }
+      responses:
+        "200":
+          description: Deterministic replay report.
+          content:
+            application/json:
+              schema: { $ref: ../schemas/replay-report.schema.json }
+              examples:
+                report: { externalValue: "../examples/replay-report.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "500": { $ref: "#/components/responses/Error" }
+    options:
+      operationId: replayQuotesPreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/replays`.
+      responses:
+        "204": { description: Allowed. }
+  /v1/plan:
+    get:
+      operationId: getPlanUsage
+      summary: The plan, limits and this month's usage of the secret key's organization.
+      description: Authenticated by an organization secret API key (osn_sk_live_...) only; a person's token or a publishable key is refused with KEY_KIND_NOT_ALLOWED (people read the same figures with the get_organization_plan_usage database function or the Admin UI Billing page). Usage counts live catalogs and quotes issued in the current UTC calendar month. Reads the database through the Worker's gate role; writes nothing.
+      responses:
+        "200":
+          description: The plan and its usage.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/plan-usage.schema.json }
+              examples:
+                free: { externalValue: "../examples/plan-usage.json" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/organization/catalogs:
+    get:
+      operationId: listOrganizationCatalogs
+      summary: Every published catalog of the secret key's organization, listed publicly or not.
+      description: Authenticated by an organization secret API key (osn_sk_live_...) only; a person's token or a publishable key is refused with KEY_KIND_NOT_ALLOWED. The public list (GET /v1/catalogs on the evaluation service) shows only catalogs an owner listed; a secret key may evaluate every catalog its organization published, and finds them here. Reads the database through the Worker's gate role; writes nothing.
+      responses:
+        "200":
+          description: The organization's published catalogs.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/organization-catalogs.schema.json }
+              examples:
+                one: { externalValue: "../examples/organization-catalogs.json" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/preview:
+    post:
+      operationId: previewPrice
+      summary: Preview a price for an editor or owner without an API key.
+      description: Evaluates a configuration against a catalog version that the catalog published or staged, authenticated by the caller's Supabase token. Writes no store.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: ../schemas/evaluate-request.schema.json
+                - type: object
+                  required: [catalog_id]
+                  properties:
+                    catalog_id: { type: string, format: uuid }
+            examples:
+              preview: { externalValue: "../examples/preview-request.json" }
+      responses:
+        "200":
+          description: Evaluation reply bytes unchanged.
+          content:
+            application/json:
+              schema: { $ref: ../schemas/evaluate-response.schema.json }
+              examples:
+                valid: { externalValue: "../examples/evaluate-valid-why.json" }
+                incomplete: { externalValue: "../examples/evaluate-valid-incomplete.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "422":
+          description: Solver configuration error reply bytes unchanged.
+          content:
+            application/json:
+              schema: { $ref: ../schemas/error-response.schema.json }
+              examples:
+                noPrice: { externalValue: "../examples/error-unsupported-version.json" }
+        "503": { $ref: "#/components/responses/Error" }
+    options:
+      operationId: previewPricePreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/preview`.
+      responses:
+        "204": { description: Allowed. }
+  /v1/quotes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: UUID of the issued quote or its gapless number (Q-YYYY-NNNNN).
+        schema: { type: string }
+    get:
+      operationId: getQuote
+      summary: Read one issued quote as canonical cost-free JSON.
+      description: |
+        Returns the canonical JSON representation of an issued quote belonging to the caller's organization, projecting positions,
+        properties, order lines, and totals from the immutable R2 snapshot without cost or margin fields. Authenticated by an
+        organization secret key (`osn_sk_*`) or an organization member's session token.
+      responses:
+        "200":
+          description: The canonical quote JSON.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote.schema.json }
+              examples:
+                canonical: { externalValue: "../examples/quote-canonical.json" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+    options:
+      operationId: getQuotePreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/quotes/{id}`.
+      security: []
+      responses:
+        "204": { description: Allowed. }
+  /v1/quotes/{id}/links:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: UUID of the issued quote.
+        schema: { type: string, format: uuid }
+    post:
+      operationId: createQuoteLink
+      summary: Create a revocable, expiring shareable PDF link for an issued quote.
+      description: |
+        Creates a shareable PDF link for a quote belonging to the caller's organization (editor or owner session, or an
+        organization secret key with `can_issue_quotes`). Generates a 256-bit random token and stores only its SHA-256 hash;
+        the URL containing the raw token is returned once in the 201 reply.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: ../schemas/quote-link-create-request.schema.json }
+            examples:
+              thirtyDays: { externalValue: "../examples/quote-link-create-request.json" }
+      responses:
+        "201":
+          description: The revocable shareable link was created.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-link-create-reply.schema.json }
+              examples:
+                created: { externalValue: "../examples/quote-link-create-reply.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+    options:
+      operationId: createQuoteLinkPreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/quotes/{id}/links`.
+      security: []
+      responses:
+        "204": { description: Allowed. }
+  /v1/quote-links/{id}/revoke:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: UUID of the quote link to revoke.
+        schema: { type: string, format: uuid }
+    post:
+      operationId: revokeQuoteLink
+      summary: Revoke a shareable quote PDF link so it immediately returns 404.
+      description: |
+        Marks the quote link revoked (idempotent; calling again returns the existing revocation timestamp). Requires an
+        editor or owner session, or an organization secret key with `can_issue_quotes`.
+      responses:
+        "200":
+          description: The quote link is revoked.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: ../schemas/quote-link-revoke-reply.schema.json }
+              examples:
+                revoked: { externalValue: "../examples/quote-link-revoke-reply.json" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+    options:
+      operationId: revokeQuoteLinkPreflight
+      summary: Cross-origin pre-flight.
+      description: Returns CORS preflight headers for `/v1/quote-links/{id}/revoke`.
+      security: []
+      responses:
+        "204": { description: Allowed. }
+  /v1/shared/{token}/pdf:
+    get:
+      operationId: getSharedQuotePdf
+      summary: Download a quote PDF via a revocable shareable link without signing in.
+      description: |
+        Public read-only route. Hashes the token with SHA-256, resolves the PDF hash through the read-only gate function,
+        and streams the PDF bytes from R2 with `Cache-Control: no-store`. Never exposes the snapshot, cost, or margin.
+        Unknown, malformed, expired, and revoked tokens all return the exact same 404 NOT_FOUND response.
+      security: []
+      parameters:
+        - name: token
+          in: path
+          required: true
+          description: Opaque base64url share token returned when the link was created.
+          schema: { type: string, pattern: "^[A-Za-z0-9_-]{32,128}$" }
+      responses:
+        "200":
+          description: The quote PDF bytes.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        "304":
+          description: The caller's cached copy matches the immutable PDF ETag.
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/Error" }
+  /v1/shared/{token}/drawings.pdf:
+    get:
+      operationId: getSharedQuoteDrawings
+      summary: Download the technical drawing sheets of a shared quote via a revocable link without signing in.
+      description: |
+        Public read-only route, the technical sheets of `GET /v1/quotes/{id}/drawings.pdf` for a buyer holding a shareable link.
+        The sheets are made inside the Worker from the stored snapshot, which is never sent; the reply is `Cache-Control: no-store`
+        and never carries the snapshot, cost, or margin. Malformed, unknown, expired, and revoked tokens, a quote without a
+        technical drawing, and a `position` without one all return the exact same 404 NOT_FOUND response. The buyer's page links
+        here, and the reply of `POST /v1/quotes/{id}/links` carries this address as `drawings_url`, only for a quote recorded with
+        drawn positions.
+      security: []
+      parameters:
+        - name: token
+          in: path
+          required: true
+          description: Opaque base64url share token returned when the link was created.
+          schema: { type: string, pattern: "^[A-Za-z0-9_-]{32,128}$" }
+        - name: size
+          in: query
+          required: false
+          description: Sheet size, `a4` (default) or `a3`, landscape.
+          schema: { type: string, enum: [a4, a3], default: a4 }
+        - name: position
+          in: query
+          required: false
+          description: One drawn position of the quote, counted from 1. Without it, every drawn position gets a sheet.
+          schema: { type: integer, minimum: 1, maximum: 200 }
+      responses:
+        "200":
+          description: The technical sheets as a PDF.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+            Content-Disposition: { schema: { type: string }, description: 'attachment; filename="<number>-drawings.pdf"' }
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        "304":
+          description: The caller's copy matches the entity tag of these sheets.
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/Error" }
+  /v1/shared/{token}:
+    get:
+      operationId: getSharedQuotePage
+      summary: The buyer's page of a quote, opened from a revocable shareable link without signing in.
+      description: |
+        Public read-only HTML page: the quote's number, totals and validity in the quote's language, the PDF embedded from
+        `/v1/shared/{token}/pdf`, and the buttons to accept or ask for changes. Fetching the page records nothing: the page's
+        own script reports the open with `POST /v1/shared/{token}/open`, so a mail scanner that only fetches the link
+        records no open. Unknown, malformed, expired and revoked tokens all return the
+        exact same 404 NOT_FOUND response. Rate-limited by client address.
+      security: []
+      parameters:
+        - name: token
+          in: path
+          required: true
+          description: Opaque base64url share token returned when the link was created.
+          schema: { type: string, pattern: "^[A-Za-z0-9_-]{32,128}$" }
+      responses:
+        "200":
+          description: The buyer's page.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            text/html:
+              schema: { type: string }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/Error" }
+  /v1/shared/{token}/open:
+    post:
+      operationId: recordSharedQuoteOpen
+      summary: The buyer's page reports that a person opened it (sent by the page's script, not by integrations).
+      description: |
+        Public route called by the script of the buyer's page (`navigator.sendBeacon`, else `fetch` with `keepalive`) once,
+        after the page has been visible for a few seconds or at the first touch, key press or scroll, so a link scanner that
+        fetches the page without running it records no open. Records one open per link per 30 minutes (the `opened` status,
+        the open count and the `quote.opened` webhook); a known link-preview agent records nothing. Answers `204` with no
+        body. Unknown, malformed, expired and revoked tokens return the same 404 NOT_FOUND as the page. Rate-limited by
+        client address.
+      security: []
+      parameters:
+        - name: token
+          in: path
+          required: true
+          description: Opaque base64url share token returned when the link was created.
+          schema: { type: string, pattern: "^[A-Za-z0-9_-]{32,128}$" }
+      responses:
+        "204":
+          description: Accepted; no content.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+        "404": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/Error" }
+  /v1/shared/{token}/response:
+    post:
+      operationId: respondToSharedQuote
+      summary: The buyer accepts the quote or asks for changes, once per quote, from its shareable link.
+      description: |
+        Public route used by the buyer's page. Records the buyer's one answer to the quote (`accepted` or
+        `changes_requested`, with an optional comment of up to 1,000 characters) in an append-only log the organization reads
+        in the quote registry (`GET /v1/quotes`, status `accepted` or `changes_requested`). A second answer, or an answer to an
+        expired quote, is `409 QUOTE_RESPONSE_INVALID`. An acceptance names the version of the confirmation wording the buyer
+        ticked (`consent_version`, required for `accepted`, refused for `changes_requested`); it is stored with the quote's
+        content hashes, and the reply returns them. No name, e-mail, company or address of the buyer is stored. Unknown, malformed, expired and revoked tokens return the same 404.
+        The quote itself never changes.
+      security: []
+      parameters:
+        - name: token
+          in: path
+          required: true
+          description: Opaque base64url share token returned when the link was created.
+          schema: { type: string, pattern: "^[A-Za-z0-9_-]{32,128}$" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [response]
+              properties:
+                response: { type: string, enum: [accepted, changes_requested], description: The buyer's answer. }
+                consent_version: { type: string, pattern: "^v[0-9]{1,3}$", description: "The version of the confirmation wording the buyer ticked, such as `v1`. Required with `accepted`; refused with `changes_requested`." }
+                comment: { type: [string, "null"], maxLength: 1000, description: "Optional note from the buyer, at most 1,000 characters after trimming." }
+            examples:
+              accept: { externalValue: "../examples/shared-response-request.json" }
+      responses:
+        "200":
+          description: The answer was recorded.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, description: The quote's status after the answer. }
+                  response: { type: string, description: The answer recorded. }
+                  comment: { type: [string, "null"], description: "The comment recorded, or null." }
+                  responded_at: { type: string, format: date-time, description: When the answer was recorded (UTC). }
+                  verification_hash: { type: string, pattern: "^[0-9a-f]{32}$", description: "Accepted only: the content hash of the quote the buyer accepted (its snapshot hash), the code that names exactly what was accepted." }
+                  pdf_hash: { type: string, pattern: "^[0-9a-f]{32}$", description: "Accepted only: the content hash of the quote's PDF." }
+                  consent_version: { type: string, description: "Accepted only: the confirmation wording version recorded." }
+              examples:
+                accepted: { externalValue: "../examples/shared-response-reply.json" }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/Error" }
+components:
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: "A caller-chosen retry key, 1 to 255 characters of A-Z a-z 0-9 . _ : - (letters, digits, dot, underscore, colon, hyphen), scoped to the organization and remembered for 24 hours. It may be sent as an RFC 9651 double-quoted string; the quotes are removed first, so `\"abc\"` and `abc` are the same key."
+      schema: { type: string, pattern: "^([A-Za-z0-9._:-]{1,255}|\"[A-Za-z0-9._:-]{1,255}\")$" }
+  headers:
+    RequestId:
+      description: An opaque identifier of this response, to quote to support. A fresh value each time; never read from the request.
+      schema: { type: string, format: uuid }
+    IdempotentReplayed:
+      description: "true when the quote had already been issued under the request's Idempotency-Key. Absent on a first issue."
+      schema: { type: string, enum: ["true"] }
+    RetryAfter:
+      description: Whole seconds a client should wait before retrying. Present on 429 responses, and on a 409 ISSUE_CONFLICT or a 502 or 503 when the service knows how long to wait (a full issue queue, an issue that took too long, a database that did not answer).
+      schema: { type: integer, minimum: 1 }
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      description: A Supabase access token (user JWT) or, on machine-enabled endpoints (/v1/quotes, /v1/approvals, /v1/approvals/{id}, /v1/quotes/{id}/pdf, /v1/quotes/{id}/snapshot, /v1/plan), an organization secret API key (osn_sk_live_...). The Worker holds no privileged database key.
+  responses:
+    Error:
+      description: A coded error with a plain sentence for people.
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/RequestId" }
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+      content:
+        application/json:
+          schema: { $ref: ../schemas/quote-error.schema.json }
+          examples:
+            notQuotable: { externalValue: "../examples/quote-error.json" }
+            approvalRequired: { externalValue: "../examples/quote-error-approval.json" }
+            keyReused: { externalValue: "../examples/quote-error-key-reused.json" }
+            positionIncomplete: { summary: "A position of a quote of several positions is incomplete", externalValue: "../examples/quote-error-position.json" }
+    RateLimited:
+      description: Too many requests for this API key. Retry after the indicated delay.
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/RequestId" }
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+      content:
+        application/json:
+          schema: { $ref: ../schemas/quote-error.schema.json }

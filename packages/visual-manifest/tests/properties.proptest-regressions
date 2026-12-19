@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 02d3bb3a19c3c6fd4a35ba01aa86bf87be0f9520e1cf2cc631a2af3094a89b26 # shrinks to bs = [Binding { option: 2, view: 0, target: "t3", op: Show, prop: None, value: None, priority: 0 }, Binding { option: 2, view: 0, target: "t2", op: SetText, prop: None, value: Some("n={quantity}"), priority: 0 }], sel = [2]

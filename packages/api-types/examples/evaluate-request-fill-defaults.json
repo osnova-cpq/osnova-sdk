@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "context": {
+    "region": "EU",
+    "currency": "EUR"
+  },
+  "selections": [],
+  "want": [
+    "domains",
+    "why",
+    "price_detail"
+  ],
+  "fill_defaults": true,
+  "left_empty": [
+    2
+  ],
+  "alternatives_for": [
+    0,
+    1
+  ]
+}

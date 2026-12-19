@@ -1,0 +1,47 @@
+{
+  "name": "@osnova-cpq/drawing",
+  "version": "0.1.0",
+  "description": "Shared deterministic parametric drawing engine (SVG + metadata + facts). Pure integer geometry; native and Wasm byte-identical.",
+  "type": "module",
+  "main": "./drawing.js",
+  "module": "./drawing.js",
+  "types": "./drawing.d.ts",
+  "exports": {
+    ".": {
+      "types": "./drawing.d.ts",
+      "import": "./drawing.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/osnova-cpq/osnova-sdk.git",
+    "directory": "packages/drawing/npm/pkg"
+  },
+  "homepage": "https://docs.osnovacpq.com/docs",
+  "bugs": "https://github.com/osnova-cpq/osnova-sdk/issues",
+  "keywords": [
+    "osnova",
+    "cpq",
+    "drawing",
+    "cad",
+    "svg",
+    "wasm"
+  ],
+  "sideEffects": false,
+  "files": [
+    "drawing_bg.wasm",
+    "drawing.js",
+    "drawing.d.ts",
+    "drawing_bg.wasm.d.ts",
+    "README.md",
+    "LICENSE",
+    "LICENSE-FONT.txt",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "license": "Apache-2.0",
+  "private": true
+}

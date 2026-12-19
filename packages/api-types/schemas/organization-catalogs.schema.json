@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrganizationCatalogs",
+  "description": "200 reply of GET /v1/organization/catalogs: every published catalog of the secret key's organization, listed publicly or not.",
+  "type": "object",
+  "required": ["catalogs"],
+  "properties": {
+    "catalogs": {
+      "type": "array",
+      "description": "Published catalogs of the organization, by name. A draft that was never published is not here.",
+      "items": {
+        "type": "object",
+        "required": ["catalog_id", "name", "summary", "listed", "version", "published_at"],
+        "properties": {
+          "catalog_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "description": "The catalog (UUID); evaluate it with GET /v1/catalog/current/{catalog_id} on the evaluation service."
+          },
+          "name": { "type": "string", "description": "The catalog's name." },
+          "summary": { "type": ["string", "null"], "description": "The owner's one-line summary, at most 200 characters, or null." },
+          "listed": { "type": "boolean", "description": "Whether the catalog is also in the public list (GET /v1/catalogs)." },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "description": "The ruleset_version published last."
+          },
+          "published_at": {
+            "type": ["string", "null"],
+            "description": "When that version was last published (ISO 8601, UTC), or null when no publish attempt records it."
+          }
+        },
+        "x-documented-members": true
+      }
+    }
+  },
+  "x-documented-members": true
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuoteRequestDismissRequest",
+  "description": "Optional JSON body of POST /v1/quote-requests/{id}/dismiss. An empty request body is also accepted.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "reason": {
+      "type": ["string", "null"],
+      "maxLength": 500,
+      "description": "Optional short internal reason for dismissing the quote request (at most 500 characters)."
+    }
+  }
+}

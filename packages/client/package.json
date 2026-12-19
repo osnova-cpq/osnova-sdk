@@ -1,0 +1,69 @@
+{
+  "name": "@osnova-cpq/client",
+  "version": "1.2.0",
+  "private": false,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Typed, hydrated, race-safe client SDK for Osnova CPQ",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/osnova-cpq/osnova-sdk.git",
+    "directory": "packages/client"
+  },
+  "homepage": "https://docs.osnovacpq.com/docs",
+  "bugs": "https://github.com/osnova-cpq/osnova-sdk/issues",
+  "keywords": ["osnova", "cpq", "configurator", "sdk", "typescript"],
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./validate": {
+      "types": "./src/validate.ts",
+      "import": "./src/validate.ts"
+    },
+    "./locales/uk": {
+      "types": "./src/locales/uk.ts",
+      "import": "./src/locales/uk.ts"
+    },
+    "./format": {
+      "types": "./src/format.ts",
+      "import": "./src/format.ts"
+    },
+    "./dates": {
+      "types": "./src/dates.ts",
+      "import": "./src/dates.ts"
+    },
+    "./link": {
+      "types": "./src/link.ts",
+      "import": "./src/link.ts"
+    },
+    "./quote-request": {
+      "types": "./src/quoteRequest.ts",
+      "import": "./src/quoteRequest.ts"
+    },
+    "./resolve": {
+      "types": "./src/resolve.ts",
+      "import": "./src/resolve.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check-size": "node scripts/check-size.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@osnova-cpq/api-types": "*",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "~6.0",
+    "vitest": "^4.1.12"
+  }
+}

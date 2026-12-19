@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "model",
+      "name": "Модель",
+      "options": [
+        {
+          "code": "classic",
+          "name": "Класичний",
+          "default": true
+        },
+        {
+          "code": "office",
+          "name": "Офісний"
+        },
+        {
+          "code": "bar",
+          "name": "Барний"
+        }
+      ]
+    },
+    {
+      "code": "upholstery",
+      "name": "Оббивка",
+      "options": [
+        {
+          "code": "fabric",
+          "name": "Тканина",
+          "default": true
+        },
+        {
+          "code": "leather",
+          "name": "Шкіра"
+        },
+        {
+          "code": "none",
+          "name": "Без оббивки"
+        }
+      ]
+    },
+    {
+      "code": "extras",
+      "name": "Додатково",
+      "kind": "multi_choice",
+      "min": 0,
+      "max": 2,
+      "options": [
+        {
+          "code": "armrests",
+          "name": "Підлокітники"
+        },
+        {
+          "code": "wheels",
+          "name": "Коліщата"
+        },
+        {
+          "code": "cushion",
+          "name": "Подушка"
+        }
+      ]
+    },
+    {
+      "code": "gift",
+      "name": "Подарункове пакування",
+      "kind": "boolean",
+      "options": [
+        {
+          "code": "no",
+          "name": "Ні"
+        },
+        {
+          "code": "yes",
+          "name": "Так"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "model",
+        "bar"
+      ],
+      "then": [
+        "extras",
+        "wheels"
+      ],
+      "message": "Барний стілець не буває на коліщатах."
+    },
+    {
+      "kind": "requires",
+      "if": [
+        "model",
+        "office"
+      ],
+      "then": [
+        "extras",
+        "wheels"
+      ],
+      "severity": "info",
+      "message": "Офісний стілець зазвичай замовляють на коліщатах."
+    }
+  ],
+  "prices": [
+    {
+      "code": "armrests",
+      "name": "Підлокітники",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "armrests"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    },
+    {
+      "code": "base",
+      "name": "Стілець",
+      "kind": "fixed",
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "250000"
+      }
+    },
+    {
+      "code": "bar",
+      "name": "Барна модель",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "bar"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "cushion",
+      "name": "Подушка",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "cushion"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "25000"
+      }
+    },
+    {
+      "code": "gift",
+      "name": "Пакування",
+      "kind": "fixed",
+      "when": [
+        "gift",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "15000"
+      }
+    },
+    {
+      "code": "leather",
+      "name": "Шкіряна оббивка",
+      "kind": "fixed",
+      "when": [
+        "upholstery",
+        "leather"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "office",
+      "name": "Офісна модель",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "office"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "50000"
+      }
+    },
+    {
+      "code": "wheels",
+      "name": "Коліщата",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "wheels"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "35000"
+      }
+    }
+  ]
+}

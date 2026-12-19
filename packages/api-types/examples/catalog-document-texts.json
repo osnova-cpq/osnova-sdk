@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "features": [
+    {
+      "idx": 0,
+      "code": "engraving",
+      "name": "Custom engraving",
+      "kind": "boolean",
+      "options": [
+        0,
+        1
+      ],
+      "min_select": null,
+      "max_select": null,
+      "input": null,
+      "ranges": [],
+      "visible_when": null,
+      "group": null,
+      "ext": {},
+      "default_options": [
+        0
+      ]
+    }
+  ],
+  "options": [
+    {
+      "idx": 0,
+      "feature_idx": 0,
+      "code": "off",
+      "name": "No",
+      "image": null,
+      "bundle": null,
+      "ext": {}
+    },
+    {
+      "idx": 1,
+      "feature_idx": 0,
+      "code": "on",
+      "name": "Yes",
+      "image": null,
+      "bundle": null,
+      "ext": {}
+    }
+  ],
+  "rules": [],
+  "price_lines": [
+    {
+      "idx": 0,
+      "code": "base",
+      "name": "Base price",
+      "kind": "fixed",
+      "billing": "one_time",
+      "period": null,
+      "tiers": [],
+      "ext": {}
+    }
+  ],
+  "parts": [],
+  "regions": [
+    {
+      "code": "EU"
+    }
+  ],
+  "currencies": [
+    {
+      "code": "EUR",
+      "decimals": 2
+    }
+  ],
+  "questions": [],
+  "ext": {},
+  "layout": {
+    "steps": [
+      {
+        "id": "personalization",
+        "title": "Personalization",
+        "help": null,
+        "default_view": null,
+        "sections": [
+          {
+            "id": "engraving-section",
+            "title": "Engraving",
+            "help": null,
+            "groups": [
+              {
+                "id": "engraving-group",
+                "title": "Engraving",
+                "help": null,
+                "features": [
+                  {
+                    "feature_idx": 0,
+                    "control": null
+                  },
+                  {
+                    "feature_idx": null,
+                    "text_idx": 0,
+                    "control": null
+                  },
+                  {
+                    "feature_idx": null,
+                    "text_idx": 1,
+                    "control": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "texts": [
+    {
+      "idx": 0,
+      "code": "frame_engraving_text",
+      "name": "Frame engraving text",
+      "form": "short",
+      "max_length": 24,
+      "constraint": "alphanumeric",
+      "required": true,
+      "default": null,
+      "placeholder": "Up to 24 letters or digits",
+      "help": "Engraved on the top tube.",
+      "visible_when": {
+        "feature_idx": 0,
+        "options": [
+          1
+        ]
+      }
+    },
+    {
+      "idx": 1,
+      "code": "delivery_instructions",
+      "name": "Delivery instructions",
+      "form": "long",
+      "max_length": 300,
+      "constraint": "none",
+      "required": false,
+      "default": "Standard kerbside delivery",
+      "placeholder": null,
+      "help": null
+    }
+  ]
+}

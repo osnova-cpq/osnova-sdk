@@ -1,0 +1,12 @@
+// Shared declaration-build options of the published packages (api-types, cli, client, client-react); each package
+// extends its own tsconfig.json and this file, and keeps its own `include` and `exclude`.
+{
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "${configDir}/src",
+    "sourceMap": false,
+    "declarationMap": false
+  }
+}

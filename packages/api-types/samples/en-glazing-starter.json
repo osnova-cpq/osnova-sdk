@@ -1,0 +1,1546 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "plan",
+      "name": "Glazing shape in plan",
+      "options": [
+        {
+          "code": "straight",
+          "name": "Straight",
+          "default": true
+        },
+        {
+          "code": "l",
+          "name": "L-shaped (sides a, b)"
+        },
+        {
+          "code": "u",
+          "name": "U-shaped (sides a, b, c)"
+        }
+      ]
+    },
+    {
+      "code": "system",
+      "name": "System",
+      "options": [
+        {
+          "code": "slide2",
+          "name": "Sliding, 2 tracks",
+          "default": true
+        },
+        {
+          "code": "slide3",
+          "name": "Sliding, 3 tracks"
+        },
+        {
+          "code": "framed",
+          "name": "Side-hung and fixed (framed)"
+        }
+      ]
+    },
+    {
+      "code": "scheme_a",
+      "name": "Sections of side a (first on the left)",
+      "options": [
+        {
+          "code": "s2",
+          "name": "2 sashes, sliding"
+        },
+        {
+          "code": "s3",
+          "name": "3 sashes, two sliding",
+          "default": true
+        },
+        {
+          "code": "s4",
+          "name": "4 sashes, parting from the middle"
+        },
+        {
+          "code": "s4w",
+          "name": "4 sashes, meeting from the ends"
+        },
+        {
+          "code": "s3t",
+          "name": "3 sashes on three tracks"
+        },
+        {
+          "code": "f1",
+          "name": "1 fixed section"
+        },
+        {
+          "code": "f2",
+          "name": "2 fixed sections"
+        },
+        {
+          "code": "t1",
+          "name": "1 side-hung sash"
+        },
+        {
+          "code": "t2",
+          "name": "Side-hung and fixed"
+        },
+        {
+          "code": "t3",
+          "name": "Side-hung, fixed, side-hung"
+        }
+      ]
+    },
+    {
+      "code": "scheme_b",
+      "name": "Sections of side b",
+      "options": [
+        {
+          "code": "s2",
+          "name": "2 sashes, sliding"
+        },
+        {
+          "code": "s3",
+          "name": "3 sashes, two sliding"
+        },
+        {
+          "code": "s4",
+          "name": "4 sashes, parting from the middle"
+        },
+        {
+          "code": "s4w",
+          "name": "4 sashes, meeting from the ends"
+        },
+        {
+          "code": "s3t",
+          "name": "3 sashes on three tracks"
+        },
+        {
+          "code": "f1",
+          "name": "1 fixed section",
+          "default": true
+        },
+        {
+          "code": "f2",
+          "name": "2 fixed sections"
+        },
+        {
+          "code": "t1",
+          "name": "1 side-hung sash"
+        },
+        {
+          "code": "t2",
+          "name": "Side-hung and fixed"
+        },
+        {
+          "code": "t3",
+          "name": "Side-hung, fixed, side-hung"
+        }
+      ]
+    },
+    {
+      "code": "scheme_c",
+      "name": "Sections of side c (right)",
+      "options": [
+        {
+          "code": "s2",
+          "name": "2 sashes, sliding"
+        },
+        {
+          "code": "s3",
+          "name": "3 sashes, two sliding"
+        },
+        {
+          "code": "s4",
+          "name": "4 sashes, parting from the middle"
+        },
+        {
+          "code": "s4w",
+          "name": "4 sashes, meeting from the ends"
+        },
+        {
+          "code": "s3t",
+          "name": "3 sashes on three tracks"
+        },
+        {
+          "code": "f1",
+          "name": "1 fixed section",
+          "default": true
+        },
+        {
+          "code": "f2",
+          "name": "2 fixed sections"
+        },
+        {
+          "code": "t1",
+          "name": "1 side-hung sash"
+        },
+        {
+          "code": "t2",
+          "name": "Side-hung and fixed"
+        },
+        {
+          "code": "t3",
+          "name": "Side-hung, fixed, side-hung"
+        }
+      ]
+    },
+    {
+      "code": "corner_ab",
+      "name": "Corner a–b",
+      "options": [
+        {
+          "code": "post",
+          "name": "90 mm corner post",
+          "default": true
+        },
+        {
+          "code": "none",
+          "name": "No post (glass to glass)"
+        }
+      ]
+    },
+    {
+      "code": "corner_bc",
+      "name": "Corner b–c",
+      "options": [
+        {
+          "code": "post",
+          "name": "90 mm corner post",
+          "default": true
+        },
+        {
+          "code": "none",
+          "name": "No post (glass to glass)"
+        }
+      ]
+    },
+    {
+      "code": "glass",
+      "name": "Glass",
+      "options": [
+        {
+          "code": "g4",
+          "name": "4 mm"
+        },
+        {
+          "code": "g6",
+          "name": "6 mm toughened",
+          "default": true
+        },
+        {
+          "code": "g8",
+          "name": "8 mm toughened"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "len_a",
+      "name": "Side a: length",
+      "unit": "mm",
+      "min": 500,
+      "max": 6000,
+      "default": 3000,
+      "help": "The outside length of the side from corner to corner. The sides go from left to right as seen standing on the balcony."
+    },
+    {
+      "code": "len_b",
+      "name": "Side b: length",
+      "unit": "mm",
+      "min": 500,
+      "max": 6000,
+      "default": 3000
+    },
+    {
+      "code": "len_c",
+      "name": "Side c: length",
+      "unit": "mm",
+      "min": 500,
+      "max": 6000,
+      "default": 900
+    },
+    {
+      "code": "h",
+      "name": "Glazing height",
+      "unit": "mm",
+      "min": 500,
+      "max": 3000,
+      "default": 1500,
+      "help": "From the top of the parapet to the top of the construction."
+    },
+    {
+      "code": "parapet_h",
+      "name": "Parapet height from the floor",
+      "unit": "mm",
+      "min": 0,
+      "max": 1500,
+      "default": 1000
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_a",
+        "s2"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_a",
+        "s3"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_a",
+        "s4"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_a",
+        "s4w"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_a",
+        "s3t"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_a",
+        "t1"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide3"
+      ],
+      "then": [
+        "scheme_a",
+        "t1"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_a",
+        "t2"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide3"
+      ],
+      "then": [
+        "scheme_a",
+        "t2"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_a",
+        "t3"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide3"
+      ],
+      "then": [
+        "scheme_a",
+        "t3"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_b",
+        "s2"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_b",
+        "s3"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_b",
+        "s4"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_b",
+        "s4w"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_b",
+        "s3t"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_b",
+        "t1"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide3"
+      ],
+      "then": [
+        "scheme_b",
+        "t1"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_b",
+        "t2"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide3"
+      ],
+      "then": [
+        "scheme_b",
+        "t2"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_b",
+        "t3"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide3"
+      ],
+      "then": [
+        "scheme_b",
+        "t3"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_c",
+        "s2"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_c",
+        "s3"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_c",
+        "s4"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_c",
+        "s4w"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "framed"
+      ],
+      "then": [
+        "scheme_c",
+        "s3t"
+      ],
+      "message": "The framed system has no sliding sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_c",
+        "t1"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide3"
+      ],
+      "then": [
+        "scheme_c",
+        "t1"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_c",
+        "t2"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide3"
+      ],
+      "then": [
+        "scheme_c",
+        "t2"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_c",
+        "t3"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide3"
+      ],
+      "then": [
+        "scheme_c",
+        "t3"
+      ],
+      "message": "The sliding system of this series has no side-hung sashes."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_a",
+        "s3t"
+      ],
+      "message": "The three-track layout needs a system with three tracks."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_b",
+        "s3t"
+      ],
+      "message": "The three-track layout needs a system with three tracks."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "system",
+        "slide2"
+      ],
+      "then": [
+        "scheme_c",
+        "s3t"
+      ],
+      "message": "The three-track layout needs a system with three tracks."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "number": "len_b"
+      },
+      "when": {
+        "options": [
+          [
+            "plan",
+            "l"
+          ],
+          [
+            "plan",
+            "u"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "len_c"
+      },
+      "when": {
+        "options": [
+          [
+            "plan",
+            "u"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "scheme_b"
+      },
+      "when": {
+        "options": [
+          [
+            "plan",
+            "l"
+          ],
+          [
+            "plan",
+            "u"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "scheme_c"
+      },
+      "when": {
+        "options": [
+          [
+            "plan",
+            "u"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "corner_ab"
+      },
+      "when": {
+        "options": [
+          [
+            "plan",
+            "l"
+          ],
+          [
+            "plan",
+            "u"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "corner_bc"
+      },
+      "when": {
+        "options": [
+          [
+            "plan",
+            "u"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "glazing_base",
+      "name": "Construction by area",
+      "kind": "sum",
+      "line": false,
+      "total_input": false,
+      "inputs": [
+        "side_a",
+        "side_b_l",
+        "side_b_u",
+        "side_c"
+      ]
+    },
+    {
+      "code": "sliding2",
+      "name": "Sliding hardware, 2 tracks",
+      "kind": "percent",
+      "when": [
+        "system",
+        "slide2"
+      ],
+      "bps": 1500,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "glazing_base"
+      ]
+    },
+    {
+      "code": "sliding3",
+      "name": "Sliding hardware, 3 tracks",
+      "kind": "percent",
+      "when": [
+        "system",
+        "slide3"
+      ],
+      "bps": 2800,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "glazing_base"
+      ]
+    },
+    {
+      "code": "post_ab",
+      "name": "Corner post a–b",
+      "kind": "fixed",
+      "when": [
+        "corner_ab",
+        "post"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "180000"
+      }
+    },
+    {
+      "code": "post_bc",
+      "name": "Corner post b–c",
+      "kind": "fixed",
+      "when": [
+        "corner_bc",
+        "post"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "180000"
+      }
+    },
+    {
+      "code": "tempered6",
+      "name": "Toughened glass 6 mm",
+      "kind": "fixed",
+      "when": [
+        "glass",
+        "g6"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "150000"
+      }
+    },
+    {
+      "code": "tempered8",
+      "name": "Toughened glass 8 mm",
+      "kind": "fixed",
+      "when": [
+        "glass",
+        "g8"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "280000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Delivery and installation",
+      "kind": "fixed",
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "250000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "shape",
+        "title": "Shape and size",
+        "sections": [
+          {
+            "id": "shape",
+            "title": "Shape and size",
+            "groups": [
+              {
+                "id": "shape",
+                "title": "Shape and size",
+                "features": [
+                  {
+                    "feature": "plan"
+                  },
+                  {
+                    "feature": "system"
+                  },
+                  {
+                    "number": "len_a"
+                  },
+                  {
+                    "number": "len_b"
+                  },
+                  {
+                    "number": "len_c"
+                  },
+                  {
+                    "number": "h"
+                  },
+                  {
+                    "number": "parapet_h"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "panels",
+        "title": "Sections and corners",
+        "sections": [
+          {
+            "id": "panels",
+            "title": "Sections and corners",
+            "groups": [
+              {
+                "id": "panels",
+                "title": "Sections and corners",
+                "features": [
+                  {
+                    "feature": "scheme_a"
+                  },
+                  {
+                    "feature": "scheme_b"
+                  },
+                  {
+                    "feature": "scheme_c"
+                  },
+                  {
+                    "feature": "corner_ab"
+                  },
+                  {
+                    "feature": "corner_bc"
+                  },
+                  {
+                    "feature": "glass"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "plan",
+      "code": "more",
+      "name": "Has a second side",
+      "values": {
+        "l": "1",
+        "straight": "0",
+        "u": "1"
+      }
+    },
+    {
+      "feature": "plan",
+      "code": "third",
+      "name": "Has a third side",
+      "values": {
+        "l": "0",
+        "straight": "0",
+        "u": "1"
+      }
+    },
+    {
+      "feature": "plan",
+      "code": "max_ab",
+      "name": "Greatest length a + b",
+      "unit": "mm",
+      "values": {
+        "l": "10000",
+        "straight": "12000",
+        "u": "12000"
+      }
+    },
+    {
+      "feature": "plan",
+      "code": "max_abc",
+      "name": "Greatest length a + b + c",
+      "unit": "mm",
+      "values": {
+        "l": "18000",
+        "straight": "18000",
+        "u": "12000"
+      }
+    },
+    {
+      "feature": "system",
+      "code": "need",
+      "name": "Needs a sliding sash",
+      "values": {
+        "framed": "0",
+        "slide2": "1",
+        "slide3": "1"
+      }
+    },
+    {
+      "feature": "glass",
+      "code": "mm",
+      "name": "Glass thickness",
+      "unit": "mm",
+      "values": {
+        "g4": "4",
+        "g6": "6",
+        "g8": "8"
+      }
+    },
+    {
+      "feature": "scheme_a",
+      "code": "n",
+      "name": "Sections",
+      "values": {
+        "f1": "1",
+        "f2": "2",
+        "s2": "2",
+        "s3": "3",
+        "s3t": "3",
+        "s4": "4",
+        "s4w": "4",
+        "t1": "1",
+        "t2": "2",
+        "t3": "3"
+      }
+    },
+    {
+      "feature": "scheme_a",
+      "code": "slides",
+      "name": "Has a sliding sash",
+      "values": {
+        "f1": "0",
+        "f2": "0",
+        "s2": "1",
+        "s3": "1",
+        "s3t": "1",
+        "s4": "1",
+        "s4w": "1",
+        "t1": "0",
+        "t2": "0",
+        "t3": "0"
+      }
+    },
+    {
+      "feature": "scheme_b",
+      "code": "n",
+      "name": "Sections",
+      "values": {
+        "f1": "1",
+        "f2": "2",
+        "s2": "2",
+        "s3": "3",
+        "s3t": "3",
+        "s4": "4",
+        "s4w": "4",
+        "t1": "1",
+        "t2": "2",
+        "t3": "3"
+      }
+    },
+    {
+      "feature": "scheme_b",
+      "code": "slides",
+      "name": "Has a sliding sash",
+      "values": {
+        "f1": "0",
+        "f2": "0",
+        "s2": "1",
+        "s3": "1",
+        "s3t": "1",
+        "s4": "1",
+        "s4w": "1",
+        "t1": "0",
+        "t2": "0",
+        "t3": "0"
+      }
+    },
+    {
+      "feature": "scheme_c",
+      "code": "n",
+      "name": "Sections",
+      "values": {
+        "f1": "1",
+        "f2": "2",
+        "s2": "2",
+        "s3": "3",
+        "s3t": "3",
+        "s4": "4",
+        "s4w": "4",
+        "t1": "1",
+        "t2": "2",
+        "t3": "3"
+      }
+    },
+    {
+      "feature": "scheme_c",
+      "code": "slides",
+      "name": "Has a sliding sash",
+      "values": {
+        "f1": "0",
+        "f2": "0",
+        "s2": "1",
+        "s3": "1",
+        "s3t": "1",
+        "s4": "1",
+        "s4w": "1",
+        "t1": "0",
+        "t2": "0",
+        "t3": "0"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "min_a",
+      "name": "Narrowest section of a",
+      "unit": "mm",
+      "expression": "div(len_a - 180, scheme_a.n, 0, down)"
+    },
+    {
+      "code": "widest_a",
+      "name": "Widest section of a",
+      "unit": "mm",
+      "expression": "div(len_a, scheme_a.n, 0, up)"
+    },
+    {
+      "code": "weight_a",
+      "name": "Glass weight of a section of a",
+      "unit": "kg",
+      "scale": 1,
+      "expression": "div(widest_a * h * glass.mm, 400000, 1, up)"
+    },
+    {
+      "code": "area_a",
+      "name": "Area of side a",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "len_a * h / 1000000",
+      "shown": true
+    },
+    {
+      "code": "min_b",
+      "name": "Narrowest section of b",
+      "unit": "mm",
+      "expression": "div(len_b - 180, scheme_b.n, 0, down)"
+    },
+    {
+      "code": "widest_b",
+      "name": "Widest section of b",
+      "unit": "mm",
+      "expression": "div(len_b, scheme_b.n, 0, up)"
+    },
+    {
+      "code": "weight_b",
+      "name": "Glass weight of a section of b",
+      "unit": "kg",
+      "scale": 1,
+      "expression": "div(widest_b * h * glass.mm, 400000, 1, up)"
+    },
+    {
+      "code": "area_b",
+      "name": "Area of side b",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "len_b * h / 1000000",
+      "shown": true
+    },
+    {
+      "code": "min_c",
+      "name": "Narrowest section of c",
+      "unit": "mm",
+      "expression": "div(len_c - 180, scheme_c.n, 0, down)"
+    },
+    {
+      "code": "widest_c",
+      "name": "Widest section of c",
+      "unit": "mm",
+      "expression": "div(len_c, scheme_c.n, 0, up)"
+    },
+    {
+      "code": "weight_c",
+      "name": "Glass weight of a section of c",
+      "unit": "kg",
+      "scale": 1,
+      "expression": "div(widest_c * h * glass.mm, 400000, 1, up)"
+    },
+    {
+      "code": "area_c",
+      "name": "Area of side c",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "len_c * h / 1000000",
+      "shown": true
+    },
+    {
+      "code": "slides_ab",
+      "name": "Sliding sides a, b",
+      "expression": "scheme_a.slides + scheme_b.slides"
+    },
+    {
+      "code": "total_ab",
+      "name": "Length a + b",
+      "unit": "mm",
+      "expression": "len_a + len_b"
+    },
+    {
+      "code": "total_abc",
+      "name": "Length a + b + c",
+      "unit": "mm",
+      "expression": "len_a + len_b + len_c"
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "scheme_a.slides + plan.more",
+      "op": "ge",
+      "right": "system.need",
+      "severity": "warning",
+      "message": "A sliding system is chosen, but no sash slides: choose sliding sections or the framed system."
+    },
+    {
+      "left": "slides_ab + plan.third",
+      "op": "ge",
+      "right": "system.need",
+      "severity": "warning",
+      "message": "A sliding system is chosen, but no sash slides: choose sliding sections or the framed system."
+    },
+    {
+      "left": "slides_ab + scheme_c.slides",
+      "op": "ge",
+      "right": "system.need",
+      "severity": "warning",
+      "message": "A sliding system is chosen, but no sash slides: choose sliding sections or the framed system."
+    },
+    {
+      "left": "min_a",
+      "op": "ge",
+      "right": "250",
+      "message": "Side a: too many sections for this length, a section would be narrower than 250 mm."
+    },
+    {
+      "left": "widest_a",
+      "op": "le",
+      "right": "3000",
+      "message": "Side a: a section is wider than 3000 mm, add sections."
+    },
+    {
+      "left": "widest_a",
+      "op": "le",
+      "right": "1000",
+      "severity": "warning",
+      "message": "Side a: a section is wider than 1000 mm, check the profile's allowed sash width."
+    },
+    {
+      "left": "weight_a",
+      "op": "le",
+      "right": "45",
+      "severity": "warning",
+      "message": "Side a: the glass of a section is heavier than 45 kg, check the rollers and hardware."
+    },
+    {
+      "left": "len_a",
+      "op": "le",
+      "right": "4000",
+      "severity": "warning",
+      "message": "Side a: over 4000 mm without a joint, an expansion joint profile is needed."
+    },
+    {
+      "left": "min_b",
+      "op": "ge",
+      "right": "250",
+      "message": "Side b: too many sections for this length, a section would be narrower than 250 mm."
+    },
+    {
+      "left": "widest_b",
+      "op": "le",
+      "right": "3000",
+      "message": "Side b: a section is wider than 3000 mm, add sections."
+    },
+    {
+      "left": "widest_b",
+      "op": "le",
+      "right": "1000",
+      "severity": "warning",
+      "message": "Side b: a section is wider than 1000 mm, check the profile's allowed sash width."
+    },
+    {
+      "left": "weight_b",
+      "op": "le",
+      "right": "45",
+      "severity": "warning",
+      "message": "Side b: the glass of a section is heavier than 45 kg, check the rollers and hardware."
+    },
+    {
+      "left": "len_b",
+      "op": "le",
+      "right": "4000",
+      "severity": "warning",
+      "message": "Side b: over 4000 mm without a joint, an expansion joint profile is needed."
+    },
+    {
+      "left": "min_c",
+      "op": "ge",
+      "right": "250",
+      "message": "Side c: too many sections for this length, a section would be narrower than 250 mm."
+    },
+    {
+      "left": "widest_c",
+      "op": "le",
+      "right": "3000",
+      "message": "Side c: a section is wider than 3000 mm, add sections."
+    },
+    {
+      "left": "widest_c",
+      "op": "le",
+      "right": "1000",
+      "severity": "warning",
+      "message": "Side c: a section is wider than 1000 mm, check the profile's allowed sash width."
+    },
+    {
+      "left": "weight_c",
+      "op": "le",
+      "right": "45",
+      "severity": "warning",
+      "message": "Side c: the glass of a section is heavier than 45 kg, check the rollers and hardware."
+    },
+    {
+      "left": "len_c",
+      "op": "le",
+      "right": "4000",
+      "severity": "warning",
+      "message": "Side c: over 4000 mm without a joint, an expansion joint profile is needed."
+    },
+    {
+      "left": "total_ab",
+      "op": "le",
+      "right": "plan.max_ab",
+      "message": "Sides a and b together are longer than 10,000 mm: split the order into two positions."
+    },
+    {
+      "left": "total_abc",
+      "op": "le",
+      "right": "plan.max_abc",
+      "message": "Sides a, b and c together are longer than 12,000 mm: split the order into two positions."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "side_a",
+      "name": "Glazing of side a",
+      "formula": "area_a",
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "side_b_l",
+      "name": "Glazing of side b",
+      "formula": "area_b",
+      "when": [
+        "plan",
+        "l"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "side_b_u",
+      "name": "Glazing of side b",
+      "formula": "area_b",
+      "when": [
+        "plan",
+        "u"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "side_c",
+      "name": "Glazing of side c",
+      "formula": "area_c",
+      "when": [
+        "plan",
+        "u"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "product_drawing": {
+    "kind": "glazing",
+    "gen": 1,
+    "bindings": {
+      "a_len": {
+        "number": "len_a"
+      },
+      "a_scheme": {
+        "feature": "scheme_a",
+        "options": {
+          "f1": "f",
+          "f2": "f f",
+          "s2": "r1 l2",
+          "s3": "r1 f2 l1",
+          "s3t": "r1 r2 f3",
+          "s4": "f1 l2 r2 f1",
+          "s4w": "r1 f2 f1 l2",
+          "t1": "tl",
+          "t2": "tl f",
+          "t3": "tl f tr"
+        }
+      },
+      "ab_w": {
+        "feature": "corner_ab",
+        "options": {
+          "none": "0",
+          "post": "90"
+        }
+      },
+      "b_len": {
+        "number": "len_b"
+      },
+      "b_scheme": {
+        "feature": "scheme_b",
+        "options": {
+          "f1": "f",
+          "f2": "f f",
+          "s2": "r1 l2",
+          "s3": "r1 f2 l1",
+          "s3t": "r1 r2 f3",
+          "s4": "f1 l2 r2 f1",
+          "s4w": "r1 f2 f1 l2",
+          "t1": "tl",
+          "t2": "tl f",
+          "t3": "tl f tr"
+        }
+      },
+      "bc_w": {
+        "feature": "corner_bc",
+        "options": {
+          "none": "0",
+          "post": "90"
+        }
+      },
+      "c_len": {
+        "number": "len_c"
+      },
+      "c_scheme": {
+        "feature": "scheme_c",
+        "options": {
+          "f1": "f",
+          "f2": "f f",
+          "s2": "r1 l2",
+          "s3": "r1 f2 l1",
+          "s3t": "r1 r2 f3",
+          "s4": "f1 l2 r2 f1",
+          "s4w": "r1 f2 f1 l2",
+          "t1": "tl",
+          "t2": "tl f",
+          "t3": "tl f tr"
+        }
+      },
+      "h": {
+        "number": "h"
+      },
+      "parapet_h": {
+        "number": "parapet_h"
+      },
+      "plan": {
+        "feature": "plan"
+      },
+      "tracks": {
+        "feature": "system",
+        "options": {
+          "framed": "0",
+          "slide2": "2",
+          "slide3": "3"
+        }
+      }
+    }
+  }
+}

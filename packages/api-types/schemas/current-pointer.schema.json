@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CurrentPointer",
+  "description": "GET /v1/catalog/current/{catalog_id}. The version clients should use now. Short-cached; eventually consistent across regions.",
+  "type": "object",
+  "required": [
+    "catalog_id",
+    "version",
+    "published_at"
+  ],
+  "properties": {
+    "catalog_id": {
+      "$ref": "common.schema.json#/$defs/CatalogId"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/RulesetVersion"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "x-documented-members": true
+}

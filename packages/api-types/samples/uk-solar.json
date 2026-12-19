@@ -1,0 +1,314 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "panel",
+      "name": "Сонячна панель",
+      "options": [
+        {
+          "code": "p450",
+          "name": "450 Вт",
+          "default": true
+        },
+        {
+          "code": "p550",
+          "name": "550 Вт"
+        },
+        {
+          "code": "p600",
+          "name": "600 Вт"
+        }
+      ]
+    },
+    {
+      "code": "inverter",
+      "name": "Інвертор",
+      "options": [
+        {
+          "code": "i3",
+          "name": "3 кВт",
+          "default": true
+        },
+        {
+          "code": "i5",
+          "name": "5 кВт"
+        },
+        {
+          "code": "i8",
+          "name": "8 кВт"
+        },
+        {
+          "code": "i10",
+          "name": "10 кВт"
+        }
+      ]
+    },
+    {
+      "code": "battery",
+      "name": "Акумулятор",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без акумулятора",
+          "default": true
+        },
+        {
+          "code": "b5",
+          "name": "5 кВт·год"
+        },
+        {
+          "code": "b10",
+          "name": "10 кВт·год"
+        },
+        {
+          "code": "b15",
+          "name": "15 кВт·год"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "string_size",
+      "name": "Панелей у рядку",
+      "min": 1,
+      "max": 30,
+      "default": 8
+    },
+    {
+      "code": "strings",
+      "name": "Кількість рядків",
+      "min": 1,
+      "max": 6,
+      "default": 1
+    }
+  ],
+  "prices": [
+    {
+      "code": "inverter_i3",
+      "name": "Інвертор 3 кВт",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i3"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "2800000"
+      }
+    },
+    {
+      "code": "inverter_i5",
+      "name": "Інвертор 5 кВт",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i5"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "4200000"
+      }
+    },
+    {
+      "code": "inverter_i8",
+      "name": "Інвертор 8 кВт",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i8"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "6900000"
+      }
+    },
+    {
+      "code": "inverter_i10",
+      "name": "Інвертор 10 кВт",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i10"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "8800000"
+      }
+    },
+    {
+      "code": "battery_b5",
+      "name": "Акумулятор 5 кВт·год",
+      "kind": "fixed",
+      "when": [
+        "battery",
+        "b5"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "3500000"
+      }
+    },
+    {
+      "code": "battery_b10",
+      "name": "Акумулятор 10 кВт·год",
+      "kind": "fixed",
+      "when": [
+        "battery",
+        "b10"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "6600000"
+      }
+    },
+    {
+      "code": "battery_b15",
+      "name": "Акумулятор 15 кВт·год",
+      "kind": "fixed",
+      "when": [
+        "battery",
+        "b15"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "9400000"
+      }
+    }
+  ],
+  "properties": [
+    {
+      "feature": "panel",
+      "code": "voc",
+      "name": "Напруга холостого ходу",
+      "unit": "В",
+      "scale": 1,
+      "values": {
+        "p450": "495",
+        "p550": "502",
+        "p600": "520"
+      }
+    },
+    {
+      "feature": "inverter",
+      "code": "vmax",
+      "name": "Максимальна вхідна напруга",
+      "unit": "В",
+      "values": {
+        "i10": "1000",
+        "i3": "500",
+        "i5": "600",
+        "i8": "800"
+      }
+    },
+    {
+      "feature": "battery",
+      "code": "kwh",
+      "name": "Ємність",
+      "unit": "кВт·год",
+      "scale": 1,
+      "values": {
+        "b10": "100",
+        "b15": "150",
+        "b5": "50",
+        "none": "0"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "panels",
+      "name": "Усього панелей",
+      "expression": "string_size * strings",
+      "shown": true
+    },
+    {
+      "code": "string_voltage",
+      "name": "Напруга рядка",
+      "unit": "В",
+      "scale": 1,
+      "expression": "string_size * panel.voc",
+      "shown": true
+    },
+    {
+      "code": "capacity",
+      "name": "Ємність акумулятора",
+      "unit": "кВт·год",
+      "scale": 1,
+      "expression": "battery.kwh",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "string_voltage",
+      "op": "le",
+      "right": "inverter.vmax",
+      "message": "Напруга рядка перевищує максимальну вхідну напругу інвертора."
+    },
+    {
+      "left": "string_voltage * 10",
+      "op": "le",
+      "right": "inverter.vmax * 9",
+      "severity": "warning",
+      "message": "Запас за напругою менший за 10 %: у холодну погоду напруга рядка зростає."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "panels_p450",
+      "name": "Панелі 450 Вт",
+      "formula": "panels",
+      "when": [
+        "panel",
+        "p450"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "950000000000"
+      }
+    },
+    {
+      "code": "panels_p550",
+      "name": "Панелі 550 Вт",
+      "formula": "panels",
+      "when": [
+        "panel",
+        "p550"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "1150000000000"
+      }
+    },
+    {
+      "code": "panels_p600",
+      "name": "Панелі 600 Вт",
+      "formula": "panels",
+      "when": [
+        "panel",
+        "p600"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "1250000000000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,767 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "storeys",
+      "name": "Storeys",
+      "options": [
+        {
+          "code": "s1",
+          "name": "One storey",
+          "default": true
+        },
+        {
+          "code": "s2",
+          "name": "Two storeys"
+        }
+      ]
+    },
+    {
+      "code": "ceiling",
+      "name": "Ceiling height",
+      "options": [
+        {
+          "code": "h2500",
+          "name": "2.5 m",
+          "default": true
+        },
+        {
+          "code": "h2700",
+          "name": "2.7 m"
+        }
+      ]
+    },
+    {
+      "code": "wall",
+      "name": "Wall build-up",
+      "options": [
+        {
+          "code": "frame150",
+          "name": "Frame wall, 150 mm",
+          "default": true
+        },
+        {
+          "code": "frame200",
+          "name": "Frame wall, 200 mm"
+        }
+      ]
+    },
+    {
+      "code": "finish",
+      "name": "Exterior finish",
+      "options": [
+        {
+          "code": "plaster",
+          "name": "Plaster",
+          "default": true
+        },
+        {
+          "code": "siding",
+          "name": "Siding"
+        },
+        {
+          "code": "wood",
+          "name": "Wood-look cladding"
+        }
+      ]
+    },
+    {
+      "code": "roof_pitch",
+      "name": "Roof pitch",
+      "options": [
+        {
+          "code": "low",
+          "name": "Low (about 15°)",
+          "default": true
+        },
+        {
+          "code": "mid",
+          "name": "Medium (about 30°)"
+        }
+      ]
+    },
+    {
+      "code": "roof",
+      "name": "Roof covering",
+      "options": [
+        {
+          "code": "metal",
+          "name": "Metal tile",
+          "default": true
+        },
+        {
+          "code": "shingle",
+          "name": "Bitumen shingle"
+        }
+      ]
+    },
+    {
+      "code": "win_size",
+      "name": "Window size",
+      "options": [
+        {
+          "code": "small",
+          "name": "1200 × 1400 mm",
+          "default": true
+        },
+        {
+          "code": "large",
+          "name": "1500 × 1500 mm"
+        }
+      ]
+    },
+    {
+      "code": "door_size",
+      "name": "Door size",
+      "options": [
+        {
+          "code": "std",
+          "name": "900 × 2100 mm",
+          "default": true
+        },
+        {
+          "code": "wide",
+          "name": "1000 × 2100 mm"
+        }
+      ]
+    },
+    {
+      "code": "completion",
+      "name": "Completion level",
+      "options": [
+        {
+          "code": "shell",
+          "name": "Shell (walls, roof, windows and doors)",
+          "default": true
+        },
+        {
+          "code": "turnkey",
+          "name": "Turnkey (interior finish and utilities)"
+        }
+      ]
+    },
+    {
+      "code": "extras",
+      "name": "Extras",
+      "kind": "multi_choice",
+      "min": 0,
+      "max": 3,
+      "options": [
+        {
+          "code": "terrace",
+          "name": "Terrace, 18 m²"
+        },
+        {
+          "code": "porch",
+          "name": "Porch canopy"
+        },
+        {
+          "code": "warm_floor",
+          "name": "Underfloor heating"
+        }
+      ]
+    },
+    {
+      "code": "stairs",
+      "name": "Staircase",
+      "options": [
+        {
+          "code": "straight",
+          "name": "Straight",
+          "default": true
+        },
+        {
+          "code": "turned",
+          "name": "Turned"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "length",
+      "name": "House length",
+      "unit": "mm",
+      "min": 6000,
+      "max": 14000,
+      "step": 500,
+      "default": 9000,
+      "help": "Outer size of the walls."
+    },
+    {
+      "code": "width",
+      "name": "House width",
+      "unit": "mm",
+      "min": 5000,
+      "max": 10000,
+      "step": 500,
+      "default": 7000,
+      "help": "Outer size of the walls."
+    },
+    {
+      "code": "windows",
+      "name": "Windows",
+      "unit": "pcs",
+      "min": 0,
+      "max": 16,
+      "default": 6
+    },
+    {
+      "code": "doors",
+      "name": "Exterior doors",
+      "unit": "pcs",
+      "min": 1,
+      "max": 4,
+      "default": 1
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "completion",
+        "shell"
+      ],
+      "then": [
+        "extras",
+        "warm_floor"
+      ],
+      "message": "Underfloor heating is installed only in the turnkey level."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "stairs"
+      },
+      "when": {
+        "options": [
+          [
+            "storeys",
+            "s2"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_terrace",
+      "name": "Terrace, 18 m²",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "terrace"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "8600000"
+      }
+    },
+    {
+      "code": "p_porch",
+      "name": "Porch canopy",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "porch"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "2450000"
+      }
+    },
+    {
+      "code": "p_stairs_straight",
+      "name": "Straight staircase",
+      "kind": "fixed",
+      "when": [
+        "stairs",
+        "straight"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "2900000"
+      }
+    },
+    {
+      "code": "p_stairs_turned",
+      "name": "Turned staircase",
+      "kind": "fixed",
+      "when": [
+        "stairs",
+        "turned"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "4150000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Size",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Size",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Size",
+                "features": [
+                  {
+                    "number": "length"
+                  },
+                  {
+                    "number": "width"
+                  },
+                  {
+                    "feature": "storeys"
+                  },
+                  {
+                    "feature": "ceiling"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shell",
+        "title": "Walls and roof",
+        "sections": [
+          {
+            "id": "shell",
+            "title": "Walls and roof",
+            "groups": [
+              {
+                "id": "shell",
+                "title": "Walls and roof",
+                "features": [
+                  {
+                    "feature": "wall"
+                  },
+                  {
+                    "feature": "finish"
+                  },
+                  {
+                    "feature": "roof_pitch"
+                  },
+                  {
+                    "feature": "roof"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "openings",
+        "title": "Windows and doors",
+        "sections": [
+          {
+            "id": "openings",
+            "title": "Windows and doors",
+            "groups": [
+              {
+                "id": "openings",
+                "title": "Windows and doors",
+                "features": [
+                  {
+                    "number": "windows"
+                  },
+                  {
+                    "feature": "win_size"
+                  },
+                  {
+                    "number": "doors"
+                  },
+                  {
+                    "feature": "door_size"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "completion",
+        "title": "Completion and extras",
+        "sections": [
+          {
+            "id": "completion",
+            "title": "Completion and extras",
+            "groups": [
+              {
+                "id": "completion",
+                "title": "Completion and extras",
+                "features": [
+                  {
+                    "feature": "completion"
+                  },
+                  {
+                    "feature": "extras"
+                  },
+                  {
+                    "feature": "stairs"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "storeys",
+      "code": "floors",
+      "name": "Storeys",
+      "values": {
+        "s1": "1",
+        "s2": "2"
+      }
+    },
+    {
+      "feature": "ceiling",
+      "code": "h_mm",
+      "name": "Ceiling height, mm",
+      "unit": "mm",
+      "values": {
+        "h2500": "2500",
+        "h2700": "2700"
+      }
+    },
+    {
+      "feature": "roof_pitch",
+      "code": "slope",
+      "name": "Roof slope factor",
+      "scale": 2,
+      "values": {
+        "low": "104",
+        "mid": "115"
+      }
+    },
+    {
+      "feature": "win_size",
+      "code": "area",
+      "name": "Area of one window",
+      "unit": "m²",
+      "scale": 2,
+      "values": {
+        "large": "225",
+        "small": "168"
+      }
+    },
+    {
+      "feature": "door_size",
+      "code": "area",
+      "name": "Area of one door",
+      "unit": "m²",
+      "scale": 2,
+      "values": {
+        "std": "189",
+        "wide": "210"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "floor_area",
+      "name": "Floor area",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "length * width * storeys.floors / 1000000",
+      "shown": true
+    },
+    {
+      "code": "wall_gross",
+      "name": "Wall area before openings",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "2 * (length + width) * ceiling.h_mm * storeys.floors / 1000000"
+    },
+    {
+      "code": "openings",
+      "name": "Windows and doors area",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "windows * win_size.area + doors * door_size.area",
+      "shown": true
+    },
+    {
+      "code": "wall_net",
+      "name": "Wall area to cover",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "max(wall_gross - openings, 0)",
+      "shown": true
+    },
+    {
+      "code": "panels",
+      "name": "Wall panels (1200 × 2400 mm)",
+      "unit": "pcs",
+      "expression": "div(wall_net, 2.88, 0, up)",
+      "shown": true
+    },
+    {
+      "code": "roof_area",
+      "name": "Roof area",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "(length + 600) * (width + 600) * roof_pitch.slope / 1000000",
+      "shown": true
+    },
+    {
+      "code": "win_count",
+      "name": "Windows",
+      "unit": "pcs",
+      "expression": "windows"
+    },
+    {
+      "code": "door_count",
+      "name": "Exterior doors",
+      "unit": "pcs",
+      "expression": "doors"
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "openings * 100",
+      "op": "le",
+      "right": "wall_gross * 35",
+      "message": "This kit takes windows and doors up to 35% of the wall area. Choose fewer or smaller ones, or a larger house."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_floor",
+      "name": "Floor structure",
+      "formula": "floor_area",
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "235000000000"
+      }
+    },
+    {
+      "code": "r_panel_150",
+      "name": "Wall panels, frame 150 mm",
+      "formula": "panels",
+      "when": [
+        "wall",
+        "frame150"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "185000000000"
+      }
+    },
+    {
+      "code": "r_panel_200",
+      "name": "Wall panels, frame 200 mm",
+      "formula": "panels",
+      "when": [
+        "wall",
+        "frame200"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "224000000000"
+      }
+    },
+    {
+      "code": "r_roof_metal",
+      "name": "Roof with metal tile",
+      "formula": "roof_area",
+      "when": [
+        "roof",
+        "metal"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "84000000000"
+      }
+    },
+    {
+      "code": "r_roof_shingle",
+      "name": "Roof with bitumen shingle",
+      "formula": "roof_area",
+      "when": [
+        "roof",
+        "shingle"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "76000000000"
+      }
+    },
+    {
+      "code": "r_finish_plaster",
+      "name": "Exterior finish: plaster",
+      "formula": "wall_net",
+      "when": [
+        "finish",
+        "plaster"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "48000000000"
+      }
+    },
+    {
+      "code": "r_finish_siding",
+      "name": "Exterior finish: siding",
+      "formula": "wall_net",
+      "when": [
+        "finish",
+        "siding"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "41000000000"
+      }
+    },
+    {
+      "code": "r_finish_wood",
+      "name": "Exterior finish: wood-look cladding",
+      "formula": "wall_net",
+      "when": [
+        "finish",
+        "wood"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "69000000000"
+      }
+    },
+    {
+      "code": "r_win_small",
+      "name": "Windows 1200 × 1400 mm",
+      "formula": "win_count",
+      "when": [
+        "win_size",
+        "small"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "980000000000"
+      }
+    },
+    {
+      "code": "r_win_large",
+      "name": "Windows 1500 × 1500 mm",
+      "formula": "win_count",
+      "when": [
+        "win_size",
+        "large"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "1420000000000"
+      }
+    },
+    {
+      "code": "r_door_std",
+      "name": "Exterior doors 900 × 2100 mm",
+      "formula": "door_count",
+      "when": [
+        "door_size",
+        "std"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "1850000000000"
+      }
+    },
+    {
+      "code": "r_door_wide",
+      "name": "Exterior doors 1000 × 2100 mm",
+      "formula": "door_count",
+      "when": [
+        "door_size",
+        "wide"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "2290000000000"
+      }
+    },
+    {
+      "code": "r_turnkey",
+      "name": "Interior finish and utilities",
+      "formula": "floor_area",
+      "when": [
+        "completion",
+        "turnkey"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "740000000000"
+      }
+    },
+    {
+      "code": "r_warm_floor",
+      "name": "Underfloor heating",
+      "formula": "floor_area",
+      "when": [
+        "extras",
+        "warm_floor"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "125000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Delivery of the kit",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "3800000000000"
+      }
+    },
+    {
+      "code": "assembly",
+      "name": "Assembly by floor area",
+      "kind": "rate_on_total",
+      "formula": "floor_area",
+      "amounts": {
+        "UAH": "190000000000"
+      }
+    }
+  ]
+}

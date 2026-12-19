@@ -1,0 +1,101 @@
+{
+  "note": "English twins of the Ukrainian demo samples (spec 106): the same structure, codes, prices, rules and drawings; only display strings differ. The English text is an AI translation, reviewed by AI only. scripts/check-twins.mjs holds each pair equal.",
+  "pairs": [
+    {
+      "uk": "uk-windows-starter-v3",
+      "en": "en-windows-starter-v3"
+    },
+    {
+      "uk": "uk-door-starter",
+      "en": "en-door-starter"
+    },
+    {
+      "uk": "uk-glazing-starter",
+      "en": "en-glazing-starter"
+    },
+    {
+      "uk": "uk-shade-starter",
+      "en": "en-shade-starter"
+    },
+    {
+      "uk": "uk-gate-sliding-starter",
+      "en": "en-gate-sliding-starter"
+    },
+    {
+      "uk": "uk-gate-swing-starter",
+      "en": "en-gate-swing-starter"
+    },
+    {
+      "uk": "uk-gate-sectional-starter",
+      "en": "en-gate-sectional-starter"
+    },
+    {
+      "uk": "uk-carport-mono-starter",
+      "en": "en-carport-mono-starter"
+    },
+    {
+      "uk": "uk-carport-gable-starter",
+      "en": "en-carport-gable-starter"
+    },
+    {
+      "uk": "uk-pergola-starter",
+      "en": "en-pergola-starter"
+    },
+    {
+      "uk": "uk-awning-starter",
+      "en": "en-awning-starter"
+    },
+    {
+      "uk": "uk-kitchen-starter",
+      "en": "en-kitchen-starter"
+    },
+    {
+      "uk": "uk-countertop-starter",
+      "en": "en-countertop-starter"
+    },
+    {
+      "uk": "uk-countertop-l-starter",
+      "en": "en-countertop-l-starter"
+    },
+    {
+      "uk": "uk-countertop-u-starter",
+      "en": "en-countertop-u-starter"
+    },
+    {
+      "uk": "uk-wardrobe-starter",
+      "en": "en-wardrobe-starter"
+    },
+    {
+      "uk": "uk-wardrobe-export-eur",
+      "en": "en-wardrobe-export-eur"
+    },
+    {
+      "uk": "uk-shower-starter",
+      "en": "en-shower-starter"
+    },
+    {
+      "uk": "uk-mirror-starter",
+      "en": "en-mirror-starter"
+    },
+    {
+      "uk": "uk-solar-starter",
+      "en": "en-solar-starter"
+    },
+    {
+      "uk": "uk-solar-starter-dealers",
+      "en": "en-solar-starter-dealers"
+    },
+    {
+      "uk": "uk-chairs",
+      "en": "en-chairs"
+    },
+    {
+      "uk": "uk-solar-starter-orders",
+      "en": "en-solar-starter-orders"
+    },
+    {
+      "uk": "uk-prefab-house-starter",
+      "en": "en-prefab-house-starter"
+    }
+  ]
+}

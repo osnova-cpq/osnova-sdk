@@ -1,0 +1,6 @@
+{
+  "error": "CONFIGURATION_NOT_QUOTABLE",
+  "reason": "INCOMPLETE_CONFIGURATION",
+  "position": 1,
+  "message": "The configuration cannot be quoted."
+}

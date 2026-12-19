@@ -1,0 +1,1087 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "shape",
+      "name": "Форма",
+      "options": [
+        {
+          "code": "rounded_rect",
+          "name": "Прямокутне з заокругленими кутами",
+          "default": true
+        },
+        {
+          "code": "rect",
+          "name": "Прямокутне"
+        },
+        {
+          "code": "circle",
+          "name": "Кругле"
+        },
+        {
+          "code": "capsule_v",
+          "name": "Капсула вертикальна"
+        },
+        {
+          "code": "capsule_h",
+          "name": "Капсула горизонтальна"
+        },
+        {
+          "code": "arch",
+          "name": "Арка"
+        }
+      ]
+    },
+    {
+      "code": "radius",
+      "name": "Радіус кутів",
+      "options": [
+        {
+          "code": "r30",
+          "name": "30 мм",
+          "default": true
+        },
+        {
+          "code": "r60",
+          "name": "60 мм"
+        },
+        {
+          "code": "r100",
+          "name": "100 мм"
+        }
+      ]
+    },
+    {
+      "code": "light",
+      "name": "Підсвітка",
+      "options": [
+        {
+          "code": "front",
+          "name": "Фронтальна",
+          "default": true
+        },
+        {
+          "code": "back",
+          "name": "Фонова"
+        },
+        {
+          "code": "both",
+          "name": "Фронтальна й фонова"
+        },
+        {
+          "code": "none",
+          "name": "Без підсвітки"
+        }
+      ]
+    },
+    {
+      "code": "sensor",
+      "name": "Сенсорна кнопка",
+      "options": [
+        {
+          "code": "yes",
+          "name": "Є",
+          "default": true
+        },
+        {
+          "code": "no",
+          "name": "Немає"
+        }
+      ]
+    },
+    {
+      "code": "clock",
+      "name": "Годинник",
+      "options": [
+        {
+          "code": "no",
+          "name": "Без годинника",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "З годинником"
+        }
+      ]
+    },
+    {
+      "code": "magnifier",
+      "name": "Збільшувальна лінза",
+      "options": [
+        {
+          "code": "no",
+          "name": "Без лінзи",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "Лінза Ø 150 мм"
+        }
+      ]
+    },
+    {
+      "code": "defogger",
+      "name": "Підігрів проти запотівання",
+      "options": [
+        {
+          "code": "small",
+          "name": "300 × 250 мм",
+          "default": true
+        },
+        {
+          "code": "large",
+          "name": "500 × 400 мм"
+        },
+        {
+          "code": "none",
+          "name": "Без підігріву"
+        }
+      ]
+    },
+    {
+      "code": "frame",
+      "name": "Рама",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без рами",
+          "default": true
+        },
+        {
+          "code": "black_20",
+          "name": "Чорна 20 мм"
+        },
+        {
+          "code": "silver_20",
+          "name": "Срібляста 20 мм"
+        }
+      ]
+    },
+    {
+      "code": "mounts",
+      "name": "Кріплення",
+      "options": [
+        {
+          "code": "two",
+          "name": "Два",
+          "default": true
+        },
+        {
+          "code": "four",
+          "name": "Чотири"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "width",
+      "name": "Ширина (для круглого — діаметр)",
+      "unit": "мм",
+      "min": 400,
+      "max": 2000,
+      "default": 800
+    },
+    {
+      "code": "height",
+      "name": "Висота (не для круглого)",
+      "unit": "мм",
+      "min": 400,
+      "max": 2000,
+      "default": 1000,
+      "help": "Для круглого дзеркала не враховується: його висота дорівнює діаметру."
+    },
+    {
+      "code": "outlet",
+      "name": "Вивід 220 В: відстань від верху",
+      "unit": "мм",
+      "min": 100,
+      "max": 1500,
+      "default": 150,
+      "help": "Від верхнього краю дзеркала до центра виводу в стіні."
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "mounts",
+        "four"
+      ],
+      "then": [
+        "defogger",
+        "large"
+      ],
+      "message": "Чотири кріплення не поєднуються з великим підігрівом."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "radius"
+      },
+      "when": {
+        "options": [
+          [
+            "shape",
+            "rounded_rect"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_front",
+      "name": "Фронтальна підсвітка з блоком живлення",
+      "kind": "fixed",
+      "when": [
+        "light",
+        "front"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_back",
+      "name": "Фонова підсвітка з блоком живлення",
+      "kind": "fixed",
+      "when": [
+        "light",
+        "back"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_both",
+      "name": "Фронтальна й фонова підсвітка з блоком живлення",
+      "kind": "fixed",
+      "when": [
+        "light",
+        "both"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "160000"
+      }
+    },
+    {
+      "code": "p_sensor",
+      "name": "Сенсорна кнопка",
+      "kind": "fixed",
+      "when": [
+        "sensor",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "25000"
+      }
+    },
+    {
+      "code": "p_clock",
+      "name": "Годинник",
+      "kind": "fixed",
+      "when": [
+        "clock",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    },
+    {
+      "code": "p_magnifier",
+      "name": "Збільшувальна лінза",
+      "kind": "fixed",
+      "when": [
+        "magnifier",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "110000"
+      }
+    },
+    {
+      "code": "p_defog_s",
+      "name": "Підігрів 300 × 250",
+      "kind": "fixed",
+      "when": [
+        "defogger",
+        "small"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "p_defog_l",
+      "name": "Підігрів 500 × 400",
+      "kind": "fixed",
+      "when": [
+        "defogger",
+        "large"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "130000"
+      }
+    },
+    {
+      "code": "p_frame_b",
+      "name": "Рама чорна",
+      "kind": "fixed",
+      "when": [
+        "frame",
+        "black_20"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "p_frame_s",
+      "name": "Рама срібляста",
+      "kind": "fixed",
+      "when": [
+        "frame",
+        "silver_20"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "p_four",
+      "name": "Додаткові кріплення",
+      "kind": "fixed",
+      "when": [
+        "mounts",
+        "four"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "15000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Форма й розміри",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Форма й розміри",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Форма й розміри",
+                "features": [
+                  {
+                    "feature": "shape"
+                  },
+                  {
+                    "number": "width"
+                  },
+                  {
+                    "number": "height"
+                  },
+                  {
+                    "feature": "radius"
+                  },
+                  {
+                    "feature": "frame"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "light",
+        "title": "Підсвітка й функції",
+        "sections": [
+          {
+            "id": "light",
+            "title": "Підсвітка й функції",
+            "groups": [
+              {
+                "id": "light",
+                "title": "Підсвітка й функції",
+                "features": [
+                  {
+                    "feature": "light"
+                  },
+                  {
+                    "feature": "sensor"
+                  },
+                  {
+                    "feature": "clock"
+                  },
+                  {
+                    "feature": "magnifier"
+                  },
+                  {
+                    "feature": "defogger"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wall",
+        "title": "Монтаж і живлення",
+        "sections": [
+          {
+            "id": "wall",
+            "title": "Монтаж і живлення",
+            "groups": [
+              {
+                "id": "wall",
+                "title": "Монтаж і живлення",
+                "features": [
+                  {
+                    "feature": "mounts"
+                  },
+                  {
+                    "number": "outlet"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "shape",
+      "code": "is_circle",
+      "name": "Кругле",
+      "values": {
+        "arch": "0",
+        "capsule_h": "0",
+        "capsule_v": "0",
+        "circle": "1",
+        "rect": "0",
+        "rounded_rect": "0"
+      }
+    },
+    {
+      "feature": "shape",
+      "code": "is_capsule_v",
+      "name": "Вертикальна капсула",
+      "values": {
+        "arch": "0",
+        "capsule_h": "0",
+        "capsule_v": "1",
+        "circle": "0",
+        "rect": "0",
+        "rounded_rect": "0"
+      }
+    },
+    {
+      "feature": "shape",
+      "code": "is_capsule_h",
+      "name": "Горизонтальна капсула",
+      "values": {
+        "arch": "0",
+        "capsule_h": "1",
+        "capsule_v": "0",
+        "circle": "0",
+        "rect": "0",
+        "rounded_rect": "0"
+      }
+    },
+    {
+      "feature": "shape",
+      "code": "is_arch",
+      "name": "Арка",
+      "values": {
+        "arch": "1",
+        "capsule_h": "0",
+        "capsule_v": "0",
+        "circle": "0",
+        "rect": "0",
+        "rounded_rect": "0"
+      }
+    },
+    {
+      "feature": "clock",
+      "code": "min_w",
+      "name": "Найменша ширина дзеркала з годинником, мм",
+      "values": {
+        "no": "0",
+        "yes": "500"
+      }
+    },
+    {
+      "feature": "clock",
+      "code": "min_h",
+      "name": "Найменша висота дзеркала з годинником, мм",
+      "values": {
+        "no": "0",
+        "yes": "600"
+      }
+    },
+    {
+      "feature": "magnifier",
+      "code": "has",
+      "name": "Є лінза",
+      "values": {
+        "no": "0",
+        "yes": "1"
+      }
+    },
+    {
+      "feature": "magnifier",
+      "code": "min_w",
+      "name": "Найменша ширина дзеркала з лінзою, мм",
+      "values": {
+        "no": "0",
+        "yes": "700"
+      }
+    },
+    {
+      "feature": "magnifier",
+      "code": "min_h",
+      "name": "Найменша висота дзеркала з лінзою, мм",
+      "values": {
+        "no": "0",
+        "yes": "900"
+      }
+    },
+    {
+      "feature": "defogger",
+      "code": "has",
+      "name": "Є підігрів",
+      "values": {
+        "large": "1",
+        "none": "0",
+        "small": "1"
+      }
+    },
+    {
+      "feature": "defogger",
+      "code": "large",
+      "name": "Великий підігрів",
+      "values": {
+        "large": "1",
+        "none": "0",
+        "small": "0"
+      }
+    },
+    {
+      "feature": "defogger",
+      "code": "fh",
+      "name": "Висота нагрівальної плівки, мм",
+      "values": {
+        "large": "400",
+        "none": "0",
+        "small": "250"
+      }
+    },
+    {
+      "feature": "defogger",
+      "code": "min_w",
+      "name": "Найменша ширина дзеркала з підігрівом, мм",
+      "values": {
+        "large": "700",
+        "none": "0",
+        "small": "500"
+      }
+    },
+    {
+      "feature": "defogger",
+      "code": "min_h",
+      "name": "Найменша висота дзеркала з підігрівом, мм",
+      "values": {
+        "large": "900",
+        "none": "0",
+        "small": "800"
+      }
+    },
+    {
+      "feature": "mounts",
+      "code": "four",
+      "name": "Чотири кріплення",
+      "values": {
+        "four": "1",
+        "two": "0"
+      }
+    },
+    {
+      "feature": "mounts",
+      "code": "min_w",
+      "name": "Найменша ширина дзеркала, мм",
+      "values": {
+        "four": "800",
+        "two": "0"
+      }
+    },
+    {
+      "feature": "mounts",
+      "code": "min_h",
+      "name": "Найменша висота дзеркала, мм",
+      "values": {
+        "four": "800",
+        "two": "0"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "mirror_h",
+      "name": "Висота дзеркала",
+      "unit": "мм",
+      "expression": "if(shape.is_circle > 0, width, height)",
+      "shown": true
+    },
+    {
+      "code": "area_m2",
+      "name": "Площа за габаритом",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "div(width * mirror_h, 1000000, 2, half_up)",
+      "shown": true
+    },
+    {
+      "code": "mount_inset",
+      "name": "Кріплення: від бічних країв",
+      "unit": "мм",
+      "expression": "div(width, 4, 0, down)",
+      "shown": true
+    },
+    {
+      "code": "mount_top",
+      "name": "Кріплення: від верху",
+      "unit": "мм",
+      "expression": "if(shape.is_arch > 0, max(div(mirror_h, 5, 0, down), div(width, 8, 0, down) + 50), div(mirror_h, 5, 0, down))",
+      "shown": true
+    },
+    {
+      "code": "mount_bottom",
+      "name": "Нижні кріплення: від низу",
+      "unit": "мм",
+      "expression": "div(mirror_h, 3, 0, down)",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "shape.is_capsule_v * width",
+      "op": "le",
+      "right": "shape.is_capsule_v * mirror_h",
+      "message": "Вертикальна капсула: висота має бути не меншою за ширину."
+    },
+    {
+      "left": "shape.is_capsule_h * mirror_h",
+      "op": "le",
+      "right": "shape.is_capsule_h * width",
+      "message": "Горизонтальна капсула: ширина має бути не меншою за висоту."
+    },
+    {
+      "left": "shape.is_arch * width",
+      "op": "le",
+      "right": "2 * shape.is_arch * mirror_h",
+      "message": "Арка: висота має бути не меншою за половину ширини."
+    },
+    {
+      "left": "clock.min_w",
+      "op": "le",
+      "right": "width",
+      "message": "Годинник потребує ширини від 500 мм."
+    },
+    {
+      "left": "clock.min_h",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "Годинник потребує висоти від 600 мм."
+    },
+    {
+      "left": "magnifier.min_w",
+      "op": "le",
+      "right": "width",
+      "message": "Лінза потребує ширини від 700 мм."
+    },
+    {
+      "left": "magnifier.min_h",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "Лінза потребує висоти від 900 мм."
+    },
+    {
+      "left": "defogger.min_w",
+      "op": "le",
+      "right": "width",
+      "message": "Для такого підігріву дзеркало завузьке."
+    },
+    {
+      "left": "defogger.min_h",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "Для такого підігріву дзеркало занизьке."
+    },
+    {
+      "left": "(magnifier.has + defogger.large) * 500",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "Лінза разом із великим підігрівом потребує висоти від 1000 мм."
+    },
+    {
+      "left": "(magnifier.has + mounts.four) * 500",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "Лінза разом із чотирма кріпленнями потребує висоти від 1000 мм."
+    },
+    {
+      "left": "mounts.min_w",
+      "op": "le",
+      "right": "width",
+      "message": "Чотири кріплення потребують ширини від 800 мм."
+    },
+    {
+      "left": "mounts.min_h",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "Чотири кріплення потребують висоти від 800 мм."
+    },
+    {
+      "left": "outlet + 210",
+      "op": "le",
+      "right": "mirror_h",
+      "message": "Вивід живлення занадто низько: лишіть щонайменше 210 мм до низу."
+    },
+    {
+      "left": "defogger.has * (outlet + 40)",
+      "op": "le",
+      "right": "defogger.has * div(mirror_h - defogger.fh, 2, 0, down)",
+      "message": "Вивід живлення потрапляє під нагрівальну плівку. Підніміть вивід або виберіть менший підігрів."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "m_rounded_rect",
+      "name": "Дзеркальне полотно: прямокутне з заокругленими кутами",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "rounded_rect"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "240000000000"
+      }
+    },
+    {
+      "code": "m_rect",
+      "name": "Дзеркальне полотно: прямокутне",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "rect"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "240000000000"
+      }
+    },
+    {
+      "code": "m_circle",
+      "name": "Дзеркальне полотно: кругле",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "circle"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "m_capsule_v",
+      "name": "Дзеркальне полотно: капсула вертикальна",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "capsule_v"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "m_capsule_h",
+      "name": "Дзеркальне полотно: капсула горизонтальна",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "capsule_h"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "m_arch",
+      "name": "Дзеркальне полотно: арка",
+      "formula": "area_m2",
+      "when": [
+        "shape",
+        "arch"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "30000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "mirror",
+    "gen": 1,
+    "bindings": {
+      "clock_h": {
+        "feature": "clock",
+        "options": {
+          "no": "0",
+          "yes": "50"
+        }
+      },
+      "clock_w": {
+        "feature": "clock",
+        "options": {
+          "no": "0",
+          "yes": "120"
+        }
+      },
+      "clock_x": {
+        "constant": 150
+      },
+      "clock_x_from": {
+        "constant": "center"
+      },
+      "clock_y": {
+        "constant": 200
+      },
+      "clock_y_from": {
+        "constant": "bottom"
+      },
+      "color": {
+        "feature": "frame",
+        "options": {
+          "black_20": "black",
+          "none": "black",
+          "silver_20": "silver"
+        }
+      },
+      "defogger_h": {
+        "feature": "defogger",
+        "options": {
+          "large": "400",
+          "none": "0",
+          "small": "250"
+        }
+      },
+      "defogger_w": {
+        "feature": "defogger",
+        "options": {
+          "large": "500",
+          "none": "0",
+          "small": "300"
+        }
+      },
+      "defogger_x": {
+        "constant": 0
+      },
+      "defogger_x_from": {
+        "constant": "center"
+      },
+      "defogger_y": {
+        "constant": 0
+      },
+      "defogger_y_from": {
+        "constant": "center"
+      },
+      "frame_w": {
+        "feature": "frame",
+        "options": {
+          "black_20": "20",
+          "none": "0",
+          "silver_20": "20"
+        }
+      },
+      "h": {
+        "formula": "mirror_h"
+      },
+      "light": {
+        "feature": "light"
+      },
+      "light_inset": {
+        "constant": 40
+      },
+      "light_w": {
+        "constant": 20
+      },
+      "magnifier_d": {
+        "feature": "magnifier",
+        "options": {
+          "no": "0",
+          "yes": "150"
+        }
+      },
+      "magnifier_x": {
+        "constant": -200
+      },
+      "magnifier_x_from": {
+        "constant": "center"
+      },
+      "magnifier_y": {
+        "constant": 220
+      },
+      "magnifier_y_from": {
+        "constant": "bottom"
+      },
+      "mount_x": {
+        "formula": "mount_inset"
+      },
+      "mount_y": {
+        "formula": "mount_top"
+      },
+      "mount_y_bottom": {
+        "formula": "mount_bottom"
+      },
+      "mounts": {
+        "feature": "mounts",
+        "options": {
+          "four": "4",
+          "two": "2"
+        }
+      },
+      "power_x": {
+        "constant": 0
+      },
+      "power_x_from": {
+        "constant": "center"
+      },
+      "power_y": {
+        "number": "outlet"
+      },
+      "psu_h": {
+        "feature": "light",
+        "options": {
+          "back": "60",
+          "both": "60",
+          "front": "60",
+          "none": "0"
+        }
+      },
+      "psu_w": {
+        "feature": "light",
+        "options": {
+          "back": "200",
+          "both": "200",
+          "front": "200",
+          "none": "0"
+        }
+      },
+      "psu_x": {
+        "constant": 0
+      },
+      "psu_x_from": {
+        "constant": "center"
+      },
+      "psu_y": {
+        "constant": 120
+      },
+      "psu_y_from": {
+        "constant": "bottom"
+      },
+      "radius": {
+        "feature": "radius",
+        "options": {
+          "r100": "100",
+          "r30": "30",
+          "r60": "60"
+        }
+      },
+      "shape": {
+        "feature": "shape"
+      },
+      "switch_d": {
+        "feature": "sensor",
+        "options": {
+          "no": "0",
+          "yes": "40"
+        }
+      },
+      "switch_x": {
+        "constant": 0
+      },
+      "switch_x_from": {
+        "constant": "center"
+      },
+      "switch_y": {
+        "constant": 80
+      },
+      "switch_y_from": {
+        "constant": "bottom"
+      },
+      "w": {
+        "number": "width"
+      }
+    }
+  }
+}

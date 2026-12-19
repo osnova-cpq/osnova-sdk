@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "size",
+      "name": "Size",
+      "options": [
+        {
+          "code": "small",
+          "name": "Small"
+        },
+        {
+          "code": "large",
+          "name": "Large"
+        }
+      ]
+    }
+  ],
+  "prices": [
+    {
+      "code": "base",
+      "name": "Base price",
+      "kind": "fixed",
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "150000"
+      }
+    },
+    {
+      "code": "large",
+      "name": "Large frame",
+      "kind": "fixed",
+      "when": [
+        "size",
+        "large"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "45050"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1648 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CatalogSource",
+  "description": "Catalog source format 1: everything an author can build in a catalog draft except media bytes, every reference by code. Read with rpc/export_catalog_source, written with rpc/import_catalog_source. Members equal to their default are omitted by export and may be omitted on import.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format"
+  ],
+  "properties": {
+    "format": {
+      "type": "integer",
+      "const": 1,
+      "description": "Version of the source format; this is format 1."
+    },
+    "currencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Currency codes (ISO 4217, three capital letters), sorted."
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Region codes, sorted."
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceFeature"
+      },
+      "description": "Features in the author's order."
+    },
+    "numbers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceNumber"
+      },
+      "description": "Number, year, date and time questions in the author's order."
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceText"
+      },
+      "description": "Free-text questions in the author's order."
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceRule"
+      },
+      "description": "Rules between options."
+    },
+    "number_rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceNumberRule"
+      },
+      "description": "Rules over number and date questions, in order (the position is the index)."
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceCondition"
+      },
+      "description": "Visibility conditions, one per target."
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourcePart"
+      },
+      "description": "Parts and their bill of materials, by code."
+    },
+    "prices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourcePrice"
+      },
+      "description": "Price nodes, by code."
+    },
+    "layout": {
+      "$ref": "#/$defs/SourceLayout",
+      "description": "The wizard layout; omitted when the catalog has none."
+    },
+    "visuals": {
+      "$ref": "#/$defs/SourceVisuals",
+      "description": "The visual manifest; omitted when the catalog has none."
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceProperty"
+      },
+      "description": "Numeric properties of options, by feature; absent when the catalog has none."
+    },
+    "formulas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceFormula"
+      },
+      "description": "Formulas in dependency-free order: the author's order; absent when the catalog has none."
+    },
+    "formula_rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceFormulaRule"
+      },
+      "description": "Rules over formulas, in order."
+    },
+    "formula_prices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceFormulaPrice"
+      },
+      "description": "Tier and block prices that read a formula as their quantity."
+    },
+    "rate_prices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceRatePrice"
+      },
+      "description": "Prices that charge a rate times a formula."
+    },
+    "formula_conditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceFormulaCondition"
+      },
+      "description": "Conditions triggered by a formula."
+    },
+    "quantity_mode": {
+      "type": "string",
+      "enum": [
+        "order",
+        "per_item"
+      ],
+      "description": "How a position's quantity counts on a quote: per_item multiplies a position's amounts by its quantity; order (the default, and then absent) only feeds volume-tier and block prices."
+    },
+    "order_prices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceOrderPrice"
+      },
+      "maxItems": 32,
+      "description": "Order-level prices of the catalog, computed by the engine from the totals of this catalog's positions."
+    },
+    "product_drawing": {
+      "$ref": "#/$defs/SourceProductDrawing",
+      "description": "The parametric drawing mapping of the catalog, by codes (family `window` generation 3, `shade` generation 1, `mirror` generation 1, `door` generation 1, `glazing` generation 1, `shower` generation 1, `countertop` generation 1, `gate` generation 1, `canopy` generation 1, `wardrobe` generation 1 or `kitchen` generation 1). Absent: none. A catalog has `drawing` or `product_drawing`, never both."
+    },
+    "price_categories": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/SourcePriceCategory"
+      },
+      "description": "Categories of price lines that a dealer price list may adjust together."
+    },
+    "price_lists": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/SourcePriceList"
+      },
+      "description": "Dealer price lists of the catalog. Which dealer has which list is not catalog data and is never in this document."
+    },
+    "configurator_url": {
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "^https://[!-~]*\\{query\\}[!-~]*$",
+      "description": "Optional https:// URL template for the catalog's configurator, containing one {query} placeholder as a whole query parameter (for example https://shop.example/c/acme?{query}). Printable ASCII only, up to 1,024 characters; the database and compiler enforce the full template rules (valid authority, no user info, no fragment, no other braces, and no colliding query parameter names)."
+    }
+  },
+  "$defs": {
+    "SourceOptionRef": {
+      "title": "SourceOptionRef",
+      "description": "An option named by its feature code and its own code.",
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string",
+          "description": "Feature code."
+        },
+        {
+          "type": "string",
+          "description": "Option code."
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "items": false
+    },
+    "SourcePicture": {
+      "title": "SourcePicture",
+      "description": "An option picture: an https address the publisher fetches and mirrors, and its alt text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "alt"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "https address of the picture (the publisher fetches it at publish)."
+        },
+        "alt": {
+          "type": "string",
+          "description": "Alt text, 1 to 300 characters."
+        }
+      }
+    },
+    "SourceOption": {
+      "title": "SourceOption",
+      "description": "An option of a feature, in the author's order.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Stable code of the option, unique within its feature."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name shown to buyers."
+        },
+        "default": {
+          "type": "boolean",
+          "description": "True when the option is chosen by default (omitted when false)."
+        },
+        "picture": {
+          "$ref": "#/$defs/SourcePicture",
+          "description": "Optional option picture."
+        }
+      }
+    },
+    "SourceFeature": {
+      "title": "SourceFeature",
+      "description": "A feature (question with options), in the author's order.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name",
+        "options"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Stable code of the feature, unique in the catalog. A new or changed code starts with a lowercase Latin letter and uses lowercase letters, digits and underscores, up to 40 characters; a code stored before that rule is kept."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name shown to buyers."
+        },
+        "kind": {
+          "type": "string",
+          "description": "single_choice (default, omitted), multi_choice or boolean (a checkbox: exactly two options, off then on).",
+          "enum": [
+            "single_choice",
+            "multi_choice",
+            "boolean"
+          ]
+        },
+        "min": {
+          "type": "integer",
+          "description": "Multiple choice only: the least number of options a buyer chooses (count)."
+        },
+        "max": {
+          "type": "integer",
+          "description": "Multiple choice only: the most options a buyer chooses (count, at most 31)."
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceOption"
+          },
+          "description": "The options in the author's order."
+        }
+      }
+    },
+    "SourceNumber": {
+      "title": "SourceNumber",
+      "description": "A number, year, date or time question, in the author's order.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name",
+        "min",
+        "max"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Stable code, unique in the catalog."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name shown to buyers."
+        },
+        "display": {
+          "type": "string",
+          "description": "number (default, omitted), year, date or time.",
+          "enum": [
+            "number",
+            "year",
+            "date",
+            "time"
+          ]
+        },
+        "scale": {
+          "type": "integer",
+          "description": "Decimal places of the stored integer (0 default, omitted); 25 with scale 1 means 2.5."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit shown after the value."
+        },
+        "min": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Lowest value: an integer in the question's scale, a date as YYYY-MM-DD, a time as HH:MM, or a whole-day offset when relative."
+        },
+        "max": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Highest value, in the same form as min."
+        },
+        "step": {
+          "type": "integer",
+          "description": "Step between allowed values, in the question's scale (1 default, omitted)."
+        },
+        "default": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Default value, in the same form as min."
+        },
+        "required": {
+          "type": "boolean",
+          "description": "False when the question may stay unanswered (true default, omitted)."
+        },
+        "relative": {
+          "type": "boolean",
+          "description": "Dates only: min, max and default are whole-day offsets from the request's today."
+        },
+        "help": {
+          "type": "string",
+          "description": "Help text shown to buyers."
+        }
+      }
+    },
+    "SourceText": {
+      "title": "SourceText",
+      "description": "A free-text question, in the author's order.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name",
+        "max_length"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Stable code, unique in the catalog."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name shown to buyers."
+        },
+        "form": {
+          "type": "string",
+          "description": "short (default, omitted) or long.",
+          "enum": [
+            "short",
+            "long"
+          ]
+        },
+        "max_length": {
+          "type": "integer",
+          "description": "Longest answer in characters."
+        },
+        "required": {
+          "type": "boolean",
+          "description": "False when the question may stay unanswered (true default, omitted)."
+        },
+        "default": {
+          "type": "string",
+          "description": "Default answer."
+        },
+        "constraint": {
+          "type": "string",
+          "description": "none (default, omitted), alphanumeric, code, digits or email.",
+          "enum": [
+            "none",
+            "alphanumeric",
+            "code",
+            "digits",
+            "email"
+          ]
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Placeholder text."
+        },
+        "help": {
+          "type": "string",
+          "description": "Help text shown to buyers."
+        }
+      }
+    },
+    "SourceRule": {
+      "title": "SourceRule",
+      "description": "A rule between two options of different features.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "if",
+        "then"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "requires or excludes.",
+          "enum": [
+            "requires",
+            "excludes"
+          ]
+        },
+        "if": {
+          "$ref": "#/$defs/SourceOptionRef",
+          "description": "The option the rule starts from."
+        },
+        "then": {
+          "$ref": "#/$defs/SourceOptionRef",
+          "description": "The option it requires or excludes."
+        },
+        "severity": {
+          "type": "string",
+          "description": "error (default, omitted: restricts choices), warning or info.",
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "description": "Sentence shown to buyers."
+        }
+      }
+    },
+    "SourceNumberRule": {
+      "title": "SourceNumberRule",
+      "description": "A rule that compares a number or date question with a value and requires or excludes an option.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "op",
+        "kind",
+        "then",
+        "message"
+      ],
+      "properties": {
+        "number": {
+          "type": "string",
+          "description": "Code of the number question."
+        },
+        "op": {
+          "type": "string",
+          "description": "lt, le, gt, ge, eq or between.",
+          "enum": [
+            "lt",
+            "le",
+            "gt",
+            "ge",
+            "eq",
+            "between"
+          ]
+        },
+        "operand": {
+          "type": "string",
+          "description": "value (default, omitted), min, max or default.",
+          "enum": [
+            "value",
+            "min",
+            "max",
+            "default"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "The value compared with, in the question's form (see SourceNumber.min)."
+        },
+        "value_hi": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Upper value for between, in the same form."
+        },
+        "relative": {
+          "type": "boolean",
+          "description": "Dates only: the values are whole-day offsets from today."
+        },
+        "kind": {
+          "type": "string",
+          "description": "requires or excludes.",
+          "enum": [
+            "requires",
+            "excludes"
+          ]
+        },
+        "then": {
+          "$ref": "#/$defs/SourceOptionRef",
+          "description": "The option required or excluded."
+        },
+        "severity": {
+          "type": "string",
+          "description": "error (default, omitted), warning or info.",
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "description": "Sentence shown to buyers, 1 to 500 characters."
+        }
+      }
+    },
+    "SourceConditionTarget": {
+      "title": "SourceConditionTarget",
+      "description": "The question a condition shows or hides: exactly one member.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "feature": {
+          "type": "string",
+          "description": "Feature code."
+        },
+        "number": {
+          "type": "string",
+          "description": "Number question code."
+        },
+        "text": {
+          "type": "string",
+          "description": "Text question code."
+        }
+      }
+    },
+    "SourceConditionWhen": {
+      "title": "SourceConditionWhen",
+      "description": "When the target is shown: either options (one of the listed options of one trigger feature is chosen) or number and range (the number lies in the range).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceOptionRef"
+          },
+          "minItems": 1,
+          "description": "Options of one trigger feature."
+        },
+        "number": {
+          "type": "string",
+          "description": "Code of the trigger number question."
+        },
+        "range": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "Lowest value, in the question's form."
+            },
+            {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "Highest value, in the question's form."
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": false,
+          "description": "Inclusive range [lo, hi]."
+        },
+        "relative": {
+          "type": "boolean",
+          "description": "Dates only: the range is in whole-day offsets from today."
+        }
+      }
+    },
+    "SourceCondition": {
+      "title": "SourceCondition",
+      "description": "A visibility condition: the target is shown only when the condition holds.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "when"
+      ],
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/SourceConditionTarget",
+          "description": "The question shown or hidden."
+        },
+        "when": {
+          "$ref": "#/$defs/SourceConditionWhen",
+          "description": "When it is shown."
+        }
+      }
+    },
+    "SourceBomLine": {
+      "title": "SourceBomLine",
+      "description": "A line of a part's bill of materials: either a fixed integer qty or a formula code (exactly one of qty, formula).",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "when": {
+          "$ref": "#/$defs/SourceOptionRef",
+          "description": "The option that adds the line; omitted for a line that always applies."
+        },
+        "qty": {
+          "type": "integer",
+          "description": "Fixed quantity of the part (count, 1 to 4,294,967,295). Mutually exclusive with formula."
+        },
+        "formula": {
+          "type": "string",
+          "description": "Code of a formula that gives the quantity of the part (rounded up to a whole number; zero omits the line). Mutually exclusive with qty."
+        }
+      }
+    },
+    "SourcePart": {
+      "title": "SourcePart",
+      "description": "A part and its bill-of-materials lines.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Stable code of the part."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the part."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Optional display unit of the part (1 to 20 characters, e.g. mm, pcs)."
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceBomLine"
+          },
+          "description": "Lines of the bill of materials."
+        }
+      }
+    },
+    "SourceBand": {
+      "title": "SourceBand",
+      "description": "A band of a tier price.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "rates"
+      ],
+      "properties": {
+        "from": {
+          "type": "integer",
+          "description": "First quantity of the band (count)."
+        },
+        "to": {
+          "type": "integer",
+          "description": "Last quantity of the band (count); omitted for the open last band."
+        },
+        "rates": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^-?[0-9]{1,19}$",
+            "description": "Rate per unit in micro-minor-units (1 minor unit = 1,000,000)."
+          },
+          "description": "Rate per currency code, in micro-minor-units written as text."
+        }
+      }
+    },
+    "SourceBlockAmount": {
+      "title": "SourceBlockAmount",
+      "description": "Block price amounts of one currency, in micro-minor-units written as text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "overage"
+      ],
+      "properties": {
+        "base": {
+          "type": "string",
+          "pattern": "^-?[0-9]{1,19}$",
+          "description": "Base charge in micro-minor-units."
+        },
+        "overage": {
+          "type": "string",
+          "pattern": "^-?[0-9]{1,19}$",
+          "description": "Charge per extra block in micro-minor-units."
+        },
+        "cap": {
+          "type": "string",
+          "pattern": "^-?[0-9]{1,19}$",
+          "description": "Highest total in micro-minor-units; omitted for none."
+        }
+      }
+    },
+    "SourceBlock": {
+      "title": "SourceBlock",
+      "description": "A block price.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "included",
+        "basis",
+        "size",
+        "amounts"
+      ],
+      "properties": {
+        "included": {
+          "type": "integer",
+          "description": "Quantity included in the base (count)."
+        },
+        "basis": {
+          "type": "string",
+          "description": "How blocks are counted."
+        },
+        "size": {
+          "type": "integer",
+          "description": "Quantity per block (count)."
+        },
+        "amounts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SourceBlockAmount"
+          },
+          "description": "Amounts per currency code."
+        }
+      }
+    },
+    "SourceQuantity": {
+      "title": "SourceQuantity",
+      "description": "The number question a tier or block price reads its quantity from.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number"
+      ],
+      "properties": {
+        "number": {
+          "type": "string",
+          "description": "Code of the number question."
+        },
+        "way": {
+          "type": "string",
+          "description": "value or lead (dates: the lead time).",
+          "enum": [
+            "value",
+            "lead"
+          ]
+        }
+      }
+    },
+    "SourcePrice": {
+      "title": "SourcePrice",
+      "description": "A price node with everything it holds (a save replaces the node whole).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Stable code of the price node."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the price line."
+        },
+        "kind": {
+          "type": "string",
+          "description": "fixed, percent, sum, tier_slab, tier_range or block.",
+          "enum": [
+            "fixed",
+            "percent",
+            "sum",
+            "tier_slab",
+            "tier_range",
+            "block"
+          ]
+        },
+        "when": {
+          "$ref": "#/$defs/SourceOptionRef",
+          "description": "The option that turns the price on; omitted for always."
+        },
+        "bps": {
+          "type": "integer",
+          "description": "Percent prices: basis points (1 percent = 100)."
+        },
+        "line": {
+          "type": "boolean",
+          "description": "True when the node is a price line on the quote."
+        },
+        "total_input": {
+          "type": "boolean",
+          "description": "True when the node adds into the total."
+        },
+        "quantity": {
+          "$ref": "#/$defs/SourceQuantity",
+          "description": "Quantity source other than the order quantity."
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Region codes the price is limited to; omitted for every region."
+        },
+        "amounts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "description": "Amount for this currency code: more than zero (a negative or zero fixed price could make a total negative)."
+          },
+          "description": "Fixed amounts per currency code, in minor units written as text."
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Codes of the input price nodes, in order."
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceBand"
+          },
+          "description": "Bands of a tier price."
+        },
+        "block": {
+          "$ref": "#/$defs/SourceBlock",
+          "description": "The block of a block price."
+        }
+      }
+    },
+    "SourceLayoutPlacement": {
+      "title": "SourceLayoutPlacement",
+      "description": "A question placed in a layout group: exactly one of feature, number, text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "feature": {
+          "type": "string",
+          "description": "Feature code."
+        },
+        "number": {
+          "type": "string",
+          "description": "Number question code."
+        },
+        "text": {
+          "type": "string",
+          "description": "Text question code."
+        },
+        "control": {
+          "type": "string",
+          "description": "Control hint."
+        }
+      }
+    },
+    "SourceLayoutGroup": {
+      "title": "SourceLayoutGroup",
+      "description": "A field group of a layout section.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Author's id of the group."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title."
+        },
+        "help": {
+          "type": "string",
+          "description": "Help text."
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceLayoutPlacement"
+          },
+          "description": "Placed questions, in order."
+        }
+      }
+    },
+    "SourceLayoutSection": {
+      "title": "SourceLayoutSection",
+      "description": "A section of a layout step.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Author's id of the section."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title."
+        },
+        "help": {
+          "type": "string",
+          "description": "Help text."
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceLayoutGroup"
+          },
+          "description": "Groups, in order."
+        }
+      }
+    },
+    "SourceLayoutStep": {
+      "title": "SourceLayoutStep",
+      "description": "A wizard step.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Author's id of the step."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title."
+        },
+        "help": {
+          "type": "string",
+          "description": "Help text."
+        },
+        "default_view": {
+          "type": "string",
+          "description": "Code of the view shown first on this step."
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceLayoutSection"
+          },
+          "description": "Sections, in order."
+        }
+      }
+    },
+    "SourceLayout": {
+      "title": "SourceLayout",
+      "description": "The wizard layout.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steps"
+      ],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceLayoutStep"
+          },
+          "description": "Steps, in order."
+        }
+      }
+    },
+    "SourceMedia": {
+      "title": "SourceMedia",
+      "description": "A media library item: our own picture by fingerprint, or an external reference. Exactly one member.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "description": "Fingerprint of a picture in the organization's media library.",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "external": {
+          "type": "string",
+          "description": "External reference, returned unchanged and never fetched."
+        }
+      }
+    },
+    "SourceCombinationPicture": {
+      "title": "SourceCombinationPicture",
+      "description": "A picture of a combination view.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media"
+      ],
+      "properties": {
+        "base": {
+          "type": "boolean",
+          "description": "True for the base picture."
+        },
+        "when": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceOptionRef"
+          },
+          "description": "Options that must all be chosen (1 to 4)."
+        },
+        "media": {
+          "$ref": "#/$defs/SourceMedia",
+          "description": "The picture."
+        },
+        "alt": {
+          "type": "string",
+          "description": "Alt text."
+        }
+      }
+    },
+    "SourceCombinationView": {
+      "title": "SourceCombinationView",
+      "description": "A combination view, in the author's order.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "title"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Stable code of the view, unique across views and combination views.",
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title shown to buyers."
+        },
+        "on_screen": {
+          "type": "boolean",
+          "description": "False when the view is for quotes only (true default, omitted)."
+        },
+        "on_quote": {
+          "type": "boolean",
+          "description": "True when the view is printed on quotes."
+        },
+        "alt_template": {
+          "type": "string",
+          "description": "Dynamic alt text template."
+        },
+        "allow_blank": {
+          "type": "boolean",
+          "description": "True when a blank picture is acceptable."
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Feature codes the pictures depend on (1 to 4)."
+        },
+        "pictures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceCombinationPicture"
+          },
+          "description": "Pictures of the view."
+        }
+      }
+    },
+    "SourceVisuals": {
+      "title": "SourceVisuals",
+      "description": "The pictures: the combination views (feature 030); the media library is referenced by fingerprint.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "combination_views": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceCombinationView"
+          },
+          "description": "Combination views, in order."
+        }
+      }
+    },
+    "SourceProperty": {
+      "title": "SourceProperty",
+      "description": "A numeric property of the options of one single-choice or boolean feature. Never a price or a cost.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feature",
+        "code",
+        "name",
+        "values"
+      ],
+      "properties": {
+        "feature": {
+          "type": "string",
+          "description": "Code of the feature."
+        },
+        "code": {
+          "type": "string",
+          "description": "Code of the property, unique within the feature."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name shown to authors."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit, for example mm or V."
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Decimal places the whole-number values stand for; omitted when 0."
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^-?[0-9]{1,16}$"
+          },
+          "description": "Option code to value, a whole number written as text in the property's scale."
+        }
+      }
+    },
+    "SourceFormula": {
+      "title": "SourceFormula",
+      "description": "A named formula: text over number questions, properties, counts, the order quantity and other formulas.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name",
+        "expression"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Code of the formula, unique within the catalog."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name shown to buyers when the formula is shown."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit shown after the value."
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Decimal places of the result; omitted when 0."
+        },
+        "rounding": {
+          "type": "string",
+          "enum": [
+            "half_up",
+            "down",
+            "up"
+          ],
+          "description": "Rounding to the scale; half_up (default, omitted), down or up."
+        },
+        "expression": {
+          "type": "string",
+          "description": "The formula text."
+        },
+        "shown": {
+          "type": "boolean",
+          "description": "True when replies and quotes carry the value; omitted when false."
+        }
+      }
+    },
+    "SourceFormulaRule": {
+      "title": "SourceFormulaRule",
+      "description": "A rule over formulas: an assertion, or a comparison that requires or excludes an option.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left",
+        "op",
+        "right",
+        "message"
+      ],
+      "properties": {
+        "left": {
+          "type": "string",
+          "description": "Formula text of the left side."
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "lt",
+            "le",
+            "gt",
+            "ge",
+            "eq",
+            "ne"
+          ],
+          "description": "The comparison."
+        },
+        "right": {
+          "type": "string",
+          "description": "Formula text of the right side."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "requires",
+            "excludes"
+          ],
+          "description": "Present with then: when the comparison holds, then is required or excluded. Absent: the comparison must hold."
+        },
+        "then": {
+          "$ref": "#/$defs/SourceOptionRef",
+          "description": "The option required or excluded."
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "error (default, omitted), warning or info."
+        },
+        "message": {
+          "type": "string",
+          "description": "The sentence for the buyer."
+        }
+      }
+    },
+    "SourceFormulaPrice": {
+      "title": "SourceFormulaPrice",
+      "description": "A tier or block price that reads a formula as its quantity.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "price",
+        "quantity"
+      ],
+      "properties": {
+        "price": {
+          "type": "string",
+          "description": "Code of the price."
+        },
+        "quantity": {
+          "type": "string",
+          "description": "Code of the formula; its value is a whole number from 1 to 1,000,000,000."
+        }
+      }
+    },
+    "SourceRatePrice": {
+      "title": "SourceRatePrice",
+      "description": "A price that charges a rate per currency times the value of a formula.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name",
+        "formula",
+        "rates"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Code of the price, unique among all prices."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name shown on the price line."
+        },
+        "formula": {
+          "type": "string",
+          "description": "Code of the formula."
+        },
+        "when": {
+          "$ref": "#/$defs/SourceOptionRef",
+          "description": "Shown only when this option is chosen."
+        },
+        "line": {
+          "type": "boolean",
+          "description": "A visible price line."
+        },
+        "total_input": {
+          "type": "boolean",
+          "description": "Counts toward the total."
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Region codes; omitted for every region."
+        },
+        "rates": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9]{1,16}$"
+          },
+          "description": "Currency code to the rate per unit, in micro-minor-units written as text."
+        }
+      }
+    },
+    "SourceFormulaCondition": {
+      "title": "SourceFormulaCondition",
+      "description": "A visibility condition triggered by a formula: the target is shown while the formula's value lies in the range.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "formula",
+        "range"
+      ],
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/SourceConditionTarget",
+          "description": "The question shown or hidden."
+        },
+        "formula": {
+          "type": "string",
+          "description": "Code of the trigger formula."
+        },
+        "range": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]{1,19}$",
+              "description": "Lowest value, a whole number in the formula's scale written as text."
+            },
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]{1,19}$",
+              "description": "Highest value, in the same form."
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": false,
+          "description": "Inclusive range [lo, hi]."
+        }
+      }
+    },
+    "SourceOrderPrice": {
+      "title": "SourceOrderPrice",
+      "description": "An order-level price: a fixed amount, a rate per position, a rate times the quantity-weighted total of a shown formula, or a percent of the subtotal of the catalog's positions.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Code of the order price, unique among the order prices."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name shown on the order line of a quote."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "per_position",
+            "rate_on_total",
+            "percent_of_subtotal"
+          ],
+          "description": "fixed: one amount; per_position: an amount times the number of positions; rate_on_total: a rate times the total over positions of a shown formula times the quantity; percent_of_subtotal: basis points of the subtotal."
+        },
+        "formula": {
+          "type": "string",
+          "description": "Code of the shown formula a rate_on_total reads."
+        },
+        "bps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "description": "Basis points of the subtotal (percent_of_subtotal); 250 is 2.50%."
+        },
+        "amounts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "description": "Micro-minor-units as text (1 minor unit is 1,000,000)."
+          },
+          "description": "The amount or rate per currency code, in micro-minor-units as text (fixed, per_position, rate_on_total)."
+        }
+      }
+    },
+    "SourceProductBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Where one input of the drawing comes from. Exactly one of `number`, `formula`, `feature`, `text` and `constant`; `options` goes only with `feature`.",
+      "properties": {
+        "number": {
+          "type": "string",
+          "description": "Code of a number question."
+        },
+        "formula": {
+          "type": "string",
+          "description": "Code of a shown formula."
+        },
+        "feature": {
+          "type": "string",
+          "description": "Code of a single-choice or checkbox feature."
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "For an option code of the feature, the value it stands for in the drawing; an option not listed stands for its own code."
+        },
+        "text": {
+          "type": "string",
+          "description": "Code of a text question."
+        },
+        "constant": {
+          "description": "A fixed value: a whole number, a text or true or false, as the input takes."
+        }
+      }
+    },
+    "SourceProductDrawing": {
+      "type": "object",
+      "required": [
+        "kind",
+        "gen",
+        "bindings"
+      ],
+      "additionalProperties": false,
+      "description": "A parametric drawing mapping: the product family, its generation and where each input comes from.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "The product family: `window` (windows and balcony blocks), `shade` (shutters, blinds, mosquito screens), `mirror` (LED mirrors), `door` (entrance, interior and concealed doors), `glazing` (balcony glazing and sliding systems) `shower` (shower enclosures and glass partitions), `countertop` (countertops, backsplashes and windowsills), `gate` (gates, wickets and fence sections), `canopy` (carports, pergolas and awnings), `wardrobe` (sliding-door wardrobes) or `kitchen` (straight and L-shaped kitchens)."
+        },
+        "gen": {
+          "type": "integer",
+          "description": "The generation of the family's description: 3 for `window`, 1 for `shade`, `mirror`, `door`, `glazing`, `shower`, `countertop`, `gate`, `canopy`, `wardrobe` and `kitchen`."
+        },
+        "bindings": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SourceProductBinding"
+          },
+          "description": "For each input of the family by its name (for example `w`, `h`, `sections`, `s1_opening`), where its value comes from."
+        }
+      }
+    },
+    "SourcePriceCategory": {
+      "title": "SourcePriceCategory",
+      "description": "A category of price lines.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Code of the category, unique among the categories."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the category, shown to authors only."
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Codes of the price lines in this category; a line belongs to at most one category."
+        }
+      }
+    },
+    "SourcePriceList": {
+      "title": "SourcePriceList",
+      "description": "A dealer price list: basis points off the base prices (negative is a markup), per category, and fixed amounts of fixed price lines.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Code of the list, unique among the lists; a dealer link names it."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the list, shown to the manufacturer's people only."
+        },
+        "bps": {
+          "type": "integer",
+          "minimum": -5000,
+          "maximum": 9500,
+          "description": "Basis points off every price line not otherwise adjusted (2000 is 20% off; -1000 is a 10% markup)."
+        },
+        "categories": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": -5000,
+            "maximum": 9500,
+            "description": "Basis points off the lines of this category."
+          },
+          "description": "Basis points off per category code; a category's percent replaces the whole-list percent for its lines."
+        },
+        "fixed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourcePriceListFixed"
+          },
+          "description": "Fixed net amounts of fixed price lines; a fixed amount replaces every percent for its line and currency."
+        }
+      }
+    },
+    "SourcePriceListFixed": {
+      "title": "SourcePriceListFixed",
+      "description": "A fixed net amount of one fixed price line in one currency.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "price",
+        "currency",
+        "amount"
+      ],
+      "properties": {
+        "price": {
+          "type": "string",
+          "description": "Code of a fixed price line."
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code of the catalog."
+        },
+        "amount": {
+          "type": "string",
+          "pattern": "^[0-9]{1,16}$",
+          "description": "Minor units as text (0 to 10^15)."
+        }
+      }
+    }
+  }
+}

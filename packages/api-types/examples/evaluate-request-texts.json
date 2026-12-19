@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "context": {
+    "region": "EU",
+    "currency": "EUR"
+  },
+  "selections": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "texts": [
+    [
+      0,
+      "OSNOVA 2026"
+    ],
+    [
+      1,
+      "Deliver to loading bay B\nCall on arrival"
+    ]
+  ],
+  "want": [
+    "domains",
+    "price"
+  ]
+}

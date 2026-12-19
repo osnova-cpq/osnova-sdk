@@ -1,0 +1,17 @@
+{
+  "description": "Shared Ukrainian quote money and date formatting conformance table (feature 036) for quote-renderer (Rust), admin-ui, and storefront (TypeScript).",
+  "amounts": [
+    { "minor": 0, "decimals": 2, "currency": "UAH", "en": "0.00 UAH", "uk": "0,00 грн" },
+    { "minor": 123400, "decimals": 2, "currency": "UAH", "en": "1,234.00 UAH", "uk": "1 234,00 грн" },
+    { "minor": 1234567, "decimals": 2, "currency": "UAH", "en": "12,345.67 UAH", "uk": "12 345,67 грн" },
+    { "minor": -1234567, "decimals": 2, "currency": "UAH", "en": "-12,345.67 UAH", "uk": "-12 345,67 грн" },
+    { "minor": 123400, "decimals": 2, "currency": "EUR", "en": "1,234.00 EUR", "uk": "1 234,00 EUR" },
+    { "minor": 1234567, "decimals": 0, "currency": "JPY", "en": "1,234,567 JPY", "uk": "1 234 567 JPY" }
+  ],
+  "dates": [
+    { "days": 0, "en": "1 January 1970", "uk": "1 січня 1970 р." },
+    { "days": 20833, "en": "15 January 2027", "uk": "15 січня 2027 р." },
+    { "days": 20909, "en": "1 April 2027", "uk": "1 квітня 2027 р." },
+    { "days": 21183, "en": "31 December 2027", "uk": "31 грудня 2027 р." }
+  ]
+}

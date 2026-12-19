@@ -1,0 +1,507 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "roof",
+      "name": "Roofing",
+      "options": [
+        {
+          "code": "louvres",
+          "name": "Aluminium louvres",
+          "default": true
+        },
+        {
+          "code": "polycarbonate",
+          "name": "Polycarbonate"
+        },
+        {
+          "code": "glass",
+          "name": "Toughened glass"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Frame colour",
+      "options": [
+        {
+          "code": "anthracite",
+          "name": "Anthracite",
+          "default": true
+        },
+        {
+          "code": "brown",
+          "name": "Brown"
+        },
+        {
+          "code": "white",
+          "name": "White"
+        },
+        {
+          "code": "grey",
+          "name": "Grey"
+        },
+        {
+          "code": "black",
+          "name": "Black"
+        }
+      ]
+    },
+    {
+      "code": "louvre_drive",
+      "name": "Louvre control",
+      "options": [
+        {
+          "code": "manual",
+          "name": "By hand, gearbox with a handle",
+          "default": true
+        },
+        {
+          "code": "motor",
+          "name": "Electric drive with a remote"
+        }
+      ]
+    },
+    {
+      "code": "led",
+      "name": "Lighting",
+      "options": [
+        {
+          "code": "none",
+          "name": "No lighting",
+          "default": true
+        },
+        {
+          "code": "led",
+          "name": "LED in the beams"
+        }
+      ]
+    },
+    {
+      "code": "gutter",
+      "name": "Drainage",
+      "options": [
+        {
+          "code": "none",
+          "name": "No gutter",
+          "default": true
+        },
+        {
+          "code": "gutter",
+          "name": "Gutter with a downpipe"
+        }
+      ]
+    },
+    {
+      "code": "heater",
+      "name": "Heating",
+      "options": [
+        {
+          "code": "none",
+          "name": "No heater",
+          "default": true
+        },
+        {
+          "code": "heater",
+          "name": "Infrared heater 2 kW"
+        }
+      ]
+    },
+    {
+      "code": "base",
+      "name": "Base for the posts",
+      "options": [
+        {
+          "code": "slab",
+          "name": "Existing concrete base, fixed with anchors",
+          "default": true
+        },
+        {
+          "code": "footing",
+          "name": "Concrete foundation for each post"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Roof width",
+      "unit": "mm",
+      "min": 1500,
+      "max": 6000,
+      "default": 4000
+    },
+    {
+      "code": "d",
+      "name": "Projection from the wall",
+      "unit": "mm",
+      "min": 1500,
+      "max": 4000,
+      "default": 3000
+    },
+    {
+      "code": "h_front",
+      "name": "Headroom under the roof at the front",
+      "unit": "mm",
+      "min": 2100,
+      "max": 3200,
+      "default": 2500
+    },
+    {
+      "code": "h_back",
+      "name": "Headroom under the roof at the wall",
+      "unit": "mm",
+      "min": 2100,
+      "max": 3800,
+      "default": 2800
+    },
+    {
+      "code": "posts",
+      "name": "Pergola posts",
+      "unit": "pcs",
+      "min": 2,
+      "max": 3,
+      "default": 2
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "louvre_drive"
+      },
+      "when": {
+        "options": [
+          [
+            "roof",
+            "louvres"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_frame",
+      "name": "Pergola posts and beams",
+      "kind": "fixed",
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1240000"
+      }
+    },
+    {
+      "code": "p_louvre_motor",
+      "name": "Electric louvre drive with a remote",
+      "kind": "fixed",
+      "when": [
+        "louvre_drive",
+        "motor"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "2450000"
+      }
+    },
+    {
+      "code": "p_led",
+      "name": "LED lighting in the beams",
+      "kind": "fixed",
+      "when": [
+        "led",
+        "led"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1680000"
+      }
+    },
+    {
+      "code": "p_gutter",
+      "name": "Gutter with a downpipe in the post",
+      "kind": "fixed",
+      "when": [
+        "gutter",
+        "gutter"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "740000"
+      }
+    },
+    {
+      "code": "p_heater",
+      "name": "Infrared heater 2 kW",
+      "kind": "fixed",
+      "when": [
+        "heater",
+        "heater"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1240000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Size",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Size",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Size",
+                "features": [
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "d"
+                  },
+                  {
+                    "number": "h_front"
+                  },
+                  {
+                    "number": "h_back"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "frame",
+        "title": "Roofing and supports",
+        "sections": [
+          {
+            "id": "frame",
+            "title": "Roofing and supports",
+            "groups": [
+              {
+                "id": "frame",
+                "title": "Roofing and supports",
+                "features": [
+                  {
+                    "feature": "roof"
+                  },
+                  {
+                    "number": "posts"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "base"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "extras",
+        "title": "Control and extras",
+        "sections": [
+          {
+            "id": "extras",
+            "title": "Control and extras",
+            "groups": [
+              {
+                "id": "extras",
+                "title": "Control and extras",
+                "features": [
+                  {
+                    "feature": "louvre_drive"
+                  },
+                  {
+                    "feature": "led"
+                  },
+                  {
+                    "feature": "gutter"
+                  },
+                  {
+                    "feature": "heater"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "roof",
+      "code": "min_slope",
+      "name": "Smallest slope, %",
+      "values": {
+        "glass": "10",
+        "louvres": "0",
+        "polycarbonate": "10"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Roof area in plan",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "w * d / 1000000",
+      "shown": true
+    },
+    {
+      "code": "posts_n",
+      "name": "Posts",
+      "unit": "pcs",
+      "expression": "posts",
+      "shown": false
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "d * roof.min_slope - (h_back - h_front) * 100",
+      "op": "le",
+      "right": "0",
+      "message": "The edge at the wall is too low: water must run to the front with the needed slope."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_louvres",
+      "name": "Roof with frame: aluminium louvres",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "louvres"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "740000000000"
+      }
+    },
+    {
+      "code": "r_polycarbonate",
+      "name": "Roof with frame: polycarbonate",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "polycarbonate"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "210000000000"
+      }
+    },
+    {
+      "code": "r_glass",
+      "name": "Roof with frame: toughened glass",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "560000000000"
+      }
+    },
+    {
+      "code": "r_footing",
+      "name": "Concrete foundation for a post",
+      "formula": "posts_n",
+      "when": [
+        "base",
+        "footing"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Mounting",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "350000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "canopy",
+    "gen": 1,
+    "bindings": {
+      "beam_h": {
+        "constant": 180
+      },
+      "color": {
+        "feature": "color"
+      },
+      "d": {
+        "number": "d"
+      },
+      "drain": {
+        "constant": "front"
+      },
+      "h_back": {
+        "number": "h_back"
+      },
+      "h_front": {
+        "number": "h_front"
+      },
+      "post_d": {
+        "constant": 120
+      },
+      "post_w": {
+        "constant": 120
+      },
+      "posts_per_side": {
+        "number": "posts"
+      },
+      "roof": {
+        "feature": "roof"
+      },
+      "type": {
+        "constant": "pergola_wall"
+      },
+      "w": {
+        "number": "w"
+      }
+    }
+  }
+}

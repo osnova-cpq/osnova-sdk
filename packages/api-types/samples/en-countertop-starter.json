@@ -1,0 +1,899 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "product",
+      "name": "Product",
+      "options": [
+        {
+          "code": "countertop",
+          "name": "Worktop",
+          "default": true
+        },
+        {
+          "code": "backsplash",
+          "name": "Glass splashback"
+        },
+        {
+          "code": "windowsill",
+          "name": "Window sill"
+        }
+      ]
+    },
+    {
+      "code": "material",
+      "name": "Material",
+      "options": [
+        {
+          "code": "quartz",
+          "name": "Quartz",
+          "default": true
+        },
+        {
+          "code": "stone",
+          "name": "Natural stone"
+        },
+        {
+          "code": "acrylic",
+          "name": "Solid surface"
+        },
+        {
+          "code": "hpl",
+          "name": "HPL compact panel"
+        },
+        {
+          "code": "glass",
+          "name": "Toughened glass (splashback)"
+        }
+      ]
+    },
+    {
+      "code": "thickness",
+      "name": "Thickness",
+      "options": [
+        {
+          "code": "t6",
+          "name": "6 mm (glass)"
+        },
+        {
+          "code": "t12",
+          "name": "12 mm (HPL)"
+        },
+        {
+          "code": "t20",
+          "name": "20 mm",
+          "default": true
+        },
+        {
+          "code": "t30",
+          "name": "30 mm"
+        },
+        {
+          "code": "t38",
+          "name": "38 mm"
+        }
+      ]
+    },
+    {
+      "code": "grain",
+      "name": "Pattern direction",
+      "options": [
+        {
+          "code": "none",
+          "name": "No direction",
+          "default": true
+        },
+        {
+          "code": "along",
+          "name": "Along the wing"
+        },
+        {
+          "code": "across",
+          "name": "Across the wing"
+        }
+      ]
+    },
+    {
+      "code": "edge_front",
+      "name": "Front (top) edge profile",
+      "options": [
+        {
+          "code": "straight",
+          "name": "Straight polished"
+        },
+        {
+          "code": "bevel",
+          "name": "45° chamfer",
+          "default": true
+        },
+        {
+          "code": "round",
+          "name": "Radius R"
+        },
+        {
+          "code": "bullnose",
+          "name": "Half round"
+        }
+      ]
+    },
+    {
+      "code": "edge_end",
+      "name": "Free end profile",
+      "options": [
+        {
+          "code": "none",
+          "name": "Unfinished",
+          "default": true
+        },
+        {
+          "code": "straight",
+          "name": "Straight polished"
+        },
+        {
+          "code": "bevel",
+          "name": "45° chamfer"
+        },
+        {
+          "code": "round",
+          "name": "Radius R"
+        }
+      ]
+    },
+    {
+      "code": "cutout_kind",
+      "name": "Cut-out",
+      "options": [
+        {
+          "code": "none",
+          "name": "No cut-outs",
+          "default": true
+        },
+        {
+          "code": "sink",
+          "name": "Rectangular cut-out (sink / hob)"
+        },
+        {
+          "code": "sockets",
+          "name": "Block of round holes (sockets)"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "a_len",
+      "name": "Length along the wall",
+      "unit": "mm",
+      "min": 300,
+      "max": 6000,
+      "default": 2400
+    },
+    {
+      "code": "a_depth",
+      "name": "Depth (splashback height)",
+      "unit": "mm",
+      "min": 100,
+      "max": 1200,
+      "default": 600
+    },
+    {
+      "code": "lip_h",
+      "name": "Upstand along the wall (0 — no upstand)",
+      "unit": "mm",
+      "min": 0,
+      "max": 150,
+      "default": 40
+    },
+    {
+      "code": "ears_len",
+      "name": "Window sill: length of the horn notch",
+      "unit": "mm",
+      "min": 0,
+      "max": 300,
+      "default": 60
+    },
+    {
+      "code": "ears_depth",
+      "name": "Window sill: depth of the horn notch",
+      "unit": "mm",
+      "min": 0,
+      "max": 200,
+      "default": 50
+    },
+    {
+      "code": "cut_w",
+      "name": "Cut-out width",
+      "unit": "mm",
+      "min": 100,
+      "max": 1200,
+      "default": 560
+    },
+    {
+      "code": "cut_d",
+      "name": "Cut-out depth",
+      "unit": "mm",
+      "min": 100,
+      "max": 800,
+      "default": 470
+    },
+    {
+      "code": "cut_from_left",
+      "name": "Cut-out distance from the left edge",
+      "unit": "mm",
+      "min": 50,
+      "max": 5000,
+      "default": 900
+    },
+    {
+      "code": "cut_from_front",
+      "name": "Cut-out distance from the front (bottom of the splashback)",
+      "unit": "mm",
+      "min": 50,
+      "max": 1000,
+      "default": 65
+    },
+    {
+      "code": "socket_count",
+      "name": "Number of sockets in the block",
+      "unit": "pcs",
+      "min": 1,
+      "max": 6,
+      "default": 2
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "number": "lip_h"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "countertop"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "ears_len"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "windowsill"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "ears_depth"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "windowsill"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "cut_w"
+      },
+      "when": {
+        "options": [
+          [
+            "cutout_kind",
+            "sink"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "cut_d"
+      },
+      "when": {
+        "options": [
+          [
+            "cutout_kind",
+            "sink"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "socket_count"
+      },
+      "when": {
+        "options": [
+          [
+            "cutout_kind",
+            "sockets"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "cut_from_left"
+      },
+      "when": {
+        "options": [
+          [
+            "cutout_kind",
+            "sink"
+          ],
+          [
+            "cutout_kind",
+            "sockets"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "cut_from_front"
+      },
+      "when": {
+        "options": [
+          [
+            "cutout_kind",
+            "sink"
+          ],
+          [
+            "cutout_kind",
+            "sockets"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_t20",
+      "name": "20 mm thickness: surcharge",
+      "kind": "fixed",
+      "when": [
+        "thickness",
+        "t20"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "p_t30",
+      "name": "30 mm thickness: surcharge",
+      "kind": "fixed",
+      "when": [
+        "thickness",
+        "t30"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "140000"
+      }
+    },
+    {
+      "code": "p_t38",
+      "name": "38 mm thickness: surcharge",
+      "kind": "fixed",
+      "when": [
+        "thickness",
+        "t38"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "200000"
+      }
+    },
+    {
+      "code": "p_sink",
+      "name": "Rectangular cut-out",
+      "kind": "fixed",
+      "when": [
+        "cutout_kind",
+        "sink"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "p_sockets",
+      "name": "Socket holes",
+      "kind": "fixed",
+      "when": [
+        "cutout_kind",
+        "sockets"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "main",
+        "title": "Product and size",
+        "sections": [
+          {
+            "id": "main",
+            "title": "Product and size",
+            "groups": [
+              {
+                "id": "main",
+                "title": "Product and size",
+                "features": [
+                  {
+                    "feature": "product"
+                  },
+                  {
+                    "number": "a_len"
+                  },
+                  {
+                    "number": "a_depth"
+                  },
+                  {
+                    "number": "ears_len"
+                  },
+                  {
+                    "number": "ears_depth"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "title": "Material, edge and cut-outs",
+        "sections": [
+          {
+            "id": "finish",
+            "title": "Material, edge and cut-outs",
+            "groups": [
+              {
+                "id": "finish",
+                "title": "Material, edge and cut-outs",
+                "features": [
+                  {
+                    "feature": "material"
+                  },
+                  {
+                    "feature": "thickness"
+                  },
+                  {
+                    "feature": "grain"
+                  },
+                  {
+                    "feature": "edge_front"
+                  },
+                  {
+                    "feature": "edge_end"
+                  },
+                  {
+                    "number": "lip_h"
+                  },
+                  {
+                    "feature": "cutout_kind"
+                  },
+                  {
+                    "number": "cut_w"
+                  },
+                  {
+                    "number": "cut_d"
+                  },
+                  {
+                    "number": "socket_count"
+                  },
+                  {
+                    "number": "cut_from_left"
+                  },
+                  {
+                    "number": "cut_from_front"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "product",
+      "code": "is_backsplash",
+      "name": "Glass splashback",
+      "values": {
+        "backsplash": "1",
+        "countertop": "0",
+        "windowsill": "0"
+      }
+    },
+    {
+      "feature": "product",
+      "code": "is_windowsill",
+      "name": "Window sill",
+      "values": {
+        "backsplash": "0",
+        "countertop": "0",
+        "windowsill": "1"
+      }
+    },
+    {
+      "feature": "product",
+      "code": "min_t",
+      "name": "Smallest thickness for the product",
+      "unit": "mm",
+      "values": {
+        "backsplash": "6",
+        "countertop": "12",
+        "windowsill": "20"
+      }
+    },
+    {
+      "feature": "thickness",
+      "code": "mm",
+      "name": "Thickness",
+      "unit": "mm",
+      "values": {
+        "t12": "12",
+        "t20": "20",
+        "t30": "30",
+        "t38": "38",
+        "t6": "6"
+      }
+    },
+    {
+      "feature": "edge_end",
+      "code": "processed",
+      "name": "Finished ends",
+      "values": {
+        "bevel": "1",
+        "none": "0",
+        "round": "1",
+        "straight": "1"
+      }
+    },
+    {
+      "feature": "cutout_kind",
+      "code": "is_sink",
+      "name": "Rectangular cut-out",
+      "values": {
+        "none": "0",
+        "sink": "1",
+        "sockets": "0"
+      }
+    },
+    {
+      "feature": "cutout_kind",
+      "code": "is_sockets",
+      "name": "Sockets",
+      "values": {
+        "none": "0",
+        "sink": "0",
+        "sockets": "1"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Product area",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "a_len * a_depth / 1000000",
+      "shown": true
+    },
+    {
+      "code": "edge_run_m",
+      "name": "Edge finishing length",
+      "unit": "m",
+      "scale": 2,
+      "expression": "(a_len + edge_end.processed * 2 * a_depth) / 1000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "thickness.mm",
+      "op": "ge",
+      "right": "product.min_t",
+      "message": "The thickness is too small for this kind of product."
+    },
+    {
+      "left": "cutout_kind.is_sink * (cut_from_front + cut_d + 50 - a_depth)",
+      "op": "le",
+      "right": "0",
+      "message": "The smallest bridge next to a cut-out is 50 mm."
+    },
+    {
+      "left": "cutout_kind.is_sink * (cut_from_left + cut_w + 50 - a_len)",
+      "op": "le",
+      "right": "0",
+      "message": "The smallest bridge at the side of a cut-out is 50 mm."
+    },
+    {
+      "left": "cutout_kind.is_sockets * (cut_from_front + 34 + 30 - a_depth)",
+      "op": "le",
+      "right": "0",
+      "message": "The sockets are too close to the top or back edge."
+    },
+    {
+      "left": "cutout_kind.is_sockets * (cut_from_left + (socket_count - 1) * 71 + 34 + 50 - a_len)",
+      "op": "le",
+      "right": "0",
+      "message": "The socket block goes beyond the wing."
+    },
+    {
+      "left": "product.is_windowsill * (ears_len * 2 + 100 - a_len)",
+      "op": "le",
+      "right": "0",
+      "message": "The window sill horns are too large for its length."
+    },
+    {
+      "left": "product.is_windowsill * (ears_depth + 50 - a_depth)",
+      "op": "le",
+      "right": "0",
+      "message": "The horn notch is too deep for the window sill's depth."
+    },
+    {
+      "left": "product.is_windowsill * (ears_len - ears_depth * 300)",
+      "op": "le",
+      "right": "0",
+      "message": "Horns: set both the length and the depth of the notch, or leave both at 0."
+    },
+    {
+      "left": "product.is_windowsill * (ears_depth - ears_len * 200)",
+      "op": "le",
+      "right": "0",
+      "message": "Horns: set both the length and the depth of the notch, or leave both at 0."
+    },
+    {
+      "left": "product.is_windowsill * cutout_kind.is_sink * (cut_from_front + cut_d + ears_depth + 50 - a_depth)",
+      "op": "le",
+      "right": "0",
+      "message": "On a window sill the cut-out must stay in front of the horn notches."
+    },
+    {
+      "left": "product.is_windowsill * cutout_kind.is_sockets * (cut_from_front + 34 + ears_depth + 30 - a_depth)",
+      "op": "le",
+      "right": "0",
+      "message": "On a window sill the holes must stay in front of the horn notches."
+    },
+    {
+      "left": "cutout_kind.is_sockets * (34 + 30 - cut_from_left)",
+      "op": "le",
+      "right": "0",
+      "message": "The socket block is too close to the left edge: at least 64 mm to the centre of the first one."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "m_quartz",
+      "name": "Quartz (material and cutting)",
+      "formula": "area_m2",
+      "when": [
+        "material",
+        "quartz"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "680000000000"
+      }
+    },
+    {
+      "code": "m_stone",
+      "name": "Natural stone (material and cutting)",
+      "formula": "area_m2",
+      "when": [
+        "material",
+        "stone"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "820000000000"
+      }
+    },
+    {
+      "code": "m_acrylic",
+      "name": "Solid surface (material and cutting)",
+      "formula": "area_m2",
+      "when": [
+        "material",
+        "acrylic"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "540000000000"
+      }
+    },
+    {
+      "code": "m_hpl",
+      "name": "HPL compact panel (material and cutting)",
+      "formula": "area_m2",
+      "when": [
+        "material",
+        "hpl"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "390000000000"
+      }
+    },
+    {
+      "code": "m_glass",
+      "name": "Toughened glass (material and cutting)",
+      "formula": "area_m2",
+      "when": [
+        "material",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "e_front",
+      "name": "Edge finishing",
+      "formula": "edge_run_m",
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "45000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "80000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Mounting",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "200000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "countertop",
+    "gen": 1,
+    "bindings": {
+      "a_depth": {
+        "number": "a_depth"
+      },
+      "a_len": {
+        "number": "a_len"
+      },
+      "c1_count": {
+        "number": "socket_count"
+      },
+      "c1_d": {
+        "number": "cut_d"
+      },
+      "c1_dia": {
+        "feature": "cutout_kind",
+        "options": {
+          "none": "0",
+          "sink": "0",
+          "sockets": "68"
+        }
+      },
+      "c1_from_front": {
+        "number": "cut_from_front"
+      },
+      "c1_from_left": {
+        "number": "cut_from_left"
+      },
+      "c1_leg": {
+        "constant": "a"
+      },
+      "c1_pitch": {
+        "feature": "cutout_kind",
+        "options": {
+          "none": "0",
+          "sink": "0",
+          "sockets": "71"
+        }
+      },
+      "c1_r": {
+        "feature": "cutout_kind",
+        "options": {
+          "none": "0",
+          "sink": "10",
+          "sockets": "0"
+        }
+      },
+      "c1_shape": {
+        "feature": "cutout_kind",
+        "options": {
+          "none": "none",
+          "sink": "rect",
+          "sockets": "circle"
+        }
+      },
+      "c1_w": {
+        "number": "cut_w"
+      },
+      "ears_depth": {
+        "number": "ears_depth"
+      },
+      "ears_left": {
+        "number": "ears_len"
+      },
+      "ears_right": {
+        "number": "ears_len"
+      },
+      "edge_end": {
+        "feature": "edge_end"
+      },
+      "edge_front": {
+        "feature": "edge_front"
+      },
+      "grain": {
+        "feature": "grain"
+      },
+      "lip_h": {
+        "number": "lip_h"
+      },
+      "material": {
+        "feature": "material"
+      },
+      "product": {
+        "feature": "product"
+      },
+      "shape": {
+        "constant": "straight"
+      },
+      "t": {
+        "feature": "thickness",
+        "options": {
+          "t12": "12",
+          "t20": "20",
+          "t30": "30",
+          "t38": "38",
+          "t6": "6"
+        }
+      }
+    }
+  }
+}

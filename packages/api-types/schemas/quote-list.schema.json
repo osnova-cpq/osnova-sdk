@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuoteList",
+  "description": "200 reply of GET /v1/quotes: cursor-paged list of issued quotes belonging to the caller's organization.",
+  "type": "object",
+  "required": ["quotes", "next_cursor", "truncated"],
+  "properties": {
+    "quotes": {
+      "type": "array",
+      "description": "Quotes matching the filters, newest first (ordered by issued_on desc, seq desc).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "status",
+          "catalog_id",
+          "catalog_name",
+          "ruleset_version",
+          "issued_on",
+          "valid_until",
+          "customer_name",
+          "currency",
+          "region",
+          "quantity",
+          "total_minor",
+          "vat_minor",
+          "gross_minor",
+          "position_count",
+          "order_line_count",
+          "replaces",
+          "has_active_share_link",
+          "pdf_url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "description": "UUID of the quote."
+          },
+          "number": {
+            "type": "string",
+            "description": "Gapless organization quote number (Q-YYYY-NNNNN), or TEST-YYYY-NNNNN in the separate test series of a test key."
+          },
+          "environment": {
+            "type": "string",
+            "x-known-values": ["live", "test"],
+            "description": "live, or test for an item made with a test key (a TEST- quote number; a request sent with a test publishable key). Lists show live items unless asked for test (open list)."
+          },
+          "status": {
+            "type": "string",
+            "x-known-values": ["issued", "opened", "accepted", "changes_requested", "expired", "revoked"],
+            "description": "Lifecycle status derived from buyer events, validity date, and shareable link state (open list)."
+          },
+          "catalog_id": {
+            "type": ["string", "null"],
+            "description": "UUID of the primary catalog, or null."
+          },
+          "catalog_name": {
+            "type": "string",
+            "description": "Name of the primary catalog."
+          },
+          "ruleset_version": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "description": "32-character hex ruleset version."
+          },
+          "issued_on": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "UTC date (YYYY-MM-DD) when issued."
+          },
+          "valid_until": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "UTC date (YYYY-MM-DD) through which the quote is valid."
+          },
+          "erased": {
+            "type": "boolean",
+            "description": "True once the buyer's data was erased: customer_name is empty and the quote serves no file."
+          },
+          "customer_name": {
+            "type": "string",
+            "description": "Customer name on the quote."
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "description": "ISO 4217 currency code."
+          },
+          "region": {
+            "type": "string",
+            "description": "Pricing region code."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Total whole-unit quantity across positions."
+          },
+          "total_minor": {
+            "type": "integer",
+            "description": "Net total in integer minor units of currency."
+          },
+          "vat_minor": {
+            "type": ["integer", "null"],
+            "description": "VAT amount in integer minor units, or null."
+          },
+          "gross_minor": {
+            "type": ["integer", "null"],
+            "description": "Gross total in integer minor units, or null."
+          },
+          "position_count": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of configured positions on the quote."
+          },
+          "order_line_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of order-level service lines on the quote."
+          },
+          "replaces": {
+            "type": ["string", "null"],
+            "description": "Replaced quote number (Q-YYYY-NNNNN), or null."
+          },
+          "has_active_share_link": {
+            "type": "boolean",
+            "description": "True when at least one unrevoked, unexpired shareable link exists."
+          },
+          "open_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of times the buyer quote page was opened."
+          },
+          "first_opened_at": {
+            "type": ["string", "null"],
+            "description": "ISO 8601 UTC timestamp of the first buyer page open, or null."
+          },
+          "last_opened_at": {
+            "type": ["string", "null"],
+            "description": "ISO 8601 UTC timestamp of the most recent buyer page open, or null."
+          },
+          "buyer_response": {
+            "type": ["string", "null"],
+            "x-known-values": ["accepted", "changes_requested"],
+            "description": "Recorded buyer response (accepted or changes_requested), or null."
+          },
+          "buyer_comment": {
+            "type": ["string", "null"],
+            "description": "Optional buyer comment (up to 1,000 characters), or null."
+          },
+          "buyer_responded_at": {
+            "type": ["string", "null"],
+            "description": "ISO 8601 UTC timestamp when the buyer responded, or null."
+          },
+          "pdf_url": {
+            "type": "string",
+            "description": "Relative path on the quote service to download the PDF."
+          }
+        },
+        "x-documented-members": true
+      }
+    },
+    "next_cursor": {
+      "type": ["string", "null"],
+      "description": "Opaque pagination cursor to pass as ?cursor= for the next page, or null when no further rows exist."
+    },
+    "truncated": {
+      "type": "boolean",
+      "description": "True when more quotes match the filter beyond this page."
+    }
+  },
+  "x-documented-members": true
+}

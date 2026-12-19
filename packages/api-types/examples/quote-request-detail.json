@@ -1,0 +1,36 @@
+{
+  "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "catalog_id": "2c8a3b40-9e14-4d62-a7c5-61b8d3f204e9",
+  "catalog_name": "PVC Windows",
+  "ruleset_version": "0123456789abcdef0123456789abcdef",
+  "currency": "EUR",
+  "region": "EU",
+  "positions": [
+    {
+      "catalog_id": "2c8a3b40-9e14-4d62-a7c5-61b8d3f204e9",
+      "catalog_name": "PVC Windows",
+      "ruleset_version": "0123456789abcdef0123456789abcdef",
+      "label": "Kitchen window",
+      "quantity": 2,
+      "request": {
+        "selections": [
+          [0, 1],
+          [1, 0]
+        ]
+      }
+    }
+  ],
+  "total_minor": 48500,
+  "buyer": {
+    "name": "Olena Koval",
+    "phone": "+380501234567",
+    "email": "olena@example.com"
+  },
+  "comment": "Please include installation in Lviv.",
+  "status": "new",
+  "quote_id": null,
+  "quote_number": null,
+  "dismiss_reason": null,
+  "status_at": "2026-12-09T09:00:00Z",
+  "created_at": "2026-12-09T09:00:00Z"
+}

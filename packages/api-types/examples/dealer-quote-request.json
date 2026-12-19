@@ -1,0 +1,45 @@
+{
+  "catalog_id": "3f2c4e1a-b07d-4c58-a61f-0a2b4d7c9e13",
+  "ruleset_version": "20c365883077ba86546dbc756b99a8f2",
+  "request": {
+    "context": {
+      "region": "EU",
+      "currency": "EUR"
+    }
+  },
+  "positions": [
+    {
+      "selections": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "selections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quantity": 2
+    }
+  ],
+  "customer": {
+    "name": "A customer of the dealer"
+  },
+  "document": "retail",
+  "retail": {
+    "basis": "markup_on_net",
+    "bps": 2000
+  },
+  "retail_positions": [
+    {
+      "position": 1,
+      "basis": "discount_from_recommended",
+      "bps": 0
+    }
+  ],
+  "order_discount_minor": 1000
+}

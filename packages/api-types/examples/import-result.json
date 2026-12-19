@@ -1,0 +1,11 @@
+{
+  "written": false,
+  "changed": true,
+  "draft_revision": 14,
+  "added": [],
+  "changed_items": [{ "kind": "price", "key": "base", "pointer": "/prices/0" }],
+  "removed": [],
+  "reordered": [],
+  "problems": [],
+  "publish_problems_hint": "Publish problems are found by the compiler: run a stage publish to see them."
+}

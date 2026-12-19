@@ -1,0 +1,257 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "profile",
+      "name": "Профіль",
+      "options": [
+        {
+          "code": "standard",
+          "name": "Стандартний",
+          "default": true
+        },
+        {
+          "code": "comfort",
+          "name": "Комфорт"
+        },
+        {
+          "code": "premium",
+          "name": "Преміум"
+        }
+      ]
+    },
+    {
+      "code": "opening",
+      "name": "Відкривання",
+      "options": [
+        {
+          "code": "fixed",
+          "name": "Глухе",
+          "default": true
+        },
+        {
+          "code": "tilt",
+          "name": "Поворотно-відкидне"
+        }
+      ]
+    },
+    {
+      "code": "reinforcement",
+      "name": "Підсилення",
+      "kind": "boolean",
+      "options": [
+        {
+          "code": "no",
+          "name": "Ні",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "Так"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "width",
+      "name": "Ширина",
+      "unit": "мм",
+      "min": 400,
+      "max": 3000,
+      "default": 1200
+    },
+    {
+      "code": "height",
+      "name": "Висота",
+      "unit": "мм",
+      "min": 400,
+      "max": 2500,
+      "default": 1400
+    }
+  ],
+  "prices": [
+    {
+      "code": "opening_tilt",
+      "name": "Поворотно-відкидний механізм",
+      "kind": "fixed",
+      "when": [
+        "opening",
+        "tilt"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "145000"
+      }
+    },
+    {
+      "code": "reinforcement_extra",
+      "name": "Підсилення профілю",
+      "kind": "fixed",
+      "when": [
+        "reinforcement",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "85000"
+      }
+    },
+    {
+      "code": "glass_panels",
+      "name": "Склопакети",
+      "kind": "tier_slab",
+      "line": true,
+      "total_input": true,
+      "bands": [
+        {
+          "from": 1,
+          "rates": {
+            "UAH": "3500000000"
+          }
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "feature": "profile",
+      "code": "depth",
+      "name": "Монтажна глибина",
+      "unit": "мм",
+      "values": {
+        "comfort": "70",
+        "premium": "82",
+        "standard": "60"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area",
+      "name": "Площа",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "width * height / 1000000",
+      "shown": true
+    },
+    {
+      "code": "perimeter",
+      "name": "Периметр",
+      "unit": "м",
+      "scale": 2,
+      "expression": "(width + height) * 2 / 1000",
+      "shown": true
+    },
+    {
+      "code": "glass_count",
+      "name": "Склопакети",
+      "expression": "div(area, 1.5, 0, up)"
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "area",
+      "op": "gt",
+      "right": "4",
+      "kind": "requires",
+      "then": [
+        "profile",
+        "premium"
+      ],
+      "message": "Для вікон площею понад 4 м² потрібен профіль «Преміум»."
+    },
+    {
+      "left": "width",
+      "op": "gt",
+      "right": "1300",
+      "kind": "excludes",
+      "then": [
+        "opening",
+        "tilt"
+      ],
+      "message": "Поворотно-відкидна стулка буває до 1300 мм завширшки. Оберіть глухе вікно або зменште ширину."
+    },
+    {
+      "left": "height",
+      "op": "gt",
+      "right": "2200",
+      "kind": "excludes",
+      "then": [
+        "opening",
+        "tilt"
+      ],
+      "message": "Поворотно-відкидна стулка буває до 2200 мм заввишки. Оберіть глухе вікно або зменште висоту."
+    }
+  ],
+  "formula_prices": [
+    {
+      "price": "glass_panels",
+      "quantity": "glass_count"
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "glazing_standard",
+      "name": "Вікно: профіль «Стандартний»",
+      "formula": "area",
+      "when": [
+        "profile",
+        "standard"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "215000000000"
+      }
+    },
+    {
+      "code": "glazing_comfort",
+      "name": "Вікно: профіль «Комфорт»",
+      "formula": "area",
+      "when": [
+        "profile",
+        "comfort"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "265000000000"
+      }
+    },
+    {
+      "code": "glazing_premium",
+      "name": "Вікно: профіль «Преміум»",
+      "formula": "area",
+      "when": [
+        "profile",
+        "premium"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "330000000000"
+      }
+    }
+  ],
+  "formula_conditions": [
+    {
+      "target": {
+        "feature": "reinforcement"
+      },
+      "formula": "area",
+      "range": [
+        "251",
+        "1000000000000000"
+      ]
+    }
+  ]
+}

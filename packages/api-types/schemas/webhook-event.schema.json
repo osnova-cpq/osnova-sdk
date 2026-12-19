@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WebhookEvent",
+  "description": "The JSON body of an outbound webhook (Package P2, Standard Webhooks v1.0.0): POSTed to a seller's endpoint with `webhook-id` (= `id`, the key to dedup on: delivery is at-least-once), `webhook-timestamp` (unix seconds), `webhook-signature` (space-delimited `v1,<base64>` HMAC-SHA256 of `<webhook-id>.<webhook-timestamp>.<raw body>` keyed with the base64-decoded `whsec_` signing secret; both new and previous signatures appear during the 24-hour rotation overlap), and optional `webhook-event`. A 2xx reply within 10 seconds is a success; HTTP 410 disables the endpoint immediately; other failures retry with back-off for 72 hours, and sustained failures spanning 5 days disable the endpoint. Events carry ids, numbers, status and environment, never cost, margin or dealer net; the buyer's contact appears (`data.buyer`) only for an endpoint that opted in.",
+  "type": "object",
+  "required": ["id", "type", "environment", "created_at", "data"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The event id: the same on every retry, and on every endpoint the event goes to."
+    },
+    "type": {
+      "type": "string",
+      "x-known-values": ["quote_request.created", "quote.responded", "quote.issued", "quote.opened", "catalog.published", "approval.requested", "approval.decided", "webhook.test"],
+      "description": "What happened (open list): a buyer sent a quote request, a buyer answered a shared quote, a quote was issued, a buyer opened a shared quote for the first time (`quote.opened`), a catalog was published, an approval was requested (`approval.requested`, state `pending`), a person approved, rejected or withdrew an approval request (`approval.decided`), or a test event the owner sent."
+    },
+    "environment": {
+      "type": "string",
+      "x-known-values": ["live", "test"],
+      "description": "`test` for what a test key did, `live` for the rest. A test endpoint receives only `test` events and a live one only `live` events."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the fact happened (the event row's time), RFC 3339."
+    },
+    "data": {
+      "type": "object",
+      "description": "The members depend on `type`; all are optional here and an unknown one is to be ignored.",
+      "properties": {
+        "request_id": { "type": "string", "description": "`quote_request.created`: the quote request's id." },
+        "quote_id": { "type": "string", "description": "`quote.responded`, `quote.issued`, `quote.opened`: the quote's id." },
+        "number": { "type": "string", "description": "`quote.responded`, `quote.issued`, `quote.opened`: the quote number (`Q-2026-00001`, `TEST-2026-00001`)." },
+        "status": { "type": "string", "description": "`quote_request.created`: `new`; `quote.issued`: `issued`." },
+        "kind": { "type": "string", "x-known-values": ["accepted", "changes_requested"], "description": "`quote.responded`: the buyer's answer (open list)." },
+        "opened_at": { "type": "string", "format": "date-time", "description": "`quote.opened`: when the buyer first opened the shared quote. Sent once per quote; never the buyer's contact." },
+        "responded_at": { "type": "string", "format": "date-time", "description": "`quote.responded`: when the buyer answered." },
+        "catalog_id": { "type": "string", "description": "The catalog the request, quote or publish belongs to." },
+        "catalog_name": { "type": "string" },
+        "currency": { "type": "string", "description": "ISO 4217 code of `total_minor`." },
+        "total_minor": { "type": "integer", "description": "The buyer's total in minor units. Absent from a dealer's purchase document." },
+        "issued_on": { "type": "string", "description": "`quote.issued`: ISO date." },
+        "valid_until": { "type": "string", "description": "`quote.issued`: ISO date." },
+        "version": { "type": "string", "description": "`catalog.published`: the 32-hex ruleset version now live." },
+        "publish_id": { "type": "string", "description": "`catalog.published`: the publish attempt's id." },
+        "published_at": { "type": "string", "format": "date-time" },
+        "created_at": { "type": "string", "format": "date-time", "description": "`quote_request.created`: when the request was admitted." },
+        "approval_request_id": { "type": "string", "description": "`approval.requested`, `approval.decided`: the approval request's id, as POST /v1/approvals returned it; read the rest with GET /v1/approvals/{id}." },
+        "state": { "type": "string", "description": "`approval.requested`: `pending`; `approval.decided`: `approved`, `rejected` or `withdrawn`." },
+        "required_role": { "type": "string", "description": "`approval.requested`, `approval.decided`: the role that may decide the request, `approver` or `owner`." },
+        "expires_at": { "type": "string", "format": "date-time", "description": "`approval.requested`, `approval.decided`: when the request, and an approval of it, lapses." },
+        "requested_at": { "type": "string", "format": "date-time", "description": "`approval.requested`: when the request became pending." },
+        "decided_at": { "type": "string", "format": "date-time", "description": "`approval.decided`: when the person decided." },
+        "net_total_minor": { "type": "integer", "description": "`approval.requested`, `approval.decided`: the net total of the deal, in minor units of `currency`. Never margin or cost; the customer and the reason are read with GET /v1/approvals/{id}." },
+        "message": { "type": "string", "description": "`webhook.test`: a fixed sentence." },
+        "buyer": {
+          "type": "object",
+          "description": "Only for an endpoint that opted in. `quote_request.created`: name, phone, email and comment the buyer gave; `quote.responded`: the buyer's `comment`.",
+          "properties": {
+            "name": { "type": "string" },
+            "phone": { "type": "string" },
+            "email": { "type": "string" },
+            "comment": { "type": "string" }
+          },
+          "x-documented-members": true
+        }
+      },
+      "x-documented-members": true
+    }
+  },
+  "x-documented-members": true
+}

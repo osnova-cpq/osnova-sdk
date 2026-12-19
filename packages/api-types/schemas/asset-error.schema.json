@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AssetErrorResponse",
+  "description": "Body of every non-200, non-304 reply of the public asset route.",
+  "type": "object",
+  "required": [
+    "error"
+  ],
+  "properties": {
+    "error": {
+      "type": "string",
+      "description": "Machine-readable asset route error code.",
+      "x-known-values": [
+        "MALFORMED_REQUEST",
+        "UNKNOWN_ASSET",
+        "INTERNAL"
+      ]
+    }
+  },
+  "x-documented-members": true
+}

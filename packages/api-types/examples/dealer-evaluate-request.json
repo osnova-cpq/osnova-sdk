@@ -1,0 +1,20 @@
+{
+  "catalog_id": "3f2c4e1a-b07d-4c58-a61f-0a2b4d7c9e13",
+  "request": {
+    "v": 1,
+    "ruleset_version": "20c365883077ba86546dbc756b99a8f2",
+    "context": {
+      "region": "EU",
+      "currency": "EUR"
+    },
+    "selections": [
+      [
+        0,
+        1
+      ]
+    ],
+    "want": [
+      "price"
+    ]
+  }
+}

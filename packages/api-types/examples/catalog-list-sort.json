@@ -1,0 +1,39 @@
+{
+  "description": "Shared conformance vector for GET /v1/catalogs sort order (UTF-16 code-unit order on name, then catalog_id). U+1F600 (surrogate pair D83D DE00) sorts BEFORE U+E000 in UTF-16, whereas UTF-8 byte order puts U+E000 (EE 80 80) before U+1F600 (F0 9F 98 80).",
+  "unsorted": [
+    {
+      "catalog_id": "00000000-0000-4000-8000-000000000003",
+      "name": "\ue000 Private Use",
+      "summary": "BMP high code point",
+      "version": "11111111111111111111111111111111",
+      "published_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "catalog_id": "00000000-0000-4000-8000-000000000002",
+      "name": "😀 Emoji",
+      "summary": "Supplementary plane U+1F600",
+      "version": "22222222222222222222222222222222",
+      "published_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "catalog_id": "00000000-0000-4000-8000-000000000004",
+      "name": "Alpha",
+      "summary": "Tie-break second",
+      "version": "33333333333333333333333333333333",
+      "published_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "catalog_id": "00000000-0000-4000-8000-000000000001",
+      "name": "Alpha",
+      "summary": "Tie-break first",
+      "version": "44444444444444444444444444444444",
+      "published_at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "expected_order": [
+    "00000000-0000-4000-8000-000000000001",
+    "00000000-0000-4000-8000-000000000004",
+    "00000000-0000-4000-8000-000000000002",
+    "00000000-0000-4000-8000-000000000003"
+  ]
+}

@@ -1,0 +1,1920 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "model",
+      "name": "Configuration",
+      "options": [
+        {
+          "code": "walk_in",
+          "name": "Walk-in: one fixed glass, entry from the side"
+        },
+        {
+          "code": "niche_door",
+          "name": "Recess: hinged door only"
+        },
+        {
+          "code": "niche_fixed_door",
+          "name": "Recess: fixed glass and hinged door",
+          "default": true
+        },
+        {
+          "code": "slide_left",
+          "name": "Recess: sliding door, slides to the left"
+        },
+        {
+          "code": "slide_right",
+          "name": "Recess: sliding door, slides to the right"
+        },
+        {
+          "code": "corner_door",
+          "name": "Corner 90°: hinged doors"
+        },
+        {
+          "code": "corner_slide",
+          "name": "Corner 90°: sliding doors"
+        },
+        {
+          "code": "bath_door",
+          "name": "Bath screen: hinged"
+        },
+        {
+          "code": "bath_fixed",
+          "name": "Bath screen: fixed"
+        },
+        {
+          "code": "partition",
+          "name": "Glass partition on transoms"
+        }
+      ]
+    },
+    {
+      "code": "side",
+      "name": "Hinge side (seen from outside)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Left"
+        },
+        {
+          "code": "right",
+          "name": "Right",
+          "default": true
+        }
+      ]
+    },
+    {
+      "code": "swing",
+      "name": "Door opens",
+      "options": [
+        {
+          "code": "outward",
+          "name": "Outward, into the room",
+          "default": true
+        },
+        {
+          "code": "inward",
+          "name": "Into the shower"
+        }
+      ]
+    },
+    {
+      "code": "wall_side",
+      "name": "Which wall the glass is at (for a hinged screen, also the hinge side)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Left",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Right"
+        }
+      ]
+    },
+    {
+      "code": "corner_side",
+      "name": "Where the corner is (side b)",
+      "options": [
+        {
+          "code": "right",
+          "name": "Right",
+          "default": true
+        },
+        {
+          "code": "left",
+          "name": "Left"
+        }
+      ]
+    },
+    {
+      "code": "thickness",
+      "name": "Glass thickness",
+      "options": [
+        {
+          "code": "t6",
+          "name": "6 mm"
+        },
+        {
+          "code": "t8",
+          "name": "8 mm",
+          "default": true
+        },
+        {
+          "code": "t10",
+          "name": "10 mm"
+        }
+      ]
+    },
+    {
+      "code": "safety",
+      "name": "Safety glass",
+      "options": [
+        {
+          "code": "tempered",
+          "name": "Toughened",
+          "default": true
+        },
+        {
+          "code": "laminated",
+          "name": "Laminated (from 8 mm)"
+        }
+      ]
+    },
+    {
+      "code": "tint",
+      "name": "Glass colour",
+      "options": [
+        {
+          "code": "clear",
+          "name": "Clear",
+          "default": true
+        },
+        {
+          "code": "diamond",
+          "name": "Low-iron"
+        },
+        {
+          "code": "bronze",
+          "name": "Bronze"
+        },
+        {
+          "code": "graphite",
+          "name": "Graphite"
+        },
+        {
+          "code": "frosted",
+          "name": "Frosted"
+        }
+      ]
+    },
+    {
+      "code": "hardware",
+      "name": "Hardware colour",
+      "options": [
+        {
+          "code": "chrome",
+          "name": "Chrome",
+          "default": true
+        },
+        {
+          "code": "black",
+          "name": "Black"
+        },
+        {
+          "code": "gold",
+          "name": "Gold"
+        }
+      ]
+    },
+    {
+      "code": "handle",
+      "name": "Handle",
+      "options": [
+        {
+          "code": "knob",
+          "name": "Knob",
+          "default": true
+        },
+        {
+          "code": "bar",
+          "name": "Pull handle"
+        }
+      ]
+    },
+    {
+      "code": "mount",
+      "name": "Fixed glass fixing",
+      "options": [
+        {
+          "code": "u_profile",
+          "name": "U-channel",
+          "default": true
+        },
+        {
+          "code": "clamps",
+          "name": "Clamps"
+        }
+      ]
+    },
+    {
+      "code": "stabilizer",
+      "name": "Stabiliser bar",
+      "options": [
+        {
+          "code": "none",
+          "name": "No bar",
+          "default": true
+        },
+        {
+          "code": "straight",
+          "name": "Straight"
+        },
+        {
+          "code": "angled",
+          "name": "Corner"
+        },
+        {
+          "code": "ceiling",
+          "name": "To the ceiling"
+        }
+      ]
+    },
+    {
+      "code": "grid",
+      "name": "Partition division",
+      "options": [
+        {
+          "code": "g111",
+          "name": "3 columns",
+          "default": true
+        },
+        {
+          "code": "g212",
+          "name": "3 columns, the outer ones divided"
+        },
+        {
+          "code": "g22",
+          "name": "2 columns, divided"
+        },
+        {
+          "code": "g1111",
+          "name": "4 columns"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Opening: width (side a)",
+      "unit": "mm",
+      "min": 500,
+      "max": 4000,
+      "default": 1200,
+      "help": "From wall to wall; for a corner, from the wall to the corner; for a bath, the length of the bath rim."
+    },
+    {
+      "code": "h",
+      "name": "Height",
+      "unit": "mm",
+      "min": 1200,
+      "max": 3000,
+      "default": 2000,
+      "help": "From the finished floor (for a screen, from the bath rim)."
+    },
+    {
+      "code": "side_b",
+      "name": "Corner: width of side b",
+      "unit": "mm",
+      "min": 600,
+      "max": 2000,
+      "default": 900
+    },
+    {
+      "code": "glass_w",
+      "name": "Door or glass width",
+      "unit": "mm",
+      "min": 400,
+      "max": 1600,
+      "default": 700,
+      "help": "Width of the hinged door; for a walk-in and a screen, the glass width."
+    },
+    {
+      "code": "handle_h",
+      "name": "Handle height from the floor",
+      "unit": "mm",
+      "min": 800,
+      "max": 1200,
+      "default": 1000
+    },
+    {
+      "code": "front_clear",
+      "name": "Free space in front of the door",
+      "unit": "mm",
+      "min": 500,
+      "max": 3000,
+      "default": 1000,
+      "help": "From the door to the nearest wall or fixture opposite."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "side"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "niche_door"
+          ],
+          [
+            "model",
+            "niche_fixed_door"
+          ],
+          [
+            "model",
+            "corner_door"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "swing"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "niche_door"
+          ],
+          [
+            "model",
+            "niche_fixed_door"
+          ],
+          [
+            "model",
+            "corner_door"
+          ],
+          [
+            "model",
+            "bath_door"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "wall_side"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "walk_in"
+          ],
+          [
+            "model",
+            "bath_door"
+          ],
+          [
+            "model",
+            "bath_fixed"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "corner_side"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "corner_door"
+          ],
+          [
+            "model",
+            "corner_slide"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "side_b"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "corner_door"
+          ],
+          [
+            "model",
+            "corner_slide"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "glass_w"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "niche_fixed_door"
+          ],
+          [
+            "model",
+            "corner_door"
+          ],
+          [
+            "model",
+            "walk_in"
+          ],
+          [
+            "model",
+            "bath_door"
+          ],
+          [
+            "model",
+            "bath_fixed"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "handle"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "niche_door"
+          ],
+          [
+            "model",
+            "niche_fixed_door"
+          ],
+          [
+            "model",
+            "corner_door"
+          ],
+          [
+            "model",
+            "slide_left"
+          ],
+          [
+            "model",
+            "slide_right"
+          ],
+          [
+            "model",
+            "corner_slide"
+          ],
+          [
+            "model",
+            "bath_door"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "handle_h"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "niche_door"
+          ],
+          [
+            "model",
+            "niche_fixed_door"
+          ],
+          [
+            "model",
+            "corner_door"
+          ],
+          [
+            "model",
+            "slide_left"
+          ],
+          [
+            "model",
+            "slide_right"
+          ],
+          [
+            "model",
+            "corner_slide"
+          ],
+          [
+            "model",
+            "bath_door"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "front_clear"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "niche_door"
+          ],
+          [
+            "model",
+            "niche_fixed_door"
+          ],
+          [
+            "model",
+            "corner_door"
+          ],
+          [
+            "model",
+            "bath_door"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "mount"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "walk_in"
+          ],
+          [
+            "model",
+            "niche_fixed_door"
+          ],
+          [
+            "model",
+            "slide_left"
+          ],
+          [
+            "model",
+            "slide_right"
+          ],
+          [
+            "model",
+            "corner_door"
+          ],
+          [
+            "model",
+            "corner_slide"
+          ],
+          [
+            "model",
+            "bath_fixed"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "stabilizer"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "walk_in"
+          ],
+          [
+            "model",
+            "corner_door"
+          ],
+          [
+            "model",
+            "corner_slide"
+          ],
+          [
+            "model",
+            "bath_fixed"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "grid"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "partition"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "hardware"
+      },
+      "when": {
+        "options": [
+          [
+            "model",
+            "walk_in"
+          ],
+          [
+            "model",
+            "niche_door"
+          ],
+          [
+            "model",
+            "niche_fixed_door"
+          ],
+          [
+            "model",
+            "slide_left"
+          ],
+          [
+            "model",
+            "slide_right"
+          ],
+          [
+            "model",
+            "corner_door"
+          ],
+          [
+            "model",
+            "corner_slide"
+          ],
+          [
+            "model",
+            "bath_door"
+          ],
+          [
+            "model",
+            "bath_fixed"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_t8",
+      "name": "8 mm glass: surcharge",
+      "kind": "fixed",
+      "when": [
+        "thickness",
+        "t8"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    },
+    {
+      "code": "p_t10",
+      "name": "10 mm glass: surcharge",
+      "kind": "fixed",
+      "when": [
+        "thickness",
+        "t10"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "140000"
+      }
+    },
+    {
+      "code": "p_laminated",
+      "name": "Laminated glass: surcharge",
+      "kind": "fixed",
+      "when": [
+        "safety",
+        "laminated"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "180000"
+      }
+    },
+    {
+      "code": "p_diamond",
+      "name": "Low-iron glass: surcharge",
+      "kind": "fixed",
+      "when": [
+        "tint",
+        "diamond"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_bronze",
+      "name": "Bronze glass: surcharge",
+      "kind": "fixed",
+      "when": [
+        "tint",
+        "bronze"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "p_graphite",
+      "name": "Graphite glass: surcharge",
+      "kind": "fixed",
+      "when": [
+        "tint",
+        "graphite"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "p_frosted",
+      "name": "Frosted glass: surcharge",
+      "kind": "fixed",
+      "when": [
+        "tint",
+        "frosted"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "p_black",
+      "name": "Black hardware: surcharge",
+      "kind": "fixed",
+      "when": [
+        "hardware",
+        "black"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_gold",
+      "name": "Gold hardware: surcharge",
+      "kind": "fixed",
+      "when": [
+        "hardware",
+        "gold"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "220000"
+      }
+    },
+    {
+      "code": "p_knob",
+      "name": "Knob handle",
+      "kind": "fixed",
+      "when": [
+        "handle",
+        "knob"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "35000"
+      }
+    },
+    {
+      "code": "p_bar",
+      "name": "Pull handle",
+      "kind": "fixed",
+      "when": [
+        "handle",
+        "bar"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_u",
+      "name": "U-channel",
+      "kind": "fixed",
+      "when": [
+        "mount",
+        "u_profile"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "50000"
+      }
+    },
+    {
+      "code": "p_clamps",
+      "name": "Clamps",
+      "kind": "fixed",
+      "when": [
+        "mount",
+        "clamps"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "p_st_straight",
+      "name": "Straight bar",
+      "kind": "fixed",
+      "when": [
+        "stabilizer",
+        "straight"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "p_st_angled",
+      "name": "Corner bar",
+      "kind": "fixed",
+      "when": [
+        "stabilizer",
+        "angled"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "p_st_ceiling",
+      "name": "Bar to the ceiling",
+      "kind": "fixed",
+      "when": [
+        "stabilizer",
+        "ceiling"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "110000"
+      }
+    },
+    {
+      "code": "k_walk_in",
+      "name": "Set: Walk-in: one fixed glass, entry from the side",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "walk_in"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "k_niche_door",
+      "name": "Set: Recess: hinged door only",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "niche_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "260000"
+      }
+    },
+    {
+      "code": "k_niche_fixed_door",
+      "name": "Set: Recess: fixed glass and hinged door",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "niche_fixed_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "320000"
+      }
+    },
+    {
+      "code": "k_slide_left",
+      "name": "Set: Recess: sliding door, slides to the left",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "slide_left"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "520000"
+      }
+    },
+    {
+      "code": "k_slide_right",
+      "name": "Set: Recess: sliding door, slides to the right",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "slide_right"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "520000"
+      }
+    },
+    {
+      "code": "k_corner_door",
+      "name": "Set: Corner 90°: hinged doors",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "corner_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "380000"
+      }
+    },
+    {
+      "code": "k_corner_slide",
+      "name": "Set: Corner 90°: sliding doors",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "corner_slide"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "580000"
+      }
+    },
+    {
+      "code": "k_bath_door",
+      "name": "Set: Bath screen: hinged",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "bath_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "220000"
+      }
+    },
+    {
+      "code": "k_bath_fixed",
+      "name": "Set: Bath screen: fixed",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "bath_fixed"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "k_partition",
+      "name": "Set: Glass partition on transoms",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "partition"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "150000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "shape",
+        "title": "Configuration and opening",
+        "sections": [
+          {
+            "id": "shape",
+            "title": "Configuration and opening",
+            "groups": [
+              {
+                "id": "shape",
+                "title": "Configuration and opening",
+                "features": [
+                  {
+                    "feature": "model"
+                  },
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "h"
+                  },
+                  {
+                    "number": "side_b"
+                  },
+                  {
+                    "number": "glass_w"
+                  },
+                  {
+                    "feature": "corner_side"
+                  },
+                  {
+                    "feature": "wall_side"
+                  },
+                  {
+                    "feature": "grid"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "glass",
+        "title": "Glass",
+        "sections": [
+          {
+            "id": "glass",
+            "title": "Glass",
+            "groups": [
+              {
+                "id": "glass",
+                "title": "Glass",
+                "features": [
+                  {
+                    "feature": "thickness"
+                  },
+                  {
+                    "feature": "safety"
+                  },
+                  {
+                    "feature": "tint"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hardware",
+        "title": "Door and hardware",
+        "sections": [
+          {
+            "id": "hardware",
+            "title": "Door and hardware",
+            "groups": [
+              {
+                "id": "hardware",
+                "title": "Door and hardware",
+                "features": [
+                  {
+                    "feature": "side"
+                  },
+                  {
+                    "feature": "swing"
+                  },
+                  {
+                    "number": "front_clear"
+                  },
+                  {
+                    "feature": "handle"
+                  },
+                  {
+                    "number": "handle_h"
+                  },
+                  {
+                    "feature": "hardware"
+                  },
+                  {
+                    "feature": "mount"
+                  },
+                  {
+                    "feature": "stabilizer"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "model",
+      "code": "min_w",
+      "name": "Smallest opening",
+      "values": {
+        "bath_door": "1200",
+        "bath_fixed": "1200",
+        "corner_door": "900",
+        "corner_slide": "1000",
+        "niche_door": "500",
+        "niche_fixed_door": "900",
+        "partition": "1000",
+        "slide_left": "1000",
+        "slide_right": "1000",
+        "walk_in": "900"
+      }
+    },
+    {
+      "feature": "model",
+      "code": "max_w",
+      "name": "Largest opening",
+      "values": {
+        "bath_door": "2000",
+        "bath_fixed": "2000",
+        "corner_door": "2000",
+        "corner_slide": "2000",
+        "niche_door": "906",
+        "niche_fixed_door": "2000",
+        "partition": "4000",
+        "slide_left": "2000",
+        "slide_right": "2000",
+        "walk_in": "4000"
+      }
+    },
+    {
+      "feature": "model",
+      "code": "min_h",
+      "name": "Smallest height",
+      "values": {
+        "bath_door": "1200",
+        "bath_fixed": "1200",
+        "corner_door": "1800",
+        "corner_slide": "1800",
+        "niche_door": "1200",
+        "niche_fixed_door": "1200",
+        "partition": "1800",
+        "slide_left": "1800",
+        "slide_right": "1800",
+        "walk_in": "1800"
+      }
+    },
+    {
+      "feature": "model",
+      "code": "rest",
+      "name": "Smallest remainder beside the glass",
+      "values": {
+        "bath_door": "460",
+        "bath_fixed": "460",
+        "corner_door": "331",
+        "corner_slide": "0",
+        "niche_door": "0",
+        "niche_fixed_door": "330",
+        "partition": "0",
+        "slide_left": "0",
+        "slide_right": "0",
+        "walk_in": "460"
+      }
+    },
+    {
+      "feature": "model",
+      "code": "min_door",
+      "name": "Smallest door without the glass thickness",
+      "values": {
+        "bath_door": "0",
+        "bath_fixed": "0",
+        "corner_door": "450",
+        "corner_slide": "0",
+        "niche_door": "0",
+        "niche_fixed_door": "450",
+        "partition": "0",
+        "slide_left": "0",
+        "slide_right": "0",
+        "walk_in": "0"
+      }
+    },
+    {
+      "feature": "model",
+      "code": "min_glass",
+      "name": "Smallest glass width",
+      "values": {
+        "bath_door": "400",
+        "bath_fixed": "400",
+        "corner_door": "500",
+        "corner_slide": "0",
+        "niche_door": "0",
+        "niche_fixed_door": "500",
+        "partition": "0",
+        "slide_left": "0",
+        "slide_right": "0",
+        "walk_in": "400"
+      }
+    },
+    {
+      "feature": "model",
+      "code": "max_glass",
+      "name": "Largest glass width",
+      "values": {
+        "bath_door": "900",
+        "bath_fixed": "1000",
+        "corner_door": "900",
+        "corner_slide": "4000",
+        "niche_door": "4000",
+        "niche_fixed_door": "900",
+        "partition": "4000",
+        "slide_left": "4000",
+        "slide_right": "4000",
+        "walk_in": "1600"
+      }
+    },
+    {
+      "feature": "model",
+      "code": "fixed",
+      "name": "Has fixed glass beside the door",
+      "values": {
+        "bath_door": "0",
+        "bath_fixed": "0",
+        "corner_door": "1",
+        "corner_slide": "0",
+        "niche_door": "0",
+        "niche_fixed_door": "1",
+        "partition": "0",
+        "slide_left": "0",
+        "slide_right": "0",
+        "walk_in": "0"
+      }
+    },
+    {
+      "feature": "model",
+      "code": "gaps",
+      "name": "Sum of the gaps",
+      "values": {
+        "bath_door": "0",
+        "bath_fixed": "0",
+        "corner_door": "11",
+        "corner_slide": "0",
+        "niche_door": "6",
+        "niche_fixed_door": "10",
+        "partition": "0",
+        "slide_left": "0",
+        "slide_right": "0",
+        "walk_in": "0"
+      }
+    },
+    {
+      "feature": "model",
+      "code": "single",
+      "name": "One door only",
+      "values": {
+        "bath_door": "0",
+        "bath_fixed": "0",
+        "corner_door": "0",
+        "corner_slide": "0",
+        "niche_door": "1",
+        "niche_fixed_door": "0",
+        "partition": "0",
+        "slide_left": "0",
+        "slide_right": "0",
+        "walk_in": "0"
+      }
+    },
+    {
+      "feature": "model",
+      "code": "parts",
+      "name": "Equal glass panels across the width",
+      "values": {
+        "bath_door": "99",
+        "bath_fixed": "99",
+        "corner_door": "99",
+        "corner_slide": "2",
+        "niche_door": "1",
+        "niche_fixed_door": "99",
+        "partition": "99",
+        "slide_left": "2",
+        "slide_right": "2",
+        "walk_in": "99"
+      }
+    },
+    {
+      "feature": "handle",
+      "code": "top",
+      "name": "Room above the handle axis",
+      "unit": "mm",
+      "values": {
+        "bar": "220",
+        "knob": "100"
+      }
+    },
+    {
+      "feature": "swing",
+      "code": "out",
+      "name": "Outward",
+      "values": {
+        "inward": "0",
+        "outward": "1"
+      }
+    },
+    {
+      "feature": "swing",
+      "code": "in",
+      "name": "Inward",
+      "values": {
+        "inward": "1",
+        "outward": "0"
+      }
+    },
+    {
+      "feature": "thickness",
+      "code": "mm",
+      "name": "Thickness",
+      "unit": "mm",
+      "values": {
+        "t10": "10",
+        "t6": "6",
+        "t8": "8"
+      }
+    },
+    {
+      "feature": "thickness",
+      "code": "area",
+      "name": "Largest area of one glass",
+      "unit": "mm²",
+      "values": {
+        "t10": "4000000",
+        "t6": "1800000",
+        "t8": "2800000"
+      }
+    },
+    {
+      "feature": "safety",
+      "code": "min_t",
+      "name": "Smallest thickness",
+      "unit": "mm",
+      "values": {
+        "laminated": "8",
+        "tempered": "6"
+      }
+    },
+    {
+      "feature": "grid",
+      "code": "cols",
+      "name": "Columns",
+      "values": {
+        "g111": "3",
+        "g1111": "4",
+        "g212": "3",
+        "g22": "2"
+      }
+    },
+    {
+      "feature": "grid",
+      "code": "min_t",
+      "name": "Smallest thickness for a partition",
+      "unit": "mm",
+      "values": {
+        "g111": "8",
+        "g1111": "8",
+        "g212": "8",
+        "g22": "8"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "w1",
+      "name": "Width of the first glass",
+      "unit": "mm",
+      "expression": "if(model.fixed > 0, w - glass_w - model.gaps, glass_w)",
+      "shown": true
+    },
+    {
+      "code": "w2",
+      "name": "Width of the second glass (0 — none)",
+      "unit": "mm",
+      "expression": "if(model.fixed > 0, glass_w, 0)",
+      "shown": true
+    },
+    {
+      "code": "area_face",
+      "name": "Area by the opening",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "w * h / 1000000",
+      "shown": true
+    },
+    {
+      "code": "area_glass",
+      "name": "Door or glass area by its width",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "glass_w * h / 1000000",
+      "shown": true
+    },
+    {
+      "code": "area_b",
+      "name": "Area of side b",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "side_b * h / 1000000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "w",
+      "op": "ge",
+      "right": "model.min_w",
+      "message": "The opening is too narrow for this configuration."
+    },
+    {
+      "left": "w",
+      "op": "le",
+      "right": "model.max_w",
+      "message": "The opening is too wide for this configuration: choose another one."
+    },
+    {
+      "left": "h",
+      "op": "ge",
+      "right": "model.min_h",
+      "message": "The height is too small for this configuration."
+    },
+    {
+      "left": "w - glass_w",
+      "op": "ge",
+      "right": "model.rest",
+      "message": "Not enough room beside the glass: reduce the door or glass width, or enlarge the opening."
+    },
+    {
+      "left": "glass_w",
+      "op": "ge",
+      "right": "model.min_glass",
+      "message": "The glass is too narrow for this configuration."
+    },
+    {
+      "left": "glass_w",
+      "op": "le",
+      "right": "model.max_glass",
+      "message": "The glass is too wide for this configuration."
+    },
+    {
+      "left": "glass_w - thickness.mm",
+      "op": "ge",
+      "right": "model.min_door",
+      "message": "The passage is narrower than 450 mm."
+    },
+    {
+      "left": "handle_h + handle.top",
+      "op": "le",
+      "right": "h",
+      "message": "The handle hole is too close to the top edge of the glass: lower the handle."
+    },
+    {
+      "left": "w * h",
+      "op": "le",
+      "right": "thickness.area * model.parts",
+      "message": "The glass is too large for this thickness: choose a thicker one."
+    },
+    {
+      "left": "glass_w * h",
+      "op": "le",
+      "right": "thickness.area",
+      "message": "The glass is too large for this thickness: choose a thicker one."
+    },
+    {
+      "left": "(w - glass_w) * h",
+      "op": "le",
+      "right": "thickness.area + 100000000 * (1 - model.fixed)",
+      "message": "The fixed glass is too large for this thickness: choose a thicker one or a wider door."
+    },
+    {
+      "left": "side_b * h",
+      "op": "le",
+      "right": "thickness.area",
+      "message": "The glass of side b is too large for this thickness: choose a thicker one."
+    },
+    {
+      "left": "w * h",
+      "op": "le",
+      "right": "thickness.area * grid.cols",
+      "message": "The partition glass is too large for this thickness: choose a thicker one or more columns."
+    },
+    {
+      "left": "thickness.mm",
+      "op": "ge",
+      "right": "grid.min_t",
+      "message": "A partition needs glass from 8 mm."
+    },
+    {
+      "left": "thickness.mm",
+      "op": "ge",
+      "right": "safety.min_t",
+      "message": "In this sample laminated glass starts at 8 mm."
+    },
+    {
+      "left": "glass_w * swing.out",
+      "op": "le",
+      "right": "front_clear",
+      "message": "The door would hit the wall or a fixture: choose a narrower door, a sliding door or opening inward."
+    },
+    {
+      "left": "(w - 6) * swing.out * model.single",
+      "op": "le",
+      "right": "front_clear",
+      "message": "The door would hit the wall or a fixture: choose a narrower door, a sliding door or opening inward."
+    },
+    {
+      "left": "glass_w * swing.in",
+      "op": "le",
+      "right": "side_b",
+      "message": "An inward door would hit the back wall: open it outward."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "m_walk_in",
+      "name": "Glass with edge work",
+      "formula": "area_glass",
+      "when": [
+        "model",
+        "walk_in"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "m_niche_door",
+      "name": "Glass with edge work",
+      "formula": "area_face",
+      "when": [
+        "model",
+        "niche_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "m_niche_fixed_door",
+      "name": "Glass with edge work",
+      "formula": "area_face",
+      "when": [
+        "model",
+        "niche_fixed_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "m_slide_left",
+      "name": "Glass with edge work",
+      "formula": "area_face",
+      "when": [
+        "model",
+        "slide_left"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "m_slide_right",
+      "name": "Glass with edge work",
+      "formula": "area_face",
+      "when": [
+        "model",
+        "slide_right"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "m_corner_door",
+      "name": "Glass with edge work",
+      "formula": "area_face",
+      "when": [
+        "model",
+        "corner_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "m_corner_slide",
+      "name": "Glass with edge work",
+      "formula": "area_face",
+      "when": [
+        "model",
+        "corner_slide"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "m_bath_door",
+      "name": "Glass with edge work",
+      "formula": "area_glass",
+      "when": [
+        "model",
+        "bath_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "m_bath_fixed",
+      "name": "Glass with edge work",
+      "formula": "area_glass",
+      "when": [
+        "model",
+        "bath_fixed"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "m_partition",
+      "name": "Glass with edge work",
+      "formula": "area_face",
+      "when": [
+        "model",
+        "partition"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "b_corner_door",
+      "name": "Glass of side b",
+      "formula": "area_b",
+      "when": [
+        "model",
+        "corner_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "b_corner_slide",
+      "name": "Glass of side b",
+      "formula": "area_b",
+      "when": [
+        "model",
+        "corner_slide"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "60000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Enclosure installation",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "180000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "shower",
+    "gen": 1,
+    "bindings": {
+      "a_scheme": {
+        "feature": "model",
+        "options": {
+          "bath_door": "h",
+          "bath_fixed": "f",
+          "corner_door": "f h",
+          "corner_slide": "f sl",
+          "niche_door": "h",
+          "niche_fixed_door": "f h",
+          "partition": "none",
+          "slide_left": "f sl",
+          "slide_right": "sr f",
+          "walk_in": "f"
+        }
+      },
+      "a_w1": {
+        "formula": "w1"
+      },
+      "a_w2": {
+        "formula": "w2"
+      },
+      "b_scheme": {
+        "feature": "model",
+        "options": {
+          "bath_door": "none",
+          "bath_fixed": "none",
+          "corner_door": "f",
+          "corner_slide": "f",
+          "niche_door": "none",
+          "niche_fixed_door": "none",
+          "partition": "none",
+          "slide_left": "none",
+          "slide_right": "none",
+          "walk_in": "none"
+        }
+      },
+      "config": {
+        "feature": "model",
+        "options": {
+          "bath_door": "bath_screen",
+          "bath_fixed": "bath_screen",
+          "corner_door": "corner_90",
+          "corner_slide": "corner_90",
+          "niche_door": "niche_swing",
+          "niche_fixed_door": "niche_swing",
+          "partition": "partition",
+          "slide_left": "niche_sliding",
+          "slide_right": "niche_sliding",
+          "walk_in": "walk_in"
+        }
+      },
+      "corner_side": {
+        "feature": "corner_side"
+      },
+      "front_clear": {
+        "number": "front_clear"
+      },
+      "glass": {
+        "feature": "tint"
+      },
+      "grid": {
+        "feature": "grid",
+        "options": {
+          "g111": "1 1 1",
+          "g1111": "1 1 1 1",
+          "g212": "2 1 2",
+          "g22": "2 2"
+        }
+      },
+      "h": {
+        "number": "h"
+      },
+      "handle": {
+        "feature": "handle"
+      },
+      "handle_h": {
+        "number": "handle_h"
+      },
+      "hardware": {
+        "feature": "hardware"
+      },
+      "hinge": {
+        "feature": "side"
+      },
+      "mount": {
+        "feature": "mount"
+      },
+      "mullion": {
+        "feature": "model",
+        "options": {
+          "bath_door": "0",
+          "bath_fixed": "0",
+          "corner_door": "0",
+          "corner_slide": "0",
+          "niche_door": "0",
+          "niche_fixed_door": "0",
+          "partition": "40",
+          "slide_left": "0",
+          "slide_right": "0",
+          "walk_in": "0"
+        }
+      },
+      "overlap": {
+        "feature": "model",
+        "options": {
+          "bath_door": "0",
+          "bath_fixed": "0",
+          "corner_door": "0",
+          "corner_slide": "50",
+          "niche_door": "0",
+          "niche_fixed_door": "0",
+          "partition": "0",
+          "slide_left": "50",
+          "slide_right": "50",
+          "walk_in": "0"
+        }
+      },
+      "safety": {
+        "feature": "safety"
+      },
+      "side_b": {
+        "number": "side_b"
+      },
+      "stabilizer": {
+        "feature": "stabilizer"
+      },
+      "swing": {
+        "feature": "swing"
+      },
+      "t": {
+        "feature": "thickness",
+        "options": {
+          "t10": "10",
+          "t6": "6",
+          "t8": "8"
+        }
+      },
+      "w": {
+        "number": "w"
+      },
+      "wall_side": {
+        "feature": "wall_side"
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DealSimulation",
+  "description": "200 reply of POST /v1/deals/evaluate for a secret API key (osn_sk_*): list, discounts, net totals, and policy verdict without cost or margin fields (rule 43).",
+  "type": "object",
+  "required": [
+    "list_total",
+    "discount_total",
+    "order_discount",
+    "net_total",
+    "lines",
+    "line_depth_bps",
+    "order_depth_bps",
+    "within_policy",
+    "violations",
+    "required_role",
+    "input_hash"
+  ],
+  "properties": {
+    "list_total": {
+      "type": "integer",
+      "description": "Sum of list prices in integer minor units of currency."
+    },
+    "discount_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Sum of line discounts in integer minor units."
+    },
+    "order_discount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Flat order-level discount in integer minor units."
+    },
+    "net_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Net total after all discounts in integer minor units (matches the total a real quote would issue with)."
+    },
+    "lines": {
+      "type": "array",
+      "description": "Priced lines with discounts applied in integer minor units (never contains cost).",
+      "items": {
+        "type": "object",
+        "required": ["idx", "name", "list", "discount_bps", "discount", "net"],
+        "properties": {
+          "idx": {
+            "$ref": "common.schema.json#/$defs/PriceLineIdx",
+            "description": "Dense price line index."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name of the price line."
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "0-based position index for multi-position offers."
+          },
+          "list": {
+            "type": "integer",
+            "description": "List price in integer minor units."
+          },
+          "discount_bps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "description": "Line discount in basis points (0 to 10000)."
+          },
+          "discount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Line discount amount in integer minor units."
+          },
+          "net": {
+            "type": "integer",
+            "description": "Net line amount after discount in integer minor units."
+          }
+        },
+        "x-documented-members": true
+      }
+    },
+    "positions": {
+      "type": "array",
+      "description": "Per-position list, discount, and net totals for multi-position offers (never contains cost or margin).",
+      "items": {
+        "type": "object",
+        "required": ["position", "list", "discount", "net"],
+        "properties": {
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "0-based position index."
+          },
+          "list": {
+            "type": "integer",
+            "description": "Position list total in integer minor units."
+          },
+          "discount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Position discount total in integer minor units."
+          },
+          "net": {
+            "type": "integer",
+            "description": "Position net total in integer minor units."
+          }
+        },
+        "x-documented-members": true
+      }
+    },
+    "line_depth_bps": {
+      "type": "integer",
+      "description": "Deepest line discount in basis points."
+    },
+    "order_depth_bps": {
+      "type": "integer",
+      "description": "Effective overall discount depth in basis points."
+    },
+    "within_policy": {
+      "type": "boolean",
+      "description": "True when the simulated quote satisfies the organization's deal policy and can be issued without approval."
+    },
+    "violations": {
+      "type": "array",
+      "description": "Policy rules broken by this simulated quote (empty when within_policy is true).",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Violation"
+      }
+    },
+    "required_role": {
+      "type": ["string", "null"],
+      "x-known-values": ["approver", "owner"],
+      "description": "Role required to approve this quote when outside policy, or null when within policy."
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "32-character hex digest of the canonical inputs an approval would bind to."
+    }
+  },
+  "x-documented-members": true
+}

@@ -1,0 +1,1695 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "system_type",
+      "name": "Тип станції",
+      "options": [
+        {
+          "code": "grid",
+          "name": "Мережева СЕС",
+          "default": true
+        },
+        {
+          "code": "hybrid",
+          "name": "Гібридна СЕС з АКБ"
+        }
+      ]
+    },
+    {
+      "code": "phase_network",
+      "name": "Мережа обʼєкта",
+      "options": [
+        {
+          "code": "p1",
+          "name": "Однофазна 230 В",
+          "default": true
+        },
+        {
+          "code": "p3",
+          "name": "Трифазна 400 В"
+        }
+      ]
+    },
+    {
+      "code": "panel",
+      "name": "Сонячна панель",
+      "options": [
+        {
+          "code": "p450",
+          "name": "Панель 450 Вт, монокристалічна PERC",
+          "default": true
+        },
+        {
+          "code": "p500",
+          "name": "Панель 500 Вт, монокристалічна N-Type"
+        },
+        {
+          "code": "p550",
+          "name": "Панель 550 Вт, двостороння N-Type"
+        },
+        {
+          "code": "p600",
+          "name": "Панель 600 Вт, високопотужна N-Type"
+        }
+      ]
+    },
+    {
+      "code": "inverter",
+      "name": "Інвертор",
+      "options": [
+        {
+          "code": "i3_1p",
+          "name": "Інвертор мережевий 3 кВт, 1 фаза"
+        },
+        {
+          "code": "i5_1p",
+          "name": "Інвертор мережевий 5 кВт, 1 фаза"
+        },
+        {
+          "code": "i6_1p_hyb",
+          "name": "Інвертор гібридний 6 кВт, 1 фаза"
+        },
+        {
+          "code": "i10_3p",
+          "name": "Інвертор мережевий 10 кВт, 3 фази"
+        },
+        {
+          "code": "i10_3p_hyb",
+          "name": "Інвертор гібридний 10 кВт, 3 фази"
+        },
+        {
+          "code": "i15_3p_hyb",
+          "name": "Інвертор гібридний 15 кВт, 3 фази"
+        }
+      ]
+    },
+    {
+      "code": "battery",
+      "name": "Акумуляторний модуль LFP",
+      "options": [
+        {
+          "code": "bat_5",
+          "name": "Модуль АКБ LFP 5.12 кВт·год (51.2 В)",
+          "default": true
+        },
+        {
+          "code": "bat_10",
+          "name": "Модуль АКБ LFP 10.24 кВт·год (51.2 В)"
+        }
+      ]
+    },
+    {
+      "code": "roof_type",
+      "name": "Тип даху та кріплення",
+      "options": [
+        {
+          "code": "metal",
+          "name": "Скатний дах — металочерепиця / профнастил",
+          "default": true
+        },
+        {
+          "code": "tile",
+          "name": "Скатний дах — керамічна / бітумна черепиця"
+        },
+        {
+          "code": "flat",
+          "name": "Плоский дах — баластна алюмінієва система"
+        },
+        {
+          "code": "ground",
+          "name": "Наземна конструкція (оцинкований профіль)"
+        }
+      ]
+    },
+    {
+      "code": "dc_protection",
+      "name": "Захист по постійному струму DC",
+      "options": [
+        {
+          "code": "dc_1str",
+          "name": "Щит DC на 1 рядок (ПЗІП ІІ + запобіжники)",
+          "default": true
+        },
+        {
+          "code": "dc_2str",
+          "name": "Щит DC на 2 рядки (ПЗІП І+ІІ + розʼєднувач)"
+        },
+        {
+          "code": "dc_4str",
+          "name": "Щит DC на 3–4 рядки (ПЗІП І+ІІ + розʼєднувач)"
+        }
+      ]
+    },
+    {
+      "code": "ac_protection",
+      "name": "Захист по змінному струму AC",
+      "options": [
+        {
+          "code": "ac_1p",
+          "name": "Щит AC 1 фаза (автомат + ПЗІП + УЗО)",
+          "default": true
+        },
+        {
+          "code": "ac_3p",
+          "name": "Щит AC 3 фази (автомат + ПЗІП + реле напруги)"
+        },
+        {
+          "code": "ac_1p_avr",
+          "name": "Щит AC 1 фаза + АВР резервного живлення"
+        },
+        {
+          "code": "ac_3p_avr",
+          "name": "Щит AC 3 фази + АВР резервного живлення"
+        }
+      ]
+    },
+    {
+      "code": "cabling",
+      "name": "Сонячний кабель та конектори",
+      "options": [
+        {
+          "code": "cab_4",
+          "name": "Кабель 4 мм² (2×50 м на рядок) + комплект MC4",
+          "default": true
+        },
+        {
+          "code": "cab_6",
+          "name": "Кабель 6 мм² (2×50 м на рядок) + комплект MC4"
+        },
+        {
+          "code": "cab_10",
+          "name": "Кабель 10 мм² (2×50 м на рядок) + посилені MC4"
+        }
+      ]
+    },
+    {
+      "code": "earthing",
+      "name": "Контур заземлення та блискавкозахист",
+      "options": [
+        {
+          "code": "earth_std",
+          "name": "Стандартне заземлення конструкції",
+          "default": true
+        },
+        {
+          "code": "earth_deep",
+          "name": "Глибинний контур заземлення (6 м)"
+        },
+        {
+          "code": "earth_lps",
+          "name": "Контур заземлення + зовнішній блискавкозахист"
+        }
+      ]
+    },
+    {
+      "code": "monitoring",
+      "name": "Моніторинг та керування",
+      "options": [
+        {
+          "code": "mon_wifi",
+          "name": "Wi-Fi модуль моніторингу (базовий)",
+          "default": true
+        },
+        {
+          "code": "mon_lan",
+          "name": "Ethernet/LAN шлюз для стабільного звʼязку"
+        },
+        {
+          "code": "mon_smart_1p",
+          "name": "Розумний лічильник 1Ф (обмеження експорту)"
+        },
+        {
+          "code": "mon_smart_3p",
+          "name": "Розумний лічильник 3Ф (обмеження експорту)"
+        }
+      ]
+    },
+    {
+      "code": "backup_box",
+      "name": "Підключення резервних навантажень",
+      "options": [
+        {
+          "code": "bkp_none",
+          "name": "Без виділення окремої лінії",
+          "default": true
+        },
+        {
+          "code": "bkp_essential",
+          "name": "Виділення групи критичних споживачів"
+        },
+        {
+          "code": "bkp_whole",
+          "name": "Повне резервування будинку (перемикач навантаження)"
+        }
+      ]
+    },
+    {
+      "code": "battery_rack",
+      "name": "Стійка / шафа для АКБ",
+      "options": [
+        {
+          "code": "rack_wall",
+          "name": "Настінний монтаж модулів",
+          "default": true
+        },
+        {
+          "code": "rack_floor",
+          "name": "Підлогова модульна стійка"
+        },
+        {
+          "code": "rack_cabinet",
+          "name": "Закрита металева шафа з вентиляцією"
+        }
+      ]
+    },
+    {
+      "code": "installation",
+      "name": "Монтаж та пусконалагодження",
+      "options": [
+        {
+          "code": "inst_turnkey",
+          "name": "Монтаж «під ключ» (ціна за кВт)",
+          "default": true
+        },
+        {
+          "code": "inst_supervision",
+          "name": "Шеф-монтаж і запуск (ціна за кВт)"
+        }
+      ]
+    },
+    {
+      "code": "commissioning",
+      "name": "Пусконалагодження та документи",
+      "options": [
+        {
+          "code": "comm_std",
+          "name": "Базове налаштування та інструктаж",
+          "default": true
+        },
+        {
+          "code": "comm_green",
+          "name": "Підготовка пакета документів для Net Billing"
+        },
+        {
+          "code": "comm_audit",
+          "name": "Тепловізійна перевірка та звіт після запуску"
+        }
+      ]
+    },
+    {
+      "code": "warranty",
+      "name": "Розширена сервісна підтримка",
+      "options": [
+        {
+          "code": "war_std",
+          "name": "Стандартна гарантія на монтаж 2 роки",
+          "default": true
+        },
+        {
+          "code": "war_5y",
+          "name": "Розширений сервіс 5 років (щорічний огляд)"
+        },
+        {
+          "code": "war_10y",
+          "name": "Преміум сервіс 10 років + пріоритетний виїзд"
+        }
+      ]
+    },
+    {
+      "code": "delivery",
+      "name": "Доставка обладнання",
+      "options": [
+        {
+          "code": "del_pickup",
+          "name": "Самовивіз зі складу (Київ / Львів)"
+        },
+        {
+          "code": "del_region",
+          "name": "Доставка по області",
+          "default": true
+        },
+        {
+          "code": "del_ua",
+          "name": "Адресна доставка по Україні"
+        }
+      ]
+    },
+    {
+      "code": "roof_slope",
+      "name": "Кут нахилу конструкції",
+      "options": [
+        {
+          "code": "slope_15",
+          "name": "15° (малий кут)"
+        },
+        {
+          "code": "slope_30",
+          "name": "30° (оптимальний для даху)",
+          "default": true
+        },
+        {
+          "code": "slope_35",
+          "name": "35° (універсальний)"
+        },
+        {
+          "code": "slope_45",
+          "name": "45° (зимовий акцент)"
+        }
+      ]
+    },
+    {
+      "code": "optimizer",
+      "name": "Оптимізатори потужності",
+      "options": [
+        {
+          "code": "opt_none",
+          "name": "Без оптимізаторів",
+          "default": true
+        },
+        {
+          "code": "opt_partial",
+          "name": "Часткове встановлення на затінену зону"
+        },
+        {
+          "code": "opt_full",
+          "name": "Повне покриття всіх панелей"
+        }
+      ]
+    },
+    {
+      "code": "surge_ext",
+      "name": "Захист від перенапруги мережі",
+      "options": [
+        {
+          "code": "surge_std",
+          "name": "Штатний захист щита AC",
+          "default": true
+        },
+        {
+          "code": "surge_relay",
+          "name": "Програмоване реле контролю напруги"
+        },
+        {
+          "code": "surge_stab",
+          "name": "Підготовка під стабілізатор напруги"
+        }
+      ]
+    },
+    {
+      "code": "fasteners",
+      "name": "Кріпильний комплект",
+      "options": [
+        {
+          "code": "fast_std",
+          "name": "Нержавійка A2 (стандарт)",
+          "default": true
+        },
+        {
+          "code": "fast_a4",
+          "name": "Посилена нержавійка A4 (морська)"
+        },
+        {
+          "code": "fast_anti_theft",
+          "name": "Антивандальний кріпильний набір"
+        }
+      ]
+    },
+    {
+      "code": "cable_tray",
+      "name": "Кабель-канал та траса",
+      "options": [
+        {
+          "code": "tray_pvc",
+          "name": "Гофротруба ПВХ УФ-стійка",
+          "default": true
+        },
+        {
+          "code": "tray_metal",
+          "name": "Перфорований металевий лоток"
+        },
+        {
+          "code": "tray_underground",
+          "name": "Підземна прокладка в ПЕ-трубі"
+        }
+      ]
+    },
+    {
+      "code": "inverter_mount",
+      "name": "Місце встановлення інвертора",
+      "options": [
+        {
+          "code": "loc_tech",
+          "name": "Технічне приміщення / котельня",
+          "default": true
+        },
+        {
+          "code": "loc_garage",
+          "name": "Гараж або підсобне приміщення"
+        },
+        {
+          "code": "loc_outdoor",
+          "name": "Зовнішня стіна під навісом (IP65)"
+        }
+      ]
+    },
+    {
+      "code": "label_kit",
+      "name": "Маркування та схема щита",
+      "options": [
+        {
+          "code": "lbl_std",
+          "name": "Базове маркування ліній DC/AC",
+          "default": true
+        },
+        {
+          "code": "lbl_eng",
+          "name": "Повна однолінійна схема та шильди"
+        }
+      ]
+    },
+    {
+      "code": "distance_zone",
+      "name": "Віддаленість обʼєкта",
+      "options": [
+        {
+          "code": "dist_30",
+          "name": "До 30 км від обласного центру",
+          "default": true
+        },
+        {
+          "code": "dist_60",
+          "name": "30–60 км"
+        },
+        {
+          "code": "dist_100",
+          "name": "60–100 км"
+        },
+        {
+          "code": "dist_150",
+          "name": "Понад 100 км"
+        }
+      ]
+    },
+    {
+      "code": "prep_works",
+      "name": "Підготовчі роботи",
+      "options": [
+        {
+          "code": "prep_none",
+          "name": "Не потрібні",
+          "default": true
+        },
+        {
+          "code": "prep_trench",
+          "name": "Земляні роботи під трасу"
+        },
+        {
+          "code": "prep_frame",
+          "name": "Посилення кроквяної системи"
+        }
+      ]
+    },
+    {
+      "code": "meter_prep",
+      "name": "Підготовка вузла обліку",
+      "options": [
+        {
+          "code": "mtr_none",
+          "name": "Існуючий лічильник",
+          "default": true
+        },
+        {
+          "code": "mtr_bidir",
+          "name": "Підготовка під двонаправлений лічильник"
+        },
+        {
+          "code": "mtr_modem",
+          "name": "Модем АСКОЕ для передачі даних"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "panels_per_string",
+      "name": "Панелей у рядку",
+      "unit": "шт",
+      "min": 4,
+      "max": 24,
+      "default": 10
+    },
+    {
+      "code": "strings",
+      "name": "Кількість рядків",
+      "unit": "шт",
+      "min": 1,
+      "max": 4,
+      "default": 1
+    },
+    {
+      "code": "battery_modules",
+      "name": "Кількість модулів АКБ",
+      "unit": "шт",
+      "min": 1,
+      "max": 6,
+      "default": 2
+    },
+    {
+      "code": "cable_extra_m",
+      "name": "Додаткова довжина кабельної траси",
+      "unit": "м",
+      "min": 1,
+      "max": 100,
+      "default": 10
+    }
+  ],
+  "rules": [],
+  "conditions": [
+    {
+      "target": {
+        "feature": "battery"
+      },
+      "when": {
+        "options": [
+          [
+            "system_type",
+            "hybrid"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "battery_modules"
+      },
+      "when": {
+        "options": [
+          [
+            "system_type",
+            "hybrid"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "backup_box"
+      },
+      "when": {
+        "options": [
+          [
+            "system_type",
+            "hybrid"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "battery_rack"
+      },
+      "when": {
+        "options": [
+          [
+            "system_type",
+            "hybrid"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "inv_i3_1p",
+      "name": "Інвертор мережевий 3 кВт (1Ф)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i3_1p"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1850000"
+      }
+    },
+    {
+      "code": "inv_i5_1p",
+      "name": "Інвертор мережевий 5 кВт (1Ф)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i5_1p"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "2450000"
+      }
+    },
+    {
+      "code": "inv_i6_1p_hyb",
+      "name": "Інвертор гібридний 6 кВт (1Ф)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i6_1p_hyb"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "4600000"
+      }
+    },
+    {
+      "code": "inv_i10_3p",
+      "name": "Інвертор мережевий 10 кВт (3Ф)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i10_3p"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "4100000"
+      }
+    },
+    {
+      "code": "inv_i10_3p_hyb",
+      "name": "Інвертор гібридний 10 кВт (3Ф)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i10_3p_hyb"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "7800000"
+      }
+    },
+    {
+      "code": "inv_i15_3p_hyb",
+      "name": "Інвертор гібридний 15 кВт (3Ф)",
+      "kind": "fixed",
+      "when": [
+        "inverter",
+        "i15_3p_hyb"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "9800000"
+      }
+    },
+    {
+      "code": "mount_metal",
+      "name": "Кріплення на металочерепицю",
+      "kind": "tier_slab",
+      "when": [
+        "roof_type",
+        "metal"
+      ],
+      "line": true,
+      "total_input": true,
+      "bands": [
+        {
+          "from": 1,
+          "to": 20,
+          "rates": {
+            "UAH": "120000000000"
+          }
+        },
+        {
+          "from": 21,
+          "rates": {
+            "UAH": "105000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "mount_tile",
+      "name": "Кріплення на черепицю",
+      "kind": "tier_slab",
+      "when": [
+        "roof_type",
+        "tile"
+      ],
+      "line": true,
+      "total_input": true,
+      "bands": [
+        {
+          "from": 1,
+          "to": 20,
+          "rates": {
+            "UAH": "145000000000"
+          }
+        },
+        {
+          "from": 21,
+          "rates": {
+            "UAH": "130000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "mount_flat",
+      "name": "Баластна система на плоский дах",
+      "kind": "tier_slab",
+      "when": [
+        "roof_type",
+        "flat"
+      ],
+      "line": true,
+      "total_input": true,
+      "bands": [
+        {
+          "from": 1,
+          "to": 20,
+          "rates": {
+            "UAH": "195000000000"
+          }
+        },
+        {
+          "from": 21,
+          "rates": {
+            "UAH": "175000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "mount_ground",
+      "name": "Наземна конструкція",
+      "kind": "tier_slab",
+      "when": [
+        "roof_type",
+        "ground"
+      ],
+      "line": true,
+      "total_input": true,
+      "bands": [
+        {
+          "from": 1,
+          "to": 20,
+          "rates": {
+            "UAH": "240000000000"
+          }
+        },
+        {
+          "from": 21,
+          "rates": {
+            "UAH": "215000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "dc_1str",
+      "name": "Щит захисту DC (1 рядок)",
+      "kind": "fixed",
+      "when": [
+        "dc_protection",
+        "dc_1str"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "420000"
+      }
+    },
+    {
+      "code": "dc_2str",
+      "name": "Щит захисту DC (2 рядки)",
+      "kind": "fixed",
+      "when": [
+        "dc_protection",
+        "dc_2str"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "780000"
+      }
+    },
+    {
+      "code": "dc_4str",
+      "name": "Щит захисту DC (3–4 рядки)",
+      "kind": "fixed",
+      "when": [
+        "dc_protection",
+        "dc_4str"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1250000"
+      }
+    },
+    {
+      "code": "ac_1p",
+      "name": "Щит захисту AC (1 фаза)",
+      "kind": "fixed",
+      "when": [
+        "ac_protection",
+        "ac_1p"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "380000"
+      }
+    },
+    {
+      "code": "ac_3p",
+      "name": "Щит захисту AC (3 фази)",
+      "kind": "fixed",
+      "when": [
+        "ac_protection",
+        "ac_3p"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "640000"
+      }
+    },
+    {
+      "code": "ac_1p_avr",
+      "name": "Щит AC 1Ф з АВР",
+      "kind": "fixed",
+      "when": [
+        "ac_protection",
+        "ac_1p_avr"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "890000"
+      }
+    },
+    {
+      "code": "ac_3p_avr",
+      "name": "Щит AC 3Ф з АВР",
+      "kind": "fixed",
+      "when": [
+        "ac_protection",
+        "ac_3p_avr"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1350000"
+      }
+    },
+    {
+      "code": "cab_4",
+      "name": "Кабель 4 мм² + MC4 (на рядок)",
+      "kind": "tier_slab",
+      "when": [
+        "cabling",
+        "cab_4"
+      ],
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "strings"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "rates": {
+            "UAH": "350000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "cab_6",
+      "name": "Кабель 6 мм² + MC4 (на рядок)",
+      "kind": "tier_slab",
+      "when": [
+        "cabling",
+        "cab_6"
+      ],
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "strings"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "rates": {
+            "UAH": "490000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "cab_10",
+      "name": "Кабель 10 мм² + MC4 (на рядок)",
+      "kind": "tier_slab",
+      "when": [
+        "cabling",
+        "cab_10"
+      ],
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "strings"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "rates": {
+            "UAH": "720000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "cable_extra_tier",
+      "name": "Додатковий кабель траси",
+      "kind": "tier_slab",
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "cable_extra_m"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "to": 20,
+          "rates": {
+            "UAH": "12000000000"
+          }
+        },
+        {
+          "from": 21,
+          "rates": {
+            "UAH": "10000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "earth_std",
+      "name": "Заземлення конструкції",
+      "kind": "fixed",
+      "when": [
+        "earthing",
+        "earth_std"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "250000"
+      }
+    },
+    {
+      "code": "earth_deep",
+      "name": "Глибинний контур заземлення",
+      "kind": "fixed",
+      "when": [
+        "earthing",
+        "earth_deep"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "680000"
+      }
+    },
+    {
+      "code": "earth_lps",
+      "name": "Заземлення + блискавкозахист",
+      "kind": "fixed",
+      "when": [
+        "earthing",
+        "earth_lps"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1650000"
+      }
+    },
+    {
+      "code": "del_region",
+      "name": "Доставка по області",
+      "kind": "fixed",
+      "when": [
+        "delivery",
+        "del_region"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "250000"
+      }
+    },
+    {
+      "code": "del_ua",
+      "name": "Адресна доставка по Україні",
+      "kind": "fixed",
+      "when": [
+        "delivery",
+        "del_ua"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "550000"
+      }
+    },
+    {
+      "code": "equipment_subtotal",
+      "name": "Обладнання (панелі та інвертор)",
+      "kind": "sum",
+      "line": false,
+      "total_input": false,
+      "inputs": [
+        "panel_p450",
+        "panel_p500",
+        "panel_p550",
+        "panel_p600",
+        "inv_i3_1p",
+        "inv_i5_1p",
+        "inv_i6_1p_hyb",
+        "inv_i10_3p",
+        "inv_i10_3p_hyb",
+        "inv_i15_3p_hyb"
+      ]
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "system",
+        "title": "Система",
+        "sections": [
+          {
+            "id": "system",
+            "title": "Система",
+            "groups": [
+              {
+                "id": "system",
+                "title": "Система",
+                "features": [
+                  {
+                    "feature": "system_type"
+                  },
+                  {
+                    "feature": "phase_network"
+                  },
+                  {
+                    "feature": "panel"
+                  },
+                  {
+                    "number": "panels_per_string"
+                  },
+                  {
+                    "number": "strings"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "inverter",
+        "title": "Інвертор і батарея",
+        "sections": [
+          {
+            "id": "inverter",
+            "title": "Інвертор і батарея",
+            "groups": [
+              {
+                "id": "inverter",
+                "title": "Інвертор і батарея",
+                "features": [
+                  {
+                    "feature": "inverter"
+                  },
+                  {
+                    "feature": "inverter_mount"
+                  },
+                  {
+                    "feature": "optimizer"
+                  },
+                  {
+                    "feature": "battery"
+                  },
+                  {
+                    "number": "battery_modules"
+                  },
+                  {
+                    "feature": "battery_rack"
+                  },
+                  {
+                    "feature": "backup_box"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "roof",
+        "title": "Дах і кріплення",
+        "sections": [
+          {
+            "id": "roof",
+            "title": "Дах і кріплення",
+            "groups": [
+              {
+                "id": "roof",
+                "title": "Дах і кріплення",
+                "features": [
+                  {
+                    "feature": "roof_type"
+                  },
+                  {
+                    "feature": "roof_slope"
+                  },
+                  {
+                    "feature": "fasteners"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "protection",
+        "title": "Захист і кабелі",
+        "sections": [
+          {
+            "id": "protection",
+            "title": "Захист і кабелі",
+            "groups": [
+              {
+                "id": "protection",
+                "title": "Захист і кабелі",
+                "features": [
+                  {
+                    "feature": "dc_protection"
+                  },
+                  {
+                    "feature": "ac_protection"
+                  },
+                  {
+                    "feature": "surge_ext"
+                  },
+                  {
+                    "feature": "earthing"
+                  },
+                  {
+                    "feature": "cabling"
+                  },
+                  {
+                    "number": "cable_extra_m"
+                  },
+                  {
+                    "feature": "cable_tray"
+                  },
+                  {
+                    "feature": "label_kit"
+                  },
+                  {
+                    "feature": "monitoring"
+                  },
+                  {
+                    "feature": "meter_prep"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "service",
+        "title": "Монтаж і сервіс",
+        "sections": [
+          {
+            "id": "service",
+            "title": "Монтаж і сервіс",
+            "groups": [
+              {
+                "id": "service",
+                "title": "Монтаж і сервіс",
+                "features": [
+                  {
+                    "feature": "installation"
+                  },
+                  {
+                    "feature": "prep_works"
+                  },
+                  {
+                    "feature": "commissioning"
+                  },
+                  {
+                    "feature": "distance_zone"
+                  },
+                  {
+                    "feature": "delivery"
+                  },
+                  {
+                    "feature": "warranty"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "panel",
+      "code": "power_w",
+      "name": "Потужність панелі",
+      "unit": "Вт",
+      "values": {
+        "p450": "450",
+        "p500": "500",
+        "p550": "550",
+        "p600": "600"
+      }
+    },
+    {
+      "feature": "panel",
+      "code": "voc_v",
+      "name": "Напруга холостого ходу (Voc)",
+      "unit": "В",
+      "scale": 1,
+      "values": {
+        "p450": "395",
+        "p500": "420",
+        "p550": "495",
+        "p600": "518"
+      }
+    },
+    {
+      "feature": "inverter",
+      "code": "max_voc_v",
+      "name": "Макс. вхідна напруга DC",
+      "unit": "В",
+      "values": {
+        "i10_3p": "1000",
+        "i10_3p_hyb": "1000",
+        "i15_3p_hyb": "1100",
+        "i3_1p": "550",
+        "i5_1p": "550",
+        "i6_1p_hyb": "550"
+      }
+    },
+    {
+      "feature": "inverter",
+      "code": "rated_kw",
+      "name": "Номінальна потужність AC",
+      "unit": "кВт",
+      "scale": 1,
+      "values": {
+        "i10_3p": "100",
+        "i10_3p_hyb": "100",
+        "i15_3p_hyb": "150",
+        "i3_1p": "30",
+        "i5_1p": "50",
+        "i6_1p_hyb": "60"
+      }
+    },
+    {
+      "feature": "inverter",
+      "code": "phases",
+      "name": "Кількість фаз",
+      "values": {
+        "i10_3p": "3",
+        "i10_3p_hyb": "3",
+        "i15_3p_hyb": "3",
+        "i3_1p": "1",
+        "i5_1p": "1",
+        "i6_1p_hyb": "1"
+      }
+    },
+    {
+      "feature": "inverter",
+      "code": "supports_battery",
+      "name": "Підтримка АКБ",
+      "values": {
+        "i10_3p": "0",
+        "i10_3p_hyb": "1",
+        "i15_3p_hyb": "1",
+        "i3_1p": "0",
+        "i5_1p": "0",
+        "i6_1p_hyb": "1"
+      }
+    },
+    {
+      "feature": "battery",
+      "code": "cap_kwh",
+      "name": "Ємність модуля",
+      "unit": "кВт·год",
+      "scale": 2,
+      "values": {
+        "bat_10": "1024",
+        "bat_5": "512"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "total_panels",
+      "name": "Загальна кількість панелей",
+      "unit": "шт",
+      "expression": "panels_per_string * strings",
+      "shown": true
+    },
+    {
+      "code": "dc_kw",
+      "name": "Потужність поля (DC)",
+      "unit": "кВт",
+      "scale": 2,
+      "expression": "total_panels * panel.power_w / 1000",
+      "shown": true
+    },
+    {
+      "code": "string_voc",
+      "name": "Напруга рядка (Voc)",
+      "unit": "В",
+      "scale": 1,
+      "expression": "panels_per_string * panel.voc_v",
+      "shown": true
+    },
+    {
+      "code": "dc_ac_ratio",
+      "name": "Коефіцієнт DC/AC",
+      "scale": 2,
+      "expression": "dc_kw / inverter.rated_kw",
+      "shown": true
+    },
+    {
+      "code": "battery_kwh",
+      "name": "Загальна ємність АКБ",
+      "unit": "кВт·год",
+      "scale": 2,
+      "expression": "battery_modules * battery.cap_kwh",
+      "shown": true
+    },
+    {
+      "code": "battery_count",
+      "name": "Кількість модулів АКБ (для ціни)",
+      "expression": "battery_modules"
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "string_voc",
+      "op": "le",
+      "right": "inverter.max_voc_v",
+      "message": "Напруга рядка перевищує максимальну вхідну напругу інвертора."
+    },
+    {
+      "left": "inverter.supports_battery",
+      "op": "eq",
+      "right": "0",
+      "kind": "excludes",
+      "then": [
+        "system_type",
+        "hybrid"
+      ],
+      "message": "Обраний інвертор не підтримує підключення акумуляторів."
+    },
+    {
+      "left": "inverter.phases",
+      "op": "eq",
+      "right": "1",
+      "kind": "excludes",
+      "then": [
+        "phase_network",
+        "p3"
+      ],
+      "message": "Однофазний інвертор не підходить для трифазної мережі 400 В."
+    },
+    {
+      "left": "inverter.phases",
+      "op": "eq",
+      "right": "3",
+      "kind": "excludes",
+      "then": [
+        "phase_network",
+        "p1"
+      ],
+      "message": "Трифазний інвертор потребує трифазної мережі 400 В."
+    },
+    {
+      "left": "dc_ac_ratio",
+      "op": "le",
+      "right": "1.50",
+      "message": "Потужність панелей більш ніж у 1,5 раза перевищує потужність інвертора. Оберіть потужніший інвертор або зменште кількість панелей."
+    },
+    {
+      "left": "dc_ac_ratio",
+      "op": "le",
+      "right": "1.35",
+      "severity": "warning",
+      "message": "Коефіцієнт DC/AC перевищує 1.35: можливе обмеження генерації в пікові години."
+    },
+    {
+      "left": "dc_ac_ratio",
+      "op": "ge",
+      "right": "0.85",
+      "severity": "warning",
+      "message": "Коефіцієнт DC/AC нижче 0.85: інвертор недовикористовується."
+    },
+    {
+      "left": "battery_kwh",
+      "op": "lt",
+      "right": "dc_kw",
+      "kind": "excludes",
+      "then": [
+        "system_type",
+        "hybrid"
+      ],
+      "severity": "warning",
+      "message": "Ємність АКБ менша за номінальну потужність СЕС: автономність може бути обмеженою."
+    },
+    {
+      "left": "strings",
+      "op": "ge",
+      "right": "2",
+      "kind": "excludes",
+      "then": [
+        "dc_protection",
+        "dc_1str"
+      ],
+      "message": "Щит DC на 1 рядок не підходить для кількох рядків панелей."
+    },
+    {
+      "left": "strings",
+      "op": "ge",
+      "right": "3",
+      "kind": "excludes",
+      "then": [
+        "dc_protection",
+        "dc_2str"
+      ],
+      "message": "Для 3–4 рядків панелей потрібен щит DC на 3–4 рядки."
+    }
+  ],
+  "formula_prices": [
+    {
+      "price": "mount_metal",
+      "quantity": "total_panels"
+    },
+    {
+      "price": "mount_tile",
+      "quantity": "total_panels"
+    },
+    {
+      "price": "mount_flat",
+      "quantity": "total_panels"
+    },
+    {
+      "price": "mount_ground",
+      "quantity": "total_panels"
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "panel_p450",
+      "name": "Панелі 450 Вт",
+      "formula": "total_panels",
+      "when": [
+        "panel",
+        "p450"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "panel_p500",
+      "name": "Панелі 500 Вт",
+      "formula": "total_panels",
+      "when": [
+        "panel",
+        "p500"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "430000000000"
+      }
+    },
+    {
+      "code": "panel_p550",
+      "name": "Панелі 550 Вт",
+      "formula": "total_panels",
+      "when": [
+        "panel",
+        "p550"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "490000000000"
+      }
+    },
+    {
+      "code": "panel_p600",
+      "name": "Панелі 600 Вт",
+      "formula": "total_panels",
+      "when": [
+        "panel",
+        "p600"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "550000000000"
+      }
+    },
+    {
+      "code": "bat_5_rate",
+      "name": "Модулі АКБ LFP 5.12 кВт·год",
+      "formula": "battery_count",
+      "when": [
+        "battery",
+        "bat_5"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "4200000000000"
+      }
+    },
+    {
+      "code": "bat_10_rate",
+      "name": "Модулі АКБ LFP 10.24 кВт·год",
+      "formula": "battery_count",
+      "when": [
+        "battery",
+        "bat_10"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "7900000000000"
+      }
+    },
+    {
+      "code": "inst_turnkey",
+      "name": "Монтаж «під ключ»",
+      "formula": "dc_kw",
+      "when": [
+        "installation",
+        "inst_turnkey"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "650000000000"
+      }
+    },
+    {
+      "code": "inst_supervision",
+      "name": "Шеф-монтаж і запуск",
+      "formula": "dc_kw",
+      "when": [
+        "installation",
+        "inst_supervision"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    }
+  ],
+  "price_categories": [
+    {
+      "code": "inverters",
+      "name": "Інвертори",
+      "lines": [
+        "inv_i3_1p",
+        "inv_i5_1p",
+        "inv_i6_1p_hyb",
+        "inv_i10_3p",
+        "inv_i10_3p_hyb",
+        "inv_i15_3p_hyb"
+      ]
+    },
+    {
+      "code": "panels",
+      "name": "Сонячні панелі",
+      "lines": [
+        "panel_p450",
+        "panel_p500",
+        "panel_p550",
+        "panel_p600"
+      ]
+    }
+  ],
+  "price_lists": [
+    {
+      "code": "dealer_tier_1",
+      "name": "Дилер, рівень 1",
+      "bps": 1500
+    },
+    {
+      "code": "dealer_tier_2",
+      "name": "Дилер, рівень 2",
+      "bps": 2500,
+      "categories": {
+        "inverters": 3000,
+        "panels": 2800
+      },
+      "fixed": [
+        {
+          "price": "del_region",
+          "currency": "UAH",
+          "amount": "50000"
+        }
+      ]
+    }
+  ]
+}

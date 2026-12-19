@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuoteRequestList",
+  "description": "200 reply of GET /v1/quote-requests: buyer quote requests belonging to the caller's organization, newest first, together with the count of unhandled (`new`) requests.",
+  "type": "object",
+  "required": ["new_count", "items"],
+  "properties": {
+    "new_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total number of unhandled (`new`) quote requests in the organization (integer count)."
+    },
+    "items": {
+      "type": "array",
+      "description": "Quote requests matching the optional status filter, newest first (up to `limit`, max 50).",
+      "items": {
+        "$ref": "quote-request-detail.schema.json"
+      }
+    },
+    "next_cursor": {
+      "type": ["string", "null"],
+      "description": "Opaque cursor to pass as `?cursor=` for the next (older) page, or null when no further request matches the filters."
+    }
+  },
+  "x-documented-members": true
+}

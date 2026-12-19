@@ -1,0 +1,1462 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "category",
+      "name": "Door type",
+      "options": [
+        {
+          "code": "interior",
+          "name": "Interior",
+          "default": true
+        },
+        {
+          "code": "hidden",
+          "name": "Concealed frame"
+        },
+        {
+          "code": "entrance",
+          "name": "Entrance"
+        }
+      ]
+    },
+    {
+      "code": "leaf_width",
+      "name": "Leaf width",
+      "options": [
+        {
+          "code": "w600",
+          "name": "600 mm"
+        },
+        {
+          "code": "w700",
+          "name": "700 mm"
+        },
+        {
+          "code": "w800",
+          "name": "800 mm",
+          "default": true
+        },
+        {
+          "code": "w900",
+          "name": "900 mm"
+        },
+        {
+          "code": "w860",
+          "name": "860 mm (entrance)"
+        },
+        {
+          "code": "w960",
+          "name": "960 mm (entrance)"
+        }
+      ]
+    },
+    {
+      "code": "leaf_height",
+      "name": "Leaf height",
+      "options": [
+        {
+          "code": "h2000",
+          "name": "2000 mm",
+          "default": true
+        },
+        {
+          "code": "h2050",
+          "name": "2050 mm (entrance)"
+        },
+        {
+          "code": "h2100",
+          "name": "2100 mm"
+        },
+        {
+          "code": "h2300",
+          "name": "2300 mm"
+        }
+      ]
+    },
+    {
+      "code": "second_leaf",
+      "name": "Second leaf",
+      "options": [
+        {
+          "code": "none",
+          "name": "None (single leaf)",
+          "default": true
+        },
+        {
+          "code": "half",
+          "name": "400 mm (leaf and a half)"
+        },
+        {
+          "code": "full",
+          "name": "Same as the first (double leaf)"
+        }
+      ]
+    },
+    {
+      "code": "hinge",
+      "name": "Hinges (seen from the corridor or the street)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Left"
+        },
+        {
+          "code": "right",
+          "name": "Right",
+          "default": true
+        }
+      ]
+    },
+    {
+      "code": "swing",
+      "name": "Opens",
+      "options": [
+        {
+          "code": "inward",
+          "name": "Inward (into the room)",
+          "default": true
+        },
+        {
+          "code": "outward",
+          "name": "Outward (into the corridor or the street)"
+        }
+      ]
+    },
+    {
+      "code": "reverse",
+      "name": "Reverse (flush with one side, opens to the other)",
+      "options": [
+        {
+          "code": "no",
+          "name": "No",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "Yes"
+        }
+      ]
+    },
+    {
+      "code": "view_from",
+      "name": "Face shown on the drawing",
+      "options": [
+        {
+          "code": "corridor",
+          "name": "From the corridor or the street",
+          "default": true
+        },
+        {
+          "code": "room",
+          "name": "From the room or the inside"
+        }
+      ]
+    },
+    {
+      "code": "design",
+      "name": "Leaf",
+      "options": [
+        {
+          "code": "flush",
+          "name": "Flat",
+          "default": true
+        },
+        {
+          "code": "moulding",
+          "name": "With mouldings"
+        },
+        {
+          "code": "panel",
+          "name": "Panelled"
+        },
+        {
+          "code": "glass_strip",
+          "name": "With a glass insert"
+        }
+      ]
+    },
+    {
+      "code": "threshold",
+      "name": "Threshold",
+      "options": [
+        {
+          "code": "none",
+          "name": "No threshold",
+          "default": true
+        },
+        {
+          "code": "drop_seal",
+          "name": "Drop-down seal"
+        },
+        {
+          "code": "fixed",
+          "name": "20 mm threshold"
+        }
+      ]
+    },
+    {
+      "code": "transom",
+      "name": "Fixed transom",
+      "options": [
+        {
+          "code": "none",
+          "name": "No transom",
+          "default": true
+        },
+        {
+          "code": "t300",
+          "name": "300 mm glass"
+        },
+        {
+          "code": "t450",
+          "name": "450 mm glass"
+        }
+      ]
+    },
+    {
+      "code": "casing",
+      "name": "Architrave",
+      "options": [
+        {
+          "code": "c70",
+          "name": "70 mm",
+          "default": true
+        },
+        {
+          "code": "c90",
+          "name": "90 mm"
+        },
+        {
+          "code": "none",
+          "name": "No architrave"
+        }
+      ]
+    },
+    {
+      "code": "hinges",
+      "name": "Hinges on the leaf",
+      "options": [
+        {
+          "code": "two",
+          "name": "2"
+        },
+        {
+          "code": "three",
+          "name": "3",
+          "default": true
+        },
+        {
+          "code": "four",
+          "name": "4"
+        }
+      ]
+    },
+    {
+      "code": "lock",
+      "name": "Lock",
+      "options": [
+        {
+          "code": "yes",
+          "name": "Yes",
+          "default": true
+        },
+        {
+          "code": "no",
+          "name": "No"
+        }
+      ]
+    },
+    {
+      "code": "peephole",
+      "name": "Door viewer",
+      "options": [
+        {
+          "code": "no",
+          "name": "No door viewer",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "With a door viewer"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Leaf colour",
+      "options": [
+        {
+          "code": "white",
+          "name": "White",
+          "default": true
+        },
+        {
+          "code": "grey",
+          "name": "Grey"
+        },
+        {
+          "code": "oak",
+          "name": "Oak"
+        },
+        {
+          "code": "walnut",
+          "name": "Walnut"
+        },
+        {
+          "code": "anthracite",
+          "name": "Anthracite"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "opening_w",
+      "name": "Opening: width",
+      "unit": "mm",
+      "min": 400,
+      "max": 3400,
+      "default": 900,
+      "help": "The measured width of the wall opening. It must be 20–100 mm larger than the frame width."
+    },
+    {
+      "code": "opening_h",
+      "name": "Opening: height",
+      "unit": "mm",
+      "min": 1700,
+      "max": 3700,
+      "default": 2070,
+      "help": "From the finished floor to the top of the opening."
+    },
+    {
+      "code": "wall_t",
+      "name": "Wall thickness",
+      "unit": "mm",
+      "min": 90,
+      "max": 800,
+      "default": 120,
+      "help": "Not thinner than 90 mm: the deepest frame of the series."
+    },
+    {
+      "code": "handle_h",
+      "name": "Handle height from the floor",
+      "unit": "mm",
+      "min": 800,
+      "max": 1200,
+      "default": 1000
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_width",
+        "w600"
+      ],
+      "message": "Entrance doors of this series have an 860 or 960 mm leaf."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_width",
+        "w700"
+      ],
+      "message": "Entrance doors of this series have an 860 or 960 mm leaf."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_width",
+        "w800"
+      ],
+      "message": "Entrance doors of this series have an 860 or 960 mm leaf."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_width",
+        "w900"
+      ],
+      "message": "Entrance doors of this series have an 860 or 960 mm leaf."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "interior"
+      ],
+      "then": [
+        "leaf_width",
+        "w860"
+      ],
+      "message": "860 and 960 mm leaves are made only in the entrance door series."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "interior"
+      ],
+      "then": [
+        "leaf_width",
+        "w960"
+      ],
+      "message": "860 and 960 mm leaves are made only in the entrance door series."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "leaf_width",
+        "w860"
+      ],
+      "message": "860 and 960 mm leaves are made only in the entrance door series."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "leaf_width",
+        "w960"
+      ],
+      "message": "860 and 960 mm leaves are made only in the entrance door series."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_height",
+        "h2000"
+      ],
+      "message": "Entrance doors of this series have a 2050 mm high leaf."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_height",
+        "h2100"
+      ],
+      "message": "Entrance doors of this series have a 2050 mm high leaf."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_height",
+        "h2300"
+      ],
+      "message": "Entrance doors of this series have a 2050 mm high leaf."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "interior"
+      ],
+      "then": [
+        "leaf_height",
+        "h2050"
+      ],
+      "message": "The 2050 mm height is made only in the entrance door series."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "leaf_height",
+        "h2050"
+      ],
+      "message": "The 2050 mm height is made only in the entrance door series."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "design",
+        "moulding"
+      ],
+      "message": "A concealed frame is made only with a flat leaf."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "design",
+        "panel"
+      ],
+      "message": "A concealed frame is made only with a flat leaf."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "design",
+        "glass_strip"
+      ],
+      "message": "A concealed frame is made only with a flat leaf."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "design",
+        "glass_strip"
+      ],
+      "message": "Entrance doors have no glass insert."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "threshold",
+        "none"
+      ],
+      "message": "Entrance doors have a 20 mm threshold."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "threshold",
+        "drop_seal"
+      ],
+      "message": "Entrance doors have a 20 mm threshold."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "threshold",
+        "fixed"
+      ],
+      "message": "A concealed frame has no threshold: only a drop-down seal."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "transom",
+        "t300"
+      ],
+      "message": "A concealed frame has no transom."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "transom",
+        "t450"
+      ],
+      "message": "A concealed frame has no transom."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "second_leaf",
+        "half"
+      ],
+      "message": "A concealed frame is single leaf only."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "second_leaf",
+        "full"
+      ],
+      "message": "A concealed frame is single leaf only."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "hinges",
+        "two"
+      ],
+      "message": "Entrance doors are heavy: at least 3 hinges."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "design",
+        "glass_strip"
+      ],
+      "then": [
+        "second_leaf",
+        "half"
+      ],
+      "message": "A glass insert does not fit on a narrow second leaf."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "reverse"
+      },
+      "when": {
+        "options": [
+          [
+            "category",
+            "hidden"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "casing"
+      },
+      "when": {
+        "options": [
+          [
+            "category",
+            "interior"
+          ],
+          [
+            "category",
+            "entrance"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "peephole"
+      },
+      "when": {
+        "options": [
+          [
+            "category",
+            "entrance"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_interior",
+      "name": "Frame and hardware: interior",
+      "kind": "fixed",
+      "when": [
+        "category",
+        "interior"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "250000"
+      }
+    },
+    {
+      "code": "p_hidden",
+      "name": "Concealed aluminium frame",
+      "kind": "fixed",
+      "when": [
+        "category",
+        "hidden"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "620000"
+      }
+    },
+    {
+      "code": "p_entrance",
+      "name": "Steel frame and hardware",
+      "kind": "fixed",
+      "when": [
+        "category",
+        "entrance"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "980000"
+      }
+    },
+    {
+      "code": "p_glass",
+      "name": "Glass insert",
+      "kind": "fixed",
+      "when": [
+        "design",
+        "glass_strip"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "140000"
+      }
+    },
+    {
+      "code": "p_moulding",
+      "name": "Mouldings",
+      "kind": "fixed",
+      "when": [
+        "design",
+        "moulding"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_panel",
+      "name": "Panels",
+      "kind": "fixed",
+      "when": [
+        "design",
+        "panel"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "p_drop",
+      "name": "Drop-down seal",
+      "kind": "fixed",
+      "when": [
+        "threshold",
+        "drop_seal"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "p_t300",
+      "name": "Transom 300 mm",
+      "kind": "fixed",
+      "when": [
+        "transom",
+        "t300"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "180000"
+      }
+    },
+    {
+      "code": "p_t450",
+      "name": "Transom 450 mm",
+      "kind": "fixed",
+      "when": [
+        "transom",
+        "t450"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "240000"
+      }
+    },
+    {
+      "code": "p_c90",
+      "name": "Wide architrave",
+      "kind": "fixed",
+      "when": [
+        "casing",
+        "c90"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "30000"
+      }
+    },
+    {
+      "code": "p_lock",
+      "name": "Lock",
+      "kind": "fixed",
+      "when": [
+        "lock",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "p_eye",
+      "name": "Door viewer",
+      "kind": "fixed",
+      "when": [
+        "peephole",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "25000"
+      }
+    },
+    {
+      "code": "p_four",
+      "name": "Fourth hinge",
+      "kind": "fixed",
+      "when": [
+        "hinges",
+        "four"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "35000"
+      }
+    },
+    {
+      "code": "p_reverse",
+      "name": "Reverse opening",
+      "kind": "fixed",
+      "when": [
+        "reverse",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "150000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "opening",
+        "title": "Opening and type",
+        "sections": [
+          {
+            "id": "opening",
+            "title": "Opening and type",
+            "groups": [
+              {
+                "id": "opening",
+                "title": "Opening and type",
+                "features": [
+                  {
+                    "number": "opening_w"
+                  },
+                  {
+                    "number": "opening_h"
+                  },
+                  {
+                    "number": "wall_t"
+                  },
+                  {
+                    "feature": "category"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leaf",
+        "title": "Leaf and frame",
+        "sections": [
+          {
+            "id": "leaf",
+            "title": "Leaf and frame",
+            "groups": [
+              {
+                "id": "leaf",
+                "title": "Leaf and frame",
+                "features": [
+                  {
+                    "feature": "leaf_width"
+                  },
+                  {
+                    "feature": "leaf_height"
+                  },
+                  {
+                    "feature": "second_leaf"
+                  },
+                  {
+                    "feature": "design"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "casing"
+                  },
+                  {
+                    "feature": "threshold"
+                  },
+                  {
+                    "feature": "transom"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "direction",
+        "title": "Opening direction",
+        "sections": [
+          {
+            "id": "direction",
+            "title": "Opening direction",
+            "groups": [
+              {
+                "id": "direction",
+                "title": "Opening direction",
+                "features": [
+                  {
+                    "feature": "hinge"
+                  },
+                  {
+                    "feature": "swing"
+                  },
+                  {
+                    "feature": "reverse"
+                  },
+                  {
+                    "feature": "view_from"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hardware",
+        "title": "Hardware",
+        "sections": [
+          {
+            "id": "hardware",
+            "title": "Hardware",
+            "groups": [
+              {
+                "id": "hardware",
+                "title": "Hardware",
+                "features": [
+                  {
+                    "number": "handle_h"
+                  },
+                  {
+                    "feature": "hinges"
+                  },
+                  {
+                    "feature": "lock"
+                  },
+                  {
+                    "feature": "peephole"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "category",
+      "code": "frame",
+      "name": "Visible frame width",
+      "unit": "mm",
+      "values": {
+        "entrance": "60",
+        "hidden": "50",
+        "interior": "40"
+      }
+    },
+    {
+      "feature": "category",
+      "code": "passage",
+      "name": "Smallest clear passage",
+      "unit": "mm",
+      "values": {
+        "entrance": "800",
+        "hidden": "560",
+        "interior": "560"
+      }
+    },
+    {
+      "feature": "leaf_width",
+      "code": "w",
+      "name": "Leaf width",
+      "unit": "mm",
+      "values": {
+        "w600": "600",
+        "w700": "700",
+        "w800": "800",
+        "w860": "860",
+        "w900": "900",
+        "w960": "960"
+      }
+    },
+    {
+      "feature": "leaf_height",
+      "code": "h",
+      "name": "Leaf height",
+      "unit": "mm",
+      "values": {
+        "h2000": "2000",
+        "h2050": "2050",
+        "h2100": "2100",
+        "h2300": "2300"
+      }
+    },
+    {
+      "feature": "second_leaf",
+      "code": "w",
+      "name": "Width of the narrow second leaf",
+      "unit": "mm",
+      "values": {
+        "full": "0",
+        "half": "400",
+        "none": "0"
+      }
+    },
+    {
+      "feature": "second_leaf",
+      "code": "full",
+      "name": "Second leaf same as the first",
+      "values": {
+        "full": "1",
+        "half": "0",
+        "none": "0"
+      }
+    },
+    {
+      "feature": "transom",
+      "code": "h",
+      "name": "Transom glass height",
+      "unit": "mm",
+      "values": {
+        "none": "0",
+        "t300": "300",
+        "t450": "450"
+      }
+    },
+    {
+      "feature": "threshold",
+      "code": "h",
+      "name": "Threshold height",
+      "unit": "mm",
+      "values": {
+        "drop_seal": "0",
+        "fixed": "20",
+        "none": "0"
+      }
+    },
+    {
+      "feature": "lock",
+      "code": "has",
+      "name": "Has a lock",
+      "values": {
+        "no": "0",
+        "yes": "1"
+      }
+    },
+    {
+      "feature": "hinges",
+      "code": "n",
+      "name": "Number of hinges",
+      "values": {
+        "four": "4",
+        "three": "3",
+        "two": "2"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "leaf2_w",
+      "name": "Second leaf width (0 — single leaf)",
+      "unit": "mm",
+      "expression": "if(second_leaf.full > 0, leaf_width.w, second_leaf.w)",
+      "shown": true
+    },
+    {
+      "code": "unit_w",
+      "name": "Unit width over the frame",
+      "unit": "mm",
+      "expression": "leaf_width.w + leaf2_w - 20 + 2 * category.frame",
+      "shown": true
+    },
+    {
+      "code": "unit_h",
+      "name": "Unit height over the frame",
+      "unit": "mm",
+      "expression": "leaf_height.h - 10 + category.frame + threshold.h + if(transom.h > 0, transom.h + category.frame, 0)",
+      "shown": true
+    },
+    {
+      "code": "clear_w",
+      "name": "Clear passage",
+      "unit": "mm",
+      "expression": "unit_w - 2 * category.frame",
+      "shown": true
+    },
+    {
+      "code": "lock_h",
+      "name": "Lock height from the floor (0 — no lock)",
+      "unit": "mm",
+      "expression": "if(lock.has > 0, handle_h - 100, 0)",
+      "shown": true
+    },
+    {
+      "code": "area_m2",
+      "name": "Leaf area",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "div((leaf_width.w + leaf2_w) * leaf_height.h, 1000000, 2, half_up)",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "unit_w + 20",
+      "op": "le",
+      "right": "opening_w",
+      "message": "The opening is too narrow: at least 10 mm of fitting gap is needed on each side of the frame."
+    },
+    {
+      "left": "opening_w",
+      "op": "le",
+      "right": "unit_w + 100",
+      "message": "The opening is too wide for this frame (a gap over 50 mm at the side): choose a wider leaf or narrow the opening."
+    },
+    {
+      "left": "unit_h + 10",
+      "op": "le",
+      "right": "opening_h",
+      "message": "The opening is too low: at least 10 mm of gap is needed above the frame."
+    },
+    {
+      "left": "opening_h",
+      "op": "le",
+      "right": "unit_h + 60",
+      "message": "The opening is too high for this frame (a gap over 60 mm): add a transom or a taller leaf."
+    },
+    {
+      "left": "category.passage",
+      "op": "le",
+      "right": "clear_w",
+      "message": "The passage is too small for this door type."
+    },
+    {
+      "left": "leaf_height.h - 2100",
+      "op": "le",
+      "right": "(hinges.n - 2) * 200",
+      "message": "This leaf height needs more hinges."
+    },
+    {
+      "left": "leaf_width.w - 800",
+      "op": "le",
+      "right": "(hinges.n - 2) * 200",
+      "message": "This leaf width needs at least 3 hinges."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "m_interior",
+      "name": "Leaf: interior",
+      "formula": "area_m2",
+      "when": [
+        "category",
+        "interior"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "280000000000"
+      }
+    },
+    {
+      "code": "m_hidden",
+      "name": "Leaf: concealed frame",
+      "formula": "area_m2",
+      "when": [
+        "category",
+        "hidden"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "360000000000"
+      }
+    },
+    {
+      "code": "m_entrance",
+      "name": "Leaf: entrance",
+      "formula": "area_m2",
+      "when": [
+        "category",
+        "entrance"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "650000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "50000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Door unit installation",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "door",
+    "gen": 1,
+    "bindings": {
+      "casing_w": {
+        "feature": "casing",
+        "options": {
+          "c70": "70",
+          "c90": "90",
+          "none": "0"
+        }
+      },
+      "category": {
+        "feature": "category"
+      },
+      "color": {
+        "feature": "color"
+      },
+      "design": {
+        "feature": "design"
+      },
+      "eye_h": {
+        "feature": "peephole",
+        "options": {
+          "no": "0",
+          "yes": "1500"
+        }
+      },
+      "frame_depth": {
+        "feature": "category",
+        "options": {
+          "entrance": "90",
+          "hidden": "60",
+          "interior": "70"
+        }
+      },
+      "frame_w": {
+        "feature": "category",
+        "options": {
+          "entrance": "60",
+          "hidden": "50",
+          "interior": "40"
+        }
+      },
+      "handle_h": {
+        "number": "handle_h"
+      },
+      "hinge": {
+        "feature": "hinge"
+      },
+      "hinges": {
+        "feature": "hinges",
+        "options": {
+          "four": "4",
+          "three": "3",
+          "two": "2"
+        }
+      },
+      "leaf2_w": {
+        "formula": "leaf2_w"
+      },
+      "leaf_h": {
+        "feature": "leaf_height",
+        "options": {
+          "h2000": "2000",
+          "h2050": "2050",
+          "h2100": "2100",
+          "h2300": "2300"
+        }
+      },
+      "leaf_w": {
+        "feature": "leaf_width",
+        "options": {
+          "w600": "600",
+          "w700": "700",
+          "w800": "800",
+          "w860": "860",
+          "w900": "900",
+          "w960": "960"
+        }
+      },
+      "lite_h": {
+        "feature": "design",
+        "options": {
+          "flush": "0",
+          "glass_strip": "1500",
+          "moulding": "0",
+          "panel": "0"
+        }
+      },
+      "lite_w": {
+        "feature": "design",
+        "options": {
+          "flush": "0",
+          "glass_strip": "150",
+          "moulding": "0",
+          "panel": "0"
+        }
+      },
+      "lite_x": {
+        "constant": 250
+      },
+      "lite_y": {
+        "constant": 250
+      },
+      "lock_h": {
+        "formula": "lock_h"
+      },
+      "opening_h": {
+        "number": "opening_h"
+      },
+      "opening_w": {
+        "number": "opening_w"
+      },
+      "reverse": {
+        "feature": "reverse",
+        "options": {
+          "no": "false",
+          "yes": "true"
+        }
+      },
+      "swing": {
+        "feature": "swing"
+      },
+      "threshold": {
+        "feature": "threshold"
+      },
+      "transom_h": {
+        "feature": "transom",
+        "options": {
+          "none": "0",
+          "t300": "300",
+          "t450": "450"
+        }
+      },
+      "unit_h": {
+        "formula": "unit_h"
+      },
+      "unit_w": {
+        "formula": "unit_w"
+      },
+      "view_from": {
+        "feature": "view_from"
+      },
+      "wall_t": {
+        "number": "wall_t"
+      }
+    }
+  }
+}

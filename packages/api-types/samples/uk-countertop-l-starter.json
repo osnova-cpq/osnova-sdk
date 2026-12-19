@@ -1,0 +1,879 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "product",
+      "name": "Виріб",
+      "options": [
+        {
+          "code": "countertop",
+          "name": "Стільниця",
+          "default": true
+        },
+        {
+          "code": "backsplash",
+          "name": "Скіналь (фартух)"
+        }
+      ]
+    },
+    {
+      "code": "turn",
+      "name": "Куди крило b (лицем до стіни a)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "material",
+      "name": "Матеріал",
+      "options": [
+        {
+          "code": "quartz",
+          "name": "Кварц",
+          "default": true
+        },
+        {
+          "code": "stone",
+          "name": "Натуральний камінь"
+        },
+        {
+          "code": "acrylic",
+          "name": "Акриловий камінь"
+        },
+        {
+          "code": "hpl",
+          "name": "Компакт-плита HPL"
+        },
+        {
+          "code": "glass",
+          "name": "Загартоване скло (скіналь)"
+        }
+      ]
+    },
+    {
+      "code": "thickness",
+      "name": "Товщина",
+      "options": [
+        {
+          "code": "t6",
+          "name": "6 мм (скло)"
+        },
+        {
+          "code": "t12",
+          "name": "12 мм (HPL)"
+        },
+        {
+          "code": "t20",
+          "name": "20 мм",
+          "default": true
+        },
+        {
+          "code": "t30",
+          "name": "30 мм"
+        },
+        {
+          "code": "t38",
+          "name": "38 мм"
+        }
+      ]
+    },
+    {
+      "code": "grain",
+      "name": "Напрямок малюнка",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без напрямку",
+          "default": true
+        },
+        {
+          "code": "along",
+          "name": "Вздовж крила"
+        },
+        {
+          "code": "across",
+          "name": "Впоперек крила"
+        }
+      ]
+    },
+    {
+      "code": "edge_front",
+      "name": "Профіль передньої (верхньої) кромки",
+      "options": [
+        {
+          "code": "straight",
+          "name": "Пряма полірована"
+        },
+        {
+          "code": "bevel",
+          "name": "Фаска 45°",
+          "default": true
+        },
+        {
+          "code": "round",
+          "name": "Заокруглення R"
+        },
+        {
+          "code": "bullnose",
+          "name": "Півкругла"
+        }
+      ]
+    },
+    {
+      "code": "edge_end",
+      "name": "Профіль вільних торців",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без обробки",
+          "default": true
+        },
+        {
+          "code": "straight",
+          "name": "Пряма полірована"
+        },
+        {
+          "code": "bevel",
+          "name": "Фаска 45°"
+        },
+        {
+          "code": "round",
+          "name": "Заокруглення R"
+        }
+      ]
+    },
+    {
+      "code": "cutout_kind",
+      "name": "Виріз на крилі a",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без вирізів",
+          "default": true
+        },
+        {
+          "code": "sink",
+          "name": "Прямокутний виріз (мийка / поверхня)"
+        },
+        {
+          "code": "sockets",
+          "name": "Блок круглих отворів (розетки)"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "a_len",
+      "name": "Крило a: довжина вздовж стіни (з кутом)",
+      "unit": "мм",
+      "min": 300,
+      "max": 6000,
+      "default": 2400,
+      "help": "Включає глибину суміжних крил."
+    },
+    {
+      "code": "a_depth",
+      "name": "Крило a: глибина (висота скіналя)",
+      "unit": "мм",
+      "min": 100,
+      "max": 1200,
+      "default": 600
+    },
+    {
+      "code": "b_len",
+      "name": "Крило b: довжина вздовж стіни (з кутом)",
+      "unit": "мм",
+      "min": 300,
+      "max": 6000,
+      "default": 1600
+    },
+    {
+      "code": "b_depth",
+      "name": "Крило b: глибина (висота скіналя)",
+      "unit": "мм",
+      "min": 100,
+      "max": 1200,
+      "default": 600
+    },
+    {
+      "code": "lip_h",
+      "name": "Бортик вздовж стіни (0 — без бортика)",
+      "unit": "мм",
+      "min": 0,
+      "max": 150,
+      "default": 40
+    },
+    {
+      "code": "corner_r",
+      "name": "Радіус внутрішнього кута стільниці",
+      "unit": "мм",
+      "min": 0,
+      "max": 100,
+      "default": 15
+    },
+    {
+      "code": "cut_w",
+      "name": "Ширина вирізу",
+      "unit": "мм",
+      "min": 100,
+      "max": 1200,
+      "default": 560
+    },
+    {
+      "code": "cut_d",
+      "name": "Глибина вирізу",
+      "unit": "мм",
+      "min": 100,
+      "max": 800,
+      "default": 470
+    },
+    {
+      "code": "cut_from_left",
+      "name": "Відступ вирізу від лівого краю крила a",
+      "unit": "мм",
+      "min": 50,
+      "max": 5000,
+      "default": 900
+    },
+    {
+      "code": "cut_from_front",
+      "name": "Відступ вирізу від переду (низу скіналя)",
+      "unit": "мм",
+      "min": 50,
+      "max": 1000,
+      "default": 65
+    },
+    {
+      "code": "socket_count",
+      "name": "Кількість розеток у блоці",
+      "unit": "шт",
+      "min": 1,
+      "max": 6,
+      "default": 2
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "number": "lip_h"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "countertop"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "cut_w"
+      },
+      "when": {
+        "options": [
+          [
+            "cutout_kind",
+            "sink"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "cut_d"
+      },
+      "when": {
+        "options": [
+          [
+            "cutout_kind",
+            "sink"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "socket_count"
+      },
+      "when": {
+        "options": [
+          [
+            "cutout_kind",
+            "sockets"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "cut_from_left"
+      },
+      "when": {
+        "options": [
+          [
+            "cutout_kind",
+            "sink"
+          ],
+          [
+            "cutout_kind",
+            "sockets"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "cut_from_front"
+      },
+      "when": {
+        "options": [
+          [
+            "cutout_kind",
+            "sink"
+          ],
+          [
+            "cutout_kind",
+            "sockets"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "corner_r"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "countertop"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_t20",
+      "name": "Товщина 20 мм: доплата",
+      "kind": "fixed",
+      "when": [
+        "thickness",
+        "t20"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "p_t30",
+      "name": "Товщина 30 мм: доплата",
+      "kind": "fixed",
+      "when": [
+        "thickness",
+        "t30"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "140000"
+      }
+    },
+    {
+      "code": "p_t38",
+      "name": "Товщина 38 мм: доплата",
+      "kind": "fixed",
+      "when": [
+        "thickness",
+        "t38"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "200000"
+      }
+    },
+    {
+      "code": "p_sink",
+      "name": "Виріз прямокутний",
+      "kind": "fixed",
+      "when": [
+        "cutout_kind",
+        "sink"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "p_sockets",
+      "name": "Отвори під розетки",
+      "kind": "fixed",
+      "when": [
+        "cutout_kind",
+        "sockets"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "main",
+        "title": "Виріб і розміри крил",
+        "sections": [
+          {
+            "id": "main",
+            "title": "Виріб і розміри крил",
+            "groups": [
+              {
+                "id": "main",
+                "title": "Виріб і розміри крил",
+                "features": [
+                  {
+                    "feature": "product"
+                  },
+                  {
+                    "feature": "turn"
+                  },
+                  {
+                    "number": "a_len"
+                  },
+                  {
+                    "number": "a_depth"
+                  },
+                  {
+                    "number": "b_len"
+                  },
+                  {
+                    "number": "b_depth"
+                  },
+                  {
+                    "number": "corner_r"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "title": "Матеріал, кромка та вирізи",
+        "sections": [
+          {
+            "id": "finish",
+            "title": "Матеріал, кромка та вирізи",
+            "groups": [
+              {
+                "id": "finish",
+                "title": "Матеріал, кромка та вирізи",
+                "features": [
+                  {
+                    "feature": "material"
+                  },
+                  {
+                    "feature": "thickness"
+                  },
+                  {
+                    "feature": "grain"
+                  },
+                  {
+                    "feature": "edge_front"
+                  },
+                  {
+                    "feature": "edge_end"
+                  },
+                  {
+                    "number": "lip_h"
+                  },
+                  {
+                    "feature": "cutout_kind"
+                  },
+                  {
+                    "number": "cut_w"
+                  },
+                  {
+                    "number": "cut_d"
+                  },
+                  {
+                    "number": "socket_count"
+                  },
+                  {
+                    "number": "cut_from_left"
+                  },
+                  {
+                    "number": "cut_from_front"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "product",
+      "code": "is_backsplash",
+      "name": "Скіналь",
+      "values": {
+        "backsplash": "1",
+        "countertop": "0"
+      }
+    },
+    {
+      "feature": "product",
+      "code": "min_t",
+      "name": "Найменша товщина виробу",
+      "unit": "мм",
+      "values": {
+        "backsplash": "6",
+        "countertop": "12"
+      }
+    },
+    {
+      "feature": "thickness",
+      "code": "mm",
+      "name": "Товщина",
+      "unit": "мм",
+      "values": {
+        "t12": "12",
+        "t20": "20",
+        "t30": "30",
+        "t38": "38",
+        "t6": "6"
+      }
+    },
+    {
+      "feature": "edge_end",
+      "code": "processed",
+      "name": "Оброблені торці",
+      "values": {
+        "bevel": "1",
+        "none": "0",
+        "round": "1",
+        "straight": "1"
+      }
+    },
+    {
+      "feature": "cutout_kind",
+      "code": "is_sink",
+      "name": "Прямокутний виріз",
+      "values": {
+        "none": "0",
+        "sink": "1",
+        "sockets": "0"
+      }
+    },
+    {
+      "feature": "cutout_kind",
+      "code": "is_sockets",
+      "name": "Розетки",
+      "values": {
+        "none": "0",
+        "sink": "0",
+        "sockets": "1"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Площа виробу",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "(a_len * a_depth + (b_len - (1 - product.is_backsplash) * a_depth) * b_depth) / 1000000",
+      "shown": true
+    },
+    {
+      "code": "edge_run_m",
+      "name": "Довжина обробки кромки",
+      "unit": "м",
+      "scale": 2,
+      "expression": "(a_len + b_len - (1 - product.is_backsplash) * (a_depth + b_depth) + edge_end.processed * (a_depth + b_depth)) / 1000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "thickness.mm",
+      "op": "ge",
+      "right": "product.min_t",
+      "message": "Задана товщина замала для цього виду виробу."
+    },
+    {
+      "left": "cutout_kind.is_sink * (cut_from_front + cut_d + 50 - a_depth)",
+      "op": "le",
+      "right": "0",
+      "message": "Мінімальна перемичка біля вирізу — 50 мм."
+    },
+    {
+      "left": "cutout_kind.is_sink * (cut_from_left + cut_w + 50 - a_len)",
+      "op": "le",
+      "right": "0",
+      "message": "Мінімальна перемичка збоку вирізу — 50 мм."
+    },
+    {
+      "left": "cutout_kind.is_sockets * (cut_from_front + 34 + 30 - a_depth)",
+      "op": "le",
+      "right": "0",
+      "message": "Розетки заблизько до верхнього або заднього краю."
+    },
+    {
+      "left": "cutout_kind.is_sockets * (cut_from_left + (socket_count - 1) * 71 + 34 + 50 - a_len)",
+      "op": "le",
+      "right": "0",
+      "message": "Блок розеток виходить за межі крила."
+    },
+    {
+      "left": "cutout_kind.is_sockets * (34 + 30 - cut_from_left)",
+      "op": "le",
+      "right": "0",
+      "message": "Блок розеток заблизько до лівого краю: щонайменше 64 мм до центра першої."
+    },
+    {
+      "left": "(1 - product.is_backsplash) * (a_depth + 100 - b_len)",
+      "op": "le",
+      "right": "0",
+      "message": "Довжина крила b має перевищувати глибину крила a щонайменше на 100 мм."
+    },
+    {
+      "left": "(1 - product.is_backsplash) * (b_depth + 100 - a_len)",
+      "op": "le",
+      "right": "0",
+      "message": "Ширина прорізу між крилами замала."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "m_quartz",
+      "name": "Кварц (матеріал і порізка)",
+      "formula": "area_m2",
+      "when": [
+        "material",
+        "quartz"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "680000000000"
+      }
+    },
+    {
+      "code": "m_stone",
+      "name": "Натуральний камінь (матеріал і порізка)",
+      "formula": "area_m2",
+      "when": [
+        "material",
+        "stone"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "820000000000"
+      }
+    },
+    {
+      "code": "m_acrylic",
+      "name": "Акриловий камінь (матеріал і порізка)",
+      "formula": "area_m2",
+      "when": [
+        "material",
+        "acrylic"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "540000000000"
+      }
+    },
+    {
+      "code": "m_hpl",
+      "name": "Компакт-плита HPL (матеріал і порізка)",
+      "formula": "area_m2",
+      "when": [
+        "material",
+        "hpl"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "390000000000"
+      }
+    },
+    {
+      "code": "m_glass",
+      "name": "Загартоване скло (матеріал і порізка)",
+      "formula": "area_m2",
+      "when": [
+        "material",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "320000000000"
+      }
+    },
+    {
+      "code": "e_front",
+      "name": "Обробка кромки",
+      "formula": "edge_run_m",
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "45000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "80000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Монтаж",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "200000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "countertop",
+    "gen": 1,
+    "bindings": {
+      "a_depth": {
+        "number": "a_depth"
+      },
+      "a_len": {
+        "number": "a_len"
+      },
+      "b_depth": {
+        "number": "b_depth"
+      },
+      "b_len": {
+        "number": "b_len"
+      },
+      "c1_count": {
+        "number": "socket_count"
+      },
+      "c1_d": {
+        "number": "cut_d"
+      },
+      "c1_dia": {
+        "feature": "cutout_kind",
+        "options": {
+          "none": "0",
+          "sink": "0",
+          "sockets": "68"
+        }
+      },
+      "c1_from_front": {
+        "number": "cut_from_front"
+      },
+      "c1_from_left": {
+        "number": "cut_from_left"
+      },
+      "c1_leg": {
+        "constant": "a"
+      },
+      "c1_pitch": {
+        "feature": "cutout_kind",
+        "options": {
+          "none": "0",
+          "sink": "0",
+          "sockets": "71"
+        }
+      },
+      "c1_r": {
+        "feature": "cutout_kind",
+        "options": {
+          "none": "0",
+          "sink": "10",
+          "sockets": "0"
+        }
+      },
+      "c1_shape": {
+        "feature": "cutout_kind",
+        "options": {
+          "none": "none",
+          "sink": "rect",
+          "sockets": "circle"
+        }
+      },
+      "c1_w": {
+        "number": "cut_w"
+      },
+      "corner_r1": {
+        "number": "corner_r"
+      },
+      "edge_end": {
+        "feature": "edge_end"
+      },
+      "edge_front": {
+        "feature": "edge_front"
+      },
+      "grain": {
+        "feature": "grain"
+      },
+      "lip_h": {
+        "number": "lip_h"
+      },
+      "material": {
+        "feature": "material"
+      },
+      "product": {
+        "feature": "product"
+      },
+      "shape": {
+        "constant": "L"
+      },
+      "t": {
+        "feature": "thickness",
+        "options": {
+          "t12": "12",
+          "t20": "20",
+          "t30": "30",
+          "t38": "38",
+          "t6": "6"
+        }
+      },
+      "turn": {
+        "feature": "turn"
+      }
+    }
+  }
+}

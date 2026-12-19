@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VisualResolution",
+  "description": "What the resolver returns (@osnova-cpq/visual-resolver resolve): the picture of every combination view for this configuration.",
+  "type": "object",
+  "required": [
+    "combination_views"
+  ],
+  "properties": {
+    "combination_views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/VisualResolvedCombinationView"
+      },
+      "description": "Resolved combination views in view idx order."
+    }
+  },
+  "$defs": {
+    "VisualResolvedCombinationView": {
+      "type": "object",
+      "required": [
+        "view",
+        "slots"
+      ],
+      "properties": {
+        "view": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/VisualResolvedSlotPicture"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "One entry per slot (null when no rule matched and no base was set)."
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 250,
+          "description": "Resolved alt text (rule alt > alt_template)."
+        }
+      },
+      "x-documented-members": true
+    },
+    "VisualResolvedSlotPicture": {
+      "type": "object",
+      "required": [
+        "media"
+      ],
+      "properties": {
+        "media": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Dense index into visuals.media."
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Alt override from the winning rule or media item."
+        }
+      },
+      "x-documented-members": true
+    }
+  },
+  "x-documented-members": true
+}

@@ -1,0 +1,550 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "product",
+      "name": "Розміщення",
+      "options": [
+        {
+          "code": "wall",
+          "name": "Біля стіни будинку",
+          "default": true
+        },
+        {
+          "code": "free",
+          "name": "Окремо стоїть"
+        }
+      ]
+    },
+    {
+      "code": "roof",
+      "name": "Покриття",
+      "options": [
+        {
+          "code": "polycarbonate",
+          "name": "Стільниковий полікарбонат",
+          "default": true
+        },
+        {
+          "code": "metal_sheet",
+          "name": "Профлист"
+        }
+      ]
+    },
+    {
+      "code": "post",
+      "name": "Стовпи",
+      "options": [
+        {
+          "code": "p100",
+          "name": "Труба 100 × 100",
+          "default": true
+        },
+        {
+          "code": "p80",
+          "name": "Труба 80 × 80"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Колір конструкції",
+      "options": [
+        {
+          "code": "anthracite",
+          "name": "Антрацит",
+          "default": true
+        },
+        {
+          "code": "brown",
+          "name": "Коричневий"
+        },
+        {
+          "code": "white",
+          "name": "Білий"
+        },
+        {
+          "code": "grey",
+          "name": "Сірий"
+        },
+        {
+          "code": "black",
+          "name": "Чорний"
+        }
+      ]
+    },
+    {
+      "code": "base",
+      "name": "Фундаменти під стовпи",
+      "options": [
+        {
+          "code": "anchors",
+          "name": "Анкерні плити на готовий бетон",
+          "default": true
+        },
+        {
+          "code": "piles",
+          "name": "Гвинтові палі"
+        },
+        {
+          "code": "concrete",
+          "name": "Бетонні стакани"
+        }
+      ]
+    },
+    {
+      "code": "gutter",
+      "name": "Водостік",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без ринв",
+          "default": true
+        },
+        {
+          "code": "gutter",
+          "name": "Ринви та водостоки"
+        }
+      ]
+    },
+    {
+      "code": "led",
+      "name": "Освітлення",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без освітлення",
+          "default": true
+        },
+        {
+          "code": "led",
+          "name": "LED під покрівлею"
+        }
+      ]
+    },
+    {
+      "code": "snow",
+      "name": "Снігозатримувачі",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без снігозатримувачів",
+          "default": true
+        },
+        {
+          "code": "snow",
+          "name": "Зі снігозатримувачами"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Ширина покрівлі",
+      "unit": "мм",
+      "min": 3000,
+      "max": 9000,
+      "default": 6000
+    },
+    {
+      "code": "d",
+      "name": "Глибина покрівлі",
+      "unit": "мм",
+      "min": 3000,
+      "max": 7000,
+      "default": 5500
+    },
+    {
+      "code": "h_front",
+      "name": "Висота під покрівлею спереду",
+      "unit": "мм",
+      "min": 2100,
+      "max": 3500,
+      "default": 2400
+    },
+    {
+      "code": "h_back",
+      "name": "Висота під покрівлею ззаду",
+      "unit": "мм",
+      "min": 2200,
+      "max": 4000,
+      "default": 3100,
+      "help": "Вода стікає вперед, тому задній край вищий."
+    },
+    {
+      "code": "posts",
+      "name": "Стовпів у ряду",
+      "unit": "шт.",
+      "min": 2,
+      "max": 4,
+      "default": 3
+    }
+  ],
+  "conditions": [],
+  "prices": [
+    {
+      "code": "p_gutter",
+      "name": "Ринви та водостоки",
+      "kind": "fixed",
+      "when": [
+        "gutter",
+        "gutter"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1180000"
+      }
+    },
+    {
+      "code": "p_led",
+      "name": "LED-освітлення під покрівлею",
+      "kind": "fixed",
+      "when": [
+        "led",
+        "led"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "890000"
+      }
+    },
+    {
+      "code": "p_snow",
+      "name": "Снігозатримувачі",
+      "kind": "fixed",
+      "when": [
+        "snow",
+        "snow"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "520000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Розміщення та розміри",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Розміщення та розміри",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Розміщення та розміри",
+                "features": [
+                  {
+                    "feature": "product"
+                  },
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "d"
+                  },
+                  {
+                    "number": "h_front"
+                  },
+                  {
+                    "number": "h_back"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "frame",
+        "title": "Покрівля та стовпи",
+        "sections": [
+          {
+            "id": "frame",
+            "title": "Покрівля та стовпи",
+            "groups": [
+              {
+                "id": "frame",
+                "title": "Покрівля та стовпи",
+                "features": [
+                  {
+                    "feature": "roof"
+                  },
+                  {
+                    "number": "posts"
+                  },
+                  {
+                    "feature": "post"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "base"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "extras",
+        "title": "Додатково",
+        "sections": [
+          {
+            "id": "extras",
+            "title": "Додатково",
+            "groups": [
+              {
+                "id": "extras",
+                "title": "Додатково",
+                "features": [
+                  {
+                    "feature": "gutter"
+                  },
+                  {
+                    "feature": "led"
+                  },
+                  {
+                    "feature": "snow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "product",
+      "code": "rows",
+      "name": "Рядів стовпів",
+      "values": {
+        "free": "2",
+        "wall": "1"
+      }
+    },
+    {
+      "feature": "roof",
+      "code": "min_slope",
+      "name": "Найменший ухил, %",
+      "values": {
+        "metal_sheet": "8",
+        "polycarbonate": "10"
+      }
+    },
+    {
+      "feature": "post",
+      "code": "max_bay",
+      "name": "Найбільший крок стовпів, мм",
+      "unit": "мм",
+      "values": {
+        "p100": "3000",
+        "p80": "2500"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Площа покрівлі в плані",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "w * d / 1000000",
+      "shown": true
+    },
+    {
+      "code": "posts_total",
+      "name": "Стовпів усього",
+      "unit": "шт.",
+      "expression": "posts * product.rows",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "d * roof.min_slope - (h_back - h_front) * 100",
+      "op": "le",
+      "right": "0",
+      "message": "Замалий ухил для цього покриття: підніміть задній край."
+    },
+    {
+      "left": "w - 500 - post.max_bay * (posts - 1)",
+      "op": "le",
+      "right": "0",
+      "message": "Крок стовпів завеликий: додайте стовп у ряд або зменште ширину."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_polycarbonate",
+      "name": "Покрівля з каркасом: полікарбонат",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "polycarbonate"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "210000000000"
+      }
+    },
+    {
+      "code": "r_metal_sheet",
+      "name": "Покрівля з каркасом: профлист",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "metal_sheet"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "185000000000"
+      }
+    },
+    {
+      "code": "post_each",
+      "name": "Стовп із фундаментною деталлю",
+      "formula": "posts_total",
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "190000000000"
+      }
+    },
+    {
+      "code": "r_piles",
+      "name": "Гвинтова паля під стовп",
+      "formula": "posts_total",
+      "when": [
+        "base",
+        "piles"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "260000000000"
+      }
+    },
+    {
+      "code": "r_concrete",
+      "name": "Бетонний стакан під стовп",
+      "formula": "posts_total",
+      "when": [
+        "base",
+        "concrete"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "340000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Монтаж",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "350000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "canopy",
+    "gen": 1,
+    "bindings": {
+      "beam_h": {
+        "constant": 150
+      },
+      "color": {
+        "feature": "color"
+      },
+      "d": {
+        "number": "d"
+      },
+      "drain": {
+        "constant": "front"
+      },
+      "h_back": {
+        "number": "h_back"
+      },
+      "h_front": {
+        "number": "h_front"
+      },
+      "overhang_back": {
+        "feature": "product",
+        "options": {
+          "free": "300",
+          "wall": "0"
+        }
+      },
+      "overhang_front": {
+        "constant": 300
+      },
+      "overhang_side": {
+        "constant": 200
+      },
+      "post_d": {
+        "feature": "post",
+        "options": {
+          "p100": "100",
+          "p80": "80"
+        }
+      },
+      "post_w": {
+        "feature": "post",
+        "options": {
+          "p100": "100",
+          "p80": "80"
+        }
+      },
+      "posts_per_side": {
+        "number": "posts"
+      },
+      "roof": {
+        "feature": "roof"
+      },
+      "type": {
+        "constant": "carport_mono"
+      },
+      "w": {
+        "number": "w"
+      },
+      "wall": {
+        "feature": "product",
+        "options": {
+          "free": "none",
+          "wall": "back"
+        }
+      }
+    }
+  }
+}

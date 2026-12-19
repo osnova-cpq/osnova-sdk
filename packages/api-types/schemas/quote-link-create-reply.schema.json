@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuoteLinkCreateReply",
+  "description": "201 reply of POST /v1/quotes/{id}/links. The shareable URL containing the raw token is returned once and never stored.",
+  "type": "object",
+  "required": [
+    "id",
+    "quote_id",
+    "url",
+    "expires_at",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Unique quote link UUID used to revoke the link."
+    },
+    "quote_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "UUID of the issued quote this link shares."
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^/v1/shared/[A-Za-z0-9_-]{32,128}/pdf$",
+      "description": "Relative path of the public revocable PDF link (/v1/shared/<token>/pdf). Returned once at creation."
+    },
+    "drawings_url": {
+      "type": "string",
+      "pattern": "^/v1/shared/[A-Za-z0-9_-]{32,128}/drawings\\.pdf$",
+      "description": "Relative path of the public revocable technical drawing sheets (/v1/shared/<token>/drawings.pdf). Present only when the quote has drawn positions; returned once at creation, like url."
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when the link stops resolving."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when the link was created."
+    }
+  },
+  "x-documented-members": true
+}

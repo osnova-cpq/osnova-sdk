@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CatalogList",
+  "description": "GET /v1/catalogs. The catalogs an owner chose to make public, as of their latest publication, sorted by name then id. Short-cached; eventually consistent across regions. At most 1,000 entries (`truncated` says whether more exist).",
+  "type": "object",
+  "required": [
+    "catalogs",
+    "truncated"
+  ],
+  "properties": {
+    "catalogs": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "$ref": "#/$defs/ListedCatalog"
+      }
+    },
+    "truncated": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "ListedCatalog": {
+      "type": "object",
+      "required": [
+        "catalog_id",
+        "name",
+        "summary",
+        "version",
+        "published_at"
+      ],
+      "properties": {
+        "catalog_id": {
+          "$ref": "common.schema.json#/$defs/CatalogId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "One line written by the owner."
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/RulesetVersion",
+          "description": "The current published version when the entry was written."
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "x-documented-members": true
+    }
+  },
+  "x-documented-members": true
+}

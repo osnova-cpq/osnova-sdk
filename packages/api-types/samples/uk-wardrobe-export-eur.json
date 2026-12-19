@@ -1,0 +1,1498 @@
+{
+  "format": 1,
+  "currencies": [
+    "EUR"
+  ],
+  "regions": [
+    "EU"
+  ],
+  "features": [
+    {
+      "code": "install",
+      "name": "Тип монтажу",
+      "options": [
+        {
+          "code": "freestanding",
+          "name": "Корпусна, окремо стоїть",
+          "default": true
+        },
+        {
+          "code": "builtin",
+          "name": "Вбудована в нішу"
+        }
+      ]
+    },
+    {
+      "code": "board",
+      "name": "Товщина ДСП",
+      "options": [
+        {
+          "code": "b18",
+          "name": "18 мм",
+          "default": true
+        },
+        {
+          "code": "b16",
+          "name": "16 мм"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Колір корпусу й фасадів",
+      "options": [
+        {
+          "code": "white",
+          "name": "Білий",
+          "default": true
+        },
+        {
+          "code": "grey",
+          "name": "Сірий"
+        },
+        {
+          "code": "oak",
+          "name": "Дуб"
+        },
+        {
+          "code": "walnut",
+          "name": "Горіх"
+        },
+        {
+          "code": "graphite",
+          "name": "Графіт"
+        },
+        {
+          "code": "beige",
+          "name": "Бежевий"
+        }
+      ]
+    },
+    {
+      "code": "mezz",
+      "name": "Антресоль",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без антресолі",
+          "default": true
+        },
+        {
+          "code": "m400",
+          "name": "Антресоль 400 мм"
+        }
+      ]
+    },
+    {
+      "code": "system",
+      "name": "Розсувна система",
+      "options": [
+        {
+          "code": "standard",
+          "name": "Стандартна, полотно до 1000 мм",
+          "default": true
+        },
+        {
+          "code": "wide",
+          "name": "Посилена, полотно до 1500 мм"
+        }
+      ]
+    },
+    {
+      "code": "doors",
+      "name": "Кількість дверей",
+      "options": [
+        {
+          "code": "d3",
+          "name": "3",
+          "default": true
+        },
+        {
+          "code": "d2",
+          "name": "2"
+        },
+        {
+          "code": "d4",
+          "name": "4"
+        }
+      ]
+    },
+    {
+      "code": "door1",
+      "name": "Двері 1: вставка",
+      "options": [
+        {
+          "code": "board",
+          "name": "ДСП",
+          "default": true
+        },
+        {
+          "code": "mirror",
+          "name": "Дзеркало"
+        },
+        {
+          "code": "glass",
+          "name": "Скло"
+        },
+        {
+          "code": "combo_h",
+          "name": "Комбінована: ДСП і дзеркало"
+        }
+      ]
+    },
+    {
+      "code": "door2",
+      "name": "Двері 2: вставка",
+      "options": [
+        {
+          "code": "board",
+          "name": "ДСП",
+          "default": true
+        },
+        {
+          "code": "mirror",
+          "name": "Дзеркало"
+        },
+        {
+          "code": "glass",
+          "name": "Скло"
+        },
+        {
+          "code": "combo_h",
+          "name": "Комбінована: ДСП і дзеркало"
+        }
+      ]
+    },
+    {
+      "code": "door3",
+      "name": "Двері 3: вставка",
+      "options": [
+        {
+          "code": "board",
+          "name": "ДСП",
+          "default": true
+        },
+        {
+          "code": "mirror",
+          "name": "Дзеркало"
+        },
+        {
+          "code": "glass",
+          "name": "Скло"
+        },
+        {
+          "code": "combo_h",
+          "name": "Комбінована: ДСП і дзеркало"
+        }
+      ]
+    },
+    {
+      "code": "door4",
+      "name": "Двері 4: вставка",
+      "options": [
+        {
+          "code": "board",
+          "name": "ДСП",
+          "default": true
+        },
+        {
+          "code": "mirror",
+          "name": "Дзеркало"
+        },
+        {
+          "code": "glass",
+          "name": "Скло"
+        },
+        {
+          "code": "combo_h",
+          "name": "Комбінована: ДСП і дзеркало"
+        }
+      ]
+    },
+    {
+      "code": "sections",
+      "name": "Кількість секцій",
+      "options": [
+        {
+          "code": "n3",
+          "name": "3",
+          "default": true
+        },
+        {
+          "code": "n2",
+          "name": "2"
+        },
+        {
+          "code": "n4",
+          "name": "4"
+        },
+        {
+          "code": "n5",
+          "name": "5"
+        }
+      ]
+    },
+    {
+      "code": "s1",
+      "name": "Секція 1: наповнення",
+      "options": [
+        {
+          "code": "shelves",
+          "name": "Полиці",
+          "default": true
+        },
+        {
+          "code": "long_rod",
+          "name": "Штанга для довгого одягу"
+        },
+        {
+          "code": "double_rod",
+          "name": "Дві штанги"
+        },
+        {
+          "code": "drawers_shelves",
+          "name": "Шухляди й полиці"
+        },
+        {
+          "code": "drawers_rod",
+          "name": "Шухляди й штанга"
+        },
+        {
+          "code": "rod_shelves",
+          "name": "Штанга й полиці"
+        },
+        {
+          "code": "utility_niche",
+          "name": "Господарська ніша"
+        },
+        {
+          "code": "empty",
+          "name": "Без наповнення"
+        }
+      ]
+    },
+    {
+      "code": "s2",
+      "name": "Секція 2: наповнення",
+      "options": [
+        {
+          "code": "drawers_shelves",
+          "name": "Шухляди й полиці",
+          "default": true
+        },
+        {
+          "code": "shelves",
+          "name": "Полиці"
+        },
+        {
+          "code": "long_rod",
+          "name": "Штанга для довгого одягу"
+        },
+        {
+          "code": "double_rod",
+          "name": "Дві штанги"
+        },
+        {
+          "code": "drawers_rod",
+          "name": "Шухляди й штанга"
+        },
+        {
+          "code": "rod_shelves",
+          "name": "Штанга й полиці"
+        },
+        {
+          "code": "utility_niche",
+          "name": "Господарська ніша"
+        },
+        {
+          "code": "empty",
+          "name": "Без наповнення"
+        }
+      ]
+    },
+    {
+      "code": "s3",
+      "name": "Секція 3: наповнення",
+      "options": [
+        {
+          "code": "long_rod",
+          "name": "Штанга для довгого одягу",
+          "default": true
+        },
+        {
+          "code": "shelves",
+          "name": "Полиці"
+        },
+        {
+          "code": "double_rod",
+          "name": "Дві штанги"
+        },
+        {
+          "code": "drawers_shelves",
+          "name": "Шухляди й полиці"
+        },
+        {
+          "code": "drawers_rod",
+          "name": "Шухляди й штанга"
+        },
+        {
+          "code": "rod_shelves",
+          "name": "Штанга й полиці"
+        },
+        {
+          "code": "utility_niche",
+          "name": "Господарська ніша"
+        },
+        {
+          "code": "empty",
+          "name": "Без наповнення"
+        }
+      ]
+    },
+    {
+      "code": "s4",
+      "name": "Секція 4: наповнення",
+      "options": [
+        {
+          "code": "shelves",
+          "name": "Полиці",
+          "default": true
+        },
+        {
+          "code": "long_rod",
+          "name": "Штанга для довгого одягу"
+        },
+        {
+          "code": "double_rod",
+          "name": "Дві штанги"
+        },
+        {
+          "code": "drawers_shelves",
+          "name": "Шухляди й полиці"
+        },
+        {
+          "code": "drawers_rod",
+          "name": "Шухляди й штанга"
+        },
+        {
+          "code": "rod_shelves",
+          "name": "Штанга й полиці"
+        },
+        {
+          "code": "utility_niche",
+          "name": "Господарська ніша"
+        },
+        {
+          "code": "empty",
+          "name": "Без наповнення"
+        }
+      ]
+    },
+    {
+      "code": "s5",
+      "name": "Секція 5: наповнення",
+      "options": [
+        {
+          "code": "shelves",
+          "name": "Полиці",
+          "default": true
+        },
+        {
+          "code": "long_rod",
+          "name": "Штанга для довгого одягу"
+        },
+        {
+          "code": "double_rod",
+          "name": "Дві штанги"
+        },
+        {
+          "code": "drawers_shelves",
+          "name": "Шухляди й полиці"
+        },
+        {
+          "code": "drawers_rod",
+          "name": "Шухляди й штанга"
+        },
+        {
+          "code": "rod_shelves",
+          "name": "Штанга й полиці"
+        },
+        {
+          "code": "utility_niche",
+          "name": "Господарська ніша"
+        },
+        {
+          "code": "empty",
+          "name": "Без наповнення"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Ширина",
+      "unit": "мм",
+      "min": 1200,
+      "max": 6000,
+      "default": 2400
+    },
+    {
+      "code": "h",
+      "name": "Висота",
+      "unit": "мм",
+      "min": 2100,
+      "max": 3300,
+      "default": 2400
+    },
+    {
+      "code": "d",
+      "name": "Глибина з дверима",
+      "unit": "мм",
+      "min": 450,
+      "max": 900,
+      "default": 600
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "door3"
+      },
+      "when": {
+        "options": [
+          [
+            "doors",
+            "d3"
+          ],
+          [
+            "doors",
+            "d4"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "door4"
+      },
+      "when": {
+        "options": [
+          [
+            "doors",
+            "d4"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "s3"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "n3"
+          ],
+          [
+            "sections",
+            "n4"
+          ],
+          [
+            "sections",
+            "n5"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "s4"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "n4"
+          ],
+          [
+            "sections",
+            "n5"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "s5"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "n5"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_d2",
+      "name": "Розсувна система на 2 двері",
+      "kind": "fixed",
+      "when": [
+        "doors",
+        "d2"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "11000"
+      }
+    },
+    {
+      "code": "p_d3",
+      "name": "Розсувна система на 3 двері",
+      "kind": "fixed",
+      "when": [
+        "doors",
+        "d3"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "16000"
+      }
+    },
+    {
+      "code": "p_d4",
+      "name": "Розсувна система на 4 двері",
+      "kind": "fixed",
+      "when": [
+        "doors",
+        "d4"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "20500"
+      }
+    },
+    {
+      "code": "p_wide",
+      "name": "Посилена розсувна система",
+      "kind": "fixed",
+      "when": [
+        "system",
+        "wide"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4200"
+      }
+    },
+    {
+      "code": "p_mezz",
+      "name": "Антресоль",
+      "kind": "fixed",
+      "when": [
+        "mezz",
+        "m400"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6000"
+      }
+    },
+    {
+      "code": "p_door1_mirror",
+      "name": "Двері 1: дзеркало",
+      "kind": "fixed",
+      "when": [
+        "door1",
+        "mirror"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4400"
+      }
+    },
+    {
+      "code": "p_door1_glass",
+      "name": "Двері 1: скло",
+      "kind": "fixed",
+      "when": [
+        "door1",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4900"
+      }
+    },
+    {
+      "code": "p_door1_combo",
+      "name": "Двері 1: комбінована вставка",
+      "kind": "fixed",
+      "when": [
+        "door1",
+        "combo_h"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "2800"
+      }
+    },
+    {
+      "code": "p_door2_mirror",
+      "name": "Двері 2: дзеркало",
+      "kind": "fixed",
+      "when": [
+        "door2",
+        "mirror"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4400"
+      }
+    },
+    {
+      "code": "p_door2_glass",
+      "name": "Двері 2: скло",
+      "kind": "fixed",
+      "when": [
+        "door2",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4900"
+      }
+    },
+    {
+      "code": "p_door2_combo",
+      "name": "Двері 2: комбінована вставка",
+      "kind": "fixed",
+      "when": [
+        "door2",
+        "combo_h"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "2800"
+      }
+    },
+    {
+      "code": "p_door3_mirror",
+      "name": "Двері 3: дзеркало",
+      "kind": "fixed",
+      "when": [
+        "door3",
+        "mirror"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4400"
+      }
+    },
+    {
+      "code": "p_door3_glass",
+      "name": "Двері 3: скло",
+      "kind": "fixed",
+      "when": [
+        "door3",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4900"
+      }
+    },
+    {
+      "code": "p_door3_combo",
+      "name": "Двері 3: комбінована вставка",
+      "kind": "fixed",
+      "when": [
+        "door3",
+        "combo_h"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "2800"
+      }
+    },
+    {
+      "code": "p_door4_mirror",
+      "name": "Двері 4: дзеркало",
+      "kind": "fixed",
+      "when": [
+        "door4",
+        "mirror"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4400"
+      }
+    },
+    {
+      "code": "p_door4_glass",
+      "name": "Двері 4: скло",
+      "kind": "fixed",
+      "when": [
+        "door4",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4900"
+      }
+    },
+    {
+      "code": "p_door4_combo",
+      "name": "Двері 4: комбінована вставка",
+      "kind": "fixed",
+      "when": [
+        "door4",
+        "combo_h"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "2800"
+      }
+    },
+    {
+      "code": "p_s1_drawers",
+      "name": "Секція 1: три шухляди",
+      "kind": "fixed",
+      "when": [
+        "s1",
+        "drawers_shelves"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6300"
+      }
+    },
+    {
+      "code": "p_s1_drawers_rod",
+      "name": "Секція 1: три шухляди й штанга",
+      "kind": "fixed",
+      "when": [
+        "s1",
+        "drawers_rod"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "7000"
+      }
+    },
+    {
+      "code": "p_s2_drawers",
+      "name": "Секція 2: три шухляди",
+      "kind": "fixed",
+      "when": [
+        "s2",
+        "drawers_shelves"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6300"
+      }
+    },
+    {
+      "code": "p_s2_drawers_rod",
+      "name": "Секція 2: три шухляди й штанга",
+      "kind": "fixed",
+      "when": [
+        "s2",
+        "drawers_rod"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "7000"
+      }
+    },
+    {
+      "code": "p_s3_drawers",
+      "name": "Секція 3: три шухляди",
+      "kind": "fixed",
+      "when": [
+        "s3",
+        "drawers_shelves"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6300"
+      }
+    },
+    {
+      "code": "p_s3_drawers_rod",
+      "name": "Секція 3: три шухляди й штанга",
+      "kind": "fixed",
+      "when": [
+        "s3",
+        "drawers_rod"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "7000"
+      }
+    },
+    {
+      "code": "p_s4_drawers",
+      "name": "Секція 4: три шухляди",
+      "kind": "fixed",
+      "when": [
+        "s4",
+        "drawers_shelves"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6300"
+      }
+    },
+    {
+      "code": "p_s4_drawers_rod",
+      "name": "Секція 4: три шухляди й штанга",
+      "kind": "fixed",
+      "when": [
+        "s4",
+        "drawers_rod"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "7000"
+      }
+    },
+    {
+      "code": "p_s5_drawers",
+      "name": "Секція 5: три шухляди",
+      "kind": "fixed",
+      "when": [
+        "s5",
+        "drawers_shelves"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6300"
+      }
+    },
+    {
+      "code": "p_s5_drawers_rod",
+      "name": "Секція 5: три шухляди й штанга",
+      "kind": "fixed",
+      "when": [
+        "s5",
+        "drawers_rod"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "7000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Розміри",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Розміри",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Розміри",
+                "features": [
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "h"
+                  },
+                  {
+                    "number": "d"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "title": "Корпус",
+        "sections": [
+          {
+            "id": "body",
+            "title": "Корпус",
+            "groups": [
+              {
+                "id": "body",
+                "title": "Корпус",
+                "features": [
+                  {
+                    "feature": "install"
+                  },
+                  {
+                    "feature": "board"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "mezz"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "doors",
+        "title": "Двері",
+        "sections": [
+          {
+            "id": "doors",
+            "title": "Двері",
+            "groups": [
+              {
+                "id": "doors",
+                "title": "Двері",
+                "features": [
+                  {
+                    "feature": "system"
+                  },
+                  {
+                    "feature": "doors"
+                  },
+                  {
+                    "feature": "door1"
+                  },
+                  {
+                    "feature": "door2"
+                  },
+                  {
+                    "feature": "door3"
+                  },
+                  {
+                    "feature": "door4"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "inside",
+        "title": "Наповнення",
+        "sections": [
+          {
+            "id": "inside",
+            "title": "Наповнення",
+            "groups": [
+              {
+                "id": "inside",
+                "title": "Наповнення",
+                "features": [
+                  {
+                    "feature": "sections"
+                  },
+                  {
+                    "feature": "s1"
+                  },
+                  {
+                    "feature": "s2"
+                  },
+                  {
+                    "feature": "s3"
+                  },
+                  {
+                    "feature": "s4"
+                  },
+                  {
+                    "feature": "s5"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "install",
+      "code": "sides",
+      "name": "Боковин",
+      "values": {
+        "builtin": "0",
+        "freestanding": "2"
+      }
+    },
+    {
+      "feature": "board",
+      "code": "t",
+      "name": "Товщина, мм",
+      "values": {
+        "b16": "16",
+        "b18": "18"
+      }
+    },
+    {
+      "feature": "board",
+      "code": "span",
+      "name": "Найбільший проліт полиці, мм",
+      "values": {
+        "b16": "900",
+        "b18": "1100"
+      }
+    },
+    {
+      "feature": "mezz",
+      "code": "room",
+      "name": "Висота антресолі з полицею, мм",
+      "values": {
+        "m400": "418",
+        "none": "0"
+      }
+    },
+    {
+      "feature": "system",
+      "code": "max_leaf",
+      "name": "Найбільша ширина полотна, мм",
+      "values": {
+        "standard": "1000",
+        "wide": "1500"
+      }
+    },
+    {
+      "feature": "doors",
+      "code": "n",
+      "name": "Дверей",
+      "values": {
+        "d2": "2",
+        "d3": "3",
+        "d4": "4"
+      }
+    },
+    {
+      "feature": "sections",
+      "code": "n",
+      "name": "Секцій",
+      "values": {
+        "n2": "2",
+        "n3": "3",
+        "n4": "4",
+        "n5": "5"
+      }
+    },
+    {
+      "feature": "s1",
+      "code": "need",
+      "name": "Потрібна внутрішня висота, мм",
+      "values": {
+        "double_rod": "1938",
+        "drawers_rod": "1896",
+        "drawers_shelves": "918",
+        "empty": "0",
+        "long_rod": "1778",
+        "rod_shelves": "1696",
+        "shelves": "600",
+        "utility_niche": "1518"
+      }
+    },
+    {
+      "feature": "s1",
+      "code": "depth",
+      "name": "Найменша глибина шафи, мм",
+      "values": {
+        "double_rod": "550",
+        "drawers_rod": "550",
+        "drawers_shelves": "450",
+        "empty": "450",
+        "long_rod": "550",
+        "rod_shelves": "550",
+        "shelves": "450",
+        "utility_niche": "450"
+      }
+    },
+    {
+      "feature": "s2",
+      "code": "need",
+      "name": "Потрібна внутрішня висота, мм",
+      "values": {
+        "double_rod": "1938",
+        "drawers_rod": "1896",
+        "drawers_shelves": "918",
+        "empty": "0",
+        "long_rod": "1778",
+        "rod_shelves": "1696",
+        "shelves": "600",
+        "utility_niche": "1518"
+      }
+    },
+    {
+      "feature": "s2",
+      "code": "depth",
+      "name": "Найменша глибина шафи, мм",
+      "values": {
+        "double_rod": "550",
+        "drawers_rod": "550",
+        "drawers_shelves": "450",
+        "empty": "450",
+        "long_rod": "550",
+        "rod_shelves": "550",
+        "shelves": "450",
+        "utility_niche": "450"
+      }
+    },
+    {
+      "feature": "s3",
+      "code": "need",
+      "name": "Потрібна внутрішня висота, мм",
+      "values": {
+        "double_rod": "1938",
+        "drawers_rod": "1896",
+        "drawers_shelves": "918",
+        "empty": "0",
+        "long_rod": "1778",
+        "rod_shelves": "1696",
+        "shelves": "600",
+        "utility_niche": "1518"
+      }
+    },
+    {
+      "feature": "s3",
+      "code": "depth",
+      "name": "Найменша глибина шафи, мм",
+      "values": {
+        "double_rod": "550",
+        "drawers_rod": "550",
+        "drawers_shelves": "450",
+        "empty": "450",
+        "long_rod": "550",
+        "rod_shelves": "550",
+        "shelves": "450",
+        "utility_niche": "450"
+      }
+    },
+    {
+      "feature": "s4",
+      "code": "need",
+      "name": "Потрібна внутрішня висота, мм",
+      "values": {
+        "double_rod": "1938",
+        "drawers_rod": "1896",
+        "drawers_shelves": "918",
+        "empty": "0",
+        "long_rod": "1778",
+        "rod_shelves": "1696",
+        "shelves": "600",
+        "utility_niche": "1518"
+      }
+    },
+    {
+      "feature": "s4",
+      "code": "depth",
+      "name": "Найменша глибина шафи, мм",
+      "values": {
+        "double_rod": "550",
+        "drawers_rod": "550",
+        "drawers_shelves": "450",
+        "empty": "450",
+        "long_rod": "550",
+        "rod_shelves": "550",
+        "shelves": "450",
+        "utility_niche": "450"
+      }
+    },
+    {
+      "feature": "s5",
+      "code": "need",
+      "name": "Потрібна внутрішня висота, мм",
+      "values": {
+        "double_rod": "1938",
+        "drawers_rod": "1896",
+        "drawers_shelves": "918",
+        "empty": "0",
+        "long_rod": "1778",
+        "rod_shelves": "1696",
+        "shelves": "600",
+        "utility_niche": "1518"
+      }
+    },
+    {
+      "feature": "s5",
+      "code": "depth",
+      "name": "Найменша глибина шафи, мм",
+      "values": {
+        "double_rod": "550",
+        "drawers_rod": "550",
+        "drawers_shelves": "450",
+        "empty": "450",
+        "long_rod": "550",
+        "rod_shelves": "550",
+        "shelves": "450",
+        "utility_niche": "450"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Площа фасаду",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "w * h / 1000000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "w - install.sides * board.t + (doors.n - 1) * 25 - doors.n * system.max_leaf",
+      "op": "le",
+      "right": "0",
+      "message": "Полотно дверей ширше, ніж дозволяє розсувна система: додайте двері або візьміть посилену систему."
+    },
+    {
+      "left": "(w - install.sides * board.t - (sections.n - 1) * board.t) - sections.n * board.span",
+      "op": "le",
+      "right": "0",
+      "message": "Проліт полиці завеликий: додайте секцію."
+    },
+    {
+      "left": "sections.n * 300 - (w - install.sides * board.t - (sections.n - 1) * board.t)",
+      "op": "le",
+      "right": "0",
+      "message": "Секції вужчі за 300 мм: зменште кількість секцій."
+    },
+    {
+      "left": "s1.need - (h - 80 - 2 * board.t - mezz.room)",
+      "op": "le",
+      "right": "0",
+      "message": "Наповнення секції 1 не вміщується по висоті."
+    },
+    {
+      "left": "s1.depth - d",
+      "op": "le",
+      "right": "0",
+      "message": "Секція 1: для штанги потрібна глибина шафи щонайменше 550 мм."
+    },
+    {
+      "left": "s2.need - (h - 80 - 2 * board.t - mezz.room)",
+      "op": "le",
+      "right": "0",
+      "message": "Наповнення секції 2 не вміщується по висоті."
+    },
+    {
+      "left": "s2.depth - d",
+      "op": "le",
+      "right": "0",
+      "message": "Секція 2: для штанги потрібна глибина шафи щонайменше 550 мм."
+    },
+    {
+      "left": "s3.need - (h - 80 - 2 * board.t - mezz.room)",
+      "op": "le",
+      "right": "0",
+      "message": "Наповнення секції 3 не вміщується по висоті."
+    },
+    {
+      "left": "s3.depth - d",
+      "op": "le",
+      "right": "0",
+      "message": "Секція 3: для штанги потрібна глибина шафи щонайменше 550 мм."
+    },
+    {
+      "left": "s4.need - (h - 80 - 2 * board.t - mezz.room)",
+      "op": "le",
+      "right": "0",
+      "message": "Наповнення секції 4 не вміщується по висоті."
+    },
+    {
+      "left": "s4.depth - d",
+      "op": "le",
+      "right": "0",
+      "message": "Секція 4: для штанги потрібна глибина шафи щонайменше 550 мм."
+    },
+    {
+      "left": "s5.need - (h - 80 - 2 * board.t - mezz.room)",
+      "op": "le",
+      "right": "0",
+      "message": "Наповнення секції 5 не вміщується по висоті."
+    },
+    {
+      "left": "s5.depth - d",
+      "op": "le",
+      "right": "0",
+      "message": "Секція 5: для штанги потрібна глибина шафи щонайменше 550 мм."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_b18",
+      "name": "Корпус і фасади, ДСП 18 мм",
+      "formula": "area_m2",
+      "when": [
+        "board",
+        "b18"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "EUR": "12000000000"
+      }
+    },
+    {
+      "code": "r_b16",
+      "name": "Корпус і фасади, ДСП 16 мм",
+      "formula": "area_m2",
+      "when": [
+        "board",
+        "b16"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "EUR": "11000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "EUR": "3500000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Монтаж",
+      "kind": "per_position",
+      "amounts": {
+        "EUR": "8000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "wardrobe",
+    "gen": 1,
+    "bindings": {
+      "board": {
+        "feature": "board",
+        "options": {
+          "b16": "16",
+          "b18": "18"
+        }
+      },
+      "color": {
+        "feature": "color"
+      },
+      "d": {
+        "number": "d"
+      },
+      "door1_insert": {
+        "feature": "door1"
+      },
+      "door2_insert": {
+        "feature": "door2"
+      },
+      "door3_insert": {
+        "feature": "door3"
+      },
+      "door4_insert": {
+        "feature": "door4"
+      },
+      "door_count": {
+        "feature": "doors",
+        "options": {
+          "d2": "2",
+          "d3": "3",
+          "d4": "4"
+        }
+      },
+      "h": {
+        "number": "h"
+      },
+      "install_type": {
+        "feature": "install"
+      },
+      "mezzanine_h": {
+        "feature": "mezz",
+        "options": {
+          "m400": "400",
+          "none": "0"
+        }
+      },
+      "overlap": {
+        "constant": 25
+      },
+      "plinth_h": {
+        "constant": 80
+      },
+      "s1_preset": {
+        "feature": "s1"
+      },
+      "s2_preset": {
+        "feature": "s2"
+      },
+      "s3_preset": {
+        "feature": "s3"
+      },
+      "s4_preset": {
+        "feature": "s4"
+      },
+      "s5_preset": {
+        "feature": "s5"
+      },
+      "sections": {
+        "feature": "sections",
+        "options": {
+          "n2": "2",
+          "n3": "3",
+          "n4": "4",
+          "n5": "5"
+        }
+      },
+      "track_zone": {
+        "constant": 100
+      },
+      "w": {
+        "number": "w"
+      }
+    }
+  }
+}

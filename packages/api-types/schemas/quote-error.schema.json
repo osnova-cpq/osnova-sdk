@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuoteErrorResponse",
+  "description": "Error body of the quote API. `message` is a plain sentence for people; `reason` carries the engine's own error code when a configuration cannot be quoted.",
+  "type": "object",
+  "required": [
+    "error",
+    "message"
+  ],
+  "properties": {
+    "error": {
+      "$ref": "#/$defs/QuoteErrorCode",
+      "description": "Machine-readable quote API error code."
+    },
+    "field": {
+      "type": "string",
+      "description": "JSON path of the offending part, when known."
+    },
+    "reason": {
+      "type": "string",
+      "description": "For CONFIGURATION_NOT_QUOTABLE: the engine's code (for example INCOMPLETE_CONFIGURATION or UNKNOWN_CONTEXT)."
+    },
+    "message": {
+      "type": "string",
+      "description": "Human-readable sentence describing the error."
+    },
+    "violations": {
+      "type": "array",
+      "description": "For APPROVAL_REQUIRED: the policy rules the quote breaks, with the limit, the actual value and the role that must approve. Never a cost or a margin amount.",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Violation"
+      }
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 199,
+      "description": "0-based index (a position number, not a count) of the position of a quote of several positions that caused the refusal, when the refusal concerns one."
+    }
+  },
+  "$defs": {
+    "QuoteErrorCode": {
+      "type": "string",
+      "x-known-values": [
+        "MALFORMED_REQUEST",
+        "UNAUTHENTICATED",
+        "KEY_KIND_NOT_ALLOWED",
+        "CATALOG_NOT_RELEASED",
+        "PLAN_QUOTE_LIMIT_REACHED",
+        "QUOTE_REQUEST_DAILY_LIMIT_REACHED",
+        "QUOTE_REQUEST_CLOSED",
+        "FORBIDDEN",
+        "NOT_FOUND",
+        "PAYLOAD_TOO_LARGE",
+        "RATE_LIMITED",
+        "CONFIGURATION_NOT_QUOTABLE",
+        "ISSUER_DETAILS_MISSING",
+        "LIMIT_EXCEEDED",
+        "TEXT_NOT_SUPPORTED",
+        "ISSUE_CONFLICT",
+        "QUOTE_RESPONSE_INVALID",
+        "IDEMPOTENCY_KEY_REUSED",
+        "APPROVAL_NOT_NEEDED",
+        "APPROVAL_REQUIRED",
+        "APPROVAL_MISMATCH",
+        "APPROVAL_EXPIRED",
+        "APPROVAL_USED",
+        "DISCOUNT_ABOVE_HARD_LIMIT",
+        "DISCOUNT_INVALID",
+        "ORDER_DISCOUNT_TOO_LARGE",
+        "REASON_REQUIRED",
+        "RETAIL_INVALID",
+        "TODAY_INVALID",
+        "VISUAL_UNAVAILABLE",
+        "STORAGE_UNAVAILABLE",
+        "QUOTE_ERASED",
+        "SERVICE_UNAVAILABLE",
+        "INTERNAL"
+      ]
+    }
+  },
+  "x-documented-members": true
+}

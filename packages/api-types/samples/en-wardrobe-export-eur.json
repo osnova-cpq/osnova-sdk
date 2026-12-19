@@ -1,0 +1,1498 @@
+{
+  "format": 1,
+  "currencies": [
+    "EUR"
+  ],
+  "regions": [
+    "EU"
+  ],
+  "features": [
+    {
+      "code": "install",
+      "name": "Installation type",
+      "options": [
+        {
+          "code": "freestanding",
+          "name": "Free-standing cabinet",
+          "default": true
+        },
+        {
+          "code": "builtin",
+          "name": "Built into a recess"
+        }
+      ]
+    },
+    {
+      "code": "board",
+      "name": "Chipboard thickness",
+      "options": [
+        {
+          "code": "b18",
+          "name": "18 mm",
+          "default": true
+        },
+        {
+          "code": "b16",
+          "name": "16 mm"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Carcass and front colour",
+      "options": [
+        {
+          "code": "white",
+          "name": "White",
+          "default": true
+        },
+        {
+          "code": "grey",
+          "name": "Grey"
+        },
+        {
+          "code": "oak",
+          "name": "Oak"
+        },
+        {
+          "code": "walnut",
+          "name": "Walnut"
+        },
+        {
+          "code": "graphite",
+          "name": "Graphite"
+        },
+        {
+          "code": "beige",
+          "name": "Beige"
+        }
+      ]
+    },
+    {
+      "code": "mezz",
+      "name": "Top box",
+      "options": [
+        {
+          "code": "none",
+          "name": "No top box",
+          "default": true
+        },
+        {
+          "code": "m400",
+          "name": "Top box 400 mm"
+        }
+      ]
+    },
+    {
+      "code": "system",
+      "name": "Sliding system",
+      "options": [
+        {
+          "code": "standard",
+          "name": "Standard, door up to 1000 mm",
+          "default": true
+        },
+        {
+          "code": "wide",
+          "name": "Heavy-duty, door up to 1500 mm"
+        }
+      ]
+    },
+    {
+      "code": "doors",
+      "name": "Number of doors",
+      "options": [
+        {
+          "code": "d3",
+          "name": "3",
+          "default": true
+        },
+        {
+          "code": "d2",
+          "name": "2"
+        },
+        {
+          "code": "d4",
+          "name": "4"
+        }
+      ]
+    },
+    {
+      "code": "door1",
+      "name": "Door 1: insert",
+      "options": [
+        {
+          "code": "board",
+          "name": "Chipboard",
+          "default": true
+        },
+        {
+          "code": "mirror",
+          "name": "Mirror"
+        },
+        {
+          "code": "glass",
+          "name": "Glass"
+        },
+        {
+          "code": "combo_h",
+          "name": "Combined: chipboard and mirror"
+        }
+      ]
+    },
+    {
+      "code": "door2",
+      "name": "Door 2: insert",
+      "options": [
+        {
+          "code": "board",
+          "name": "Chipboard",
+          "default": true
+        },
+        {
+          "code": "mirror",
+          "name": "Mirror"
+        },
+        {
+          "code": "glass",
+          "name": "Glass"
+        },
+        {
+          "code": "combo_h",
+          "name": "Combined: chipboard and mirror"
+        }
+      ]
+    },
+    {
+      "code": "door3",
+      "name": "Door 3: insert",
+      "options": [
+        {
+          "code": "board",
+          "name": "Chipboard",
+          "default": true
+        },
+        {
+          "code": "mirror",
+          "name": "Mirror"
+        },
+        {
+          "code": "glass",
+          "name": "Glass"
+        },
+        {
+          "code": "combo_h",
+          "name": "Combined: chipboard and mirror"
+        }
+      ]
+    },
+    {
+      "code": "door4",
+      "name": "Door 4: insert",
+      "options": [
+        {
+          "code": "board",
+          "name": "Chipboard",
+          "default": true
+        },
+        {
+          "code": "mirror",
+          "name": "Mirror"
+        },
+        {
+          "code": "glass",
+          "name": "Glass"
+        },
+        {
+          "code": "combo_h",
+          "name": "Combined: chipboard and mirror"
+        }
+      ]
+    },
+    {
+      "code": "sections",
+      "name": "Number of sections",
+      "options": [
+        {
+          "code": "n3",
+          "name": "3",
+          "default": true
+        },
+        {
+          "code": "n2",
+          "name": "2"
+        },
+        {
+          "code": "n4",
+          "name": "4"
+        },
+        {
+          "code": "n5",
+          "name": "5"
+        }
+      ]
+    },
+    {
+      "code": "s1",
+      "name": "Section 1: interior",
+      "options": [
+        {
+          "code": "shelves",
+          "name": "Shelves",
+          "default": true
+        },
+        {
+          "code": "long_rod",
+          "name": "Rail for long clothes"
+        },
+        {
+          "code": "double_rod",
+          "name": "Two rails"
+        },
+        {
+          "code": "drawers_shelves",
+          "name": "Drawers and shelves"
+        },
+        {
+          "code": "drawers_rod",
+          "name": "Drawers and a rail"
+        },
+        {
+          "code": "rod_shelves",
+          "name": "Rail and shelves"
+        },
+        {
+          "code": "utility_niche",
+          "name": "Utility space"
+        },
+        {
+          "code": "empty",
+          "name": "Empty"
+        }
+      ]
+    },
+    {
+      "code": "s2",
+      "name": "Section 2: interior",
+      "options": [
+        {
+          "code": "drawers_shelves",
+          "name": "Drawers and shelves",
+          "default": true
+        },
+        {
+          "code": "shelves",
+          "name": "Shelves"
+        },
+        {
+          "code": "long_rod",
+          "name": "Rail for long clothes"
+        },
+        {
+          "code": "double_rod",
+          "name": "Two rails"
+        },
+        {
+          "code": "drawers_rod",
+          "name": "Drawers and a rail"
+        },
+        {
+          "code": "rod_shelves",
+          "name": "Rail and shelves"
+        },
+        {
+          "code": "utility_niche",
+          "name": "Utility space"
+        },
+        {
+          "code": "empty",
+          "name": "Empty"
+        }
+      ]
+    },
+    {
+      "code": "s3",
+      "name": "Section 3: interior",
+      "options": [
+        {
+          "code": "long_rod",
+          "name": "Rail for long clothes",
+          "default": true
+        },
+        {
+          "code": "shelves",
+          "name": "Shelves"
+        },
+        {
+          "code": "double_rod",
+          "name": "Two rails"
+        },
+        {
+          "code": "drawers_shelves",
+          "name": "Drawers and shelves"
+        },
+        {
+          "code": "drawers_rod",
+          "name": "Drawers and a rail"
+        },
+        {
+          "code": "rod_shelves",
+          "name": "Rail and shelves"
+        },
+        {
+          "code": "utility_niche",
+          "name": "Utility space"
+        },
+        {
+          "code": "empty",
+          "name": "Empty"
+        }
+      ]
+    },
+    {
+      "code": "s4",
+      "name": "Section 4: interior",
+      "options": [
+        {
+          "code": "shelves",
+          "name": "Shelves",
+          "default": true
+        },
+        {
+          "code": "long_rod",
+          "name": "Rail for long clothes"
+        },
+        {
+          "code": "double_rod",
+          "name": "Two rails"
+        },
+        {
+          "code": "drawers_shelves",
+          "name": "Drawers and shelves"
+        },
+        {
+          "code": "drawers_rod",
+          "name": "Drawers and a rail"
+        },
+        {
+          "code": "rod_shelves",
+          "name": "Rail and shelves"
+        },
+        {
+          "code": "utility_niche",
+          "name": "Utility space"
+        },
+        {
+          "code": "empty",
+          "name": "Empty"
+        }
+      ]
+    },
+    {
+      "code": "s5",
+      "name": "Section 5: interior",
+      "options": [
+        {
+          "code": "shelves",
+          "name": "Shelves",
+          "default": true
+        },
+        {
+          "code": "long_rod",
+          "name": "Rail for long clothes"
+        },
+        {
+          "code": "double_rod",
+          "name": "Two rails"
+        },
+        {
+          "code": "drawers_shelves",
+          "name": "Drawers and shelves"
+        },
+        {
+          "code": "drawers_rod",
+          "name": "Drawers and a rail"
+        },
+        {
+          "code": "rod_shelves",
+          "name": "Rail and shelves"
+        },
+        {
+          "code": "utility_niche",
+          "name": "Utility space"
+        },
+        {
+          "code": "empty",
+          "name": "Empty"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Width",
+      "unit": "mm",
+      "min": 1200,
+      "max": 6000,
+      "default": 2400
+    },
+    {
+      "code": "h",
+      "name": "Height",
+      "unit": "mm",
+      "min": 2100,
+      "max": 3300,
+      "default": 2400
+    },
+    {
+      "code": "d",
+      "name": "Depth with the doors",
+      "unit": "mm",
+      "min": 450,
+      "max": 900,
+      "default": 600
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "door3"
+      },
+      "when": {
+        "options": [
+          [
+            "doors",
+            "d3"
+          ],
+          [
+            "doors",
+            "d4"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "door4"
+      },
+      "when": {
+        "options": [
+          [
+            "doors",
+            "d4"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "s3"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "n3"
+          ],
+          [
+            "sections",
+            "n4"
+          ],
+          [
+            "sections",
+            "n5"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "s4"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "n4"
+          ],
+          [
+            "sections",
+            "n5"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "s5"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "n5"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_d2",
+      "name": "Sliding system for 2 doors",
+      "kind": "fixed",
+      "when": [
+        "doors",
+        "d2"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "11000"
+      }
+    },
+    {
+      "code": "p_d3",
+      "name": "Sliding system for 3 doors",
+      "kind": "fixed",
+      "when": [
+        "doors",
+        "d3"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "16000"
+      }
+    },
+    {
+      "code": "p_d4",
+      "name": "Sliding system for 4 doors",
+      "kind": "fixed",
+      "when": [
+        "doors",
+        "d4"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "20500"
+      }
+    },
+    {
+      "code": "p_wide",
+      "name": "Heavy-duty sliding system",
+      "kind": "fixed",
+      "when": [
+        "system",
+        "wide"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4200"
+      }
+    },
+    {
+      "code": "p_mezz",
+      "name": "Top box",
+      "kind": "fixed",
+      "when": [
+        "mezz",
+        "m400"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6000"
+      }
+    },
+    {
+      "code": "p_door1_mirror",
+      "name": "Door 1: mirror",
+      "kind": "fixed",
+      "when": [
+        "door1",
+        "mirror"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4400"
+      }
+    },
+    {
+      "code": "p_door1_glass",
+      "name": "Door 1: glass",
+      "kind": "fixed",
+      "when": [
+        "door1",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4900"
+      }
+    },
+    {
+      "code": "p_door1_combo",
+      "name": "Door 1: combined insert",
+      "kind": "fixed",
+      "when": [
+        "door1",
+        "combo_h"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "2800"
+      }
+    },
+    {
+      "code": "p_door2_mirror",
+      "name": "Door 2: mirror",
+      "kind": "fixed",
+      "when": [
+        "door2",
+        "mirror"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4400"
+      }
+    },
+    {
+      "code": "p_door2_glass",
+      "name": "Door 2: glass",
+      "kind": "fixed",
+      "when": [
+        "door2",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4900"
+      }
+    },
+    {
+      "code": "p_door2_combo",
+      "name": "Door 2: combined insert",
+      "kind": "fixed",
+      "when": [
+        "door2",
+        "combo_h"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "2800"
+      }
+    },
+    {
+      "code": "p_door3_mirror",
+      "name": "Door 3: mirror",
+      "kind": "fixed",
+      "when": [
+        "door3",
+        "mirror"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4400"
+      }
+    },
+    {
+      "code": "p_door3_glass",
+      "name": "Door 3: glass",
+      "kind": "fixed",
+      "when": [
+        "door3",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4900"
+      }
+    },
+    {
+      "code": "p_door3_combo",
+      "name": "Door 3: combined insert",
+      "kind": "fixed",
+      "when": [
+        "door3",
+        "combo_h"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "2800"
+      }
+    },
+    {
+      "code": "p_door4_mirror",
+      "name": "Door 4: mirror",
+      "kind": "fixed",
+      "when": [
+        "door4",
+        "mirror"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4400"
+      }
+    },
+    {
+      "code": "p_door4_glass",
+      "name": "Door 4: glass",
+      "kind": "fixed",
+      "when": [
+        "door4",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "4900"
+      }
+    },
+    {
+      "code": "p_door4_combo",
+      "name": "Door 4: combined insert",
+      "kind": "fixed",
+      "when": [
+        "door4",
+        "combo_h"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "2800"
+      }
+    },
+    {
+      "code": "p_s1_drawers",
+      "name": "Section 1: three drawers",
+      "kind": "fixed",
+      "when": [
+        "s1",
+        "drawers_shelves"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6300"
+      }
+    },
+    {
+      "code": "p_s1_drawers_rod",
+      "name": "Section 1: three drawers and a rail",
+      "kind": "fixed",
+      "when": [
+        "s1",
+        "drawers_rod"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "7000"
+      }
+    },
+    {
+      "code": "p_s2_drawers",
+      "name": "Section 2: three drawers",
+      "kind": "fixed",
+      "when": [
+        "s2",
+        "drawers_shelves"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6300"
+      }
+    },
+    {
+      "code": "p_s2_drawers_rod",
+      "name": "Section 2: three drawers and a rail",
+      "kind": "fixed",
+      "when": [
+        "s2",
+        "drawers_rod"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "7000"
+      }
+    },
+    {
+      "code": "p_s3_drawers",
+      "name": "Section 3: three drawers",
+      "kind": "fixed",
+      "when": [
+        "s3",
+        "drawers_shelves"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6300"
+      }
+    },
+    {
+      "code": "p_s3_drawers_rod",
+      "name": "Section 3: three drawers and a rail",
+      "kind": "fixed",
+      "when": [
+        "s3",
+        "drawers_rod"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "7000"
+      }
+    },
+    {
+      "code": "p_s4_drawers",
+      "name": "Section 4: three drawers",
+      "kind": "fixed",
+      "when": [
+        "s4",
+        "drawers_shelves"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6300"
+      }
+    },
+    {
+      "code": "p_s4_drawers_rod",
+      "name": "Section 4: three drawers and a rail",
+      "kind": "fixed",
+      "when": [
+        "s4",
+        "drawers_rod"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "7000"
+      }
+    },
+    {
+      "code": "p_s5_drawers",
+      "name": "Section 5: three drawers",
+      "kind": "fixed",
+      "when": [
+        "s5",
+        "drawers_shelves"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "6300"
+      }
+    },
+    {
+      "code": "p_s5_drawers_rod",
+      "name": "Section 5: three drawers and a rail",
+      "kind": "fixed",
+      "when": [
+        "s5",
+        "drawers_rod"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "EUR": "7000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Size",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Size",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Size",
+                "features": [
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "h"
+                  },
+                  {
+                    "number": "d"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "title": "Carcass",
+        "sections": [
+          {
+            "id": "body",
+            "title": "Carcass",
+            "groups": [
+              {
+                "id": "body",
+                "title": "Carcass",
+                "features": [
+                  {
+                    "feature": "install"
+                  },
+                  {
+                    "feature": "board"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "mezz"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "doors",
+        "title": "Doors",
+        "sections": [
+          {
+            "id": "doors",
+            "title": "Doors",
+            "groups": [
+              {
+                "id": "doors",
+                "title": "Doors",
+                "features": [
+                  {
+                    "feature": "system"
+                  },
+                  {
+                    "feature": "doors"
+                  },
+                  {
+                    "feature": "door1"
+                  },
+                  {
+                    "feature": "door2"
+                  },
+                  {
+                    "feature": "door3"
+                  },
+                  {
+                    "feature": "door4"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "inside",
+        "title": "Interior",
+        "sections": [
+          {
+            "id": "inside",
+            "title": "Interior",
+            "groups": [
+              {
+                "id": "inside",
+                "title": "Interior",
+                "features": [
+                  {
+                    "feature": "sections"
+                  },
+                  {
+                    "feature": "s1"
+                  },
+                  {
+                    "feature": "s2"
+                  },
+                  {
+                    "feature": "s3"
+                  },
+                  {
+                    "feature": "s4"
+                  },
+                  {
+                    "feature": "s5"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "install",
+      "code": "sides",
+      "name": "Side panels",
+      "values": {
+        "builtin": "0",
+        "freestanding": "2"
+      }
+    },
+    {
+      "feature": "board",
+      "code": "t",
+      "name": "Thickness, mm",
+      "values": {
+        "b16": "16",
+        "b18": "18"
+      }
+    },
+    {
+      "feature": "board",
+      "code": "span",
+      "name": "Largest shelf span, mm",
+      "values": {
+        "b16": "900",
+        "b18": "1100"
+      }
+    },
+    {
+      "feature": "mezz",
+      "code": "room",
+      "name": "Top box height with its shelf, mm",
+      "values": {
+        "m400": "418",
+        "none": "0"
+      }
+    },
+    {
+      "feature": "system",
+      "code": "max_leaf",
+      "name": "Largest door width, mm",
+      "values": {
+        "standard": "1000",
+        "wide": "1500"
+      }
+    },
+    {
+      "feature": "doors",
+      "code": "n",
+      "name": "Doors",
+      "values": {
+        "d2": "2",
+        "d3": "3",
+        "d4": "4"
+      }
+    },
+    {
+      "feature": "sections",
+      "code": "n",
+      "name": "Sections",
+      "values": {
+        "n2": "2",
+        "n3": "3",
+        "n4": "4",
+        "n5": "5"
+      }
+    },
+    {
+      "feature": "s1",
+      "code": "need",
+      "name": "Inside height needed, mm",
+      "values": {
+        "double_rod": "1938",
+        "drawers_rod": "1896",
+        "drawers_shelves": "918",
+        "empty": "0",
+        "long_rod": "1778",
+        "rod_shelves": "1696",
+        "shelves": "600",
+        "utility_niche": "1518"
+      }
+    },
+    {
+      "feature": "s1",
+      "code": "depth",
+      "name": "Smallest wardrobe depth, mm",
+      "values": {
+        "double_rod": "550",
+        "drawers_rod": "550",
+        "drawers_shelves": "450",
+        "empty": "450",
+        "long_rod": "550",
+        "rod_shelves": "550",
+        "shelves": "450",
+        "utility_niche": "450"
+      }
+    },
+    {
+      "feature": "s2",
+      "code": "need",
+      "name": "Inside height needed, mm",
+      "values": {
+        "double_rod": "1938",
+        "drawers_rod": "1896",
+        "drawers_shelves": "918",
+        "empty": "0",
+        "long_rod": "1778",
+        "rod_shelves": "1696",
+        "shelves": "600",
+        "utility_niche": "1518"
+      }
+    },
+    {
+      "feature": "s2",
+      "code": "depth",
+      "name": "Smallest wardrobe depth, mm",
+      "values": {
+        "double_rod": "550",
+        "drawers_rod": "550",
+        "drawers_shelves": "450",
+        "empty": "450",
+        "long_rod": "550",
+        "rod_shelves": "550",
+        "shelves": "450",
+        "utility_niche": "450"
+      }
+    },
+    {
+      "feature": "s3",
+      "code": "need",
+      "name": "Inside height needed, mm",
+      "values": {
+        "double_rod": "1938",
+        "drawers_rod": "1896",
+        "drawers_shelves": "918",
+        "empty": "0",
+        "long_rod": "1778",
+        "rod_shelves": "1696",
+        "shelves": "600",
+        "utility_niche": "1518"
+      }
+    },
+    {
+      "feature": "s3",
+      "code": "depth",
+      "name": "Smallest wardrobe depth, mm",
+      "values": {
+        "double_rod": "550",
+        "drawers_rod": "550",
+        "drawers_shelves": "450",
+        "empty": "450",
+        "long_rod": "550",
+        "rod_shelves": "550",
+        "shelves": "450",
+        "utility_niche": "450"
+      }
+    },
+    {
+      "feature": "s4",
+      "code": "need",
+      "name": "Inside height needed, mm",
+      "values": {
+        "double_rod": "1938",
+        "drawers_rod": "1896",
+        "drawers_shelves": "918",
+        "empty": "0",
+        "long_rod": "1778",
+        "rod_shelves": "1696",
+        "shelves": "600",
+        "utility_niche": "1518"
+      }
+    },
+    {
+      "feature": "s4",
+      "code": "depth",
+      "name": "Smallest wardrobe depth, mm",
+      "values": {
+        "double_rod": "550",
+        "drawers_rod": "550",
+        "drawers_shelves": "450",
+        "empty": "450",
+        "long_rod": "550",
+        "rod_shelves": "550",
+        "shelves": "450",
+        "utility_niche": "450"
+      }
+    },
+    {
+      "feature": "s5",
+      "code": "need",
+      "name": "Inside height needed, mm",
+      "values": {
+        "double_rod": "1938",
+        "drawers_rod": "1896",
+        "drawers_shelves": "918",
+        "empty": "0",
+        "long_rod": "1778",
+        "rod_shelves": "1696",
+        "shelves": "600",
+        "utility_niche": "1518"
+      }
+    },
+    {
+      "feature": "s5",
+      "code": "depth",
+      "name": "Smallest wardrobe depth, mm",
+      "values": {
+        "double_rod": "550",
+        "drawers_rod": "550",
+        "drawers_shelves": "450",
+        "empty": "450",
+        "long_rod": "550",
+        "rod_shelves": "550",
+        "shelves": "450",
+        "utility_niche": "450"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Front area",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "w * h / 1000000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "w - install.sides * board.t + (doors.n - 1) * 25 - doors.n * system.max_leaf",
+      "op": "le",
+      "right": "0",
+      "message": "A door is wider than the sliding system allows: add a door or take the heavy-duty system."
+    },
+    {
+      "left": "(w - install.sides * board.t - (sections.n - 1) * board.t) - sections.n * board.span",
+      "op": "le",
+      "right": "0",
+      "message": "The shelf span is too large: add a section."
+    },
+    {
+      "left": "sections.n * 300 - (w - install.sides * board.t - (sections.n - 1) * board.t)",
+      "op": "le",
+      "right": "0",
+      "message": "The sections are narrower than 300 mm: reduce the number of sections."
+    },
+    {
+      "left": "s1.need - (h - 80 - 2 * board.t - mezz.room)",
+      "op": "le",
+      "right": "0",
+      "message": "The interior of section 1 does not fit in the height."
+    },
+    {
+      "left": "s1.depth - d",
+      "op": "le",
+      "right": "0",
+      "message": "Section 1: a rail needs a wardrobe depth of at least 550 mm."
+    },
+    {
+      "left": "s2.need - (h - 80 - 2 * board.t - mezz.room)",
+      "op": "le",
+      "right": "0",
+      "message": "The interior of section 2 does not fit in the height."
+    },
+    {
+      "left": "s2.depth - d",
+      "op": "le",
+      "right": "0",
+      "message": "Section 2: a rail needs a wardrobe depth of at least 550 mm."
+    },
+    {
+      "left": "s3.need - (h - 80 - 2 * board.t - mezz.room)",
+      "op": "le",
+      "right": "0",
+      "message": "The interior of section 3 does not fit in the height."
+    },
+    {
+      "left": "s3.depth - d",
+      "op": "le",
+      "right": "0",
+      "message": "Section 3: a rail needs a wardrobe depth of at least 550 mm."
+    },
+    {
+      "left": "s4.need - (h - 80 - 2 * board.t - mezz.room)",
+      "op": "le",
+      "right": "0",
+      "message": "The interior of section 4 does not fit in the height."
+    },
+    {
+      "left": "s4.depth - d",
+      "op": "le",
+      "right": "0",
+      "message": "Section 4: a rail needs a wardrobe depth of at least 550 mm."
+    },
+    {
+      "left": "s5.need - (h - 80 - 2 * board.t - mezz.room)",
+      "op": "le",
+      "right": "0",
+      "message": "The interior of section 5 does not fit in the height."
+    },
+    {
+      "left": "s5.depth - d",
+      "op": "le",
+      "right": "0",
+      "message": "Section 5: a rail needs a wardrobe depth of at least 550 mm."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_b18",
+      "name": "Carcass and fronts, 18 mm chipboard",
+      "formula": "area_m2",
+      "when": [
+        "board",
+        "b18"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "EUR": "12000000000"
+      }
+    },
+    {
+      "code": "r_b16",
+      "name": "Carcass and fronts, 16 mm chipboard",
+      "formula": "area_m2",
+      "when": [
+        "board",
+        "b16"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "EUR": "11000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "EUR": "3500000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Mounting",
+      "kind": "per_position",
+      "amounts": {
+        "EUR": "8000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "wardrobe",
+    "gen": 1,
+    "bindings": {
+      "board": {
+        "feature": "board",
+        "options": {
+          "b16": "16",
+          "b18": "18"
+        }
+      },
+      "color": {
+        "feature": "color"
+      },
+      "d": {
+        "number": "d"
+      },
+      "door1_insert": {
+        "feature": "door1"
+      },
+      "door2_insert": {
+        "feature": "door2"
+      },
+      "door3_insert": {
+        "feature": "door3"
+      },
+      "door4_insert": {
+        "feature": "door4"
+      },
+      "door_count": {
+        "feature": "doors",
+        "options": {
+          "d2": "2",
+          "d3": "3",
+          "d4": "4"
+        }
+      },
+      "h": {
+        "number": "h"
+      },
+      "install_type": {
+        "feature": "install"
+      },
+      "mezzanine_h": {
+        "feature": "mezz",
+        "options": {
+          "m400": "400",
+          "none": "0"
+        }
+      },
+      "overlap": {
+        "constant": 25
+      },
+      "plinth_h": {
+        "constant": 80
+      },
+      "s1_preset": {
+        "feature": "s1"
+      },
+      "s2_preset": {
+        "feature": "s2"
+      },
+      "s3_preset": {
+        "feature": "s3"
+      },
+      "s4_preset": {
+        "feature": "s4"
+      },
+      "s5_preset": {
+        "feature": "s5"
+      },
+      "sections": {
+        "feature": "sections",
+        "options": {
+          "n2": "2",
+          "n3": "3",
+          "n4": "4",
+          "n5": "5"
+        }
+      },
+      "track_zone": {
+        "constant": 100
+      },
+      "w": {
+        "number": "w"
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrdersEvaluateRequest",
+  "description": "POST /v1/orders/evaluate body (evaluation Worker). The positions of one order, each one configuration with its own quantity, evaluated against the order's ruleset version (or the version the position names) exactly as POST /v1/evaluate evaluates a configuration. At most 256 KiB, 200 positions and 8 versions. Unknown properties are rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "ruleset_version",
+    "context",
+    "positions"
+  ],
+  "properties": {
+    "v": {
+      "const": 1,
+      "description": "Wire contract version, fixed to integer 1."
+    },
+    "ruleset_version": {
+      "$ref": "common.schema.json#/$defs/RulesetVersion",
+      "description": "The published ruleset version every position is evaluated against."
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Commercial evaluation context (region and currency) used for pricing and regional availability.",
+      "required": [
+        "region",
+        "currency"
+      ],
+      "properties": {
+        "region": {
+          "$ref": "common.schema.json#/$defs/RegionCode",
+          "description": "ISO-style region code (e.g. EU, US) selecting regional availability and pricing."
+        },
+        "currency": {
+          "$ref": "common.schema.json#/$defs/CurrencyCode",
+          "description": "Three-letter uppercase ISO 4217 currency code (e.g. EUR, USD)."
+        }
+      }
+    },
+    "today": {
+      "$ref": "common.schema.json#/$defs/Today",
+      "description": "The calendar day, in days since 1970-01-01, the order is priced for; one for the whole order."
+    },
+    "positions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "description": "The positions of the order, 1 to 200.",
+      "items": {
+        "$ref": "#/$defs/OrderPosition"
+      }
+    },
+    "want": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "domains",
+          "why",
+          "bom",
+          "price",
+          "price_detail",
+          "price_trace"
+        ]
+      },
+      "default": [
+        "domains"
+      ],
+      "description": "Outputs of every position's reply, as for POST /v1/evaluate. `price` is always included: the order section is computed from the positions' prices."
+    }
+  },
+  "$defs": {
+    "OrderPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selections"
+      ],
+      "description": "One position: one configuration with its own quantity.",
+      "properties": {
+        "ruleset_version": {
+          "$ref": "common.schema.json#/$defs/RulesetVersion",
+          "description": "The published ruleset version this position is evaluated against (another catalog of the same order); absent means the order's own `ruleset_version`. At most 8 versions in one call; each must be reachable by the caller."
+        },
+        "selections": {
+          "type": "array",
+          "maxItems": 2048,
+          "description": "Chosen options as [feature_idx, option_idx] pairs.",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Selection"
+          }
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000,
+          "default": 1,
+          "description": "How many identical items the position stands for. In a catalog whose quantity mode is per_item the engine prices one item and the position's amount is its price times this quantity; otherwise it is the order quantity read by tier and block prices."
+        },
+        "finished": {
+          "type": "array",
+          "maxItems": 2048,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/FeatureIdx"
+          },
+          "description": "Multiple-choice features declared final, as in POST /v1/evaluate."
+        },
+        "numbers": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "common.schema.json#/$defs/NumberAnswer"
+          },
+          "description": "Answers to number questions of this position, as in POST /v1/evaluate."
+        },
+        "texts": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "common.schema.json#/$defs/TextAnswer"
+          },
+          "description": "Answers to free-text questions of this position, as in POST /v1/evaluate."
+        },
+        "alternatives_for": {
+          "type": "array",
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/FeatureIdx"
+          },
+          "description": "As in POST /v1/evaluate, for this position: single-choice or checkbox features of the position whose alternatives the position's reply should carry. With `fill_defaults`, a named feature only needs an answer once the defaults are filled; one still without an answer gets no entry."
+        },
+        "fill_defaults": {
+          "type": "boolean",
+          "default": false,
+          "description": "As in POST /v1/evaluate, for this position: its defaults are filled in the same call, and the order section reads the price of the configuration with them."
+        },
+        "left_empty": {
+          "type": "array",
+          "maxItems": 2048,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/FeatureIdx"
+          },
+          "description": "As in POST /v1/evaluate, for this position: features the caller leaves without an answer on purpose, never filled."
+        },
+        "set_aside_refused": {
+          "type": "boolean",
+          "default": false,
+          "description": "As in POST /v1/evaluate, for this position: a number or text refused for its value is treated as unanswered and listed in the position reply's `refused`."
+        }
+      }
+    }
+  }
+}

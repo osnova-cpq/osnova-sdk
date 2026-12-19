@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "model",
+      "name": "Model",
+      "options": [
+        {
+          "code": "classic",
+          "name": "Classic",
+          "default": true
+        },
+        {
+          "code": "office",
+          "name": "Office"
+        },
+        {
+          "code": "bar",
+          "name": "Bar"
+        }
+      ]
+    },
+    {
+      "code": "upholstery",
+      "name": "Upholstery",
+      "options": [
+        {
+          "code": "fabric",
+          "name": "Fabric",
+          "default": true
+        },
+        {
+          "code": "leather",
+          "name": "Leather"
+        },
+        {
+          "code": "none",
+          "name": "No upholstery"
+        }
+      ]
+    },
+    {
+      "code": "extras",
+      "name": "Extras",
+      "kind": "multi_choice",
+      "min": 0,
+      "max": 2,
+      "options": [
+        {
+          "code": "armrests",
+          "name": "Armrests"
+        },
+        {
+          "code": "wheels",
+          "name": "Wheels"
+        },
+        {
+          "code": "cushion",
+          "name": "Cushion"
+        }
+      ]
+    },
+    {
+      "code": "gift",
+      "name": "Gift wrapping",
+      "kind": "boolean",
+      "options": [
+        {
+          "code": "no",
+          "name": "No"
+        },
+        {
+          "code": "yes",
+          "name": "Yes"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "model",
+        "bar"
+      ],
+      "then": [
+        "extras",
+        "wheels"
+      ],
+      "message": "A bar stool does not come on wheels."
+    },
+    {
+      "kind": "requires",
+      "if": [
+        "model",
+        "office"
+      ],
+      "then": [
+        "extras",
+        "wheels"
+      ],
+      "severity": "info",
+      "message": "An office chair is usually ordered on wheels."
+    }
+  ],
+  "prices": [
+    {
+      "code": "armrests",
+      "name": "Armrests",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "armrests"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    },
+    {
+      "code": "base",
+      "name": "Chair",
+      "kind": "fixed",
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "250000"
+      }
+    },
+    {
+      "code": "bar",
+      "name": "Bar model",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "bar"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "cushion",
+      "name": "Cushion",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "cushion"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "25000"
+      }
+    },
+    {
+      "code": "gift",
+      "name": "Gift wrapping",
+      "kind": "fixed",
+      "when": [
+        "gift",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "15000"
+      }
+    },
+    {
+      "code": "leather",
+      "name": "Leather upholstery",
+      "kind": "fixed",
+      "when": [
+        "upholstery",
+        "leather"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "office",
+      "name": "Office model",
+      "kind": "fixed",
+      "when": [
+        "model",
+        "office"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "50000"
+      }
+    },
+    {
+      "code": "wheels",
+      "name": "Wheels",
+      "kind": "fixed",
+      "when": [
+        "extras",
+        "wheels"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "35000"
+      }
+    }
+  ]
+}

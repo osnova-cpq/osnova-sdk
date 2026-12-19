@@ -1,0 +1,1550 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "product",
+      "name": "Тип виробу",
+      "options": [
+        {
+          "code": "window",
+          "name": "Вікно металопластикове",
+          "default": true
+        },
+        {
+          "code": "balcony_door",
+          "name": "Балконні двері"
+        }
+      ]
+    },
+    {
+      "code": "sashes",
+      "name": "Кількість стулок / секцій",
+      "options": [
+        {
+          "code": "s1",
+          "name": "1 стулка / секція"
+        },
+        {
+          "code": "s2",
+          "name": "2 стулки / секції",
+          "default": true
+        },
+        {
+          "code": "s3",
+          "name": "3 стулки / секції"
+        }
+      ]
+    },
+    {
+      "code": "opening",
+      "name": "Тип відкривання",
+      "options": [
+        {
+          "code": "fixed",
+          "name": "Глухе"
+        },
+        {
+          "code": "turn",
+          "name": "Поворотне"
+        },
+        {
+          "code": "tilt_turn",
+          "name": "Поворотно-відкидне",
+          "default": true
+        }
+      ]
+    },
+    {
+      "code": "profile",
+      "name": "Профільна система",
+      "options": [
+        {
+          "code": "prof_60",
+          "name": "Профіль 3-камерний, 60 мм"
+        },
+        {
+          "code": "prof_70",
+          "name": "Профіль 5-камерний, 70 мм",
+          "default": true
+        },
+        {
+          "code": "prof_82",
+          "name": "Профіль 6-камерний, 82 мм, енергоефективний"
+        }
+      ]
+    },
+    {
+      "code": "glass",
+      "name": "Склопакет",
+      "options": [
+        {
+          "code": "g_1_std",
+          "name": "Однокамерний 24 мм (4-16-4)"
+        },
+        {
+          "code": "g_2_std",
+          "name": "Двокамерний 32 мм (4-10-4-10-4)"
+        },
+        {
+          "code": "g_2_energy",
+          "name": "Двокамерний енергозберігаючий 40 мм (4i-14-4-14-4i)",
+          "default": true
+        },
+        {
+          "code": "g_2_multi",
+          "name": "Двокамерний мультифункціональний 40 мм (Solar+i)"
+        },
+        {
+          "code": "g_2_safety",
+          "name": "Двокамерний безпечний триплекс / загартований 44 мм"
+        }
+      ]
+    },
+    {
+      "code": "glass_spacer",
+      "name": "Дистанційна рамка склопакета",
+      "options": [
+        {
+          "code": "sp_alu",
+          "name": "Алюмінієва рамка (стандарт)",
+          "default": true
+        },
+        {
+          "code": "sp_warm_grey",
+          "name": "Тепла композитна рамка (сіра)"
+        },
+        {
+          "code": "sp_warm_black",
+          "name": "Тепла композитна рамка (чорна)"
+        }
+      ]
+    },
+    {
+      "code": "fittings",
+      "name": "Фурнітура",
+      "options": [
+        {
+          "code": "fit_std",
+          "name": "Фурнітура стандартна (до 100 кг на стулку)",
+          "default": true
+        },
+        {
+          "code": "fit_reinf",
+          "name": "Фурнітура посилена (до 150 кг на стулку)"
+        }
+      ]
+    },
+    {
+      "code": "lamination",
+      "name": "Ламінація профілю",
+      "options": [
+        {
+          "code": "lam_white",
+          "name": "Білий стандарт",
+          "default": true
+        },
+        {
+          "code": "lam_one_oak",
+          "name": "Одностороння — золотий дуб"
+        },
+        {
+          "code": "lam_one_anthracite",
+          "name": "Одностороння — антрацит"
+        },
+        {
+          "code": "lam_both_oak",
+          "name": "Двостороння в масі — золотий дуб"
+        },
+        {
+          "code": "lam_both_anthracite",
+          "name": "Двостороння в масі — антрацит"
+        }
+      ]
+    },
+    {
+      "code": "seals",
+      "name": "Ущільнювач контурів",
+      "options": [
+        {
+          "code": "seal_epdm",
+          "name": "EPDM чорний стандарт",
+          "default": true
+        },
+        {
+          "code": "seal_grey",
+          "name": "EPDM сірий"
+        },
+        {
+          "code": "seal_silicone",
+          "name": "Силіконовий морозостійкий"
+        }
+      ]
+    },
+    {
+      "code": "handle",
+      "name": "Віконна / дверна ручка",
+      "options": [
+        {
+          "code": "hdl_std",
+          "name": "Ручка стандартна біла",
+          "default": true
+        },
+        {
+          "code": "hdl_sec",
+          "name": "Ручка з замком (дитячий захист)"
+        },
+        {
+          "code": "hdl_alu",
+          "name": "Ручка алюмінієва посилена"
+        },
+        {
+          "code": "hdl_color",
+          "name": "Ручка кольорова (антрацит / бронза)"
+        }
+      ]
+    },
+    {
+      "code": "ventilation",
+      "name": "Провітрювання",
+      "options": [
+        {
+          "code": "vent_std",
+          "name": "Базове ступеневе провітрювання",
+          "default": true
+        },
+        {
+          "code": "vent_micro",
+          "name": "Мікрощілинне провітрювання"
+        },
+        {
+          "code": "vent_valve",
+          "name": "Вбудований припливний клапан"
+        }
+      ]
+    },
+    {
+      "code": "sill",
+      "name": "Підвіконня",
+      "options": [
+        {
+          "code": "sill_none",
+          "name": "Без підвіконня",
+          "default": true
+        },
+        {
+          "code": "sill_pvc_white",
+          "name": "Підвіконня ПВХ біле"
+        },
+        {
+          "code": "sill_pvc_lam",
+          "name": "Підвіконня ПВХ ламіноване"
+        },
+        {
+          "code": "sill_acrylic",
+          "name": "Підвіконня з акриловим покриттям"
+        }
+      ]
+    },
+    {
+      "code": "drip_edge",
+      "name": "Відлив зовнішній",
+      "options": [
+        {
+          "code": "drip_none",
+          "name": "Без відлива",
+          "default": true
+        },
+        {
+          "code": "drip_galv",
+          "name": "Відлив оцинкований фарбований"
+        },
+        {
+          "code": "drip_alu",
+          "name": "Відлив алюмінієвий"
+        }
+      ]
+    },
+    {
+      "code": "slopes",
+      "name": "Укоси",
+      "options": [
+        {
+          "code": "slopes_none",
+          "name": "Без укосів",
+          "default": true
+        },
+        {
+          "code": "slopes_sandwich",
+          "name": "Укоси з сендвіч-панелей"
+        },
+        {
+          "code": "slopes_plaster",
+          "name": "Штукатурні укоси з утепленням"
+        }
+      ]
+    },
+    {
+      "code": "mosquito",
+      "name": "Москітна сітка",
+      "options": [
+        {
+          "code": "mosq_none",
+          "name": "Без сітки",
+          "default": true
+        },
+        {
+          "code": "mosq_frame",
+          "name": "Рамкова москітна сітка"
+        },
+        {
+          "code": "mosq_plisse",
+          "name": "Москітна сітка плісе"
+        }
+      ]
+    },
+    {
+      "code": "door_threshold",
+      "name": "Поріг балконних дверей",
+      "options": [
+        {
+          "code": "thresh_frame",
+          "name": "Рамний поріг ПВХ",
+          "default": true
+        },
+        {
+          "code": "thresh_alu",
+          "name": "Низький алюмінієвий термопоріг"
+        }
+      ]
+    },
+    {
+      "code": "balcony_latch",
+      "name": "Балконна защіпка та ручка",
+      "options": [
+        {
+          "code": "latch_none",
+          "name": "Без защіпки",
+          "default": true
+        },
+        {
+          "code": "latch_yes",
+          "name": "Механічна защіпка + зовнішня ручка"
+        }
+      ]
+    },
+    {
+      "code": "removal",
+      "name": "Демонтаж старого вікна",
+      "options": [
+        {
+          "code": "rem_none",
+          "name": "Без демонтажу",
+          "default": true
+        },
+        {
+          "code": "rem_std",
+          "name": "Демонтаж старої конструкції"
+        }
+      ]
+    },
+    {
+      "code": "lifting",
+      "name": "Підйом на поверх",
+      "options": [
+        {
+          "code": "lift_none",
+          "name": "Без підйому (до підʼїзду)",
+          "default": true
+        },
+        {
+          "code": "lift_stairs",
+          "name": "Підйом сходами (ціна за поверх)"
+        },
+        {
+          "code": "lift_elevator",
+          "name": "Підйом вантажним ліфтом"
+        }
+      ]
+    },
+    {
+      "code": "warranty",
+      "name": "Гарантія та сервіс",
+      "options": [
+        {
+          "code": "war_std",
+          "name": "Стандартна гарантія 5 років",
+          "default": true
+        },
+        {
+          "code": "war_7y",
+          "name": "Розширена гарантія 7 років + регулювання"
+        },
+        {
+          "code": "war_10y",
+          "name": "Преміум сервіс 10 років"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "width",
+      "name": "Ширина конструкції",
+      "unit": "мм",
+      "min": 400,
+      "max": 3200,
+      "default": 1200
+    },
+    {
+      "code": "height",
+      "name": "Висота конструкції",
+      "unit": "мм",
+      "min": 400,
+      "max": 2400,
+      "default": 1400
+    },
+    {
+      "code": "sill_depth",
+      "name": "Глибина підвіконня",
+      "unit": "мм",
+      "min": 100,
+      "max": 600,
+      "default": 250
+    },
+    {
+      "code": "floor",
+      "name": "Поверх підйому",
+      "unit": "поверх",
+      "min": 1,
+      "max": 25,
+      "default": 2
+    }
+  ],
+  "rules": [
+    {
+      "kind": "requires",
+      "if": [
+        "product",
+        "balcony_door"
+      ],
+      "then": [
+        "sill",
+        "sill_none"
+      ],
+      "message": "Балконні двері встановлюють без підвіконня."
+    },
+    {
+      "kind": "requires",
+      "if": [
+        "product",
+        "balcony_door"
+      ],
+      "then": [
+        "drip_edge",
+        "drip_none"
+      ],
+      "message": "Балконні двері встановлюють без відлива."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "number": "sill_depth"
+      },
+      "when": {
+        "options": [
+          [
+            "sill",
+            "sill_pvc_white"
+          ],
+          [
+            "sill",
+            "sill_pvc_lam"
+          ],
+          [
+            "sill",
+            "sill_acrylic"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "door_threshold"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "balcony_door"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "balcony_latch"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "balcony_door"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "floor"
+      },
+      "when": {
+        "options": [
+          [
+            "lifting",
+            "lift_stairs"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "profile_base",
+      "name": "Базова вартість профілю",
+      "kind": "sum",
+      "line": false,
+      "total_input": false,
+      "inputs": [
+        "prof_60",
+        "prof_70",
+        "prof_82"
+      ]
+    },
+    {
+      "code": "lam_one_oak",
+      "name": "Ламінація одностороння (золотий дуб)",
+      "kind": "percent",
+      "when": [
+        "lamination",
+        "lam_one_oak"
+      ],
+      "bps": 1800,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "profile_base"
+      ]
+    },
+    {
+      "code": "lam_one_anthracite",
+      "name": "Ламінація одностороння (антрацит)",
+      "kind": "percent",
+      "when": [
+        "lamination",
+        "lam_one_anthracite"
+      ],
+      "bps": 1800,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "profile_base"
+      ]
+    },
+    {
+      "code": "lam_both_oak",
+      "name": "Ламінація двостороння (золотий дуб)",
+      "kind": "percent",
+      "when": [
+        "lamination",
+        "lam_both_oak"
+      ],
+      "bps": 3000,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "profile_base"
+      ]
+    },
+    {
+      "code": "lam_both_anthracite",
+      "name": "Ламінація двостороння (антрацит)",
+      "kind": "percent",
+      "when": [
+        "lamination",
+        "lam_both_anthracite"
+      ],
+      "bps": 3000,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "profile_base"
+      ]
+    },
+    {
+      "code": "sp_warm_grey",
+      "name": "Тепла рамка склопакета (сіра)",
+      "kind": "fixed",
+      "when": [
+        "glass_spacer",
+        "sp_warm_grey"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "32000"
+      }
+    },
+    {
+      "code": "sp_warm_black",
+      "name": "Тепла рамка склопакета (чорна)",
+      "kind": "fixed",
+      "when": [
+        "glass_spacer",
+        "sp_warm_black"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "36000"
+      }
+    },
+    {
+      "code": "hdl_sec",
+      "name": "Ручка з замком",
+      "kind": "fixed",
+      "when": [
+        "handle",
+        "hdl_sec"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "38000"
+      }
+    },
+    {
+      "code": "hdl_alu",
+      "name": "Ручка алюмінієва посилена",
+      "kind": "fixed",
+      "when": [
+        "handle",
+        "hdl_alu"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "45000"
+      }
+    },
+    {
+      "code": "hdl_color",
+      "name": "Ручка кольорова",
+      "kind": "fixed",
+      "when": [
+        "handle",
+        "hdl_color"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "42000"
+      }
+    },
+    {
+      "code": "vent_micro",
+      "name": "Мікрощілинне провітрювання",
+      "kind": "fixed",
+      "when": [
+        "ventilation",
+        "vent_micro"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "22000"
+      }
+    },
+    {
+      "code": "vent_valve",
+      "name": "Припливний клапан",
+      "kind": "fixed",
+      "when": [
+        "ventilation",
+        "vent_valve"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "95000"
+      }
+    },
+    {
+      "code": "mosq_frame",
+      "name": "Рамкова москітна сітка",
+      "kind": "fixed",
+      "when": [
+        "mosquito",
+        "mosq_frame"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "65000"
+      }
+    },
+    {
+      "code": "mosq_plisse",
+      "name": "Москітна сітка плісе",
+      "kind": "fixed",
+      "when": [
+        "mosquito",
+        "mosq_plisse"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "240000"
+      }
+    },
+    {
+      "code": "door_block",
+      "name": "Дверний блок (дверний профіль, посилені петлі)",
+      "kind": "fixed",
+      "when": [
+        "product",
+        "balcony_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "280000"
+      }
+    },
+    {
+      "code": "thresh_alu",
+      "name": "Низький алюмінієвий термопоріг",
+      "kind": "fixed",
+      "when": [
+        "door_threshold",
+        "thresh_alu"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "75000"
+      }
+    },
+    {
+      "code": "latch_yes",
+      "name": "Балконна защіпка + зовнішня ручка",
+      "kind": "fixed",
+      "when": [
+        "balcony_latch",
+        "latch_yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "45000"
+      }
+    },
+    {
+      "code": "rem_std",
+      "name": "Демонтаж старої конструкції",
+      "kind": "fixed",
+      "when": [
+        "removal",
+        "rem_std"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    },
+    {
+      "code": "lift_stairs",
+      "name": "Підйом сходами (за поверх)",
+      "kind": "tier_slab",
+      "when": [
+        "lifting",
+        "lift_stairs"
+      ],
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "floor"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "rates": {
+            "UAH": "15000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "lift_elevator",
+      "name": "Підйом вантажним ліфтом",
+      "kind": "fixed",
+      "when": [
+        "lifting",
+        "lift_elevator"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "35000"
+      }
+    },
+    {
+      "code": "war_7y",
+      "name": "Розширена гарантія 7 років",
+      "kind": "fixed",
+      "when": [
+        "warranty",
+        "war_7y"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "48000"
+      }
+    },
+    {
+      "code": "war_10y",
+      "name": "Преміум сервіс 10 років",
+      "kind": "fixed",
+      "when": [
+        "warranty",
+        "war_10y"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "92000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Розміри й тип",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Розміри й тип",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Розміри й тип",
+                "features": [
+                  {
+                    "feature": "product"
+                  },
+                  {
+                    "number": "width"
+                  },
+                  {
+                    "number": "height"
+                  },
+                  {
+                    "feature": "sashes"
+                  },
+                  {
+                    "feature": "opening"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "profile",
+        "title": "Профіль і склопакет",
+        "sections": [
+          {
+            "id": "profile",
+            "title": "Профіль і склопакет",
+            "groups": [
+              {
+                "id": "profile",
+                "title": "Профіль і склопакет",
+                "features": [
+                  {
+                    "feature": "profile"
+                  },
+                  {
+                    "feature": "glass"
+                  },
+                  {
+                    "feature": "glass_spacer"
+                  },
+                  {
+                    "feature": "fittings"
+                  },
+                  {
+                    "feature": "seals"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "look",
+        "title": "Вигляд і комплектація",
+        "sections": [
+          {
+            "id": "look",
+            "title": "Вигляд і комплектація",
+            "groups": [
+              {
+                "id": "look",
+                "title": "Вигляд і комплектація",
+                "features": [
+                  {
+                    "feature": "lamination"
+                  },
+                  {
+                    "feature": "handle"
+                  },
+                  {
+                    "feature": "ventilation"
+                  },
+                  {
+                    "feature": "mosquito"
+                  },
+                  {
+                    "feature": "door_threshold"
+                  },
+                  {
+                    "feature": "balcony_latch"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "install",
+        "title": "Підвіконня й монтаж",
+        "sections": [
+          {
+            "id": "install",
+            "title": "Підвіконня й монтаж",
+            "groups": [
+              {
+                "id": "install",
+                "title": "Підвіконня й монтаж",
+                "features": [
+                  {
+                    "feature": "sill"
+                  },
+                  {
+                    "number": "sill_depth"
+                  },
+                  {
+                    "feature": "drip_edge"
+                  },
+                  {
+                    "feature": "slopes"
+                  },
+                  {
+                    "feature": "removal"
+                  },
+                  {
+                    "feature": "lifting"
+                  },
+                  {
+                    "number": "floor"
+                  },
+                  {
+                    "feature": "warranty"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "sashes",
+      "code": "count",
+      "name": "Кількість секцій",
+      "values": {
+        "s1": "1",
+        "s2": "2",
+        "s3": "3"
+      }
+    },
+    {
+      "feature": "opening",
+      "code": "has_sash",
+      "name": "Наявність стулки",
+      "values": {
+        "fixed": "0",
+        "tilt_turn": "1",
+        "turn": "1"
+      }
+    },
+    {
+      "feature": "profile",
+      "code": "depth_mm",
+      "name": "Монтажна глибина",
+      "unit": "мм",
+      "values": {
+        "prof_60": "60",
+        "prof_70": "70",
+        "prof_82": "82"
+      }
+    },
+    {
+      "feature": "profile",
+      "code": "max_sash_w",
+      "name": "Макс. ширина стулки",
+      "unit": "мм",
+      "values": {
+        "prof_60": "900",
+        "prof_70": "1050",
+        "prof_82": "1200"
+      }
+    },
+    {
+      "feature": "profile",
+      "code": "max_sash_h",
+      "name": "Макс. висота стулки",
+      "unit": "мм",
+      "values": {
+        "prof_60": "1500",
+        "prof_70": "2100",
+        "prof_82": "2300"
+      }
+    },
+    {
+      "feature": "glass",
+      "code": "thickness_mm",
+      "name": "Товщина склопакета",
+      "unit": "мм",
+      "values": {
+        "g_1_std": "24",
+        "g_2_energy": "40",
+        "g_2_multi": "40",
+        "g_2_safety": "44",
+        "g_2_std": "32"
+      }
+    },
+    {
+      "feature": "glass",
+      "code": "weight_kg_m2",
+      "name": "Вага склопакета (на 1 м²)",
+      "unit": "кг/м²",
+      "values": {
+        "g_1_std": "20",
+        "g_2_energy": "30",
+        "g_2_multi": "30",
+        "g_2_safety": "40",
+        "g_2_std": "30"
+      }
+    },
+    {
+      "feature": "glass",
+      "code": "chambers",
+      "name": "Камерність склопакета",
+      "values": {
+        "g_1_std": "1",
+        "g_2_energy": "2",
+        "g_2_multi": "2",
+        "g_2_safety": "2",
+        "g_2_std": "2"
+      }
+    },
+    {
+      "feature": "glass",
+      "code": "is_safety",
+      "name": "Безпечне скло",
+      "values": {
+        "g_1_std": "0",
+        "g_2_energy": "0",
+        "g_2_multi": "0",
+        "g_2_safety": "1",
+        "g_2_std": "0"
+      }
+    },
+    {
+      "feature": "fittings",
+      "code": "max_sash_kg",
+      "name": "Макс. вага стулки",
+      "unit": "кг",
+      "values": {
+        "fit_reinf": "150",
+        "fit_std": "100"
+      }
+    },
+    {
+      "feature": "product",
+      "code": "is_door",
+      "name": "Балконні двері",
+      "values": {
+        "balcony_door": "1",
+        "window": "0"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Площа конструкції",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "div(width * height, 1000000, 2, half_up)",
+      "shown": true
+    },
+    {
+      "code": "perimeter_m",
+      "name": "Периметр конструкції",
+      "unit": "м",
+      "scale": 2,
+      "expression": "div(2 * (width + height), 1000, 2, half_up)",
+      "shown": true
+    },
+    {
+      "code": "sash_width_mm",
+      "name": "Ширина секції / стулки",
+      "unit": "мм",
+      "expression": "div(width, sashes.count, 0, half_up)",
+      "shown": true
+    },
+    {
+      "code": "sash_area_m2",
+      "name": "Площа секції / стулки",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "div(sash_width_mm * height, 1000000, 2, half_up)"
+    },
+    {
+      "code": "sash_weight_kg",
+      "name": "Вага склопакета стулки",
+      "unit": "кг",
+      "scale": 1,
+      "expression": "round(sash_area_m2 * glass.weight_kg_m2 * opening.has_sash, 1, half_up)"
+    },
+    {
+      "code": "active_sash_width_mm",
+      "name": "Робоча ширина стулки",
+      "unit": "мм",
+      "expression": "sash_width_mm * opening.has_sash"
+    },
+    {
+      "code": "active_sash_height_mm",
+      "name": "Робоча висота стулки",
+      "unit": "мм",
+      "expression": "height * opening.has_sash"
+    },
+    {
+      "code": "sill_length_m",
+      "name": "Довжина підвіконня / відлива",
+      "unit": "м",
+      "scale": 2,
+      "expression": "div(width + 100, 1000, 2, half_up)"
+    },
+    {
+      "code": "mullion_m",
+      "name": "Довжина імпостів",
+      "unit": "м",
+      "scale": 2,
+      "expression": "div((sashes.count - 1) * height, 1000, 2, half_up)"
+    },
+    {
+      "code": "hw_sashes",
+      "name": "Стулок із фурнітурою",
+      "expression": "sashes.count * opening.has_sash"
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "sash_width_mm",
+      "op": "ge",
+      "right": "300",
+      "message": "Секція вужча за 300 мм: таку конструкцію не виготовляють. Зменште кількість секцій або збільште ширину."
+    },
+    {
+      "left": "active_sash_width_mm",
+      "op": "ge",
+      "right": "400 * opening.has_sash",
+      "message": "Стулка, що відчиняється, має бути щонайменше 400 мм завширшки. Зробіть її глухою або зменште кількість секцій."
+    },
+    {
+      "left": "active_sash_width_mm",
+      "op": "le",
+      "right": "profile.max_sash_w",
+      "message": "Ширина стулки перевищує допустимий ліміт для обраного профілю."
+    },
+    {
+      "left": "active_sash_height_mm",
+      "op": "le",
+      "right": "profile.max_sash_h",
+      "message": "Висота конструкції перевищує допустимий ліміт для обраного профілю."
+    },
+    {
+      "left": "sash_weight_kg",
+      "op": "le",
+      "right": "fittings.max_sash_kg",
+      "message": "Вага стулки перевищує максимальне навантаження обраної фурнітури."
+    },
+    {
+      "left": "glass.thickness_mm",
+      "op": "le",
+      "right": "profile.depth_mm - 28",
+      "message": "Обраний склопакет занадто товстий для монтажної глибини цього профілю."
+    },
+    {
+      "left": "area_m2 * (1 - glass.is_safety)",
+      "op": "le",
+      "right": "1.80",
+      "severity": "warning",
+      "message": "Велика площа скління: рекомендуємо безпечний склопакет (триплекс або загартоване скло)."
+    },
+    {
+      "left": "glass.chambers",
+      "op": "ge",
+      "right": "2",
+      "severity": "warning",
+      "message": "Однокамерний склопакет має нижчу теплоізоляцію і не рекомендований для житлових приміщень."
+    },
+    {
+      "left": "height",
+      "op": "ge",
+      "right": "1900 * product.is_door",
+      "message": "Балконні двері мають бути щонайменше 1900 мм заввишки. Збільште висоту конструкції."
+    },
+    {
+      "left": "product.is_door",
+      "op": "eq",
+      "right": "1",
+      "kind": "excludes",
+      "then": [
+        "sashes",
+        "s3"
+      ],
+      "message": "Балконні двері виготовляють з однією або двома стулками."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "prof_60",
+      "name": "Профіль 3-камерний 60 мм",
+      "formula": "area_m2",
+      "when": [
+        "profile",
+        "prof_60"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "280000000000"
+      }
+    },
+    {
+      "code": "prof_70",
+      "name": "Профіль 5-камерний 70 мм",
+      "formula": "area_m2",
+      "when": [
+        "profile",
+        "prof_70"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "340000000000"
+      }
+    },
+    {
+      "code": "prof_82",
+      "name": "Профіль 6-камерний 82 мм",
+      "formula": "area_m2",
+      "when": [
+        "profile",
+        "prof_82"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "430000000000"
+      }
+    },
+    {
+      "code": "g_1_std",
+      "name": "Склопакет однокамерний 24 мм",
+      "formula": "area_m2",
+      "when": [
+        "glass",
+        "g_1_std"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "95000000000"
+      }
+    },
+    {
+      "code": "g_2_std",
+      "name": "Склопакет двокамерний 32 мм",
+      "formula": "area_m2",
+      "when": [
+        "glass",
+        "g_2_std"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "135000000000"
+      }
+    },
+    {
+      "code": "g_2_energy",
+      "name": "Склопакет енергозберігаючий 40 мм",
+      "formula": "area_m2",
+      "when": [
+        "glass",
+        "g_2_energy"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "165000000000"
+      }
+    },
+    {
+      "code": "g_2_multi",
+      "name": "Склопакет мультифункціональний 40 мм",
+      "formula": "area_m2",
+      "when": [
+        "glass",
+        "g_2_multi"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "195000000000"
+      }
+    },
+    {
+      "code": "g_2_safety",
+      "name": "Склопакет безпечний 44 мм",
+      "formula": "area_m2",
+      "when": [
+        "glass",
+        "g_2_safety"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "280000000000"
+      }
+    },
+    {
+      "code": "sill_pvc_white",
+      "name": "Підвіконня ПВХ біле",
+      "formula": "sill_length_m",
+      "when": [
+        "sill",
+        "sill_pvc_white"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "55000000000"
+      }
+    },
+    {
+      "code": "sill_pvc_lam",
+      "name": "Підвіконня ПВХ ламіноване",
+      "formula": "sill_length_m",
+      "when": [
+        "sill",
+        "sill_pvc_lam"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "78000000000"
+      }
+    },
+    {
+      "code": "sill_acrylic",
+      "name": "Підвіконня з акриловим покриттям",
+      "formula": "sill_length_m",
+      "when": [
+        "sill",
+        "sill_acrylic"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "110000000000"
+      }
+    },
+    {
+      "code": "drip_galv",
+      "name": "Відлив оцинкований фарбований",
+      "formula": "sill_length_m",
+      "when": [
+        "drip_edge",
+        "drip_galv"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "28000000000"
+      }
+    },
+    {
+      "code": "drip_alu",
+      "name": "Відлив алюмінієвий",
+      "formula": "sill_length_m",
+      "when": [
+        "drip_edge",
+        "drip_alu"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "46000000000"
+      }
+    },
+    {
+      "code": "slopes_sandwich",
+      "name": "Укоси з сендвіч-панелей",
+      "formula": "perimeter_m",
+      "when": [
+        "slopes",
+        "slopes_sandwich"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "42000000000"
+      }
+    },
+    {
+      "code": "slopes_plaster",
+      "name": "Штукатурні укоси з утепленням",
+      "formula": "perimeter_m",
+      "when": [
+        "slopes",
+        "slopes_plaster"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "58000000000"
+      }
+    },
+    {
+      "code": "mullion_s2",
+      "name": "Імпост (за погонний метр)",
+      "formula": "mullion_m",
+      "when": [
+        "sashes",
+        "s2"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "65000000000"
+      }
+    },
+    {
+      "code": "mullion_s3",
+      "name": "Імпост (за погонний метр)",
+      "formula": "mullion_m",
+      "when": [
+        "sashes",
+        "s3"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "65000000000"
+      }
+    },
+    {
+      "code": "fit_std",
+      "name": "Фурнітура стандартна (за стулку)",
+      "formula": "hw_sashes",
+      "when": [
+        "fittings",
+        "fit_std"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "90000000000"
+      }
+    },
+    {
+      "code": "fit_reinf",
+      "name": "Фурнітура посилена (за стулку)",
+      "formula": "hw_sashes",
+      "when": [
+        "fittings",
+        "fit_reinf"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "185000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "install",
+      "name": "Монтаж за загальним периметром",
+      "kind": "rate_on_total",
+      "formula": "perimeter_m",
+      "amounts": {
+        "UAH": "45000000000"
+      }
+    },
+    {
+      "code": "measure",
+      "name": "Замір (за кожну позицію)",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "25000000000"
+      }
+    },
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "120000000000"
+      }
+    },
+    {
+      "code": "admin",
+      "name": "Адміністративні витрати",
+      "kind": "percent_of_subtotal",
+      "bps": 150
+    }
+  ]
+}

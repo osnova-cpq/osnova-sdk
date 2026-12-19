@@ -1,0 +1,1703 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "product",
+      "name": "Product",
+      "options": [
+        {
+          "code": "roller_shutter",
+          "name": "Security roller shutter",
+          "default": true
+        },
+        {
+          "code": "roller_blind",
+          "name": "Fabric roller blind"
+        },
+        {
+          "code": "day_night",
+          "name": "Day and night roller blind"
+        },
+        {
+          "code": "venetian",
+          "name": "Venetian blind"
+        },
+        {
+          "code": "mosquito_screen",
+          "name": "Insect screen"
+        }
+      ]
+    },
+    {
+      "code": "mount",
+      "name": "Mounting",
+      "options": [
+        {
+          "code": "in_reveal",
+          "name": "In the opening",
+          "default": true
+        },
+        {
+          "code": "on_wall",
+          "name": "Surface mounted (on the wall)"
+        },
+        {
+          "code": "in_reveal_box_inside",
+          "name": "In the opening, box lid inside"
+        },
+        {
+          "code": "on_sash",
+          "name": "On the window sash"
+        }
+      ]
+    },
+    {
+      "code": "slat",
+      "name": "Slat",
+      "options": [
+        {
+          "code": "slat_39",
+          "name": "Aluminium 39 mm",
+          "default": true
+        },
+        {
+          "code": "slat_45",
+          "name": "Aluminium 45 mm"
+        },
+        {
+          "code": "slat_55",
+          "name": "Aluminium 55 mm, reinforced"
+        },
+        {
+          "code": "slat_25",
+          "name": "Venetian slat 25 mm"
+        },
+        {
+          "code": "slat_none",
+          "name": "No slats"
+        }
+      ]
+    },
+    {
+      "code": "box",
+      "name": "Box or cassette",
+      "options": [
+        {
+          "code": "box_137",
+          "name": "Box 137 mm"
+        },
+        {
+          "code": "box_165",
+          "name": "Box 165 mm",
+          "default": true
+        },
+        {
+          "code": "box_180",
+          "name": "Box 180 mm"
+        },
+        {
+          "code": "box_205",
+          "name": "Box 205 mm"
+        },
+        {
+          "code": "box_cassette",
+          "name": "Cassette 50 mm"
+        },
+        {
+          "code": "box_none",
+          "name": "No box"
+        }
+      ]
+    },
+    {
+      "code": "guides",
+      "name": "Guides or frame",
+      "options": [
+        {
+          "code": "guides_53",
+          "name": "Guides 53 mm",
+          "default": true
+        },
+        {
+          "code": "guides_20",
+          "name": "Side guides 20 mm"
+        },
+        {
+          "code": "guides_none",
+          "name": "No guides"
+        },
+        {
+          "code": "frame_25",
+          "name": "Screen frame 25 mm"
+        }
+      ]
+    },
+    {
+      "code": "drive",
+      "name": "Control",
+      "options": [
+        {
+          "code": "tape",
+          "name": "Strap",
+          "default": true
+        },
+        {
+          "code": "crank",
+          "name": "Crank"
+        },
+        {
+          "code": "motor",
+          "name": "Electric motor"
+        },
+        {
+          "code": "chain",
+          "name": "Chain"
+        },
+        {
+          "code": "spring",
+          "name": "Spring"
+        },
+        {
+          "code": "none",
+          "name": "No control"
+        }
+      ]
+    },
+    {
+      "code": "side",
+      "name": "Control side (seen from inside)",
+      "options": [
+        {
+          "code": "right",
+          "name": "Right",
+          "default": true
+        },
+        {
+          "code": "left",
+          "name": "Left"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Colour",
+      "options": [
+        {
+          "code": "white",
+          "name": "White",
+          "default": true
+        },
+        {
+          "code": "grey",
+          "name": "Grey"
+        },
+        {
+          "code": "brown",
+          "name": "Brown"
+        },
+        {
+          "code": "anthracite",
+          "name": "Anthracite"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "opening_width",
+      "name": "Opening width",
+      "unit": "mm",
+      "min": 500,
+      "max": 3000,
+      "default": 1500
+    },
+    {
+      "code": "opening_height",
+      "name": "Opening height",
+      "unit": "mm",
+      "min": 500,
+      "max": 2800,
+      "default": 1400
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "mount",
+        "on_sash"
+      ],
+      "message": "Security roller shutter: the option “On the window sash” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "slat",
+        "slat_25"
+      ],
+      "message": "Security roller shutter: the option “Venetian slat 25 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "slat",
+        "slat_none"
+      ],
+      "message": "Security roller shutter: the option “No slats” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "box",
+        "box_cassette"
+      ],
+      "message": "Security roller shutter: the option “Cassette 50 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "box",
+        "box_none"
+      ],
+      "message": "Security roller shutter: the option “No box” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "guides",
+        "guides_20"
+      ],
+      "message": "Security roller shutter: the option “Side guides 20 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "guides",
+        "guides_none"
+      ],
+      "message": "Security roller shutter: the option “No guides” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "guides",
+        "frame_25"
+      ],
+      "message": "Security roller shutter: the option “Screen frame 25 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "drive",
+        "chain"
+      ],
+      "message": "Security roller shutter: the option “Chain” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "drive",
+        "spring"
+      ],
+      "message": "Security roller shutter: the option “Spring” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "drive",
+        "none"
+      ],
+      "message": "Security roller shutter: the option “No control” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "mount",
+        "in_reveal_box_inside"
+      ],
+      "message": "Fabric roller blind: the option “In the opening, box lid inside” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "slat",
+        "slat_39"
+      ],
+      "message": "Fabric roller blind: the option “Aluminium 39 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "slat",
+        "slat_45"
+      ],
+      "message": "Fabric roller blind: the option “Aluminium 45 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "slat",
+        "slat_55"
+      ],
+      "message": "Fabric roller blind: the option “Aluminium 55 mm, reinforced” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "slat",
+        "slat_25"
+      ],
+      "message": "Fabric roller blind: the option “Venetian slat 25 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "box",
+        "box_137"
+      ],
+      "message": "Fabric roller blind: the option “Box 137 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "box",
+        "box_165"
+      ],
+      "message": "Fabric roller blind: the option “Box 165 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "box",
+        "box_180"
+      ],
+      "message": "Fabric roller blind: the option “Box 180 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "box",
+        "box_205"
+      ],
+      "message": "Fabric roller blind: the option “Box 205 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "box",
+        "box_none"
+      ],
+      "message": "Fabric roller blind: the option “No box” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "guides",
+        "guides_53"
+      ],
+      "message": "Fabric roller blind: the option “Guides 53 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "guides",
+        "frame_25"
+      ],
+      "message": "Fabric roller blind: the option “Screen frame 25 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "drive",
+        "tape"
+      ],
+      "message": "Fabric roller blind: the option “Strap” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "drive",
+        "crank"
+      ],
+      "message": "Fabric roller blind: the option “Crank” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "drive",
+        "motor"
+      ],
+      "message": "Fabric roller blind: the option “Electric motor” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "drive",
+        "none"
+      ],
+      "message": "Fabric roller blind: the option “No control” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "mount",
+        "in_reveal_box_inside"
+      ],
+      "message": "Day and night roller blind: the option “In the opening, box lid inside” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "slat",
+        "slat_39"
+      ],
+      "message": "Day and night roller blind: the option “Aluminium 39 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "slat",
+        "slat_45"
+      ],
+      "message": "Day and night roller blind: the option “Aluminium 45 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "slat",
+        "slat_55"
+      ],
+      "message": "Day and night roller blind: the option “Aluminium 55 mm, reinforced” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "slat",
+        "slat_25"
+      ],
+      "message": "Day and night roller blind: the option “Venetian slat 25 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "box",
+        "box_137"
+      ],
+      "message": "Day and night roller blind: the option “Box 137 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "box",
+        "box_165"
+      ],
+      "message": "Day and night roller blind: the option “Box 165 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "box",
+        "box_180"
+      ],
+      "message": "Day and night roller blind: the option “Box 180 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "box",
+        "box_205"
+      ],
+      "message": "Day and night roller blind: the option “Box 205 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "box",
+        "box_none"
+      ],
+      "message": "Day and night roller blind: the option “No box” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "guides",
+        "guides_53"
+      ],
+      "message": "Day and night roller blind: the option “Guides 53 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "guides",
+        "frame_25"
+      ],
+      "message": "Day and night roller blind: the option “Screen frame 25 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "drive",
+        "tape"
+      ],
+      "message": "Day and night roller blind: the option “Strap” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "drive",
+        "crank"
+      ],
+      "message": "Day and night roller blind: the option “Crank” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "drive",
+        "motor"
+      ],
+      "message": "Day and night roller blind: the option “Electric motor” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "drive",
+        "spring"
+      ],
+      "message": "Day and night roller blind: the option “Spring” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "drive",
+        "none"
+      ],
+      "message": "Day and night roller blind: the option “No control” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "mount",
+        "in_reveal_box_inside"
+      ],
+      "message": "Venetian blind: the option “In the opening, box lid inside” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "slat",
+        "slat_39"
+      ],
+      "message": "Venetian blind: the option “Aluminium 39 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "slat",
+        "slat_45"
+      ],
+      "message": "Venetian blind: the option “Aluminium 45 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "slat",
+        "slat_55"
+      ],
+      "message": "Venetian blind: the option “Aluminium 55 mm, reinforced” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "slat",
+        "slat_none"
+      ],
+      "message": "Venetian blind: the option “No slats” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "box",
+        "box_137"
+      ],
+      "message": "Venetian blind: the option “Box 137 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "box",
+        "box_165"
+      ],
+      "message": "Venetian blind: the option “Box 165 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "box",
+        "box_180"
+      ],
+      "message": "Venetian blind: the option “Box 180 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "box",
+        "box_205"
+      ],
+      "message": "Venetian blind: the option “Box 205 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "box",
+        "box_none"
+      ],
+      "message": "Venetian blind: the option “No box” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "guides",
+        "guides_53"
+      ],
+      "message": "Venetian blind: the option “Guides 53 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "guides",
+        "guides_20"
+      ],
+      "message": "Venetian blind: the option “Side guides 20 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "guides",
+        "frame_25"
+      ],
+      "message": "Venetian blind: the option “Screen frame 25 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "drive",
+        "tape"
+      ],
+      "message": "Venetian blind: the option “Strap” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "drive",
+        "motor"
+      ],
+      "message": "Venetian blind: the option “Electric motor” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "drive",
+        "spring"
+      ],
+      "message": "Venetian blind: the option “Spring” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "drive",
+        "none"
+      ],
+      "message": "Venetian blind: the option “No control” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "mount",
+        "on_wall"
+      ],
+      "message": "Insect screen: the option “Surface mounted (on the wall)” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "mount",
+        "in_reveal_box_inside"
+      ],
+      "message": "Insect screen: the option “In the opening, box lid inside” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "slat",
+        "slat_39"
+      ],
+      "message": "Insect screen: the option “Aluminium 39 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "slat",
+        "slat_45"
+      ],
+      "message": "Insect screen: the option “Aluminium 45 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "slat",
+        "slat_55"
+      ],
+      "message": "Insect screen: the option “Aluminium 55 mm, reinforced” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "slat",
+        "slat_25"
+      ],
+      "message": "Insect screen: the option “Venetian slat 25 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "box",
+        "box_137"
+      ],
+      "message": "Insect screen: the option “Box 137 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "box",
+        "box_165"
+      ],
+      "message": "Insect screen: the option “Box 165 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "box",
+        "box_180"
+      ],
+      "message": "Insect screen: the option “Box 180 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "box",
+        "box_205"
+      ],
+      "message": "Insect screen: the option “Box 205 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "box",
+        "box_cassette"
+      ],
+      "message": "Insect screen: the option “Cassette 50 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "guides",
+        "guides_53"
+      ],
+      "message": "Insect screen: the option “Guides 53 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "guides",
+        "guides_20"
+      ],
+      "message": "Insect screen: the option “Side guides 20 mm” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "guides",
+        "guides_none"
+      ],
+      "message": "Insect screen: the option “No guides” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "drive",
+        "tape"
+      ],
+      "message": "Insect screen: the option “Strap” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "drive",
+        "crank"
+      ],
+      "message": "Insect screen: the option “Crank” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "drive",
+        "motor"
+      ],
+      "message": "Insect screen: the option “Electric motor” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "drive",
+        "chain"
+      ],
+      "message": "Insect screen: the option “Chain” does not apply."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "drive",
+        "spring"
+      ],
+      "message": "Insect screen: the option “Spring” does not apply."
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_box_137",
+      "name": "Box 137 mm",
+      "kind": "fixed",
+      "when": [
+        "box",
+        "box_137"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_box_165",
+      "name": "Box 165 mm",
+      "kind": "fixed",
+      "when": [
+        "box",
+        "box_165"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "110000"
+      }
+    },
+    {
+      "code": "p_box_180",
+      "name": "Box 180 mm",
+      "kind": "fixed",
+      "when": [
+        "box",
+        "box_180"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "135000"
+      }
+    },
+    {
+      "code": "p_box_205",
+      "name": "Box 205 mm",
+      "kind": "fixed",
+      "when": [
+        "box",
+        "box_205"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "170000"
+      }
+    },
+    {
+      "code": "p_slat_45",
+      "name": "Slat 45 mm (surcharge)",
+      "kind": "fixed",
+      "when": [
+        "slat",
+        "slat_45"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "40000"
+      }
+    },
+    {
+      "code": "p_slat_55",
+      "name": "Reinforced slat 55 mm (surcharge)",
+      "kind": "fixed",
+      "when": [
+        "slat",
+        "slat_55"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "p_guides_20",
+      "name": "Side guides",
+      "kind": "fixed",
+      "when": [
+        "guides",
+        "guides_20"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "30000"
+      }
+    },
+    {
+      "code": "p_motor",
+      "name": "Electric motor",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "motor"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "390000"
+      }
+    },
+    {
+      "code": "p_crank",
+      "name": "Crank drive",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "crank"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "p_spring",
+      "name": "Spring mechanism",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "spring"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "25000"
+      }
+    },
+    {
+      "code": "p_color",
+      "name": "Coloured finish (anthracite)",
+      "kind": "fixed",
+      "when": [
+        "color",
+        "anthracite"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Product and size",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Product and size",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Product and size",
+                "features": [
+                  {
+                    "feature": "product"
+                  },
+                  {
+                    "feature": "mount"
+                  },
+                  {
+                    "number": "opening_width"
+                  },
+                  {
+                    "number": "opening_height"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "title": "Fittings",
+        "sections": [
+          {
+            "id": "build",
+            "title": "Fittings",
+            "groups": [
+              {
+                "id": "build",
+                "title": "Fittings",
+                "features": [
+                  {
+                    "feature": "slat"
+                  },
+                  {
+                    "feature": "box"
+                  },
+                  {
+                    "feature": "guides"
+                  },
+                  {
+                    "feature": "color"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "drive",
+        "title": "Control",
+        "sections": [
+          {
+            "id": "drive",
+            "title": "Control",
+            "groups": [
+              {
+                "id": "drive",
+                "title": "Control",
+                "features": [
+                  {
+                    "feature": "drive"
+                  },
+                  {
+                    "feature": "side"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "mount",
+      "code": "over_w",
+      "name": "Overlap beyond the opening width, mm",
+      "values": {
+        "in_reveal": "0",
+        "in_reveal_box_inside": "0",
+        "on_sash": "0",
+        "on_wall": "100"
+      }
+    },
+    {
+      "feature": "mount",
+      "code": "above",
+      "name": "Box above the opening",
+      "values": {
+        "in_reveal": "0",
+        "in_reveal_box_inside": "0",
+        "on_sash": "0",
+        "on_wall": "1"
+      }
+    },
+    {
+      "feature": "box",
+      "code": "mm",
+      "name": "Box height, mm",
+      "values": {
+        "box_137": "137",
+        "box_165": "165",
+        "box_180": "180",
+        "box_205": "205",
+        "box_cassette": "50",
+        "box_none": "0"
+      }
+    },
+    {
+      "feature": "slat",
+      "code": "kg_m2",
+      "name": "Curtain weight, kg/m²",
+      "scale": 1,
+      "values": {
+        "slat_25": "15",
+        "slat_39": "40",
+        "slat_45": "48",
+        "slat_55": "75",
+        "slat_none": "5"
+      }
+    },
+    {
+      "feature": "slat",
+      "code": "max_area",
+      "name": "Largest area, m²",
+      "scale": 1,
+      "values": {
+        "slat_25": "45",
+        "slat_39": "60",
+        "slat_45": "80",
+        "slat_55": "120",
+        "slat_none": "60"
+      }
+    },
+    {
+      "feature": "drive",
+      "code": "max_kg",
+      "name": "Largest curtain weight, kg",
+      "values": {
+        "chain": "8",
+        "crank": "30",
+        "motor": "90",
+        "none": "100",
+        "spring": "5",
+        "tape": "15"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "product_w",
+      "name": "Product width",
+      "unit": "mm",
+      "expression": "opening_width + mount.over_w",
+      "shown": true
+    },
+    {
+      "code": "product_h",
+      "name": "Product height with the box",
+      "unit": "mm",
+      "expression": "opening_height + box.mm * mount.above",
+      "shown": true
+    },
+    {
+      "code": "area_m2",
+      "name": "Product area",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "div(product_w * product_h, 1000000, 2, half_up)",
+      "shown": true
+    },
+    {
+      "code": "weight_kg",
+      "name": "Approximate curtain weight",
+      "unit": "kg",
+      "scale": 1,
+      "expression": "round(area_m2 * slat.kg_m2, 1, half_up)",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "area_m2",
+      "op": "le",
+      "right": "slat.max_area",
+      "message": "The area is too large for this slat or fabric. Reduce the opening or choose a stronger slat."
+    },
+    {
+      "left": "weight_kg",
+      "op": "le",
+      "right": "drive.max_kg",
+      "message": "The curtain is too heavy for this control. Choose another drive."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "shutter_m2",
+      "name": "Security roller shutter curtain and guides",
+      "formula": "area_m2",
+      "when": [
+        "product",
+        "roller_shutter"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "260000000000"
+      }
+    },
+    {
+      "code": "blind_m2",
+      "name": "Fabric roller blind",
+      "formula": "area_m2",
+      "when": [
+        "product",
+        "roller_blind"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "95000000000"
+      }
+    },
+    {
+      "code": "day_night_m2",
+      "name": "Day and night roller blind",
+      "formula": "area_m2",
+      "when": [
+        "product",
+        "day_night"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "125000000000"
+      }
+    },
+    {
+      "code": "venetian_m2",
+      "name": "Venetian blind",
+      "formula": "area_m2",
+      "when": [
+        "product",
+        "venetian"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "80000000000"
+      }
+    },
+    {
+      "code": "screen_m2",
+      "name": "Insect screen",
+      "formula": "area_m2",
+      "when": [
+        "product",
+        "mosquito_screen"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "55000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "60000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "shade",
+    "gen": 1,
+    "bindings": {
+      "box_h": {
+        "feature": "box",
+        "options": {
+          "box_137": "137",
+          "box_165": "165",
+          "box_180": "180",
+          "box_205": "205",
+          "box_cassette": "50",
+          "box_none": "0"
+        }
+      },
+      "color": {
+        "feature": "color"
+      },
+      "drive_side": {
+        "feature": "side"
+      },
+      "drive_type": {
+        "feature": "drive"
+      },
+      "guide_w": {
+        "feature": "guides",
+        "options": {
+          "frame_25": "25",
+          "guides_20": "20",
+          "guides_53": "53",
+          "guides_none": "0"
+        }
+      },
+      "h": {
+        "formula": "product_h"
+      },
+      "mount": {
+        "feature": "mount"
+      },
+      "opening_h": {
+        "number": "opening_height"
+      },
+      "opening_w": {
+        "number": "opening_width"
+      },
+      "slat_h": {
+        "feature": "slat",
+        "options": {
+          "slat_25": "25",
+          "slat_39": "39",
+          "slat_45": "45",
+          "slat_55": "55",
+          "slat_none": "0"
+        }
+      },
+      "type": {
+        "feature": "product"
+      },
+      "w": {
+        "formula": "product_w"
+      }
+    }
+  }
+}

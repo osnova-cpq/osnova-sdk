@@ -1,0 +1,539 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "panel",
+      "name": "Panel",
+      "options": [
+        {
+          "code": "p40",
+          "name": "Sandwich panel 40 mm",
+          "default": true
+        },
+        {
+          "code": "p45",
+          "name": "Sandwich panel 45 mm"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Colour",
+      "options": [
+        {
+          "code": "white",
+          "name": "White",
+          "default": true
+        },
+        {
+          "code": "brown",
+          "name": "Brown"
+        },
+        {
+          "code": "anthracite",
+          "name": "Anthracite"
+        }
+      ]
+    },
+    {
+      "code": "drive",
+      "name": "Drive",
+      "options": [
+        {
+          "code": "motor",
+          "name": "Electric motor",
+          "default": true
+        },
+        {
+          "code": "none",
+          "name": "No drive"
+        }
+      ]
+    },
+    {
+      "code": "remotes",
+      "name": "Remotes",
+      "options": [
+        {
+          "code": "two",
+          "name": "2 remotes included",
+          "default": true
+        },
+        {
+          "code": "four",
+          "name": "4 remotes"
+        }
+      ]
+    },
+    {
+      "code": "photocells",
+      "name": "Safety photocells",
+      "options": [
+        {
+          "code": "none",
+          "name": "No photocells",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "With photocells"
+        }
+      ]
+    },
+    {
+      "code": "lamp",
+      "name": "Signal lamp",
+      "options": [
+        {
+          "code": "none",
+          "name": "No lamp",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "With a signal lamp"
+        }
+      ]
+    },
+    {
+      "code": "keypad",
+      "name": "Keypad",
+      "options": [
+        {
+          "code": "none",
+          "name": "No keypad",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "With a keypad"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Opening width",
+      "unit": "mm",
+      "min": 2000,
+      "max": 6000,
+      "default": 3000
+    },
+    {
+      "code": "h",
+      "name": "Opening height",
+      "unit": "mm",
+      "min": 1800,
+      "max": 3500,
+      "default": 2250
+    },
+    {
+      "code": "headroom",
+      "name": "Headroom above the opening",
+      "unit": "mm",
+      "min": 50,
+      "max": 2000,
+      "default": 350
+    },
+    {
+      "code": "sideroom_l",
+      "name": "Left side room (seen from the yard)",
+      "unit": "mm",
+      "min": 50,
+      "max": 2000,
+      "default": 300
+    },
+    {
+      "code": "sideroom_r",
+      "name": "Right side room (seen from the yard)",
+      "unit": "mm",
+      "min": 50,
+      "max": 2000,
+      "default": 300
+    },
+    {
+      "code": "backroom",
+      "name": "Garage depth for the tracks",
+      "unit": "mm",
+      "min": 500,
+      "max": 8000,
+      "default": 3500
+    },
+    {
+      "code": "sections",
+      "name": "Number of sections",
+      "unit": "pcs",
+      "min": 3,
+      "max": 7,
+      "default": 4
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "remotes"
+      },
+      "when": {
+        "options": [
+          [
+            "drive",
+            "motor"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "photocells"
+      },
+      "when": {
+        "options": [
+          [
+            "drive",
+            "motor"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "lamp"
+      },
+      "when": {
+        "options": [
+          [
+            "drive",
+            "motor"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "keypad"
+      },
+      "when": {
+        "options": [
+          [
+            "drive",
+            "motor"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_motor",
+      "name": "Electric drive with remotes",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "motor"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "980000"
+      }
+    },
+    {
+      "code": "p_remotes",
+      "name": "Two more remotes",
+      "kind": "fixed",
+      "when": [
+        "remotes",
+        "four"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "140000"
+      }
+    },
+    {
+      "code": "p_photocells",
+      "name": "Safety photocells",
+      "kind": "fixed",
+      "when": [
+        "photocells",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "290000"
+      }
+    },
+    {
+      "code": "p_lamp",
+      "name": "Signal lamp",
+      "kind": "fixed",
+      "when": [
+        "lamp",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "160000"
+      }
+    },
+    {
+      "code": "p_keypad",
+      "name": "Keypad",
+      "kind": "fixed",
+      "when": [
+        "keypad",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "330000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Opening and room",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Opening and room",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Opening and room",
+                "features": [
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "h"
+                  },
+                  {
+                    "number": "headroom"
+                  },
+                  {
+                    "number": "sideroom_l"
+                  },
+                  {
+                    "number": "sideroom_r"
+                  },
+                  {
+                    "number": "backroom"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leaf",
+        "title": "Leaf and drive",
+        "sections": [
+          {
+            "id": "leaf",
+            "title": "Leaf and drive",
+            "groups": [
+              {
+                "id": "leaf",
+                "title": "Leaf and drive",
+                "features": [
+                  {
+                    "feature": "panel"
+                  },
+                  {
+                    "number": "sections"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "drive"
+                  },
+                  {
+                    "feature": "remotes"
+                  },
+                  {
+                    "feature": "photocells"
+                  },
+                  {
+                    "feature": "lamp"
+                  },
+                  {
+                    "feature": "keypad"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "drive",
+      "code": "min_head",
+      "name": "Smallest headroom",
+      "unit": "mm",
+      "values": {
+        "motor": "250",
+        "none": "200"
+      }
+    },
+    {
+      "feature": "drive",
+      "code": "min_side",
+      "name": "Smallest side room",
+      "unit": "mm",
+      "values": {
+        "motor": "80",
+        "none": "80"
+      }
+    },
+    {
+      "feature": "drive",
+      "code": "extra_depth",
+      "name": "Depth to spare beyond the height",
+      "unit": "mm",
+      "values": {
+        "motor": "900",
+        "none": "500"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Opening area",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "w * h / 1000000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "drive.min_head - headroom",
+      "op": "le",
+      "right": "0",
+      "message": "Not enough headroom above the opening for these fittings."
+    },
+    {
+      "left": "drive.min_side - sideroom_l",
+      "op": "le",
+      "right": "0",
+      "message": "The left side room is too small: at least 80 mm is needed."
+    },
+    {
+      "left": "drive.min_side - sideroom_r",
+      "op": "le",
+      "right": "0",
+      "message": "The right side room is too small: at least 80 mm is needed."
+    },
+    {
+      "left": "h + drive.extra_depth - backroom",
+      "op": "le",
+      "right": "0",
+      "message": "The garage is not deep enough for the tracks and the drive."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "m_p40",
+      "name": "40 mm door with tracks",
+      "formula": "area_m2",
+      "when": [
+        "panel",
+        "p40"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "430000000000"
+      }
+    },
+    {
+      "code": "m_p45",
+      "name": "45 mm door with tracks",
+      "formula": "area_m2",
+      "when": [
+        "panel",
+        "p45"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "490000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Mounting",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "350000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "gate",
+    "gen": 1,
+    "bindings": {
+      "backroom": {
+        "number": "backroom"
+      },
+      "color": {
+        "feature": "color"
+      },
+      "drive": {
+        "feature": "drive"
+      },
+      "h": {
+        "number": "h"
+      },
+      "headroom": {
+        "number": "headroom"
+      },
+      "sections": {
+        "number": "sections"
+      },
+      "sideroom_l": {
+        "number": "sideroom_l"
+      },
+      "sideroom_r": {
+        "number": "sideroom_r"
+      },
+      "type": {
+        "constant": "sectional"
+      },
+      "w": {
+        "number": "w"
+      }
+    }
+  }
+}

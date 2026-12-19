@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrdersEvaluateResponse",
+  "description": "HTTP 200 body of POST /v1/orders/evaluate. Every position's reply is exactly what POST /v1/evaluate returns for that configuration; the order section is present only when every position is valid and complete. A position the engine refuses is an error reply naming it (`field` begins with `positions[i]`), not a position entry.",
+  "type": "object",
+  "required": [
+    "v",
+    "ruleset_version",
+    "status",
+    "complete",
+    "positions"
+  ],
+  "properties": {
+    "v": {
+      "const": 1,
+      "description": "Wire contract version, fixed to integer 1."
+    },
+    "ruleset_version": {
+      "$ref": "common.schema.json#/$defs/RulesetVersion",
+      "description": "The ruleset version that produced this reply."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "valid",
+        "invalid"
+      ],
+      "description": "`valid` when every position is consistent with the rules; `invalid` when at least one is not."
+    },
+    "complete": {
+      "type": "boolean",
+      "description": "True when every position is valid and complete, so the order section is computed."
+    },
+    "positions": {
+      "type": "array",
+      "description": "One entry per requested position, in order.",
+      "items": {
+        "$ref": "#/$defs/OrderPositionReply"
+      }
+    },
+    "order": {
+      "$ref": "#/$defs/OrderSection",
+      "description": "The order section of the order's own ruleset version, computed over the positions of that version only; present when every position is valid and complete and at least one position uses that version."
+    },
+    "order_groups": {
+      "type": "array",
+      "description": "The order section of every other ruleset version named by positions, over that version's positions only; present when positions name other versions and every position is valid and complete.",
+      "items": {
+        "$ref": "#/$defs/OrderGroup"
+      }
+    }
+  },
+  "$defs": {
+    "OrderPositionReply": {
+      "type": "object",
+      "required": [
+        "index",
+        "reply"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 199,
+          "description": "0-based index of the position in the request."
+        },
+        "reply": {
+          "$ref": "evaluate-response.schema.json",
+          "description": "The reply of POST /v1/evaluate for this position's configuration (priced for one item when the catalog counts quantity per item)."
+        }
+      },
+      "x-documented-members": true
+    },
+    "OrderSection": {
+      "type": "object",
+      "description": "The order section of the ruleset computed from the positions: its lines and totals. Either the figures, or the engine's code (and the position) of what stopped it.",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "x-known-values": [
+            "order",
+            "per_item"
+          ],
+          "description": "How the catalog counts a position's quantity: `per_item` multiplies a position's amount by its quantity; `order` leaves amounts as priced."
+        },
+        "subtotal": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minor units: the sum of the amounts of the positions, before the order lines."
+        },
+        "amounts": {
+          "type": "array",
+          "description": "The amount of each position in minor units, in request order: in a catalog counted per item its price times its quantity, else its price as evaluated. They add up to `subtotal`.",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Amount of one position in minor units."
+          }
+        },
+        "lines": {
+          "type": "array",
+          "description": "[order_price_idx, amount in minor units] per order price, in the order of the catalog document's order_prices.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "description": "0-based index of the order price in the catalog document's order_prices."
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Amount of the line in minor units."
+              }
+            ],
+            "items": false
+          }
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minor units: the subtotal plus the order lines."
+        },
+        "error": {
+          "type": "string",
+          "description": "The engine's code of what stopped the order section, for example ORDER_POSITION_NO_VALUE (a position has no value for a formula an order price reads)."
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 199,
+          "description": "0-based index of the position the error names, when it names one."
+        }
+      },
+      "x-documented-members": true
+    },
+    "OrderGroup": {
+      "type": "object",
+      "required": [
+        "ruleset_version",
+        "order"
+      ],
+      "properties": {
+        "ruleset_version": {
+          "$ref": "common.schema.json#/$defs/RulesetVersion",
+          "description": "The ruleset version of this group's positions."
+        },
+        "order": {
+          "$ref": "#/$defs/OrderSection",
+          "description": "The order section of that version over its positions."
+        }
+      },
+      "x-documented-members": true
+    }
+  },
+  "x-documented-members": true
+}

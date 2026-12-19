@@ -1,0 +1,32 @@
+{
+  "name": "osnova-crm-receiver",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  // Your own log lines only: without this Cloudflare also stores each request's URL and headers.
+  "observability": { "enabled": true, "redact_query_string": true, "logs": { "enabled": true, "invocation_logs": false } },
+  // The deployer's own KV namespace: the receiver remembers the ids of the events it has handled (Osnova delivers at least once).
+  // Create it with `npx wrangler kv namespace create DEDUPE` and paste the id here.
+  "kv_namespaces": [{ "binding": "DEDUPE", "id": "REPLACE_WITH_THE_ID_OF_YOUR_KV_NAMESPACE" }],
+  // Optional: one Telegram digest a day with the quotes to call about (opened without an answer, or about to expire). Off while this is
+  // commented out. The time is UTC: this one is 07:00 UTC from Monday to Friday.
+  // "triggers": { "crons": ["0 7 * * MON-FRI"] },
+  "vars": {
+    // Where your Osnova quote service answers (the address in the "Addresses" table of the agent guide).
+    "QUOTE_API_URL": "https://quotes.example.invalid",
+    // The Admin UI address, for the link in each Telegram message. Empty: no link.
+    "ADMIN_UI_URL": "",
+    // The environment of the endpoint this Worker serves: "live" or "test". Events of the other one are acknowledged and ignored.
+    "OSNOVA_ENVIRONMENT": "live",
+    // Telegram message language: "en" or "uk".
+    "LANGUAGE": "uk",
+    // KeyCRM: the id of the source your orders belong to (KeyCRM, Settings, Sources). Empty: no KeyCRM order is made.
+    "KEYCRM_SOURCE_ID": "",
+    // The digest: list quotes nobody opened when they expire within this many days (0 to 365).
+    "FOLLOW_UP_DAYS": "7"
+  }
+  // Secrets, set with `npx wrangler secret put <NAME>`; never put them here:
+  //   OSNOVA_WEBHOOK_SECRET  the signing secret of the endpoint (shown once when you add the endpoint)
+  //   OSNOVA_SECRET_KEY      an osn_sk_ key of your organization, to read the quote's canonical JSON
+  //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID  the bot and the manager chat
+  //   KEYCRM_API_KEY         a KeyCRM API key
+}

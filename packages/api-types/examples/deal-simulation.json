@@ -1,0 +1,22 @@
+{
+  "list_total": 100000,
+  "discount_total": 5000,
+  "order_discount": 0,
+  "net_total": 95000,
+  "lines": [
+    {
+      "idx": 0,
+      "name": "Base window",
+      "list": 100000,
+      "discount_bps": 500,
+      "discount": 5000,
+      "net": 95000
+    }
+  ],
+  "line_depth_bps": 500,
+  "order_depth_bps": 500,
+  "within_policy": true,
+  "violations": [],
+  "required_role": null,
+  "input_hash": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13"
+}

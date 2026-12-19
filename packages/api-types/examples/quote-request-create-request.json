@@ -1,0 +1,20 @@
+{
+  "catalog_id": "3f2c4e1a-b07d-4c58-a61f-0a2b4d7c9e13",
+  "ruleset_version": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+  "request": {
+    "context": {
+      "region": "UA",
+      "currency": "UAH"
+    },
+    "selections": [
+      [0, 0]
+    ],
+    "quantity": 1
+  },
+  "buyer": {
+    "name": "Olena Koval",
+    "phone": "+380501234567",
+    "email": "olena@example.com"
+  },
+  "comment": "Please call after 14:00."
+}

@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quote",
+  "description": "200 reply of GET /v1/quotes/{id}: canonical cost-free JSON representation of an issued quote, suitable for AI agents, CRM polling, and one-click quote revisions.",
+  "type": "object",
+  "required": [
+    "id",
+    "number",
+    "status",
+    "catalog_id",
+    "catalog_name",
+    "ruleset_version",
+    "issued_on",
+    "valid_until",
+    "currency",
+    "region",
+    "customer",
+    "replaces",
+    "share_url",
+    "has_active_share_link",
+    "positions",
+    "order_lines",
+    "totals",
+    "pdf_url",
+    "snapshot_hash",
+    "pdf_hash"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "UUID of the issued quote."
+    },
+    "number": {
+      "type": "string",
+      "description": "Gapless organization quote number (Q-YYYY-NNNNN), suitable as an external CRM source_uuid."
+    },
+    "environment": {
+      "type": "string",
+      "x-known-values": ["live", "test"],
+      "description": "live, or test for a quote issued with a test key (TEST- number, never counted by the plan; open list)."
+    },
+    "status": {
+      "type": "string",
+      "x-known-values": ["issued", "opened", "accepted", "changes_requested", "expired", "revoked"],
+      "description": "Lifecycle status derived from buyer events, quote validity, and shareable link state (open list)."
+    },
+    "catalog_id": {
+      "type": ["string", "null"],
+      "description": "UUID of the primary catalog the quote was issued from, or null if the catalog was deleted."
+    },
+    "catalog_name": {
+      "type": "string",
+      "description": "Name of the primary catalog at the time of issue."
+    },
+    "ruleset_version": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "32-character hex ruleset version of the primary catalog."
+    },
+    "issued_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "UTC calendar date (YYYY-MM-DD) when the quote was issued."
+    },
+    "valid_until": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "UTC calendar date (YYYY-MM-DD) through which the quote remains valid."
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code of all amounts on the quote."
+    },
+    "region": {
+      "type": "string",
+      "description": "Pricing region code used when issuing the quote."
+    },
+    "erased": {
+      "type": "boolean",
+      "description": "True once the buyer's data was erased (its term ended, or the seller erased it): customer.name is empty, positions and order_lines are empty, and the file addresses answer QUOTE_ERASED."
+    },
+    "customer": {
+      "type": "object",
+      "description": "Customer details recorded on the quote.",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Customer name printed on the quote."
+        },
+        "address": {
+          "type": ["string", "null"],
+          "description": "Optional customer address printed on the quote, or null."
+        }
+      },
+      "x-documented-members": true
+    },
+    "replaces": {
+      "type": ["string", "null"],
+      "description": "Quote number (Q-YYYY-NNNNN) that this quote revises, or null if it is not a revision."
+    },
+    "share_url": {
+      "type": ["string", "null"],
+      "description": "Public shareable PDF URL if available; null on read because raw share tokens are never persisted after creation."
+    },
+    "has_active_share_link": {
+      "type": "boolean",
+      "description": "True when at least one unrevoked, unexpired shareable link exists for this quote."
+    },
+    "open_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of times the buyer quote page (/v1/shared/<token>) was opened."
+    },
+    "first_opened_at": {
+      "type": ["string", "null"],
+      "description": "ISO 8601 UTC timestamp of the first buyer page open, or null."
+    },
+    "last_opened_at": {
+      "type": ["string", "null"],
+      "description": "ISO 8601 UTC timestamp of the most recent buyer page open, or null."
+    },
+    "buyer_response": {
+      "type": ["string", "null"],
+      "x-known-values": ["accepted", "changes_requested"],
+      "description": "Recorded buyer response (accepted or changes_requested), or null if no response yet."
+    },
+    "buyer_comment": {
+      "type": ["string", "null"],
+      "description": "Optional comment left by the buyer with their response (up to 1,000 characters), or null."
+    },
+    "buyer_responded_at": {
+      "type": ["string", "null"],
+      "description": "ISO 8601 UTC timestamp when the buyer submitted their response, or null."
+    },
+    "positions": {
+      "type": "array",
+      "description": "Configured positions of the quote in order, projected from the immutable snapshot without cost or margin fields.",
+      "items": {
+        "type": "object",
+        "required": ["index", "catalog_name", "ruleset_version", "label", "quantity", "properties", "lines", "total_minor"],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "0-based position index within the quote."
+          },
+          "catalog_id": {
+            "type": ["string", "null"],
+            "description": "UUID of the position's catalog when known, or null."
+          },
+          "catalog_name": {
+            "type": "string",
+            "description": "Name of the catalog for this position."
+          },
+          "ruleset_version": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "description": "32-character hex ruleset version used to price this position."
+          },
+          "label": {
+            "type": ["string", "null"],
+            "description": "Optional position name supplied by the caller, or null."
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Whole-unit quantity of this position."
+          },
+          "properties": {
+            "type": "array",
+            "description": "Human-readable chosen options, numeric answers, text answers, and shown formula values for this position.",
+            "items": {
+              "type": "object",
+              "required": ["kind", "name", "value"],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "x-known-values": ["option", "number", "text", "value"],
+                  "description": "Kind of chosen property (open list)."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Question or formula display name from the catalog document."
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Chosen option name or formatted value."
+                },
+                "unit": {
+                  "type": ["string", "null"],
+                  "description": "Optional unit of a numeric or formula property, or null."
+                }
+              },
+              "x-documented-members": true
+            }
+          },
+          "request": {
+            "type": "object",
+            "description": "Canonical engine request indexes recorded in the snapshot for this position (used to hydrate revisions).",
+            "properties": {
+              "selections": {
+                "type": "array",
+                "description": "Selected [feature_idx, option_idx] pairs.",
+                "items": {
+                  "type": "array",
+                  "items": { "type": "integer" }
+                }
+              },
+              "finished": {
+                "type": "array",
+                "description": "Optional sorted list of finished multiple-choice feature indexes.",
+                "items": { "type": "integer" }
+              },
+              "numbers": {
+                "type": "array",
+                "description": "Optional [number_idx, scaled_integer] pairs.",
+                "items": {
+                  "type": "array",
+                  "items": { "type": "integer" }
+                }
+              },
+              "texts": {
+                "type": "array",
+                "description": "Optional [text_idx, value] pairs.",
+                "items": { "type": "array" }
+              },
+              "today": {
+                "type": "integer",
+                "description": "Optional pricing day as whole days since 1970-01-01."
+              }
+            },
+            "x-documented-members": true
+          },
+          "lines": {
+            "type": "array",
+            "description": "Price lines of this position in integer minor units of currency.",
+            "items": {
+              "type": "object",
+              "required": ["name", "list_minor", "discount_bps", "discount_minor", "net_minor"],
+              "properties": {
+                "idx": {
+                  "type": "integer",
+                  "description": "Dense price line index within the position's catalog version."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Display name of the price line."
+                },
+                "list_minor": {
+                  "type": "integer",
+                  "description": "List price amount in integer minor units."
+                },
+                "discount_bps": {
+                  "type": "integer",
+                  "description": "Line discount in basis points (0 to 10000; 100 bps = 1%)."
+                },
+                "discount_minor": {
+                  "type": "integer",
+                  "description": "Line discount amount in integer minor units."
+                },
+                "net_minor": {
+                  "type": "integer",
+                  "description": "Net line amount after discount in integer minor units."
+                }
+              },
+              "x-documented-members": true
+            }
+          },
+          "total_minor": {
+            "type": "integer",
+            "description": "Net total of this position in integer minor units."
+          }
+        },
+        "x-documented-members": true
+      }
+    },
+    "order_lines": {
+      "type": "array",
+      "description": "Order-level service or charge lines (separate from positions) in integer minor units.",
+      "items": {
+        "type": "object",
+        "required": ["name", "list_minor", "discount_bps", "discount_minor", "net_minor"],
+        "properties": {
+          "catalog_name": {
+            "type": ["string", "null"],
+            "description": "Catalog name this order line belongs to, or null."
+          },
+          "idx": {
+            "type": "integer",
+            "description": "Dense order price index within its catalog version."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name of the order-level line."
+          },
+          "list_minor": {
+            "type": "integer",
+            "description": "List amount in integer minor units."
+          },
+          "discount_bps": {
+            "type": "integer",
+            "description": "Order line discount in basis points (0 to 10000)."
+          },
+          "discount_minor": {
+            "type": "integer",
+            "description": "Order line discount amount in integer minor units."
+          },
+          "net_minor": {
+            "type": "integer",
+            "description": "Net order line amount in integer minor units."
+          }
+        },
+        "x-documented-members": true
+      }
+    },
+    "totals": {
+      "type": "object",
+      "description": "Quote-wide totals in integer minor units of currency (never contains cost or margin).",
+      "required": ["currency", "list_minor", "discount_minor", "order_discount_minor", "net_minor", "vat_minor", "gross_minor"],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 currency code."
+        },
+        "list_minor": {
+          "type": "integer",
+          "description": "Sum of list prices across all positions and order lines in integer minor units."
+        },
+        "discount_minor": {
+          "type": "integer",
+          "description": "Total discount across lines and order discount in integer minor units."
+        },
+        "order_discount_minor": {
+          "type": "integer",
+          "description": "Flat order-level discount in integer minor units."
+        },
+        "net_minor": {
+          "type": "integer",
+          "description": "Net total after all discounts in integer minor units."
+        },
+        "vat_minor": {
+          "type": ["integer", "null"],
+          "description": "VAT amount in integer minor units for VAT-paying sellers, or null."
+        },
+        "gross_minor": {
+          "type": ["integer", "null"],
+          "description": "Gross total (net + VAT) in integer minor units for VAT-paying sellers, or null."
+        }
+      },
+      "x-documented-members": true
+    },
+    "pdf_url": {
+      "type": "string",
+      "description": "Relative path on the quote service to download the immutable PDF (/v1/quotes/{id}/pdf)."
+    },
+    "snapshot_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "32-character hex SHA-256 prefix of the immutable snapshot object in R2."
+    },
+    "pdf_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "32-character hex SHA-256 prefix of the immutable PDF object in R2."
+    }
+  },
+  "x-documented-members": true
+}

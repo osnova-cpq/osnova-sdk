@@ -1,0 +1,60 @@
+{
+  "catalog_id": "3f2c4e1a-b07d-4c58-a61f-0a2b4d7c9e13",
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "request": {
+    "context": {
+      "region": "EU",
+      "currency": "EUR"
+    }
+  },
+  "positions": [
+    {
+      "selections": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "quantity": 3,
+      "label": "Вікно у вітальні"
+    },
+    {
+      "selections": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "quantity": 1,
+      "label": "Спальня"
+    },
+    {
+      "catalog_id": "7d3e5f10-2b6a-4c81-9e04-5a1b2c3d4e5f",
+      "ruleset_version": "b07d3c58e61f0a2b9f2c4e1ab07d3c58",
+      "selections": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quantity": 250
+    }
+  ],
+  "customer": {
+    "name": "Example Ltd",
+    "address": "1 High Street\nLondon"
+  },
+  "valid_days": 30
+}

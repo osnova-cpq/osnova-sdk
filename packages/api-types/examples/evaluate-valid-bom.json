@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "status": "valid",
+  "complete": true,
+  "can_finalize": true,
+  "defaults_applied": [],
+  "notices": {
+    "entries": [],
+    "truncated": false
+  },
+  "nested": [],
+  "bom": [
+    [0, 1],
+    [2, 2]
+  ]
+}

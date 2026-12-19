@@ -1,0 +1,4647 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "construction",
+      "name": "Конструкція",
+      "options": [
+        {
+          "code": "window",
+          "name": "Вікно",
+          "default": true
+        },
+        {
+          "code": "top_transom",
+          "name": "Вікно з верхньою фрамугою"
+        },
+        {
+          "code": "bottom_transom",
+          "name": "Вікно з нижньою глухою частиною"
+        },
+        {
+          "code": "balcony_door",
+          "name": "Балконні двері"
+        },
+        {
+          "code": "block_left_700",
+          "name": "Балконний блок, двері 700 мм ліворуч"
+        },
+        {
+          "code": "block_left_800",
+          "name": "Балконний блок, двері 800 мм ліворуч"
+        },
+        {
+          "code": "block_right_700",
+          "name": "Балконний блок, двері 700 мм праворуч"
+        },
+        {
+          "code": "block_right_800",
+          "name": "Балконний блок, двері 800 мм праворуч"
+        }
+      ]
+    },
+    {
+      "code": "sections",
+      "name": "Кількість секцій по ширині",
+      "options": [
+        {
+          "code": "c1",
+          "name": "1"
+        },
+        {
+          "code": "c2",
+          "name": "2",
+          "default": true
+        },
+        {
+          "code": "c3",
+          "name": "3"
+        },
+        {
+          "code": "c4",
+          "name": "4"
+        },
+        {
+          "code": "c5",
+          "name": "5"
+        },
+        {
+          "code": "c6",
+          "name": "6"
+        }
+      ]
+    },
+    {
+      "code": "opening_1",
+      "name": "Відкривання, секція 1",
+      "options": [
+        {
+          "code": "fixed",
+          "name": "Глуха"
+        },
+        {
+          "code": "turn",
+          "name": "Поворотна"
+        },
+        {
+          "code": "tilt",
+          "name": "Відкидна"
+        },
+        {
+          "code": "tilt_turn",
+          "name": "Поворотно-відкидна",
+          "default": true
+        },
+        {
+          "code": "top_hung",
+          "name": "Верхньопідвісна (фрамуга)"
+        },
+        {
+          "code": "sliding",
+          "name": "Розсувна"
+        },
+        {
+          "code": "shtulp_active",
+          "name": "Штульп, активна стулка"
+        },
+        {
+          "code": "shtulp_passive",
+          "name": "Штульп, пасивна стулка"
+        }
+      ]
+    },
+    {
+      "code": "hinge_1",
+      "name": "Петлі, секція 1",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "move_1",
+      "name": "Напрямок розсуву, секція 1",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч"
+        },
+        {
+          "code": "right",
+          "name": "Праворуч",
+          "default": true
+        }
+      ]
+    },
+    {
+      "code": "opening_2",
+      "name": "Відкривання, секція 2",
+      "options": [
+        {
+          "code": "fixed",
+          "name": "Глуха",
+          "default": true
+        },
+        {
+          "code": "turn",
+          "name": "Поворотна"
+        },
+        {
+          "code": "tilt",
+          "name": "Відкидна"
+        },
+        {
+          "code": "tilt_turn",
+          "name": "Поворотно-відкидна"
+        },
+        {
+          "code": "top_hung",
+          "name": "Верхньопідвісна (фрамуга)"
+        },
+        {
+          "code": "sliding",
+          "name": "Розсувна"
+        },
+        {
+          "code": "shtulp_active",
+          "name": "Штульп, активна стулка"
+        },
+        {
+          "code": "shtulp_passive",
+          "name": "Штульп, пасивна стулка"
+        }
+      ]
+    },
+    {
+      "code": "hinge_2",
+      "name": "Петлі, секція 2",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч"
+        },
+        {
+          "code": "right",
+          "name": "Праворуч",
+          "default": true
+        }
+      ]
+    },
+    {
+      "code": "move_2",
+      "name": "Напрямок розсуву, секція 2",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "opening_3",
+      "name": "Відкривання, секція 3",
+      "options": [
+        {
+          "code": "fixed",
+          "name": "Глуха",
+          "default": true
+        },
+        {
+          "code": "turn",
+          "name": "Поворотна"
+        },
+        {
+          "code": "tilt",
+          "name": "Відкидна"
+        },
+        {
+          "code": "tilt_turn",
+          "name": "Поворотно-відкидна"
+        },
+        {
+          "code": "top_hung",
+          "name": "Верхньопідвісна (фрамуга)"
+        },
+        {
+          "code": "sliding",
+          "name": "Розсувна"
+        }
+      ]
+    },
+    {
+      "code": "hinge_3",
+      "name": "Петлі, секція 3",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "move_3",
+      "name": "Напрямок розсуву, секція 3",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч"
+        },
+        {
+          "code": "right",
+          "name": "Праворуч",
+          "default": true
+        }
+      ]
+    },
+    {
+      "code": "opening_4",
+      "name": "Відкривання, секція 4",
+      "options": [
+        {
+          "code": "fixed",
+          "name": "Глуха",
+          "default": true
+        },
+        {
+          "code": "turn",
+          "name": "Поворотна"
+        },
+        {
+          "code": "tilt",
+          "name": "Відкидна"
+        },
+        {
+          "code": "tilt_turn",
+          "name": "Поворотно-відкидна"
+        },
+        {
+          "code": "top_hung",
+          "name": "Верхньопідвісна (фрамуга)"
+        },
+        {
+          "code": "sliding",
+          "name": "Розсувна"
+        }
+      ]
+    },
+    {
+      "code": "hinge_4",
+      "name": "Петлі, секція 4",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "move_4",
+      "name": "Напрямок розсуву, секція 4",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "opening_5",
+      "name": "Відкривання, секція 5",
+      "options": [
+        {
+          "code": "fixed",
+          "name": "Глуха",
+          "default": true
+        },
+        {
+          "code": "turn",
+          "name": "Поворотна"
+        },
+        {
+          "code": "tilt",
+          "name": "Відкидна"
+        },
+        {
+          "code": "tilt_turn",
+          "name": "Поворотно-відкидна"
+        },
+        {
+          "code": "top_hung",
+          "name": "Верхньопідвісна (фрамуга)"
+        },
+        {
+          "code": "sliding",
+          "name": "Розсувна"
+        }
+      ]
+    },
+    {
+      "code": "hinge_5",
+      "name": "Петлі, секція 5",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "move_5",
+      "name": "Напрямок розсуву, секція 5",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч"
+        },
+        {
+          "code": "right",
+          "name": "Праворуч",
+          "default": true
+        }
+      ]
+    },
+    {
+      "code": "opening_6",
+      "name": "Відкривання, секція 6",
+      "options": [
+        {
+          "code": "fixed",
+          "name": "Глуха",
+          "default": true
+        },
+        {
+          "code": "turn",
+          "name": "Поворотна"
+        },
+        {
+          "code": "tilt",
+          "name": "Відкидна"
+        },
+        {
+          "code": "tilt_turn",
+          "name": "Поворотно-відкидна"
+        },
+        {
+          "code": "top_hung",
+          "name": "Верхньопідвісна (фрамуга)"
+        },
+        {
+          "code": "sliding",
+          "name": "Розсувна"
+        }
+      ]
+    },
+    {
+      "code": "hinge_6",
+      "name": "Петлі, секція 6",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "move_6",
+      "name": "Напрямок розсуву, секція 6",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "transom_opening",
+      "name": "Відкривання фрамуги",
+      "options": [
+        {
+          "code": "fixed",
+          "name": "Глуха",
+          "default": true
+        },
+        {
+          "code": "tilt",
+          "name": "Відкидна"
+        },
+        {
+          "code": "top_hung",
+          "name": "Верхньопідвісна"
+        }
+      ]
+    },
+    {
+      "code": "swing",
+      "name": "Напрямок відкривання",
+      "options": [
+        {
+          "code": "inward",
+          "name": "Всередину",
+          "default": true
+        },
+        {
+          "code": "outward",
+          "name": "Назовні"
+        }
+      ]
+    },
+    {
+      "code": "muntins",
+      "name": "Шпроси",
+      "options": [
+        {
+          "code": "mn_none",
+          "name": "Без шпросів",
+          "default": true
+        },
+        {
+          "code": "mn_2x1",
+          "name": "Вертикальна (2 × 1)"
+        },
+        {
+          "code": "mn_2x2",
+          "name": "Хрест (2 × 2)"
+        },
+        {
+          "code": "mn_3x2",
+          "name": "Сітка 3 × 2"
+        }
+      ]
+    },
+    {
+      "code": "profile",
+      "name": "Профільна система",
+      "options": [
+        {
+          "code": "prof_60",
+          "name": "Профіль 3-камерний, 60 мм"
+        },
+        {
+          "code": "prof_70",
+          "name": "Профіль 5-камерний, 70 мм",
+          "default": true
+        },
+        {
+          "code": "prof_82",
+          "name": "Профіль 6-камерний, 82 мм, енергоефективний"
+        }
+      ]
+    },
+    {
+      "code": "glass",
+      "name": "Склопакет",
+      "options": [
+        {
+          "code": "g_1_std",
+          "name": "Однокамерний 24 мм (4-16-4)"
+        },
+        {
+          "code": "g_2_std",
+          "name": "Двокамерний 32 мм (4-10-4-10-4)"
+        },
+        {
+          "code": "g_2_energy",
+          "name": "Двокамерний енергозберігаючий 40 мм (4i-14-4-14-4i)",
+          "default": true
+        },
+        {
+          "code": "g_2_multi",
+          "name": "Двокамерний мультифункціональний 40 мм (Solar+i)"
+        },
+        {
+          "code": "g_2_safety",
+          "name": "Двокамерний безпечний триплекс / загартований 44 мм"
+        }
+      ]
+    },
+    {
+      "code": "glass_spacer",
+      "name": "Дистанційна рамка склопакета",
+      "options": [
+        {
+          "code": "sp_alu",
+          "name": "Алюмінієва рамка (стандарт)",
+          "default": true
+        },
+        {
+          "code": "sp_warm_grey",
+          "name": "Тепла композитна рамка (сіра)"
+        },
+        {
+          "code": "sp_warm_black",
+          "name": "Тепла композитна рамка (чорна)"
+        }
+      ]
+    },
+    {
+      "code": "fittings",
+      "name": "Фурнітура",
+      "options": [
+        {
+          "code": "fit_std",
+          "name": "Фурнітура стандартна (до 100 кг на стулку)",
+          "default": true
+        },
+        {
+          "code": "fit_reinf",
+          "name": "Фурнітура посилена (до 150 кг на стулку)"
+        }
+      ]
+    },
+    {
+      "code": "lamination",
+      "name": "Ламінація профілю",
+      "options": [
+        {
+          "code": "lam_white",
+          "name": "Білий стандарт",
+          "default": true
+        },
+        {
+          "code": "lam_one_oak",
+          "name": "Одностороння — золотий дуб"
+        },
+        {
+          "code": "lam_one_anthracite",
+          "name": "Одностороння — антрацит"
+        },
+        {
+          "code": "lam_both_oak",
+          "name": "Двостороння в масі — золотий дуб"
+        },
+        {
+          "code": "lam_both_anthracite",
+          "name": "Двостороння в масі — антрацит"
+        }
+      ]
+    },
+    {
+      "code": "seals",
+      "name": "Ущільнювач контурів",
+      "options": [
+        {
+          "code": "seal_epdm",
+          "name": "EPDM чорний стандарт",
+          "default": true
+        },
+        {
+          "code": "seal_grey",
+          "name": "EPDM сірий"
+        },
+        {
+          "code": "seal_silicone",
+          "name": "Силіконовий морозостійкий"
+        }
+      ]
+    },
+    {
+      "code": "handle",
+      "name": "Віконна / дверна ручка",
+      "options": [
+        {
+          "code": "hdl_std",
+          "name": "Ручка стандартна біла",
+          "default": true
+        },
+        {
+          "code": "hdl_sec",
+          "name": "Ручка з замком (дитячий захист)"
+        },
+        {
+          "code": "hdl_alu",
+          "name": "Ручка алюмінієва посилена"
+        },
+        {
+          "code": "hdl_color",
+          "name": "Ручка кольорова (антрацит / бронза)"
+        }
+      ]
+    },
+    {
+      "code": "ventilation",
+      "name": "Провітрювання",
+      "options": [
+        {
+          "code": "vent_std",
+          "name": "Базове ступеневе провітрювання",
+          "default": true
+        },
+        {
+          "code": "vent_micro",
+          "name": "Мікрощілинне провітрювання"
+        },
+        {
+          "code": "vent_valve",
+          "name": "Вбудований припливний клапан"
+        }
+      ]
+    },
+    {
+      "code": "sill",
+      "name": "Підвіконня",
+      "options": [
+        {
+          "code": "sill_none",
+          "name": "Без підвіконня",
+          "default": true
+        },
+        {
+          "code": "sill_pvc_white",
+          "name": "Підвіконня ПВХ біле"
+        },
+        {
+          "code": "sill_pvc_lam",
+          "name": "Підвіконня ПВХ ламіноване"
+        },
+        {
+          "code": "sill_acrylic",
+          "name": "Підвіконня з акриловим покриттям"
+        }
+      ]
+    },
+    {
+      "code": "drip_edge",
+      "name": "Відлив зовнішній",
+      "options": [
+        {
+          "code": "drip_none",
+          "name": "Без відлива",
+          "default": true
+        },
+        {
+          "code": "drip_galv",
+          "name": "Відлив оцинкований фарбований"
+        },
+        {
+          "code": "drip_alu",
+          "name": "Відлив алюмінієвий"
+        }
+      ]
+    },
+    {
+      "code": "slopes",
+      "name": "Укоси",
+      "options": [
+        {
+          "code": "slopes_none",
+          "name": "Без укосів",
+          "default": true
+        },
+        {
+          "code": "slopes_sandwich",
+          "name": "Укоси з сендвіч-панелей"
+        },
+        {
+          "code": "slopes_plaster",
+          "name": "Штукатурні укоси з утепленням"
+        }
+      ]
+    },
+    {
+      "code": "mosquito",
+      "name": "Москітна сітка",
+      "options": [
+        {
+          "code": "mosq_none",
+          "name": "Без сітки",
+          "default": true
+        },
+        {
+          "code": "mosq_frame",
+          "name": "Рамкова москітна сітка"
+        },
+        {
+          "code": "mosq_plisse",
+          "name": "Москітна сітка плісе"
+        }
+      ]
+    },
+    {
+      "code": "door_threshold",
+      "name": "Поріг балконних дверей",
+      "options": [
+        {
+          "code": "thresh_frame",
+          "name": "Рамний поріг ПВХ",
+          "default": true
+        },
+        {
+          "code": "thresh_alu",
+          "name": "Низький алюмінієвий термопоріг"
+        }
+      ]
+    },
+    {
+      "code": "balcony_latch",
+      "name": "Балконна защіпка та ручка",
+      "options": [
+        {
+          "code": "latch_none",
+          "name": "Без защіпки",
+          "default": true
+        },
+        {
+          "code": "latch_yes",
+          "name": "Механічна защіпка + зовнішня ручка"
+        }
+      ]
+    },
+    {
+      "code": "removal",
+      "name": "Демонтаж старого вікна",
+      "options": [
+        {
+          "code": "rem_none",
+          "name": "Без демонтажу",
+          "default": true
+        },
+        {
+          "code": "rem_std",
+          "name": "Демонтаж старої конструкції"
+        }
+      ]
+    },
+    {
+      "code": "lifting",
+      "name": "Підйом на поверх",
+      "options": [
+        {
+          "code": "lift_none",
+          "name": "Без підйому (до підʼїзду)",
+          "default": true
+        },
+        {
+          "code": "lift_stairs",
+          "name": "Підйом сходами (ціна за поверх)"
+        },
+        {
+          "code": "lift_elevator",
+          "name": "Підйом вантажним ліфтом"
+        }
+      ]
+    },
+    {
+      "code": "warranty",
+      "name": "Гарантія та сервіс",
+      "options": [
+        {
+          "code": "war_std",
+          "name": "Стандартна гарантія 5 років",
+          "default": true
+        },
+        {
+          "code": "war_7y",
+          "name": "Розширена гарантія 7 років + регулювання"
+        },
+        {
+          "code": "war_10y",
+          "name": "Преміум сервіс 10 років"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "width",
+      "name": "Ширина конструкції",
+      "unit": "мм",
+      "min": 400,
+      "max": 5400,
+      "default": 1400
+    },
+    {
+      "code": "height",
+      "name": "Висота конструкції",
+      "unit": "мм",
+      "min": 400,
+      "max": 2400,
+      "default": 1400
+    },
+    {
+      "code": "transom_h",
+      "name": "Висота фрамуги або нижньої частини",
+      "unit": "мм",
+      "min": 300,
+      "max": 900,
+      "default": 450
+    },
+    {
+      "code": "window_h",
+      "name": "Висота вікна в балконному блоці",
+      "unit": "мм",
+      "min": 900,
+      "max": 1800,
+      "default": 1400
+    },
+    {
+      "code": "sandwich_h",
+      "name": "Сендвіч-панель знизу дверей (0: повністю скло)",
+      "unit": "мм",
+      "min": 0,
+      "max": 1200,
+      "default": 700
+    },
+    {
+      "code": "handle_h",
+      "name": "Висота ручки від низу стулки",
+      "unit": "мм",
+      "min": 150,
+      "max": 1500,
+      "default": 600
+    },
+    {
+      "code": "sill_depth",
+      "name": "Глибина підвіконня",
+      "unit": "мм",
+      "min": 100,
+      "max": 600,
+      "default": 250
+    },
+    {
+      "code": "floor",
+      "name": "Поверх підйому",
+      "unit": "поверх",
+      "min": 1,
+      "max": 25,
+      "default": 2
+    }
+  ],
+  "rules": [
+    {
+      "kind": "requires",
+      "if": [
+        "construction",
+        "balcony_door"
+      ],
+      "then": [
+        "sections",
+        "c1"
+      ],
+      "message": "Балконні двері виготовляють з однією стулкою."
+    },
+    {
+      "kind": "requires",
+      "if": [
+        "construction",
+        "balcony_door"
+      ],
+      "then": [
+        "sill",
+        "sill_none"
+      ],
+      "message": "Балконні двері встановлюють без підвіконня."
+    },
+    {
+      "kind": "requires",
+      "if": [
+        "construction",
+        "balcony_door"
+      ],
+      "then": [
+        "drip_edge",
+        "drip_none"
+      ],
+      "message": "Балконні двері встановлюють без відлива."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_700"
+      ],
+      "then": [
+        "sections",
+        "c1"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_700"
+      ],
+      "then": [
+        "sections",
+        "c5"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_700"
+      ],
+      "then": [
+        "sections",
+        "c6"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_800"
+      ],
+      "then": [
+        "sections",
+        "c1"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_800"
+      ],
+      "then": [
+        "sections",
+        "c5"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_800"
+      ],
+      "then": [
+        "sections",
+        "c6"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_700"
+      ],
+      "then": [
+        "sections",
+        "c1"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_700"
+      ],
+      "then": [
+        "sections",
+        "c5"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_700"
+      ],
+      "then": [
+        "sections",
+        "c6"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_800"
+      ],
+      "then": [
+        "sections",
+        "c1"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_800"
+      ],
+      "then": [
+        "sections",
+        "c5"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_800"
+      ],
+      "then": [
+        "sections",
+        "c6"
+      ],
+      "message": "Балконний блок складається з дверей і від однієї до трьох секцій вікна."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "sections",
+        "c1"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_active"
+      ],
+      "message": "Штульп складається з двох стулок: оберіть щонайменше дві секції."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "sections",
+        "c1"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_passive"
+      ],
+      "message": "Штульп складається з двох стулок: оберіть щонайменше дві секції."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_1",
+        "tilt"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_1",
+        "tilt_turn"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_2",
+        "tilt"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_2",
+        "tilt_turn"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_3",
+        "tilt"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_3",
+        "tilt_turn"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_4",
+        "tilt"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_4",
+        "tilt_turn"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_5",
+        "tilt"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_5",
+        "tilt_turn"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_6",
+        "tilt"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "swing",
+        "outward"
+      ],
+      "then": [
+        "opening_6",
+        "tilt_turn"
+      ],
+      "message": "Відкидні та поворотно-відкидні стулки відчиняються лише всередину."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "balcony_door"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_active"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "balcony_door"
+      ],
+      "then": [
+        "opening_2",
+        "shtulp_active"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_700"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_active"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_700"
+      ],
+      "then": [
+        "opening_2",
+        "shtulp_active"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_800"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_active"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_800"
+      ],
+      "then": [
+        "opening_2",
+        "shtulp_active"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_700"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_active"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_700"
+      ],
+      "then": [
+        "opening_2",
+        "shtulp_active"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_800"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_active"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_800"
+      ],
+      "then": [
+        "opening_2",
+        "shtulp_active"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "balcony_door"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_passive"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "balcony_door"
+      ],
+      "then": [
+        "opening_2",
+        "shtulp_passive"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_700"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_passive"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_700"
+      ],
+      "then": [
+        "opening_2",
+        "shtulp_passive"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_800"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_passive"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_left_800"
+      ],
+      "then": [
+        "opening_2",
+        "shtulp_passive"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_700"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_passive"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_700"
+      ],
+      "then": [
+        "opening_2",
+        "shtulp_passive"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_800"
+      ],
+      "then": [
+        "opening_1",
+        "shtulp_passive"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "construction",
+        "block_right_800"
+      ],
+      "then": [
+        "opening_2",
+        "shtulp_passive"
+      ],
+      "message": "Штульп виготовляють лише у вікнах."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "hinge_1"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_1",
+            "turn"
+          ],
+          [
+            "opening_1",
+            "tilt_turn"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "move_1"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_1",
+            "sliding"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "opening_2"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "c2"
+          ],
+          [
+            "sections",
+            "c3"
+          ],
+          [
+            "sections",
+            "c4"
+          ],
+          [
+            "sections",
+            "c5"
+          ],
+          [
+            "sections",
+            "c6"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "hinge_2"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_2",
+            "turn"
+          ],
+          [
+            "opening_2",
+            "tilt_turn"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "move_2"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_2",
+            "sliding"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "opening_3"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "c3"
+          ],
+          [
+            "sections",
+            "c4"
+          ],
+          [
+            "sections",
+            "c5"
+          ],
+          [
+            "sections",
+            "c6"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "hinge_3"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_3",
+            "turn"
+          ],
+          [
+            "opening_3",
+            "tilt_turn"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "move_3"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_3",
+            "sliding"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "opening_4"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "c4"
+          ],
+          [
+            "sections",
+            "c5"
+          ],
+          [
+            "sections",
+            "c6"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "hinge_4"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_4",
+            "turn"
+          ],
+          [
+            "opening_4",
+            "tilt_turn"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "move_4"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_4",
+            "sliding"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "opening_5"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "c5"
+          ],
+          [
+            "sections",
+            "c6"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "hinge_5"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_5",
+            "turn"
+          ],
+          [
+            "opening_5",
+            "tilt_turn"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "move_5"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_5",
+            "sliding"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "opening_6"
+      },
+      "when": {
+        "options": [
+          [
+            "sections",
+            "c6"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "hinge_6"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_6",
+            "turn"
+          ],
+          [
+            "opening_6",
+            "tilt_turn"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "move_6"
+      },
+      "when": {
+        "options": [
+          [
+            "opening_6",
+            "sliding"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "transom_opening"
+      },
+      "when": {
+        "options": [
+          [
+            "construction",
+            "top_transom"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "transom_h"
+      },
+      "when": {
+        "options": [
+          [
+            "construction",
+            "top_transom"
+          ],
+          [
+            "construction",
+            "bottom_transom"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "window_h"
+      },
+      "when": {
+        "options": [
+          [
+            "construction",
+            "block_left_700"
+          ],
+          [
+            "construction",
+            "block_left_800"
+          ],
+          [
+            "construction",
+            "block_right_700"
+          ],
+          [
+            "construction",
+            "block_right_800"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "sandwich_h"
+      },
+      "when": {
+        "options": [
+          [
+            "construction",
+            "balcony_door"
+          ],
+          [
+            "construction",
+            "block_left_700"
+          ],
+          [
+            "construction",
+            "block_left_800"
+          ],
+          [
+            "construction",
+            "block_right_700"
+          ],
+          [
+            "construction",
+            "block_right_800"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "door_threshold"
+      },
+      "when": {
+        "options": [
+          [
+            "construction",
+            "balcony_door"
+          ],
+          [
+            "construction",
+            "block_left_700"
+          ],
+          [
+            "construction",
+            "block_left_800"
+          ],
+          [
+            "construction",
+            "block_right_700"
+          ],
+          [
+            "construction",
+            "block_right_800"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "balcony_latch"
+      },
+      "when": {
+        "options": [
+          [
+            "construction",
+            "balcony_door"
+          ],
+          [
+            "construction",
+            "block_left_700"
+          ],
+          [
+            "construction",
+            "block_left_800"
+          ],
+          [
+            "construction",
+            "block_right_700"
+          ],
+          [
+            "construction",
+            "block_right_800"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "sill_depth"
+      },
+      "when": {
+        "options": [
+          [
+            "sill",
+            "sill_pvc_white"
+          ],
+          [
+            "sill",
+            "sill_pvc_lam"
+          ],
+          [
+            "sill",
+            "sill_acrylic"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "floor"
+      },
+      "when": {
+        "options": [
+          [
+            "lifting",
+            "lift_stairs"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "profile_base",
+      "name": "Базова вартість профілю",
+      "kind": "sum",
+      "line": false,
+      "total_input": false,
+      "inputs": [
+        "prof_60",
+        "prof_70",
+        "prof_82"
+      ]
+    },
+    {
+      "code": "lam_one_oak",
+      "name": "Ламінація одностороння (золотий дуб)",
+      "kind": "percent",
+      "when": [
+        "lamination",
+        "lam_one_oak"
+      ],
+      "bps": 1800,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "profile_base"
+      ]
+    },
+    {
+      "code": "lam_one_anthracite",
+      "name": "Ламінація одностороння (антрацит)",
+      "kind": "percent",
+      "when": [
+        "lamination",
+        "lam_one_anthracite"
+      ],
+      "bps": 1800,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "profile_base"
+      ]
+    },
+    {
+      "code": "lam_both_oak",
+      "name": "Ламінація двостороння (золотий дуб)",
+      "kind": "percent",
+      "when": [
+        "lamination",
+        "lam_both_oak"
+      ],
+      "bps": 3000,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "profile_base"
+      ]
+    },
+    {
+      "code": "lam_both_anthracite",
+      "name": "Ламінація двостороння (антрацит)",
+      "kind": "percent",
+      "when": [
+        "lamination",
+        "lam_both_anthracite"
+      ],
+      "bps": 3000,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "profile_base"
+      ]
+    },
+    {
+      "code": "sp_warm_grey",
+      "name": "Тепла рамка склопакета (сіра)",
+      "kind": "fixed",
+      "when": [
+        "glass_spacer",
+        "sp_warm_grey"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "32000"
+      }
+    },
+    {
+      "code": "sp_warm_black",
+      "name": "Тепла рамка склопакета (чорна)",
+      "kind": "fixed",
+      "when": [
+        "glass_spacer",
+        "sp_warm_black"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "36000"
+      }
+    },
+    {
+      "code": "hdl_sec",
+      "name": "Ручка з замком",
+      "kind": "fixed",
+      "when": [
+        "handle",
+        "hdl_sec"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "38000"
+      }
+    },
+    {
+      "code": "hdl_alu",
+      "name": "Ручка алюмінієва посилена",
+      "kind": "fixed",
+      "when": [
+        "handle",
+        "hdl_alu"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "45000"
+      }
+    },
+    {
+      "code": "hdl_color",
+      "name": "Ручка кольорова",
+      "kind": "fixed",
+      "when": [
+        "handle",
+        "hdl_color"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "42000"
+      }
+    },
+    {
+      "code": "vent_micro",
+      "name": "Мікрощілинне провітрювання",
+      "kind": "fixed",
+      "when": [
+        "ventilation",
+        "vent_micro"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "22000"
+      }
+    },
+    {
+      "code": "vent_valve",
+      "name": "Припливний клапан",
+      "kind": "fixed",
+      "when": [
+        "ventilation",
+        "vent_valve"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "95000"
+      }
+    },
+    {
+      "code": "mosq_frame",
+      "name": "Рамкова москітна сітка",
+      "kind": "fixed",
+      "when": [
+        "mosquito",
+        "mosq_frame"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "65000"
+      }
+    },
+    {
+      "code": "mosq_plisse",
+      "name": "Москітна сітка плісе",
+      "kind": "fixed",
+      "when": [
+        "mosquito",
+        "mosq_plisse"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "240000"
+      }
+    },
+    {
+      "code": "thresh_alu",
+      "name": "Низький алюмінієвий термопоріг",
+      "kind": "fixed",
+      "when": [
+        "door_threshold",
+        "thresh_alu"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "75000"
+      }
+    },
+    {
+      "code": "latch_yes",
+      "name": "Балконна защіпка + зовнішня ручка",
+      "kind": "fixed",
+      "when": [
+        "balcony_latch",
+        "latch_yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "45000"
+      }
+    },
+    {
+      "code": "rem_std",
+      "name": "Демонтаж старої конструкції",
+      "kind": "fixed",
+      "when": [
+        "removal",
+        "rem_std"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    },
+    {
+      "code": "lift_stairs",
+      "name": "Підйом сходами (за поверх)",
+      "kind": "tier_slab",
+      "when": [
+        "lifting",
+        "lift_stairs"
+      ],
+      "line": true,
+      "total_input": true,
+      "quantity": {
+        "number": "floor"
+      },
+      "bands": [
+        {
+          "from": 1,
+          "rates": {
+            "UAH": "15000000000"
+          }
+        }
+      ]
+    },
+    {
+      "code": "lift_elevator",
+      "name": "Підйом вантажним ліфтом",
+      "kind": "fixed",
+      "when": [
+        "lifting",
+        "lift_elevator"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "35000"
+      }
+    },
+    {
+      "code": "war_7y",
+      "name": "Розширена гарантія 7 років",
+      "kind": "fixed",
+      "when": [
+        "warranty",
+        "war_7y"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "48000"
+      }
+    },
+    {
+      "code": "war_10y",
+      "name": "Преміум сервіс 10 років",
+      "kind": "fixed",
+      "when": [
+        "warranty",
+        "war_10y"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "92000"
+      }
+    },
+    {
+      "code": "door_balcony_door",
+      "name": "Дверний блок (дверний профіль, посилені петлі)",
+      "kind": "fixed",
+      "when": [
+        "construction",
+        "balcony_door"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "280000"
+      }
+    },
+    {
+      "code": "door_block_left_700",
+      "name": "Дверний блок (дверний профіль, посилені петлі)",
+      "kind": "fixed",
+      "when": [
+        "construction",
+        "block_left_700"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "280000"
+      }
+    },
+    {
+      "code": "door_block_left_800",
+      "name": "Дверний блок (дверний профіль, посилені петлі)",
+      "kind": "fixed",
+      "when": [
+        "construction",
+        "block_left_800"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "280000"
+      }
+    },
+    {
+      "code": "door_block_right_700",
+      "name": "Дверний блок (дверний профіль, посилені петлі)",
+      "kind": "fixed",
+      "when": [
+        "construction",
+        "block_right_700"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "280000"
+      }
+    },
+    {
+      "code": "door_block_right_800",
+      "name": "Дверний блок (дверний профіль, посилені петлі)",
+      "kind": "fixed",
+      "when": [
+        "construction",
+        "block_right_800"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "280000"
+      }
+    },
+    {
+      "code": "mn_2x1",
+      "name": "Шпроси 2 × 1",
+      "kind": "fixed",
+      "when": [
+        "muntins",
+        "mn_2x1"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "45000"
+      }
+    },
+    {
+      "code": "mn_2x2",
+      "name": "Шпроси 2 × 2",
+      "kind": "fixed",
+      "when": [
+        "muntins",
+        "mn_2x2"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "mn_3x2",
+      "name": "Шпроси 3 × 2",
+      "kind": "fixed",
+      "when": [
+        "muntins",
+        "mn_3x2"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "110000"
+      }
+    },
+    {
+      "code": "hw1_turn",
+      "name": "Фурнітура, секція 1",
+      "kind": "fixed",
+      "when": [
+        "opening_1",
+        "turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "hw1_tilt",
+      "name": "Фурнітура, секція 1",
+      "kind": "fixed",
+      "when": [
+        "opening_1",
+        "tilt"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "hw1_tilt_turn",
+      "name": "Фурнітура, секція 1",
+      "kind": "fixed",
+      "when": [
+        "opening_1",
+        "tilt_turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "hw1_top_hung",
+      "name": "Фурнітура, секція 1",
+      "kind": "fixed",
+      "when": [
+        "opening_1",
+        "top_hung"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "hw1_sliding",
+      "name": "Фурнітура, секція 1",
+      "kind": "fixed",
+      "when": [
+        "opening_1",
+        "sliding"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "150000"
+      }
+    },
+    {
+      "code": "hw1_shtulp_active",
+      "name": "Фурнітура, секція 1",
+      "kind": "fixed",
+      "when": [
+        "opening_1",
+        "shtulp_active"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "140000"
+      }
+    },
+    {
+      "code": "hw1_shtulp_passive",
+      "name": "Фурнітура, секція 1",
+      "kind": "fixed",
+      "when": [
+        "opening_1",
+        "shtulp_passive"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "60000"
+      }
+    },
+    {
+      "code": "hw2_turn",
+      "name": "Фурнітура, секція 2",
+      "kind": "fixed",
+      "when": [
+        "opening_2",
+        "turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "hw2_tilt",
+      "name": "Фурнітура, секція 2",
+      "kind": "fixed",
+      "when": [
+        "opening_2",
+        "tilt"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "hw2_tilt_turn",
+      "name": "Фурнітура, секція 2",
+      "kind": "fixed",
+      "when": [
+        "opening_2",
+        "tilt_turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "hw2_top_hung",
+      "name": "Фурнітура, секція 2",
+      "kind": "fixed",
+      "when": [
+        "opening_2",
+        "top_hung"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "hw2_sliding",
+      "name": "Фурнітура, секція 2",
+      "kind": "fixed",
+      "when": [
+        "opening_2",
+        "sliding"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "150000"
+      }
+    },
+    {
+      "code": "hw2_shtulp_active",
+      "name": "Фурнітура, секція 2",
+      "kind": "fixed",
+      "when": [
+        "opening_2",
+        "shtulp_active"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "140000"
+      }
+    },
+    {
+      "code": "hw2_shtulp_passive",
+      "name": "Фурнітура, секція 2",
+      "kind": "fixed",
+      "when": [
+        "opening_2",
+        "shtulp_passive"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "60000"
+      }
+    },
+    {
+      "code": "hw3_turn",
+      "name": "Фурнітура, секція 3",
+      "kind": "fixed",
+      "when": [
+        "opening_3",
+        "turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "hw3_tilt",
+      "name": "Фурнітура, секція 3",
+      "kind": "fixed",
+      "when": [
+        "opening_3",
+        "tilt"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "hw3_tilt_turn",
+      "name": "Фурнітура, секція 3",
+      "kind": "fixed",
+      "when": [
+        "opening_3",
+        "tilt_turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "hw3_top_hung",
+      "name": "Фурнітура, секція 3",
+      "kind": "fixed",
+      "when": [
+        "opening_3",
+        "top_hung"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "hw3_sliding",
+      "name": "Фурнітура, секція 3",
+      "kind": "fixed",
+      "when": [
+        "opening_3",
+        "sliding"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "150000"
+      }
+    },
+    {
+      "code": "hw4_turn",
+      "name": "Фурнітура, секція 4",
+      "kind": "fixed",
+      "when": [
+        "opening_4",
+        "turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "hw4_tilt",
+      "name": "Фурнітура, секція 4",
+      "kind": "fixed",
+      "when": [
+        "opening_4",
+        "tilt"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "hw4_tilt_turn",
+      "name": "Фурнітура, секція 4",
+      "kind": "fixed",
+      "when": [
+        "opening_4",
+        "tilt_turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "hw4_top_hung",
+      "name": "Фурнітура, секція 4",
+      "kind": "fixed",
+      "when": [
+        "opening_4",
+        "top_hung"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "hw4_sliding",
+      "name": "Фурнітура, секція 4",
+      "kind": "fixed",
+      "when": [
+        "opening_4",
+        "sliding"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "150000"
+      }
+    },
+    {
+      "code": "hw5_turn",
+      "name": "Фурнітура, секція 5",
+      "kind": "fixed",
+      "when": [
+        "opening_5",
+        "turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "hw5_tilt",
+      "name": "Фурнітура, секція 5",
+      "kind": "fixed",
+      "when": [
+        "opening_5",
+        "tilt"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "hw5_tilt_turn",
+      "name": "Фурнітура, секція 5",
+      "kind": "fixed",
+      "when": [
+        "opening_5",
+        "tilt_turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "hw5_top_hung",
+      "name": "Фурнітура, секція 5",
+      "kind": "fixed",
+      "when": [
+        "opening_5",
+        "top_hung"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "hw5_sliding",
+      "name": "Фурнітура, секція 5",
+      "kind": "fixed",
+      "when": [
+        "opening_5",
+        "sliding"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "150000"
+      }
+    },
+    {
+      "code": "hw6_turn",
+      "name": "Фурнітура, секція 6",
+      "kind": "fixed",
+      "when": [
+        "opening_6",
+        "turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "hw6_tilt",
+      "name": "Фурнітура, секція 6",
+      "kind": "fixed",
+      "when": [
+        "opening_6",
+        "tilt"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "hw6_tilt_turn",
+      "name": "Фурнітура, секція 6",
+      "kind": "fixed",
+      "when": [
+        "opening_6",
+        "tilt_turn"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "hw6_top_hung",
+      "name": "Фурнітура, секція 6",
+      "kind": "fixed",
+      "when": [
+        "opening_6",
+        "top_hung"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "hw6_sliding",
+      "name": "Фурнітура, секція 6",
+      "kind": "fixed",
+      "when": [
+        "opening_6",
+        "sliding"
+      ],
+      "line": false,
+      "total_input": false,
+      "amounts": {
+        "UAH": "150000"
+      }
+    },
+    {
+      "code": "hardware",
+      "name": "Фурнітура стулок",
+      "kind": "sum",
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "hw1_turn",
+        "hw1_tilt",
+        "hw1_tilt_turn",
+        "hw1_top_hung",
+        "hw1_sliding",
+        "hw1_shtulp_active",
+        "hw1_shtulp_passive",
+        "hw2_turn",
+        "hw2_tilt",
+        "hw2_tilt_turn",
+        "hw2_top_hung",
+        "hw2_sliding",
+        "hw2_shtulp_active",
+        "hw2_shtulp_passive",
+        "hw3_turn",
+        "hw3_tilt",
+        "hw3_tilt_turn",
+        "hw3_top_hung",
+        "hw3_sliding",
+        "hw4_turn",
+        "hw4_tilt",
+        "hw4_tilt_turn",
+        "hw4_top_hung",
+        "hw4_sliding",
+        "hw5_turn",
+        "hw5_tilt",
+        "hw5_tilt_turn",
+        "hw5_top_hung",
+        "hw5_sliding",
+        "hw6_turn",
+        "hw6_tilt",
+        "hw6_tilt_turn",
+        "hw6_top_hung",
+        "hw6_sliding"
+      ]
+    },
+    {
+      "code": "hardware_reinforced",
+      "name": "Посилена фурнітура",
+      "kind": "percent",
+      "when": [
+        "fittings",
+        "fit_reinf"
+      ],
+      "bps": 6000,
+      "line": true,
+      "total_input": true,
+      "inputs": [
+        "hardware"
+      ]
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Розміри й конструкція",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Розміри й конструкція",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Розміри й конструкція",
+                "features": [
+                  {
+                    "feature": "construction"
+                  },
+                  {
+                    "number": "width"
+                  },
+                  {
+                    "number": "height"
+                  },
+                  {
+                    "feature": "sections"
+                  },
+                  {
+                    "number": "window_h"
+                  },
+                  {
+                    "number": "transom_h"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "opening",
+        "title": "Відкривання",
+        "sections": [
+          {
+            "id": "opening",
+            "title": "Відкривання",
+            "groups": [
+              {
+                "id": "opening",
+                "title": "Відкривання",
+                "features": [
+                  {
+                    "feature": "opening_1"
+                  },
+                  {
+                    "feature": "hinge_1"
+                  },
+                  {
+                    "feature": "move_1"
+                  },
+                  {
+                    "feature": "opening_2"
+                  },
+                  {
+                    "feature": "hinge_2"
+                  },
+                  {
+                    "feature": "move_2"
+                  },
+                  {
+                    "feature": "opening_3"
+                  },
+                  {
+                    "feature": "hinge_3"
+                  },
+                  {
+                    "feature": "move_3"
+                  },
+                  {
+                    "feature": "opening_4"
+                  },
+                  {
+                    "feature": "hinge_4"
+                  },
+                  {
+                    "feature": "move_4"
+                  },
+                  {
+                    "feature": "opening_5"
+                  },
+                  {
+                    "feature": "hinge_5"
+                  },
+                  {
+                    "feature": "move_5"
+                  },
+                  {
+                    "feature": "opening_6"
+                  },
+                  {
+                    "feature": "hinge_6"
+                  },
+                  {
+                    "feature": "move_6"
+                  },
+                  {
+                    "feature": "transom_opening"
+                  },
+                  {
+                    "feature": "swing"
+                  },
+                  {
+                    "number": "handle_h"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "profile",
+        "title": "Профіль і склопакет",
+        "sections": [
+          {
+            "id": "profile",
+            "title": "Профіль і склопакет",
+            "groups": [
+              {
+                "id": "profile",
+                "title": "Профіль і склопакет",
+                "features": [
+                  {
+                    "feature": "profile"
+                  },
+                  {
+                    "feature": "glass"
+                  },
+                  {
+                    "feature": "glass_spacer"
+                  },
+                  {
+                    "feature": "fittings"
+                  },
+                  {
+                    "feature": "seals"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "look",
+        "title": "Вигляд і комплектація",
+        "sections": [
+          {
+            "id": "look",
+            "title": "Вигляд і комплектація",
+            "groups": [
+              {
+                "id": "look",
+                "title": "Вигляд і комплектація",
+                "features": [
+                  {
+                    "feature": "lamination"
+                  },
+                  {
+                    "feature": "muntins"
+                  },
+                  {
+                    "feature": "mosquito"
+                  },
+                  {
+                    "feature": "handle"
+                  },
+                  {
+                    "feature": "ventilation"
+                  },
+                  {
+                    "feature": "door_threshold"
+                  },
+                  {
+                    "number": "sandwich_h"
+                  },
+                  {
+                    "feature": "balcony_latch"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "install",
+        "title": "Підвіконня й монтаж",
+        "sections": [
+          {
+            "id": "install",
+            "title": "Підвіконня й монтаж",
+            "groups": [
+              {
+                "id": "install",
+                "title": "Підвіконня й монтаж",
+                "features": [
+                  {
+                    "feature": "sill"
+                  },
+                  {
+                    "number": "sill_depth"
+                  },
+                  {
+                    "feature": "drip_edge"
+                  },
+                  {
+                    "feature": "slopes"
+                  },
+                  {
+                    "feature": "removal"
+                  },
+                  {
+                    "feature": "lifting"
+                  },
+                  {
+                    "number": "floor"
+                  },
+                  {
+                    "feature": "warranty"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "sections",
+      "code": "count",
+      "name": "Кількість секцій",
+      "values": {
+        "c1": "1",
+        "c2": "2",
+        "c3": "3",
+        "c4": "4",
+        "c5": "5",
+        "c6": "6"
+      }
+    },
+    {
+      "feature": "construction",
+      "code": "is_door",
+      "name": "Є балконні двері",
+      "values": {
+        "balcony_door": "1",
+        "block_left_700": "1",
+        "block_left_800": "1",
+        "block_right_700": "1",
+        "block_right_800": "1",
+        "bottom_transom": "0",
+        "top_transom": "0",
+        "window": "0"
+      }
+    },
+    {
+      "feature": "construction",
+      "code": "is_block",
+      "name": "Балконний блок",
+      "values": {
+        "balcony_door": "0",
+        "block_left_700": "1",
+        "block_left_800": "1",
+        "block_right_700": "1",
+        "block_right_800": "1",
+        "bottom_transom": "0",
+        "top_transom": "0",
+        "window": "0"
+      }
+    },
+    {
+      "feature": "construction",
+      "code": "door_mm",
+      "name": "Ширина дверей блоку",
+      "unit": "мм",
+      "values": {
+        "balcony_door": "0",
+        "block_left_700": "700",
+        "block_left_800": "800",
+        "block_right_700": "700",
+        "block_right_800": "800",
+        "bottom_transom": "0",
+        "top_transom": "0",
+        "window": "0"
+      }
+    },
+    {
+      "feature": "opening_1",
+      "code": "has_sash",
+      "name": "Наявність стулки",
+      "values": {
+        "fixed": "0",
+        "shtulp_active": "1",
+        "shtulp_passive": "1",
+        "sliding": "1",
+        "tilt": "1",
+        "tilt_turn": "1",
+        "top_hung": "1",
+        "turn": "1"
+      }
+    },
+    {
+      "feature": "opening_1",
+      "code": "is_tilt_turn",
+      "name": "Поворотно-відкидна",
+      "values": {
+        "fixed": "0",
+        "shtulp_active": "0",
+        "shtulp_passive": "0",
+        "sliding": "0",
+        "tilt": "0",
+        "tilt_turn": "1",
+        "top_hung": "0",
+        "turn": "0"
+      }
+    },
+    {
+      "feature": "opening_2",
+      "code": "has_sash",
+      "name": "Наявність стулки",
+      "values": {
+        "fixed": "0",
+        "shtulp_active": "1",
+        "shtulp_passive": "1",
+        "sliding": "1",
+        "tilt": "1",
+        "tilt_turn": "1",
+        "top_hung": "1",
+        "turn": "1"
+      }
+    },
+    {
+      "feature": "opening_2",
+      "code": "is_tilt_turn",
+      "name": "Поворотно-відкидна",
+      "values": {
+        "fixed": "0",
+        "shtulp_active": "0",
+        "shtulp_passive": "0",
+        "sliding": "0",
+        "tilt": "0",
+        "tilt_turn": "1",
+        "top_hung": "0",
+        "turn": "0"
+      }
+    },
+    {
+      "feature": "opening_3",
+      "code": "has_sash",
+      "name": "Наявність стулки",
+      "values": {
+        "fixed": "0",
+        "sliding": "1",
+        "tilt": "1",
+        "tilt_turn": "1",
+        "top_hung": "1",
+        "turn": "1"
+      }
+    },
+    {
+      "feature": "opening_3",
+      "code": "is_tilt_turn",
+      "name": "Поворотно-відкидна",
+      "values": {
+        "fixed": "0",
+        "sliding": "0",
+        "tilt": "0",
+        "tilt_turn": "1",
+        "top_hung": "0",
+        "turn": "0"
+      }
+    },
+    {
+      "feature": "opening_4",
+      "code": "has_sash",
+      "name": "Наявність стулки",
+      "values": {
+        "fixed": "0",
+        "sliding": "1",
+        "tilt": "1",
+        "tilt_turn": "1",
+        "top_hung": "1",
+        "turn": "1"
+      }
+    },
+    {
+      "feature": "opening_4",
+      "code": "is_tilt_turn",
+      "name": "Поворотно-відкидна",
+      "values": {
+        "fixed": "0",
+        "sliding": "0",
+        "tilt": "0",
+        "tilt_turn": "1",
+        "top_hung": "0",
+        "turn": "0"
+      }
+    },
+    {
+      "feature": "opening_5",
+      "code": "has_sash",
+      "name": "Наявність стулки",
+      "values": {
+        "fixed": "0",
+        "sliding": "1",
+        "tilt": "1",
+        "tilt_turn": "1",
+        "top_hung": "1",
+        "turn": "1"
+      }
+    },
+    {
+      "feature": "opening_5",
+      "code": "is_tilt_turn",
+      "name": "Поворотно-відкидна",
+      "values": {
+        "fixed": "0",
+        "sliding": "0",
+        "tilt": "0",
+        "tilt_turn": "1",
+        "top_hung": "0",
+        "turn": "0"
+      }
+    },
+    {
+      "feature": "opening_6",
+      "code": "has_sash",
+      "name": "Наявність стулки",
+      "values": {
+        "fixed": "0",
+        "sliding": "1",
+        "tilt": "1",
+        "tilt_turn": "1",
+        "top_hung": "1",
+        "turn": "1"
+      }
+    },
+    {
+      "feature": "opening_6",
+      "code": "is_tilt_turn",
+      "name": "Поворотно-відкидна",
+      "values": {
+        "fixed": "0",
+        "sliding": "0",
+        "tilt": "0",
+        "tilt_turn": "1",
+        "top_hung": "0",
+        "turn": "0"
+      }
+    },
+    {
+      "feature": "opening_1",
+      "code": "is_active",
+      "name": "Активна стулка штульпа",
+      "values": {
+        "fixed": "0",
+        "shtulp_active": "1",
+        "shtulp_passive": "0",
+        "sliding": "0",
+        "tilt": "0",
+        "tilt_turn": "0",
+        "top_hung": "0",
+        "turn": "0"
+      }
+    },
+    {
+      "feature": "opening_1",
+      "code": "is_passive",
+      "name": "Пасивна стулка штульпа",
+      "values": {
+        "fixed": "0",
+        "shtulp_active": "0",
+        "shtulp_passive": "1",
+        "sliding": "0",
+        "tilt": "0",
+        "tilt_turn": "0",
+        "top_hung": "0",
+        "turn": "0"
+      }
+    },
+    {
+      "feature": "opening_2",
+      "code": "is_active",
+      "name": "Активна стулка штульпа",
+      "values": {
+        "fixed": "0",
+        "shtulp_active": "1",
+        "shtulp_passive": "0",
+        "sliding": "0",
+        "tilt": "0",
+        "tilt_turn": "0",
+        "top_hung": "0",
+        "turn": "0"
+      }
+    },
+    {
+      "feature": "opening_2",
+      "code": "is_passive",
+      "name": "Пасивна стулка штульпа",
+      "values": {
+        "fixed": "0",
+        "shtulp_active": "0",
+        "shtulp_passive": "1",
+        "sliding": "0",
+        "tilt": "0",
+        "tilt_turn": "0",
+        "top_hung": "0",
+        "turn": "0"
+      }
+    },
+    {
+      "feature": "profile",
+      "code": "depth_mm",
+      "name": "Монтажна глибина",
+      "unit": "мм",
+      "values": {
+        "prof_60": "60",
+        "prof_70": "70",
+        "prof_82": "82"
+      }
+    },
+    {
+      "feature": "profile",
+      "code": "max_sash_w",
+      "name": "Макс. ширина стулки",
+      "unit": "мм",
+      "values": {
+        "prof_60": "900",
+        "prof_70": "1050",
+        "prof_82": "1200"
+      }
+    },
+    {
+      "feature": "profile",
+      "code": "max_sash_h",
+      "name": "Макс. висота стулки",
+      "unit": "мм",
+      "values": {
+        "prof_60": "1500",
+        "prof_70": "2100",
+        "prof_82": "2300"
+      }
+    },
+    {
+      "feature": "glass",
+      "code": "thickness_mm",
+      "name": "Товщина склопакета",
+      "unit": "мм",
+      "values": {
+        "g_1_std": "24",
+        "g_2_energy": "40",
+        "g_2_multi": "40",
+        "g_2_safety": "44",
+        "g_2_std": "32"
+      }
+    },
+    {
+      "feature": "glass",
+      "code": "weight_kg_m2",
+      "name": "Вага склопакета (на 1 м²)",
+      "unit": "кг/м²",
+      "values": {
+        "g_1_std": "20",
+        "g_2_energy": "30",
+        "g_2_multi": "30",
+        "g_2_safety": "40",
+        "g_2_std": "30"
+      }
+    },
+    {
+      "feature": "glass",
+      "code": "chambers",
+      "name": "Камерність склопакета",
+      "values": {
+        "g_1_std": "1",
+        "g_2_energy": "2",
+        "g_2_multi": "2",
+        "g_2_safety": "2",
+        "g_2_std": "2"
+      }
+    },
+    {
+      "feature": "glass",
+      "code": "is_safety",
+      "name": "Безпечне скло",
+      "values": {
+        "g_1_std": "0",
+        "g_2_energy": "0",
+        "g_2_multi": "0",
+        "g_2_safety": "1",
+        "g_2_std": "0"
+      }
+    },
+    {
+      "feature": "fittings",
+      "code": "max_sash_kg",
+      "name": "Макс. вага стулки",
+      "unit": "кг",
+      "values": {
+        "fit_reinf": "150",
+        "fit_std": "100"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Площа за габаритом",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "div(width * height, 1000000, 2, half_up)",
+      "shown": true
+    },
+    {
+      "code": "perimeter_m",
+      "name": "Периметр конструкції",
+      "unit": "м",
+      "scale": 2,
+      "expression": "div(2 * (width + height), 1000, 2, half_up)",
+      "shown": true
+    },
+    {
+      "code": "blk",
+      "name": "Блок",
+      "expression": "construction.is_block"
+    },
+    {
+      "code": "door_mm",
+      "name": "Ширина дверей блоку",
+      "expression": "construction.door_mm"
+    },
+    {
+      "code": "nw",
+      "name": "Секцій вікна",
+      "expression": "max(1, sections.count - blk)"
+    },
+    {
+      "code": "cw",
+      "name": "Ширина під секції",
+      "expression": "width - door_mm"
+    },
+    {
+      "code": "base_w",
+      "name": "Базова ширина секції",
+      "expression": "div(cw, nw, 0, down)"
+    },
+    {
+      "code": "rem_w",
+      "name": "Залишок ширини",
+      "expression": "cw - base_w * nw"
+    },
+    {
+      "code": "s1_w",
+      "name": "Ширина секції 1",
+      "unit": "мм",
+      "expression": "if(blk = 1, door_mm, base_w + if(rem_w >= 1, 1, 0)) + 0 * opening_1.has_sash",
+      "shown": true
+    },
+    {
+      "code": "s2_w",
+      "name": "Ширина секції 2",
+      "unit": "мм",
+      "expression": "base_w + if(rem_w >= if(2 - blk = 1, 1, if(nw = 2 - blk, 2, 2 - blk + 1)), 1, 0) + 0 * opening_2.has_sash",
+      "shown": true
+    },
+    {
+      "code": "s3_w",
+      "name": "Ширина секції 3",
+      "unit": "мм",
+      "expression": "base_w + if(rem_w >= if(3 - blk = 1, 1, if(nw = 3 - blk, 2, 3 - blk + 1)), 1, 0) + 0 * opening_3.has_sash",
+      "shown": true
+    },
+    {
+      "code": "s4_w",
+      "name": "Ширина секції 4",
+      "unit": "мм",
+      "expression": "base_w + if(rem_w >= if(4 - blk = 1, 1, if(nw = 4 - blk, 2, 4 - blk + 1)), 1, 0) + 0 * opening_4.has_sash",
+      "shown": true
+    },
+    {
+      "code": "s5_w",
+      "name": "Ширина секції 5",
+      "unit": "мм",
+      "expression": "base_w + if(rem_w >= if(5 - blk = 1, 1, if(nw = 5 - blk, 2, 5 - blk + 1)), 1, 0) + 0 * opening_5.has_sash",
+      "shown": true
+    },
+    {
+      "code": "s6_w",
+      "name": "Ширина секції 6",
+      "unit": "мм",
+      "expression": "base_w + if(rem_w >= if(6 - blk = 1, 1, if(nw = 6 - blk, 2, 6 - blk + 1)), 1, 0) + 0 * opening_6.has_sash",
+      "shown": true
+    },
+    {
+      "code": "s1_kg",
+      "name": "Вага склопакета, секція 1",
+      "unit": "кг",
+      "scale": 1,
+      "expression": "round(div(s1_w * height, 1000000, 2, half_up) * glass.weight_kg_m2 * opening_1.has_sash, 1, half_up)"
+    },
+    {
+      "code": "s2_kg",
+      "name": "Вага склопакета, секція 2",
+      "unit": "кг",
+      "scale": 1,
+      "expression": "round(div(s2_w * height, 1000000, 2, half_up) * glass.weight_kg_m2 * opening_2.has_sash, 1, half_up)"
+    },
+    {
+      "code": "s3_kg",
+      "name": "Вага склопакета, секція 3",
+      "unit": "кг",
+      "scale": 1,
+      "expression": "round(div(s3_w * height, 1000000, 2, half_up) * glass.weight_kg_m2 * opening_3.has_sash, 1, half_up)"
+    },
+    {
+      "code": "s4_kg",
+      "name": "Вага склопакета, секція 4",
+      "unit": "кг",
+      "scale": 1,
+      "expression": "round(div(s4_w * height, 1000000, 2, half_up) * glass.weight_kg_m2 * opening_4.has_sash, 1, half_up)"
+    },
+    {
+      "code": "s5_kg",
+      "name": "Вага склопакета, секція 5",
+      "unit": "кг",
+      "scale": 1,
+      "expression": "round(div(s5_w * height, 1000000, 2, half_up) * glass.weight_kg_m2 * opening_5.has_sash, 1, half_up)"
+    },
+    {
+      "code": "s6_kg",
+      "name": "Вага склопакета, секція 6",
+      "unit": "кг",
+      "scale": 1,
+      "expression": "round(div(s6_w * height, 1000000, 2, half_up) * glass.weight_kg_m2 * opening_6.has_sash, 1, half_up)"
+    },
+    {
+      "code": "sill_length_m",
+      "name": "Довжина підвіконня / відлива",
+      "unit": "м",
+      "scale": 2,
+      "expression": "div(cw + 100, 1000, 2, half_up)"
+    },
+    {
+      "code": "mullion_m",
+      "name": "Довжина імпостів",
+      "unit": "м",
+      "scale": 2,
+      "expression": "div((sections.count - 1) * height, 1000, 2, half_up)"
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "s1_w",
+      "op": "ge",
+      "right": "300",
+      "message": "Секція 1 вужча за 300 мм. Зменште кількість секцій або збільште ширину."
+    },
+    {
+      "left": "s1_w * opening_1.has_sash",
+      "op": "ge",
+      "right": "400 * opening_1.has_sash",
+      "message": "Стулка в секції 1 має бути щонайменше 400 мм завширшки."
+    },
+    {
+      "left": "s1_w * opening_1.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_w",
+      "message": "Стулка в секції 1 ширша, ніж дозволяє профіль."
+    },
+    {
+      "left": "height * opening_1.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_h",
+      "message": "Стулка в секції 1 вища, ніж дозволяє профіль."
+    },
+    {
+      "left": "s1_kg",
+      "op": "le",
+      "right": "fittings.max_sash_kg",
+      "message": "Вага стулки в секції 1 перевищує навантаження фурнітури."
+    },
+    {
+      "left": "10 * s1_w * opening_1.is_tilt_turn",
+      "op": "le",
+      "right": "15 * height",
+      "message": "Поворотно-відкидна стулка в секції 1 не може бути ширшою за 1,5 своєї висоти."
+    },
+    {
+      "left": "s2_w",
+      "op": "ge",
+      "right": "300",
+      "message": "Секція 2 вужча за 300 мм. Зменште кількість секцій або збільште ширину."
+    },
+    {
+      "left": "s2_w * opening_2.has_sash",
+      "op": "ge",
+      "right": "400 * opening_2.has_sash",
+      "message": "Стулка в секції 2 має бути щонайменше 400 мм завширшки."
+    },
+    {
+      "left": "s2_w * opening_2.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_w",
+      "message": "Стулка в секції 2 ширша, ніж дозволяє профіль."
+    },
+    {
+      "left": "height * opening_2.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_h",
+      "message": "Стулка в секції 2 вища, ніж дозволяє профіль."
+    },
+    {
+      "left": "s2_kg",
+      "op": "le",
+      "right": "fittings.max_sash_kg",
+      "message": "Вага стулки в секції 2 перевищує навантаження фурнітури."
+    },
+    {
+      "left": "10 * s2_w * opening_2.is_tilt_turn",
+      "op": "le",
+      "right": "15 * height",
+      "message": "Поворотно-відкидна стулка в секції 2 не може бути ширшою за 1,5 своєї висоти."
+    },
+    {
+      "left": "s3_w",
+      "op": "ge",
+      "right": "300",
+      "message": "Секція 3 вужча за 300 мм. Зменште кількість секцій або збільште ширину."
+    },
+    {
+      "left": "s3_w * opening_3.has_sash",
+      "op": "ge",
+      "right": "400 * opening_3.has_sash",
+      "message": "Стулка в секції 3 має бути щонайменше 400 мм завширшки."
+    },
+    {
+      "left": "s3_w * opening_3.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_w",
+      "message": "Стулка в секції 3 ширша, ніж дозволяє профіль."
+    },
+    {
+      "left": "height * opening_3.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_h",
+      "message": "Стулка в секції 3 вища, ніж дозволяє профіль."
+    },
+    {
+      "left": "s3_kg",
+      "op": "le",
+      "right": "fittings.max_sash_kg",
+      "message": "Вага стулки в секції 3 перевищує навантаження фурнітури."
+    },
+    {
+      "left": "10 * s3_w * opening_3.is_tilt_turn",
+      "op": "le",
+      "right": "15 * height",
+      "message": "Поворотно-відкидна стулка в секції 3 не може бути ширшою за 1,5 своєї висоти."
+    },
+    {
+      "left": "s4_w",
+      "op": "ge",
+      "right": "300",
+      "message": "Секція 4 вужча за 300 мм. Зменште кількість секцій або збільште ширину."
+    },
+    {
+      "left": "s4_w * opening_4.has_sash",
+      "op": "ge",
+      "right": "400 * opening_4.has_sash",
+      "message": "Стулка в секції 4 має бути щонайменше 400 мм завширшки."
+    },
+    {
+      "left": "s4_w * opening_4.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_w",
+      "message": "Стулка в секції 4 ширша, ніж дозволяє профіль."
+    },
+    {
+      "left": "height * opening_4.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_h",
+      "message": "Стулка в секції 4 вища, ніж дозволяє профіль."
+    },
+    {
+      "left": "s4_kg",
+      "op": "le",
+      "right": "fittings.max_sash_kg",
+      "message": "Вага стулки в секції 4 перевищує навантаження фурнітури."
+    },
+    {
+      "left": "10 * s4_w * opening_4.is_tilt_turn",
+      "op": "le",
+      "right": "15 * height",
+      "message": "Поворотно-відкидна стулка в секції 4 не може бути ширшою за 1,5 своєї висоти."
+    },
+    {
+      "left": "s5_w",
+      "op": "ge",
+      "right": "300",
+      "message": "Секція 5 вужча за 300 мм. Зменште кількість секцій або збільште ширину."
+    },
+    {
+      "left": "s5_w * opening_5.has_sash",
+      "op": "ge",
+      "right": "400 * opening_5.has_sash",
+      "message": "Стулка в секції 5 має бути щонайменше 400 мм завширшки."
+    },
+    {
+      "left": "s5_w * opening_5.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_w",
+      "message": "Стулка в секції 5 ширша, ніж дозволяє профіль."
+    },
+    {
+      "left": "height * opening_5.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_h",
+      "message": "Стулка в секції 5 вища, ніж дозволяє профіль."
+    },
+    {
+      "left": "s5_kg",
+      "op": "le",
+      "right": "fittings.max_sash_kg",
+      "message": "Вага стулки в секції 5 перевищує навантаження фурнітури."
+    },
+    {
+      "left": "10 * s5_w * opening_5.is_tilt_turn",
+      "op": "le",
+      "right": "15 * height",
+      "message": "Поворотно-відкидна стулка в секції 5 не може бути ширшою за 1,5 своєї висоти."
+    },
+    {
+      "left": "s6_w",
+      "op": "ge",
+      "right": "300",
+      "message": "Секція 6 вужча за 300 мм. Зменште кількість секцій або збільште ширину."
+    },
+    {
+      "left": "s6_w * opening_6.has_sash",
+      "op": "ge",
+      "right": "400 * opening_6.has_sash",
+      "message": "Стулка в секції 6 має бути щонайменше 400 мм завширшки."
+    },
+    {
+      "left": "s6_w * opening_6.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_w",
+      "message": "Стулка в секції 6 ширша, ніж дозволяє профіль."
+    },
+    {
+      "left": "height * opening_6.has_sash",
+      "op": "le",
+      "right": "profile.max_sash_h",
+      "message": "Стулка в секції 6 вища, ніж дозволяє профіль."
+    },
+    {
+      "left": "s6_kg",
+      "op": "le",
+      "right": "fittings.max_sash_kg",
+      "message": "Вага стулки в секції 6 перевищує навантаження фурнітури."
+    },
+    {
+      "left": "10 * s6_w * opening_6.is_tilt_turn",
+      "op": "le",
+      "right": "15 * height",
+      "message": "Поворотно-відкидна стулка в секції 6 не може бути ширшою за 1,5 своєї висоти."
+    },
+    {
+      "left": "opening_1.is_active",
+      "op": "eq",
+      "right": "opening_2.is_passive",
+      "message": "Штульп складається з активної та пасивної стулки в секціях 1 і 2."
+    },
+    {
+      "left": "opening_1.is_passive",
+      "op": "eq",
+      "right": "opening_2.is_active",
+      "message": "Штульп складається з активної та пасивної стулки в секціях 1 і 2."
+    },
+    {
+      "left": "if(sandwich_h > 0, sandwich_h, 300)",
+      "op": "ge",
+      "right": "300 + 0 * construction.is_door",
+      "message": "Сендвіч-панель: 0 (без панелі) або щонайменше 300 мм."
+    },
+    {
+      "left": "glass.thickness_mm",
+      "op": "le",
+      "right": "profile.depth_mm - 28",
+      "message": "Обраний склопакет занадто товстий для монтажної глибини цього профілю."
+    },
+    {
+      "left": "height",
+      "op": "ge",
+      "right": "1900 * construction.is_door",
+      "message": "Конструкція з дверима має бути щонайменше 1900 мм заввишки."
+    },
+    {
+      "left": "handle_h",
+      "op": "le",
+      "right": "height - 260 + 0 * construction.is_door",
+      "message": "Ручка не може бути так високо для цієї висоти."
+    },
+    {
+      "left": "handle_h",
+      "op": "le",
+      "right": "height - transom_h - 260 + 0 * construction.is_door",
+      "message": "Ручка не може бути вище за стулку під фрамугою."
+    },
+    {
+      "left": "handle_h",
+      "op": "le",
+      "right": "window_h - 260 + 0 * construction.is_door",
+      "message": "Ручка не може бути вище за вікно балконного блоку."
+    },
+    {
+      "left": "height - transom_h",
+      "op": "ge",
+      "right": "600 + 0 * construction.is_door",
+      "message": "Частина під фрамугою має бути щонайменше 600 мм."
+    },
+    {
+      "left": "window_h",
+      "op": "le",
+      "right": "height - 500 + 0 * construction.is_door",
+      "message": "Вікно блоку має бути щонайменше на 500 мм нижчим за двері."
+    },
+    {
+      "left": "sandwich_h",
+      "op": "le",
+      "right": "height - 900 + 0 * construction.is_door",
+      "message": "Сендвіч-панель зависока: лишіть щонайменше 900 мм скла."
+    },
+    {
+      "left": "area_m2 * (1 - glass.is_safety)",
+      "op": "le",
+      "right": "2.50",
+      "severity": "warning",
+      "message": "Велика площа скління: рекомендуємо безпечний склопакет."
+    },
+    {
+      "left": "glass.chambers",
+      "op": "ge",
+      "right": "2",
+      "severity": "warning",
+      "message": "Однокамерний склопакет має нижчу теплоізоляцію і не рекомендований для житлових приміщень."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "prof_60",
+      "name": "Профіль 3-камерний 60 мм",
+      "formula": "area_m2",
+      "when": [
+        "profile",
+        "prof_60"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "280000000000"
+      }
+    },
+    {
+      "code": "prof_70",
+      "name": "Профіль 5-камерний 70 мм",
+      "formula": "area_m2",
+      "when": [
+        "profile",
+        "prof_70"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "340000000000"
+      }
+    },
+    {
+      "code": "prof_82",
+      "name": "Профіль 6-камерний 82 мм",
+      "formula": "area_m2",
+      "when": [
+        "profile",
+        "prof_82"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "430000000000"
+      }
+    },
+    {
+      "code": "g_1_std",
+      "name": "Склопакет однокамерний 24 мм",
+      "formula": "area_m2",
+      "when": [
+        "glass",
+        "g_1_std"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "95000000000"
+      }
+    },
+    {
+      "code": "g_2_std",
+      "name": "Склопакет двокамерний 32 мм",
+      "formula": "area_m2",
+      "when": [
+        "glass",
+        "g_2_std"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "135000000000"
+      }
+    },
+    {
+      "code": "g_2_energy",
+      "name": "Склопакет енергозберігаючий 40 мм",
+      "formula": "area_m2",
+      "when": [
+        "glass",
+        "g_2_energy"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "165000000000"
+      }
+    },
+    {
+      "code": "g_2_multi",
+      "name": "Склопакет мультифункціональний 40 мм",
+      "formula": "area_m2",
+      "when": [
+        "glass",
+        "g_2_multi"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "195000000000"
+      }
+    },
+    {
+      "code": "g_2_safety",
+      "name": "Склопакет безпечний 44 мм",
+      "formula": "area_m2",
+      "when": [
+        "glass",
+        "g_2_safety"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "280000000000"
+      }
+    },
+    {
+      "code": "sill_pvc_white",
+      "name": "Підвіконня ПВХ біле",
+      "formula": "sill_length_m",
+      "when": [
+        "sill",
+        "sill_pvc_white"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "55000000000"
+      }
+    },
+    {
+      "code": "sill_pvc_lam",
+      "name": "Підвіконня ПВХ ламіноване",
+      "formula": "sill_length_m",
+      "when": [
+        "sill",
+        "sill_pvc_lam"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "78000000000"
+      }
+    },
+    {
+      "code": "sill_acrylic",
+      "name": "Підвіконня з акриловим покриттям",
+      "formula": "sill_length_m",
+      "when": [
+        "sill",
+        "sill_acrylic"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "110000000000"
+      }
+    },
+    {
+      "code": "drip_galv",
+      "name": "Відлив оцинкований фарбований",
+      "formula": "sill_length_m",
+      "when": [
+        "drip_edge",
+        "drip_galv"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "28000000000"
+      }
+    },
+    {
+      "code": "drip_alu",
+      "name": "Відлив алюмінієвий",
+      "formula": "sill_length_m",
+      "when": [
+        "drip_edge",
+        "drip_alu"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "46000000000"
+      }
+    },
+    {
+      "code": "slopes_sandwich",
+      "name": "Укоси з сендвіч-панелей",
+      "formula": "perimeter_m",
+      "when": [
+        "slopes",
+        "slopes_sandwich"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "42000000000"
+      }
+    },
+    {
+      "code": "slopes_plaster",
+      "name": "Штукатурні укоси з утепленням",
+      "formula": "perimeter_m",
+      "when": [
+        "slopes",
+        "slopes_plaster"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "58000000000"
+      }
+    },
+    {
+      "code": "mullion",
+      "name": "Імпост (за погонний метр)",
+      "formula": "mullion_m",
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "65000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "install",
+      "name": "Монтаж за загальним периметром",
+      "kind": "rate_on_total",
+      "formula": "perimeter_m",
+      "amounts": {
+        "UAH": "45000000000"
+      }
+    },
+    {
+      "code": "measure",
+      "name": "Замір (за кожну позицію)",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "25000000000"
+      }
+    },
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "120000000000"
+      }
+    },
+    {
+      "code": "admin",
+      "name": "Адміністративні витрати",
+      "kind": "percent_of_subtotal",
+      "bps": 150
+    }
+  ],
+  "product_drawing": {
+    "kind": "window",
+    "gen": 3,
+    "bindings": {
+      "area_cm2_hundredths": {
+        "formula": "area_m2"
+      },
+      "base_profile_h": {
+        "feature": "construction",
+        "options": {
+          "balcony_door": "0",
+          "block_left_700": "0",
+          "block_left_800": "0",
+          "block_right_700": "0",
+          "block_right_800": "0",
+          "bottom_transom": "30",
+          "top_transom": "30",
+          "window": "30"
+        }
+      },
+      "door_w": {
+        "feature": "construction",
+        "options": {
+          "balcony_door": "0",
+          "block_left_700": "700",
+          "block_left_800": "800",
+          "block_right_700": "700",
+          "block_right_800": "800",
+          "bottom_transom": "0",
+          "top_transom": "0",
+          "window": "0"
+        }
+      },
+      "drip_depth": {
+        "feature": "drip_edge",
+        "options": {
+          "drip_alu": "150",
+          "drip_galv": "150",
+          "drip_none": "0"
+        }
+      },
+      "finish_inside": {
+        "feature": "lamination",
+        "options": {
+          "lam_both_anthracite": "anthracite",
+          "lam_both_oak": "golden_oak",
+          "lam_one_anthracite": "white",
+          "lam_one_oak": "white",
+          "lam_white": "white"
+        }
+      },
+      "finish_outside": {
+        "feature": "lamination",
+        "options": {
+          "lam_both_anthracite": "anthracite",
+          "lam_both_oak": "golden_oak",
+          "lam_one_anthracite": "anthracite",
+          "lam_one_oak": "golden_oak",
+          "lam_white": "white"
+        }
+      },
+      "glass": {
+        "feature": "glass",
+        "options": {
+          "g_1_std": "4-16-4",
+          "g_2_energy": "4i-14-4-14-4i",
+          "g_2_multi": "6s-14-4-12-4i",
+          "g_2_safety": "44.2-12-4-12-4i",
+          "g_2_std": "4-10-4-10-4"
+        }
+      },
+      "h": {
+        "number": "height"
+      },
+      "handle_h": {
+        "number": "handle_h"
+      },
+      "layout_preset": {
+        "feature": "construction",
+        "options": {
+          "balcony_door": "balcony_door",
+          "block_left_700": "balcony_block_left_door",
+          "block_left_800": "balcony_block_left_door",
+          "block_right_700": "balcony_block_right_door",
+          "block_right_800": "balcony_block_right_door",
+          "bottom_transom": "bottom_transom",
+          "top_transom": "top_transom",
+          "window": "columns"
+        }
+      },
+      "profile_frame": {
+        "feature": "profile",
+        "options": {
+          "prof_60": "62",
+          "prof_70": "68",
+          "prof_82": "74"
+        }
+      },
+      "profile_mullion": {
+        "feature": "profile",
+        "options": {
+          "prof_60": "78",
+          "prof_70": "82",
+          "prof_82": "88"
+        }
+      },
+      "profile_sash": {
+        "feature": "profile",
+        "options": {
+          "prof_60": "74",
+          "prof_70": "78",
+          "prof_82": "84"
+        }
+      },
+      "profile_system": {
+        "feature": "profile",
+        "options": {
+          "prof_60": "60",
+          "prof_70": "70",
+          "prof_82": "82"
+        }
+      },
+      "s1_hinge": {
+        "feature": "hinge_1"
+      },
+      "s1_mosquito": {
+        "feature": "mosquito",
+        "options": {
+          "mosq_frame": "true",
+          "mosq_none": "false",
+          "mosq_plisse": "true"
+        }
+      },
+      "s1_move": {
+        "feature": "move_1"
+      },
+      "s1_muntin_cols": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "2",
+          "mn_2x2": "2",
+          "mn_3x2": "3",
+          "mn_none": "0"
+        }
+      },
+      "s1_muntin_rows": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "1",
+          "mn_2x2": "2",
+          "mn_3x2": "2",
+          "mn_none": "0"
+        }
+      },
+      "s1_opening": {
+        "feature": "opening_1"
+      },
+      "s1_swing": {
+        "feature": "swing"
+      },
+      "s1_w": {
+        "formula": "s1_w"
+      },
+      "s2_hinge": {
+        "feature": "hinge_2"
+      },
+      "s2_mosquito": {
+        "feature": "mosquito",
+        "options": {
+          "mosq_frame": "true",
+          "mosq_none": "false",
+          "mosq_plisse": "true"
+        }
+      },
+      "s2_move": {
+        "feature": "move_2"
+      },
+      "s2_muntin_cols": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "2",
+          "mn_2x2": "2",
+          "mn_3x2": "3",
+          "mn_none": "0"
+        }
+      },
+      "s2_muntin_rows": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "1",
+          "mn_2x2": "2",
+          "mn_3x2": "2",
+          "mn_none": "0"
+        }
+      },
+      "s2_opening": {
+        "feature": "opening_2"
+      },
+      "s2_swing": {
+        "feature": "swing"
+      },
+      "s2_w": {
+        "formula": "s2_w"
+      },
+      "s3_hinge": {
+        "feature": "hinge_3"
+      },
+      "s3_mosquito": {
+        "feature": "mosquito",
+        "options": {
+          "mosq_frame": "true",
+          "mosq_none": "false",
+          "mosq_plisse": "true"
+        }
+      },
+      "s3_move": {
+        "feature": "move_3"
+      },
+      "s3_muntin_cols": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "2",
+          "mn_2x2": "2",
+          "mn_3x2": "3",
+          "mn_none": "0"
+        }
+      },
+      "s3_muntin_rows": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "1",
+          "mn_2x2": "2",
+          "mn_3x2": "2",
+          "mn_none": "0"
+        }
+      },
+      "s3_opening": {
+        "feature": "opening_3"
+      },
+      "s3_swing": {
+        "feature": "swing"
+      },
+      "s3_w": {
+        "formula": "s3_w"
+      },
+      "s4_hinge": {
+        "feature": "hinge_4"
+      },
+      "s4_mosquito": {
+        "feature": "mosquito",
+        "options": {
+          "mosq_frame": "true",
+          "mosq_none": "false",
+          "mosq_plisse": "true"
+        }
+      },
+      "s4_move": {
+        "feature": "move_4"
+      },
+      "s4_muntin_cols": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "2",
+          "mn_2x2": "2",
+          "mn_3x2": "3",
+          "mn_none": "0"
+        }
+      },
+      "s4_muntin_rows": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "1",
+          "mn_2x2": "2",
+          "mn_3x2": "2",
+          "mn_none": "0"
+        }
+      },
+      "s4_opening": {
+        "feature": "opening_4"
+      },
+      "s4_swing": {
+        "feature": "swing"
+      },
+      "s4_w": {
+        "formula": "s4_w"
+      },
+      "s5_hinge": {
+        "feature": "hinge_5"
+      },
+      "s5_mosquito": {
+        "feature": "mosquito",
+        "options": {
+          "mosq_frame": "true",
+          "mosq_none": "false",
+          "mosq_plisse": "true"
+        }
+      },
+      "s5_move": {
+        "feature": "move_5"
+      },
+      "s5_muntin_cols": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "2",
+          "mn_2x2": "2",
+          "mn_3x2": "3",
+          "mn_none": "0"
+        }
+      },
+      "s5_muntin_rows": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "1",
+          "mn_2x2": "2",
+          "mn_3x2": "2",
+          "mn_none": "0"
+        }
+      },
+      "s5_opening": {
+        "feature": "opening_5"
+      },
+      "s5_swing": {
+        "feature": "swing"
+      },
+      "s5_w": {
+        "formula": "s5_w"
+      },
+      "s6_hinge": {
+        "feature": "hinge_6"
+      },
+      "s6_mosquito": {
+        "feature": "mosquito",
+        "options": {
+          "mosq_frame": "true",
+          "mosq_none": "false",
+          "mosq_plisse": "true"
+        }
+      },
+      "s6_move": {
+        "feature": "move_6"
+      },
+      "s6_muntin_cols": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "2",
+          "mn_2x2": "2",
+          "mn_3x2": "3",
+          "mn_none": "0"
+        }
+      },
+      "s6_muntin_rows": {
+        "feature": "muntins",
+        "options": {
+          "mn_2x1": "1",
+          "mn_2x2": "2",
+          "mn_3x2": "2",
+          "mn_none": "0"
+        }
+      },
+      "s6_opening": {
+        "feature": "opening_6"
+      },
+      "s6_swing": {
+        "feature": "swing"
+      },
+      "s6_w": {
+        "formula": "s6_w"
+      },
+      "sandwich_h": {
+        "number": "sandwich_h"
+      },
+      "sections": {
+        "feature": "sections",
+        "options": {
+          "c1": "1",
+          "c2": "2",
+          "c3": "3",
+          "c4": "4",
+          "c5": "5",
+          "c6": "6"
+        }
+      },
+      "sill_depth": {
+        "number": "sill_depth"
+      },
+      "threshold": {
+        "feature": "door_threshold",
+        "options": {
+          "thresh_alu": "low_alu",
+          "thresh_frame": "frame"
+        }
+      },
+      "transom_h": {
+        "number": "transom_h"
+      },
+      "transom_opening": {
+        "feature": "transom_opening"
+      },
+      "view": {
+        "constant": "inside"
+      },
+      "w": {
+        "number": "width"
+      },
+      "window_h": {
+        "number": "window_h"
+      }
+    }
+  }
+}

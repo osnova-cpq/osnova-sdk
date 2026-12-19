@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ApprovalDetail",
+  "description": "200 reply of GET /v1/approvals/{id}: one approval request's state and, once a person has decided, the decision. Never carries cost, margin or the figures of the deal. For an `osn_sk_` caller the `limit` and `actual` of a `MARGIN_BELOW_FLOOR` violation are null (the margin floor and the margin reached would otherwise let a caller work out the cost); a signed-in member reads them. The verdict is always a person's: no API or tool decides an approval.",
+  "type": "object",
+  "required": [
+    "id",
+    "state",
+    "required_role",
+    "catalog_id",
+    "ruleset_version",
+    "currency",
+    "net_total_minor",
+    "customer_name",
+    "created_at",
+    "expires_at",
+    "decided_at",
+    "decision_reason",
+    "violations"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Unique approval request UUID, as returned by POST /v1/approvals."
+    },
+    "state": {
+      "type": "string",
+      "x-known-values": ["pending", "approved", "rejected", "withdrawn", "expired"],
+      "description": "Where the request stands now (open list). `pending` waits for an approver or owner; `approved` and `rejected` are a person's verdict; `withdrawn` is the requester's; `expired` is a pending or approved request past `expires_at`. An approved request can be used once, to issue the quote it covers."
+    },
+    "required_role": {
+      "type": "string",
+      "x-known-values": ["approver", "owner"],
+      "description": "Minimum organization role that may decide the request (`approver` or `owner`)."
+    },
+    "catalog_id": {
+      "type": ["string", "null"],
+      "description": "UUID of the catalog the request is for."
+    },
+    "ruleset_version": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "The 32-hex-character ruleset version the request was priced under."
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 code of `net_total_minor`."
+    },
+    "net_total_minor": {
+      "type": "integer",
+      "description": "The net total of the deal being approved, in minor units of `currency`."
+    },
+    "customer_name": {
+      "type": "string",
+      "description": "The customer's name as given when the approval was requested."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the request was made, RFC 3339."
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the request, and an approval of it, lapses, RFC 3339."
+    },
+    "decided_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "When a person approved, rejected or withdrew the request, RFC 3339; null while it is pending or if it only expired."
+    },
+    "decision_reason": {
+      "type": ["string", "null"],
+      "description": "The reason the person gave with the decision (up to 1,000 characters); null while there is none."
+    },
+    "violations": {
+      "type": "array",
+      "description": "The rules the deal breaks, in the order the deal desk found them.",
+      "items": { "$ref": "common.schema.json#/$defs/Violation" }
+    }
+  },
+  "x-documented-members": true
+}

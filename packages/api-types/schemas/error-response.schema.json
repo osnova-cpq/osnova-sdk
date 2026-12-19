@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ErrorResponse",
+  "description": "Body of every non-200 reply of the public API. Told apart by `error`. HTTP statuses are in errors.md.",
+  "type": "object",
+  "required": [
+    "error"
+  ],
+  "properties": {
+    "error": {
+      "type": "string",
+      "description": "Machine-readable error code identifying why the request was rejected.",
+      "x-known-values": [
+        "MALFORMED_REQUEST",
+        "UNSUPPORTED_VERSION",
+        "REQUEST_TOO_LARGE",
+        "INDEX_OUT_OF_RANGE",
+        "QUANTITY_OUT_OF_RANGE",
+        "NUMBER_OUT_OF_RANGE",
+        "NUMBER_OFF_STEP",
+        "TODAY_REQUIRED",
+        "TEXT_TOO_LONG",
+        "TEXT_INVALID",
+        "DUPLICATE_SELECTION",
+        "ALTERNATIVES_INVALID",
+        "UNKNOWN_CONTEXT",
+        "UNKNOWN_RULESET",
+        "NO_CURRENT_VERSION",
+        "NO_PRICE_FOR_CONTEXT",
+        "RULESET_CORRUPT",
+        "BUDGET_EXCEEDED",
+        "RESPONSE_TOO_LARGE",
+        "INTERNAL",
+        "KEY_REQUIRED",
+        "KEY_INVALID",
+        "KEY_REVOKED",
+        "KEY_EXPIRED",
+        "KEY_KIND_NOT_ALLOWED",
+        "RATE_LIMITED",
+        "ACCESS_UNAVAILABLE"
+      ]
+    },
+    "field": {
+      "type": "string",
+      "description": "JSON path of the offending part, when known."
+    },
+    "supported": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "description": "With UNSUPPORTED_VERSION: the integer contract versions accepted (always [1])."
+    }
+  },
+  "x-documented-members": true
+}

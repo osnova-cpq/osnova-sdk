@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "status": "valid",
+  "complete": false,
+  "positions": [
+    {
+      "index": 0,
+      "reply": {
+        "v": 1,
+        "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+        "status": "valid",
+        "complete": true,
+        "can_finalize": true,
+        "defaults_applied": [],
+        "notices": {
+          "entries": [],
+          "truncated": false
+        },
+        "nested": [],
+        "bom": [],
+        "values": [
+          [
+            0,
+            520
+          ]
+        ],
+        "price": {
+          "currency": "EUR",
+          "quantity": 1,
+          "lines": [
+            [
+              0,
+              100000
+            ]
+          ],
+          "total": 100000,
+          "recurring": []
+        }
+      }
+    },
+    {
+      "index": 1,
+      "reply": {
+        "v": 1,
+        "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+        "status": "valid",
+        "complete": false,
+        "can_finalize": false,
+        "defaults_applied": [],
+        "notices": {
+          "entries": [],
+          "truncated": false
+        },
+        "nested": [],
+        "bom": [],
+        "values": [
+          [
+            0,
+            600
+          ]
+        ],
+        "missing": {
+          "features": [
+            1
+          ],
+          "truncated": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "code": "uk-wardrobe-export-eur",
+    "title": "Шафа-купе на експорт — ціни в євро (приклад)",
+    "summary": "Шафа-купе для експортера: те саме креслення, що й у гривневому прикладі, але лише євро й окремий прайс у євро (приклад 2026 р., EUR, ЄС).",
+    "position": 131
+  },
+  {
+    "code": "en-wardrobe-export-eur",
+    "title": "Export wardrobe — prices in euros (example)",
+    "summary": "Sliding-door wardrobe for an exporter: the drawing of the hryvnia example, but euros only with a price list of its own (2026 example, EUR, EU).",
+    "position": 132
+  }
+]

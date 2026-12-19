@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 56rem; padding: 0 1rem; }
+osnova-configurator {
+  --osnova-color-accent: #0b5fff;
+  --osnova-radius: 6px;
+}
+osnova-configurator::part(total) { font-size: 1.5rem; }

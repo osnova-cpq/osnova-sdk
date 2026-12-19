@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "status": "valid",
+  "complete": true,
+  "can_finalize": true,
+  "defaults_applied": [],
+  "notices": {
+    "entries": [],
+    "truncated": false
+  },
+  "nested": [],
+  "bom": [],
+  "price": {
+    "currency": "EUR",
+    "quantity": 250,
+    "lines": [
+      [0, 225000],
+      [1, 234900],
+      [2, 50000]
+    ],
+    "total": 509900,
+    "recurring": [],
+    "detail": [
+      { "node": 0, "kind": "slab", "band": 1 },
+      { "node": 1, "kind": "range", "band": 1 },
+      { "node": 2, "kind": "block", "included": 1000, "extra": 0, "blocks": 0 }
+    ]
+  }
+}

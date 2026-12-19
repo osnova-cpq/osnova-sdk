@@ -1,0 +1,394 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "roof",
+      "name": "Roofing",
+      "options": [
+        {
+          "code": "polycarbonate",
+          "name": "Polycarbonate",
+          "default": true
+        },
+        {
+          "code": "glass",
+          "name": "Toughened glass"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Frame colour",
+      "options": [
+        {
+          "code": "anthracite",
+          "name": "Anthracite",
+          "default": true
+        },
+        {
+          "code": "brown",
+          "name": "Brown"
+        },
+        {
+          "code": "white",
+          "name": "White"
+        },
+        {
+          "code": "grey",
+          "name": "Grey"
+        },
+        {
+          "code": "black",
+          "name": "Black"
+        }
+      ]
+    },
+    {
+      "code": "led",
+      "name": "Lighting",
+      "options": [
+        {
+          "code": "none",
+          "name": "No light",
+          "default": true
+        },
+        {
+          "code": "led",
+          "name": "LED light"
+        }
+      ]
+    },
+    {
+      "code": "gutter",
+      "name": "Drainage",
+      "options": [
+        {
+          "code": "none",
+          "name": "No gutter",
+          "default": true
+        },
+        {
+          "code": "gutter",
+          "name": "Gutter with a downpipe"
+        }
+      ]
+    },
+    {
+      "code": "snow",
+      "name": "Snow guard",
+      "options": [
+        {
+          "code": "none",
+          "name": "No snow guard",
+          "default": true
+        },
+        {
+          "code": "snow",
+          "name": "With a snow guard"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Canopy width",
+      "unit": "mm",
+      "min": 800,
+      "max": 3000,
+      "default": 1600
+    },
+    {
+      "code": "d",
+      "name": "Projection from the wall",
+      "unit": "mm",
+      "min": 500,
+      "max": 1500,
+      "default": 900
+    },
+    {
+      "code": "h_front",
+      "name": "Headroom under the canopy at the front",
+      "unit": "mm",
+      "min": 2100,
+      "max": 3200,
+      "default": 2300
+    },
+    {
+      "code": "h_back",
+      "name": "Headroom under the canopy at the wall",
+      "unit": "mm",
+      "min": 2100,
+      "max": 3500,
+      "default": 2500
+    },
+    {
+      "code": "tie_rise",
+      "name": "Tie rod fixing above the roof",
+      "unit": "mm",
+      "min": 200,
+      "max": 1200,
+      "default": 500
+    }
+  ],
+  "conditions": [],
+  "prices": [
+    {
+      "code": "p_ties",
+      "name": "Canopy tie rods and brackets",
+      "kind": "fixed",
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "260000"
+      }
+    },
+    {
+      "code": "p_led",
+      "name": "LED light under the canopy",
+      "kind": "fixed",
+      "when": [
+        "led",
+        "led"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "390000"
+      }
+    },
+    {
+      "code": "p_gutter",
+      "name": "Gutter with a downpipe",
+      "kind": "fixed",
+      "when": [
+        "gutter",
+        "gutter"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "340000"
+      }
+    },
+    {
+      "code": "p_snow",
+      "name": "Snow guard",
+      "kind": "fixed",
+      "when": [
+        "snow",
+        "snow"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "180000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Size",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Size",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Size",
+                "features": [
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "d"
+                  },
+                  {
+                    "number": "h_front"
+                  },
+                  {
+                    "number": "h_back"
+                  },
+                  {
+                    "number": "tie_rise"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "frame",
+        "title": "Roofing and colour",
+        "sections": [
+          {
+            "id": "frame",
+            "title": "Roofing and colour",
+            "groups": [
+              {
+                "id": "frame",
+                "title": "Roofing and colour",
+                "features": [
+                  {
+                    "feature": "roof"
+                  },
+                  {
+                    "feature": "color"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "extras",
+        "title": "Extras",
+        "sections": [
+          {
+            "id": "extras",
+            "title": "Extras",
+            "groups": [
+              {
+                "id": "extras",
+                "title": "Extras",
+                "features": [
+                  {
+                    "feature": "led"
+                  },
+                  {
+                    "feature": "gutter"
+                  },
+                  {
+                    "feature": "snow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "roof",
+      "code": "min_slope",
+      "name": "Smallest slope, %",
+      "values": {
+        "glass": "10",
+        "polycarbonate": "10"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Roof area in plan",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "w * d / 1000000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "d * roof.min_slope - (h_back - h_front) * 100",
+      "op": "le",
+      "right": "0",
+      "message": "The edge at the wall is too low: water must run to the front with the needed slope."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_polycarbonate",
+      "name": "Roof with frame: polycarbonate",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "polycarbonate"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "210000000000"
+      }
+    },
+    {
+      "code": "r_glass",
+      "name": "Roof with frame: toughened glass",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "560000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Mounting",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "350000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "canopy",
+    "gen": 1,
+    "bindings": {
+      "color": {
+        "feature": "color"
+      },
+      "d": {
+        "number": "d"
+      },
+      "drain": {
+        "constant": "front"
+      },
+      "h_back": {
+        "number": "h_back"
+      },
+      "h_front": {
+        "number": "h_front"
+      },
+      "roof": {
+        "feature": "roof"
+      },
+      "tie_rise": {
+        "number": "tie_rise"
+      },
+      "type": {
+        "constant": "awning_tie"
+      },
+      "w": {
+        "number": "w"
+      }
+    }
+  }
+}

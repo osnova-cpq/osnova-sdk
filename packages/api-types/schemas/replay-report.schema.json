@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReplayReport",
+  "description": "Deterministic shadow replay impact report. Contains no customer, cost, margin, discount or approval data.",
+  "type": "object",
+  "required": [
+    "v",
+    "staged_version",
+    "base_catalog",
+    "sample",
+    "counts",
+    "totals",
+    "items",
+    "lines"
+  ],
+  "properties": {
+    "v": {
+      "type": "integer",
+      "const": 1,
+      "description": "Report schema version."
+    },
+    "staged_version": {
+      "$ref": "common.schema.json#/$defs/RulesetVersion",
+      "description": "Staged ruleset version identifier (positive integer) being evaluated."
+    },
+    "base_catalog": {
+      "$ref": "common.schema.json#/$defs/CatalogId",
+      "description": "UUID of the published base catalog whose quotes were sampled."
+    },
+    "sample": {
+      "type": "object",
+      "description": "Sampling window and batch cursor metadata.",
+      "required": [
+        "requested",
+        "found",
+        "replayed",
+        "truncated",
+        "cutoff"
+      ],
+      "properties": {
+        "requested": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Requested quote batch count."
+        },
+        "found": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of matching quotes found in the window."
+        },
+        "replayed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of quotes replayed in this batch."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "True when additional quotes remain beyond `next_cursor`."
+        },
+        "cutoff": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "The inclusive 180-day window cutoff date (YYYY-MM-DD) used for quote sampling."
+        },
+        "next_cursor": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Pagination cursor for the next batch, or null if complete.",
+          "required": [
+            "issued_on",
+            "seq"
+          ],
+          "properties": {
+            "issued_on": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "Issue date of the cursor quote (YYYY-MM-DD)."
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Quote sequence number within its issue year."
+            }
+          },
+          "x-documented-members": true
+        }
+      },
+      "x-documented-members": true
+    },
+    "counts": {
+      "type": "object",
+      "description": "Aggregate outcome counts across the replayed quote sample.",
+      "required": [
+        "replayed",
+        "unchanged",
+        "changed",
+        "now_invalid",
+        "now_incomplete",
+        "not_comparable"
+      ],
+      "properties": {
+        "replayed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total quotes replayed."
+        },
+        "unchanged": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of quotes with identical price."
+        },
+        "changed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of quotes whose priced total changed."
+        },
+        "now_invalid": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of previously valid quotes that are now invalid under the staged version."
+        },
+        "now_incomplete": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of previously complete quotes that are now incomplete under the staged version."
+        },
+        "not_comparable": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of quotes that cannot be compared (e.g., missing price or context)."
+        }
+      },
+      "x-documented-members": true
+    },
+    "totals": {
+      "type": "object",
+      "description": "Summary of price total deltas across comparable quotes.",
+      "required": [
+        "delta_minor",
+        "up",
+        "down",
+        "median_bps"
+      ],
+      "properties": {
+        "delta_minor": {
+          "type": "integer",
+          "description": "Net total price change in minor currency units across comparable quotes."
+        },
+        "up": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of quotes whose price increased."
+        },
+        "down": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of quotes whose price decreased."
+        },
+        "median_bps": {
+          "type": "integer",
+          "description": "Median percentage change in basis points across comparable quotes."
+        },
+        "max_up": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Quote with the largest positive price delta, or null if none increased.",
+          "required": [
+            "quote",
+            "number",
+            "delta_minor"
+          ],
+          "properties": {
+            "quote": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "Quote UUID."
+            },
+            "number": {
+              "type": "string",
+              "description": "Human-readable quote number."
+            },
+            "delta_minor": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Price increase in minor currency units."
+            }
+          },
+          "x-documented-members": true
+        },
+        "max_down": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Quote with the largest negative price delta, or null if none decreased.",
+          "required": [
+            "quote",
+            "number",
+            "delta_minor"
+          ],
+          "properties": {
+            "quote": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "description": "Quote UUID."
+            },
+            "number": {
+              "type": "string",
+              "description": "Human-readable quote number."
+            },
+            "delta_minor": {
+              "type": "integer",
+              "maximum": 0,
+              "description": "Price decrease in minor currency units (<= 0)."
+            }
+          },
+          "x-documented-members": true
+        }
+      },
+      "x-documented-members": true
+    },
+    "items": {
+      "type": "array",
+      "description": "Per-quote replay comparison entries.",
+      "items": {
+        "type": "object",
+        "required": [
+          "quote",
+          "number",
+          "issued_on",
+          "status",
+          "lines",
+          "reasons"
+        ],
+        "properties": {
+          "quote": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "description": "Quote UUID."
+          },
+          "number": {
+            "type": "string",
+            "description": "Human-readable quote number."
+          },
+          "issued_on": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Quote issue date (YYYY-MM-DD)."
+          },
+          "old_total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Original quote total in minor currency units, or null."
+          },
+          "new_total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Replayed quote total in minor currency units, or null."
+          },
+          "delta_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Difference (`new_total - old_total`) in minor currency units, or null."
+          },
+          "bps": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Relative price change in basis points, or null."
+          },
+          "status": {
+            "type": "string",
+            "description": "Replay comparison outcome for this quote.",
+            "x-known-values": [
+              "unchanged",
+              "changed",
+              "now_invalid",
+              "now_incomplete",
+              "not_comparable"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "description": "Per-line price deltas for this quote.",
+            "items": {
+              "type": "object",
+              "required": [
+                "code",
+                "name",
+                "delta_minor"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "Price line code."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Price line display name."
+                },
+                "delta_minor": {
+                  "type": "integer",
+                  "description": "Line delta in minor currency units."
+                }
+              },
+              "x-documented-members": true
+            }
+          },
+          "reasons": {
+            "type": "array",
+            "description": "Machine-readable reasons when the quote became invalid, incomplete, or not comparable.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "x-documented-members": true
+      }
+    },
+    "lines": {
+      "type": "array",
+      "description": "Aggregated price-line impact across all replayed quotes.",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "affected",
+          "delta_minor"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Price line code."
+          },
+          "name": {
+            "type": "string",
+            "description": "Price line display name."
+          },
+          "affected": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Count of quotes where this line's amount changed."
+          },
+          "delta_minor": {
+            "type": "integer",
+            "description": "Net delta in minor currency units for this line across the sample."
+          }
+        },
+        "x-documented-members": true
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "Honest comparability summary: count of quotes actually compared versus not comparable, broken down by machine reason code.",
+      "required": [
+        "compared",
+        "not_comparable",
+        "not_comparable_by_code"
+      ],
+      "properties": {
+        "compared": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of quotes actually compared (unchanged + changed + now_invalid + now_incomplete)."
+        },
+        "not_comparable": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of quotes that could not be compared."
+        },
+        "not_comparable_by_code": {
+          "type": "object",
+          "description": "Counts of not_comparable quotes grouped by machine reason code (e.g. OFFER_NOT_REPLAYED, DEALER_QUOTE_NOT_REPLAYED, SNAPSHOT_UNSUPPORTED).",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "x-documented-members": true
+    }
+  },
+  "x-documented-members": true
+}

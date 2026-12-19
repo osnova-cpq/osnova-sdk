@@ -1,0 +1,52 @@
+{
+  "list_total": 509900,
+  "discount_total": 23490,
+  "order_discount": 10000,
+  "net_total": 476410,
+  "lines": [
+    {
+      "idx": 0,
+      "name": "Volume (all units)",
+      "list": 225000,
+      "discount_bps": 0,
+      "discount": 0,
+      "net": 225000,
+      "cost": 150000
+    },
+    {
+      "idx": 1,
+      "name": "Volume (graduated)",
+      "list": 234900,
+      "discount_bps": 1000,
+      "discount": 23490,
+      "net": 211410,
+      "cost": 180000
+    },
+    {
+      "idx": 2,
+      "name": "Support plan",
+      "list": 50000,
+      "discount_bps": 0,
+      "discount": 0,
+      "net": 50000,
+      "cost": 30000
+    }
+  ],
+  "cost_total": 360000,
+  "margin_minor": 116410,
+  "margin_bps": 2443,
+  "line_depth_bps": 1000,
+  "order_depth_bps": 196,
+  "within_policy": false,
+  "violations": [
+    {
+      "rule": "MARGIN_BELOW_FLOOR",
+      "limit": 3000,
+      "actual": 2443,
+      "role": "approver",
+      "line": null
+    }
+  ],
+  "required_role": "approver",
+  "input_hash": "0a1b2c3d4e5f60718293a4b5c6d7e8f9"
+}

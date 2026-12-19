@@ -1,0 +1,1462 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "category",
+      "name": "Тип дверей",
+      "options": [
+        {
+          "code": "interior",
+          "name": "Міжкімнатні",
+          "default": true
+        },
+        {
+          "code": "hidden",
+          "name": "Прихованого монтажу"
+        },
+        {
+          "code": "entrance",
+          "name": "Вхідні"
+        }
+      ]
+    },
+    {
+      "code": "leaf_width",
+      "name": "Ширина полотна",
+      "options": [
+        {
+          "code": "w600",
+          "name": "600 мм"
+        },
+        {
+          "code": "w700",
+          "name": "700 мм"
+        },
+        {
+          "code": "w800",
+          "name": "800 мм",
+          "default": true
+        },
+        {
+          "code": "w900",
+          "name": "900 мм"
+        },
+        {
+          "code": "w860",
+          "name": "860 мм (вхідні)"
+        },
+        {
+          "code": "w960",
+          "name": "960 мм (вхідні)"
+        }
+      ]
+    },
+    {
+      "code": "leaf_height",
+      "name": "Висота полотна",
+      "options": [
+        {
+          "code": "h2000",
+          "name": "2000 мм",
+          "default": true
+        },
+        {
+          "code": "h2050",
+          "name": "2050 мм (вхідні)"
+        },
+        {
+          "code": "h2100",
+          "name": "2100 мм"
+        },
+        {
+          "code": "h2300",
+          "name": "2300 мм"
+        }
+      ]
+    },
+    {
+      "code": "second_leaf",
+      "name": "Друге полотно",
+      "options": [
+        {
+          "code": "none",
+          "name": "Немає (одностулкові)",
+          "default": true
+        },
+        {
+          "code": "half",
+          "name": "400 мм (півторастулкові)"
+        },
+        {
+          "code": "full",
+          "name": "Таке саме, як перше (двостулкові)"
+        }
+      ]
+    },
+    {
+      "code": "hinge",
+      "name": "Петлі (якщо дивитися з коридору або вулиці)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч"
+        },
+        {
+          "code": "right",
+          "name": "Праворуч",
+          "default": true
+        }
+      ]
+    },
+    {
+      "code": "swing",
+      "name": "Відчиняються",
+      "options": [
+        {
+          "code": "inward",
+          "name": "Всередину (у кімнату)",
+          "default": true
+        },
+        {
+          "code": "outward",
+          "name": "Назовні (у коридор або на вулицю)"
+        }
+      ]
+    },
+    {
+      "code": "reverse",
+      "name": "Реверс (врівень з одним боком, відчиняються в протилежний)",
+      "options": [
+        {
+          "code": "no",
+          "name": "Ні",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "Так"
+        }
+      ]
+    },
+    {
+      "code": "view_from",
+      "name": "Фасад на кресленні",
+      "options": [
+        {
+          "code": "corridor",
+          "name": "З коридору або вулиці",
+          "default": true
+        },
+        {
+          "code": "room",
+          "name": "З кімнати або зсередини"
+        }
+      ]
+    },
+    {
+      "code": "design",
+      "name": "Полотно",
+      "options": [
+        {
+          "code": "flush",
+          "name": "Гладке",
+          "default": true
+        },
+        {
+          "code": "moulding",
+          "name": "З молдингами"
+        },
+        {
+          "code": "panel",
+          "name": "Фільончасте"
+        },
+        {
+          "code": "glass_strip",
+          "name": "Зі скляною вставкою"
+        }
+      ]
+    },
+    {
+      "code": "threshold",
+      "name": "Поріг",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без порога",
+          "default": true
+        },
+        {
+          "code": "drop_seal",
+          "name": "Ущільнювач, що опускається"
+        },
+        {
+          "code": "fixed",
+          "name": "Поріг 20 мм"
+        }
+      ]
+    },
+    {
+      "code": "transom",
+      "name": "Глуха фрамуга",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без фрамуги",
+          "default": true
+        },
+        {
+          "code": "t300",
+          "name": "Скло 300 мм"
+        },
+        {
+          "code": "t450",
+          "name": "Скло 450 мм"
+        }
+      ]
+    },
+    {
+      "code": "casing",
+      "name": "Наличник",
+      "options": [
+        {
+          "code": "c70",
+          "name": "70 мм",
+          "default": true
+        },
+        {
+          "code": "c90",
+          "name": "90 мм"
+        },
+        {
+          "code": "none",
+          "name": "Без наличника"
+        }
+      ]
+    },
+    {
+      "code": "hinges",
+      "name": "Петель на полотні",
+      "options": [
+        {
+          "code": "two",
+          "name": "2"
+        },
+        {
+          "code": "three",
+          "name": "3",
+          "default": true
+        },
+        {
+          "code": "four",
+          "name": "4"
+        }
+      ]
+    },
+    {
+      "code": "lock",
+      "name": "Замок",
+      "options": [
+        {
+          "code": "yes",
+          "name": "Є",
+          "default": true
+        },
+        {
+          "code": "no",
+          "name": "Немає"
+        }
+      ]
+    },
+    {
+      "code": "peephole",
+      "name": "Вічко",
+      "options": [
+        {
+          "code": "no",
+          "name": "Без вічка",
+          "default": true
+        },
+        {
+          "code": "yes",
+          "name": "З вічком"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Колір полотна",
+      "options": [
+        {
+          "code": "white",
+          "name": "Білий",
+          "default": true
+        },
+        {
+          "code": "grey",
+          "name": "Сірий"
+        },
+        {
+          "code": "oak",
+          "name": "Дуб"
+        },
+        {
+          "code": "walnut",
+          "name": "Горіх"
+        },
+        {
+          "code": "anthracite",
+          "name": "Антрацит"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "opening_w",
+      "name": "Проріз: ширина",
+      "unit": "мм",
+      "min": 400,
+      "max": 3400,
+      "default": 900,
+      "help": "Виміряна ширина прорізу в стіні. Має бути на 20–100 мм більшою за ширину коробки."
+    },
+    {
+      "code": "opening_h",
+      "name": "Проріз: висота",
+      "unit": "мм",
+      "min": 1700,
+      "max": 3700,
+      "default": 2070,
+      "help": "Від чистової підлоги до верху прорізу."
+    },
+    {
+      "code": "wall_t",
+      "name": "Товщина стіни",
+      "unit": "мм",
+      "min": 90,
+      "max": 800,
+      "default": 120,
+      "help": "Не тонша за 90 мм: це найглибша коробка серії."
+    },
+    {
+      "code": "handle_h",
+      "name": "Висота ручки від підлоги",
+      "unit": "мм",
+      "min": 800,
+      "max": 1200,
+      "default": 1000
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_width",
+        "w600"
+      ],
+      "message": "Вхідні двері цієї серії мають полотно 860 або 960 мм."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_width",
+        "w700"
+      ],
+      "message": "Вхідні двері цієї серії мають полотно 860 або 960 мм."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_width",
+        "w800"
+      ],
+      "message": "Вхідні двері цієї серії мають полотно 860 або 960 мм."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_width",
+        "w900"
+      ],
+      "message": "Вхідні двері цієї серії мають полотно 860 або 960 мм."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "interior"
+      ],
+      "then": [
+        "leaf_width",
+        "w860"
+      ],
+      "message": "Полотна 860 і 960 мм є лише в серії вхідних дверей."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "interior"
+      ],
+      "then": [
+        "leaf_width",
+        "w960"
+      ],
+      "message": "Полотна 860 і 960 мм є лише в серії вхідних дверей."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "leaf_width",
+        "w860"
+      ],
+      "message": "Полотна 860 і 960 мм є лише в серії вхідних дверей."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "leaf_width",
+        "w960"
+      ],
+      "message": "Полотна 860 і 960 мм є лише в серії вхідних дверей."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_height",
+        "h2000"
+      ],
+      "message": "Вхідні двері цієї серії мають полотно заввишки 2050 мм."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_height",
+        "h2100"
+      ],
+      "message": "Вхідні двері цієї серії мають полотно заввишки 2050 мм."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "leaf_height",
+        "h2300"
+      ],
+      "message": "Вхідні двері цієї серії мають полотно заввишки 2050 мм."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "interior"
+      ],
+      "then": [
+        "leaf_height",
+        "h2050"
+      ],
+      "message": "Висота 2050 мм є лише в серії вхідних дверей."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "leaf_height",
+        "h2050"
+      ],
+      "message": "Висота 2050 мм є лише в серії вхідних дверей."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "design",
+        "moulding"
+      ],
+      "message": "Прихований монтаж виробляють лише з гладким полотном."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "design",
+        "panel"
+      ],
+      "message": "Прихований монтаж виробляють лише з гладким полотном."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "design",
+        "glass_strip"
+      ],
+      "message": "Прихований монтаж виробляють лише з гладким полотном."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "design",
+        "glass_strip"
+      ],
+      "message": "Вхідні двері без скляної вставки."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "threshold",
+        "none"
+      ],
+      "message": "Вхідні двері мають поріг 20 мм."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "threshold",
+        "drop_seal"
+      ],
+      "message": "Вхідні двері мають поріг 20 мм."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "threshold",
+        "fixed"
+      ],
+      "message": "У прихованому монтажі порога немає: лише ущільнювач, що опускається."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "transom",
+        "t300"
+      ],
+      "message": "Прихований монтаж без фрамуги."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "transom",
+        "t450"
+      ],
+      "message": "Прихований монтаж без фрамуги."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "second_leaf",
+        "half"
+      ],
+      "message": "Прихований монтаж лише одностулковий."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "hidden"
+      ],
+      "then": [
+        "second_leaf",
+        "full"
+      ],
+      "message": "Прихований монтаж лише одностулковий."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "category",
+        "entrance"
+      ],
+      "then": [
+        "hinges",
+        "two"
+      ],
+      "message": "Вхідні двері важкі: щонайменше 3 петлі."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "design",
+        "glass_strip"
+      ],
+      "then": [
+        "second_leaf",
+        "half"
+      ],
+      "message": "Скляна вставка не вміщується на вузькому другому полотні."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "reverse"
+      },
+      "when": {
+        "options": [
+          [
+            "category",
+            "hidden"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "casing"
+      },
+      "when": {
+        "options": [
+          [
+            "category",
+            "interior"
+          ],
+          [
+            "category",
+            "entrance"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "peephole"
+      },
+      "when": {
+        "options": [
+          [
+            "category",
+            "entrance"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_interior",
+      "name": "Коробка та фурнітура: міжкімнатні",
+      "kind": "fixed",
+      "when": [
+        "category",
+        "interior"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "250000"
+      }
+    },
+    {
+      "code": "p_hidden",
+      "name": "Прихована алюмінієва коробка",
+      "kind": "fixed",
+      "when": [
+        "category",
+        "hidden"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "620000"
+      }
+    },
+    {
+      "code": "p_entrance",
+      "name": "Металева коробка та фурнітура",
+      "kind": "fixed",
+      "when": [
+        "category",
+        "entrance"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "980000"
+      }
+    },
+    {
+      "code": "p_glass",
+      "name": "Скляна вставка",
+      "kind": "fixed",
+      "when": [
+        "design",
+        "glass_strip"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "140000"
+      }
+    },
+    {
+      "code": "p_moulding",
+      "name": "Молдинги",
+      "kind": "fixed",
+      "when": [
+        "design",
+        "moulding"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_panel",
+      "name": "Фільонки",
+      "kind": "fixed",
+      "when": [
+        "design",
+        "panel"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "p_drop",
+      "name": "Ущільнювач, що опускається",
+      "kind": "fixed",
+      "when": [
+        "threshold",
+        "drop_seal"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "80000"
+      }
+    },
+    {
+      "code": "p_t300",
+      "name": "Фрамуга 300 мм",
+      "kind": "fixed",
+      "when": [
+        "transom",
+        "t300"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "180000"
+      }
+    },
+    {
+      "code": "p_t450",
+      "name": "Фрамуга 450 мм",
+      "kind": "fixed",
+      "when": [
+        "transom",
+        "t450"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "240000"
+      }
+    },
+    {
+      "code": "p_c90",
+      "name": "Широкий наличник",
+      "kind": "fixed",
+      "when": [
+        "casing",
+        "c90"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "30000"
+      }
+    },
+    {
+      "code": "p_lock",
+      "name": "Замок",
+      "kind": "fixed",
+      "when": [
+        "lock",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "70000"
+      }
+    },
+    {
+      "code": "p_eye",
+      "name": "Вічко",
+      "kind": "fixed",
+      "when": [
+        "peephole",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "25000"
+      }
+    },
+    {
+      "code": "p_four",
+      "name": "Четверта петля",
+      "kind": "fixed",
+      "when": [
+        "hinges",
+        "four"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "35000"
+      }
+    },
+    {
+      "code": "p_reverse",
+      "name": "Реверсне відчинення",
+      "kind": "fixed",
+      "when": [
+        "reverse",
+        "yes"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "150000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "opening",
+        "title": "Проріз і тип",
+        "sections": [
+          {
+            "id": "opening",
+            "title": "Проріз і тип",
+            "groups": [
+              {
+                "id": "opening",
+                "title": "Проріз і тип",
+                "features": [
+                  {
+                    "number": "opening_w"
+                  },
+                  {
+                    "number": "opening_h"
+                  },
+                  {
+                    "number": "wall_t"
+                  },
+                  {
+                    "feature": "category"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leaf",
+        "title": "Полотно й коробка",
+        "sections": [
+          {
+            "id": "leaf",
+            "title": "Полотно й коробка",
+            "groups": [
+              {
+                "id": "leaf",
+                "title": "Полотно й коробка",
+                "features": [
+                  {
+                    "feature": "leaf_width"
+                  },
+                  {
+                    "feature": "leaf_height"
+                  },
+                  {
+                    "feature": "second_leaf"
+                  },
+                  {
+                    "feature": "design"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "casing"
+                  },
+                  {
+                    "feature": "threshold"
+                  },
+                  {
+                    "feature": "transom"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "direction",
+        "title": "Відчинення",
+        "sections": [
+          {
+            "id": "direction",
+            "title": "Відчинення",
+            "groups": [
+              {
+                "id": "direction",
+                "title": "Відчинення",
+                "features": [
+                  {
+                    "feature": "hinge"
+                  },
+                  {
+                    "feature": "swing"
+                  },
+                  {
+                    "feature": "reverse"
+                  },
+                  {
+                    "feature": "view_from"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hardware",
+        "title": "Фурнітура",
+        "sections": [
+          {
+            "id": "hardware",
+            "title": "Фурнітура",
+            "groups": [
+              {
+                "id": "hardware",
+                "title": "Фурнітура",
+                "features": [
+                  {
+                    "number": "handle_h"
+                  },
+                  {
+                    "feature": "hinges"
+                  },
+                  {
+                    "feature": "lock"
+                  },
+                  {
+                    "feature": "peephole"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "category",
+      "code": "frame",
+      "name": "Видима ширина коробки",
+      "unit": "мм",
+      "values": {
+        "entrance": "60",
+        "hidden": "50",
+        "interior": "40"
+      }
+    },
+    {
+      "feature": "category",
+      "code": "passage",
+      "name": "Найменший прохід",
+      "unit": "мм",
+      "values": {
+        "entrance": "800",
+        "hidden": "560",
+        "interior": "560"
+      }
+    },
+    {
+      "feature": "leaf_width",
+      "code": "w",
+      "name": "Ширина полотна",
+      "unit": "мм",
+      "values": {
+        "w600": "600",
+        "w700": "700",
+        "w800": "800",
+        "w860": "860",
+        "w900": "900",
+        "w960": "960"
+      }
+    },
+    {
+      "feature": "leaf_height",
+      "code": "h",
+      "name": "Висота полотна",
+      "unit": "мм",
+      "values": {
+        "h2000": "2000",
+        "h2050": "2050",
+        "h2100": "2100",
+        "h2300": "2300"
+      }
+    },
+    {
+      "feature": "second_leaf",
+      "code": "w",
+      "name": "Ширина другого вузького полотна",
+      "unit": "мм",
+      "values": {
+        "full": "0",
+        "half": "400",
+        "none": "0"
+      }
+    },
+    {
+      "feature": "second_leaf",
+      "code": "full",
+      "name": "Друге полотно як перше",
+      "values": {
+        "full": "1",
+        "half": "0",
+        "none": "0"
+      }
+    },
+    {
+      "feature": "transom",
+      "code": "h",
+      "name": "Висота скла фрамуги",
+      "unit": "мм",
+      "values": {
+        "none": "0",
+        "t300": "300",
+        "t450": "450"
+      }
+    },
+    {
+      "feature": "threshold",
+      "code": "h",
+      "name": "Висота порога",
+      "unit": "мм",
+      "values": {
+        "drop_seal": "0",
+        "fixed": "20",
+        "none": "0"
+      }
+    },
+    {
+      "feature": "lock",
+      "code": "has",
+      "name": "Є замок",
+      "values": {
+        "no": "0",
+        "yes": "1"
+      }
+    },
+    {
+      "feature": "hinges",
+      "code": "n",
+      "name": "Кількість петель",
+      "values": {
+        "four": "4",
+        "three": "3",
+        "two": "2"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "leaf2_w",
+      "name": "Ширина другого полотна (0 — одностулкові)",
+      "unit": "мм",
+      "expression": "if(second_leaf.full > 0, leaf_width.w, second_leaf.w)",
+      "shown": true
+    },
+    {
+      "code": "unit_w",
+      "name": "Ширина блока по коробці",
+      "unit": "мм",
+      "expression": "leaf_width.w + leaf2_w - 20 + 2 * category.frame",
+      "shown": true
+    },
+    {
+      "code": "unit_h",
+      "name": "Висота блока по коробці",
+      "unit": "мм",
+      "expression": "leaf_height.h - 10 + category.frame + threshold.h + if(transom.h > 0, transom.h + category.frame, 0)",
+      "shown": true
+    },
+    {
+      "code": "clear_w",
+      "name": "Прохід у світлі",
+      "unit": "мм",
+      "expression": "unit_w - 2 * category.frame",
+      "shown": true
+    },
+    {
+      "code": "lock_h",
+      "name": "Висота замка від підлоги (0 — без замка)",
+      "unit": "мм",
+      "expression": "if(lock.has > 0, handle_h - 100, 0)",
+      "shown": true
+    },
+    {
+      "code": "area_m2",
+      "name": "Площа полотен",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "div((leaf_width.w + leaf2_w) * leaf_height.h, 1000000, 2, half_up)",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "unit_w + 20",
+      "op": "le",
+      "right": "opening_w",
+      "message": "Проріз завузький: потрібен монтажний зазор щонайменше 10 мм з кожного боку коробки."
+    },
+    {
+      "left": "opening_w",
+      "op": "le",
+      "right": "unit_w + 100",
+      "message": "Проріз заширокий для цієї коробки (зазор понад 50 мм з боку): виберіть ширше полотно або звузьте проріз."
+    },
+    {
+      "left": "unit_h + 10",
+      "op": "le",
+      "right": "opening_h",
+      "message": "Проріз занизький: над коробкою потрібен зазор щонайменше 10 мм."
+    },
+    {
+      "left": "opening_h",
+      "op": "le",
+      "right": "unit_h + 60",
+      "message": "Проріз зависокий для цієї коробки (зазор понад 60 мм): додайте фрамугу або вище полотно."
+    },
+    {
+      "left": "category.passage",
+      "op": "le",
+      "right": "clear_w",
+      "message": "Прохід замалий для цього типу дверей."
+    },
+    {
+      "left": "leaf_height.h - 2100",
+      "op": "le",
+      "right": "(hinges.n - 2) * 200",
+      "message": "Для такої висоти полотна потрібно більше петель."
+    },
+    {
+      "left": "leaf_width.w - 800",
+      "op": "le",
+      "right": "(hinges.n - 2) * 200",
+      "message": "Для такої ширини полотна потрібно щонайменше 3 петлі."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "m_interior",
+      "name": "Полотно: міжкімнатне",
+      "formula": "area_m2",
+      "when": [
+        "category",
+        "interior"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "280000000000"
+      }
+    },
+    {
+      "code": "m_hidden",
+      "name": "Полотно: прихованого монтажу",
+      "formula": "area_m2",
+      "when": [
+        "category",
+        "hidden"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "360000000000"
+      }
+    },
+    {
+      "code": "m_entrance",
+      "name": "Полотно: вхідне",
+      "formula": "area_m2",
+      "when": [
+        "category",
+        "entrance"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "650000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "50000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Монтаж дверного блока",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "door",
+    "gen": 1,
+    "bindings": {
+      "casing_w": {
+        "feature": "casing",
+        "options": {
+          "c70": "70",
+          "c90": "90",
+          "none": "0"
+        }
+      },
+      "category": {
+        "feature": "category"
+      },
+      "color": {
+        "feature": "color"
+      },
+      "design": {
+        "feature": "design"
+      },
+      "eye_h": {
+        "feature": "peephole",
+        "options": {
+          "no": "0",
+          "yes": "1500"
+        }
+      },
+      "frame_depth": {
+        "feature": "category",
+        "options": {
+          "entrance": "90",
+          "hidden": "60",
+          "interior": "70"
+        }
+      },
+      "frame_w": {
+        "feature": "category",
+        "options": {
+          "entrance": "60",
+          "hidden": "50",
+          "interior": "40"
+        }
+      },
+      "handle_h": {
+        "number": "handle_h"
+      },
+      "hinge": {
+        "feature": "hinge"
+      },
+      "hinges": {
+        "feature": "hinges",
+        "options": {
+          "four": "4",
+          "three": "3",
+          "two": "2"
+        }
+      },
+      "leaf2_w": {
+        "formula": "leaf2_w"
+      },
+      "leaf_h": {
+        "feature": "leaf_height",
+        "options": {
+          "h2000": "2000",
+          "h2050": "2050",
+          "h2100": "2100",
+          "h2300": "2300"
+        }
+      },
+      "leaf_w": {
+        "feature": "leaf_width",
+        "options": {
+          "w600": "600",
+          "w700": "700",
+          "w800": "800",
+          "w860": "860",
+          "w900": "900",
+          "w960": "960"
+        }
+      },
+      "lite_h": {
+        "feature": "design",
+        "options": {
+          "flush": "0",
+          "glass_strip": "1500",
+          "moulding": "0",
+          "panel": "0"
+        }
+      },
+      "lite_w": {
+        "feature": "design",
+        "options": {
+          "flush": "0",
+          "glass_strip": "150",
+          "moulding": "0",
+          "panel": "0"
+        }
+      },
+      "lite_x": {
+        "constant": 250
+      },
+      "lite_y": {
+        "constant": 250
+      },
+      "lock_h": {
+        "formula": "lock_h"
+      },
+      "opening_h": {
+        "number": "opening_h"
+      },
+      "opening_w": {
+        "number": "opening_w"
+      },
+      "reverse": {
+        "feature": "reverse",
+        "options": {
+          "no": "false",
+          "yes": "true"
+        }
+      },
+      "swing": {
+        "feature": "swing"
+      },
+      "threshold": {
+        "feature": "threshold"
+      },
+      "transom_h": {
+        "feature": "transom",
+        "options": {
+          "none": "0",
+          "t300": "300",
+          "t450": "450"
+        }
+      },
+      "unit_h": {
+        "formula": "unit_h"
+      },
+      "unit_w": {
+        "formula": "unit_w"
+      },
+      "view_from": {
+        "feature": "view_from"
+      },
+      "wall_t": {
+        "number": "wall_t"
+      }
+    }
+  }
+}

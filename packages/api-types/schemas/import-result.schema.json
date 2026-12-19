@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ImportResult",
+  "description": "Reply of rpc/import_catalog_source: what the import added, changed, removed and reordered, and its problems. With problems nothing was written.",
+  "type": "object",
+  "x-documented-members": true,
+  "required": [
+    "written",
+    "changed",
+    "added",
+    "changed_items",
+    "removed",
+    "reordered",
+    "problems"
+  ],
+  "properties": {
+    "written": {
+      "type": "boolean",
+      "description": "True when the draft was replaced (never for a check)."
+    },
+    "changed": {
+      "type": "boolean",
+      "description": "True when the document differs from the draft and has no problem."
+    },
+    "draft_revision": {
+      "type": "integer",
+      "description": "Draft revision after the call (the value to send with the next import)."
+    },
+    "added": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ImportChange"
+      },
+      "description": "Objects the document adds."
+    },
+    "changed_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ImportChange"
+      },
+      "description": "Objects the document changes."
+    },
+    "removed": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ImportChange"
+      },
+      "description": "Objects the document removes."
+    },
+    "reordered": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ImportChange"
+      },
+      "description": "Lists whose order changed (key: the parent feature code for options)."
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ImportProblem"
+      },
+      "description": "Problems; nothing is written when there is one."
+    },
+    "truncated": {
+      "type": "boolean",
+      "description": "True when more than 200 problems were found and only the first 200 are listed."
+    },
+    "publish_problems_hint": {
+      "type": "string",
+      "description": "Reminder that publish-level problems come from a stage publish."
+    },
+    "publish_problems_hint_uk": {
+      "type": "string",
+      "description": "The same reminder in Ukrainian."
+    }
+  },
+  "$defs": {
+    "ImportChange": {
+      "title": "ImportChange",
+      "description": "One object of the change list.",
+      "type": "object",
+      "x-documented-members": true,
+      "required": [
+        "kind",
+        "key",
+        "pointer"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "x-known-values": [
+            "currency",
+            "region",
+            "feature",
+            "option",
+            "number",
+            "text",
+            "rule",
+            "number_rule",
+            "condition",
+            "part",
+            "bom_line",
+            "price",
+            "layout",
+            "asset",
+            "poster",
+            "palette",
+            "view",
+            "binding",
+            "combination_view",
+            "combination_picture",
+            "price_list"
+          ],
+          "description": "Kind of object."
+        },
+        "key": {
+          "type": "string",
+          "description": "Its key: a code, feature/option codes, or its content for objects without a code."
+        },
+        "pointer": {
+          "type": "string",
+          "description": "JSON pointer into the document."
+        }
+      }
+    },
+    "ImportProblem": {
+      "title": "ImportProblem",
+      "description": "A problem of the document.",
+      "type": "object",
+      "x-documented-members": true,
+      "required": [
+        "code",
+        "message",
+        "pointer"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "x-known-values": [
+            "SOURCE_TOO_LARGE",
+            "SOURCE_FORMAT_UNSUPPORTED",
+            "SOURCE_STALE",
+            "SOURCE_UNKNOWN_MEMBER",
+            "SOURCE_WRONG_TYPE",
+            "SOURCE_MISSING_MEMBER",
+            "SOURCE_VALUE_OUT_OF_RANGE",
+            "SOURCE_DUPLICATE_KEY",
+            "SOURCE_UNKNOWN_REFERENCE",
+            "SOURCE_LIMIT_REACHED",
+            "SOURCE_KIND_CHANGE_REFUSED",
+            "SOURCE_DEFAULT_INVALID",
+            "SOURCE_REMOVES_COSTED_LINE",
+            "SOURCE_REMOVES_COSTED_CURRENCY",
+            "SOURCE_MEDIA_MISSING",
+            "SOURCE_REMOVES_LINKED_PRICE_LIST"
+          ],
+          "description": "Stable problem code."
+        },
+        "message": {
+          "type": "string",
+          "description": "Plain sentence for people."
+        },
+        "pointer": {
+          "type": "string",
+          "description": "JSON pointer of the offending member (empty for the whole document)."
+        },
+        "constraint": {
+          "type": "string",
+          "description": "Name of the catalog check that refused the value, when one did."
+        },
+        "message_uk": {
+          "type": "string",
+          "description": "The same sentence in Ukrainian."
+        }
+      }
+    }
+  }
+}

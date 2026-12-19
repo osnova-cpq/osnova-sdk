@@ -1,0 +1,1640 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CatalogDocument",
+  "description": "GET /v1/catalog/{version}. Immutable; the version travels in the ETag and x-ruleset-version headers, not in the body (the version hashes a ruleset that already contains this document's digest). Contains no prices.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "features",
+    "options",
+    "rules",
+    "price_lines",
+    "parts",
+    "regions",
+    "currencies",
+    "questions",
+    "ext"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Feature"
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Option"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Rule"
+          },
+          {
+            "$ref": "#/$defs/NumberRule"
+          }
+        ]
+      }
+    },
+    "price_lines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PriceLine"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Part"
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Region"
+      }
+    },
+    "currencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Currency"
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Question"
+      },
+      "description": "Reserved (guided selling): abstract questions whose answers map to technical options. Empty in this slice."
+    },
+    "ext": {
+      "$ref": "common.schema.json#/$defs/Ext"
+    },
+    "visuals": {
+      "$ref": "#/$defs/Visuals"
+    },
+    "layout": {
+      "$ref": "#/$defs/Layout"
+    },
+    "numbers": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/NumberQuestion"
+      },
+      "description": "Number questions, in index order. Present only for a catalog that has them; a catalog without them publishes the document it always did. They live in their own index space (`idx` is a number index, not a feature index)."
+    },
+    "texts": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/TextQuestion"
+      },
+      "description": "Free-text questions, in index order. Present only for a catalog that has them; a catalog without them publishes the document it always did. They live in their own index space (`idx` is a text index, not a feature or number index)."
+    },
+    "default_language": {
+      "type": "string",
+      "x-known-values": [
+        "en",
+        "uk"
+      ],
+      "description": "Default storefront language for this catalog. Absent when en."
+    },
+    "formulas": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "$ref": "#/$defs/Formula"
+      },
+      "description": "Shown formulas, ascending by `idx`. Present only for a catalog that has a shown formula; a catalog without formulas publishes the document it always did. Formulas that are not shown and option properties are never published."
+    },
+    "formula_rules": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/FormulaRule"
+      },
+      "description": "Rules over formulas, ascending by `idx`. Present only for a catalog that has them."
+    },
+    "quantity_mode": {
+      "type": "string",
+      "x-known-values": [
+        "order",
+        "per_item"
+      ],
+      "description": "How a position's quantity counts on a quote: `per_item` multiplies a position's amount by its quantity. Absent for the default `order`, where the quantity is read only by tier and block prices."
+    },
+    "order_prices": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/OrderPriceName"
+      },
+      "description": "The order-level prices of the catalog, ascending by `idx`: the names of the lines the engine's order section returns. Present only for a catalog that has an order section."
+    },
+    "product_drawing": {
+      "$ref": "#/$defs/ProductDrawingMapping",
+      "description": "The parametric drawing mapping of the catalog, by codes. Present only for a catalog that has one."
+    },
+    "configurator_url": {
+      "type": "string",
+      "description": "Optional https:// URL template for the catalog's configurator, containing one {query} placeholder in its query string. Present only when set on the catalog."
+    }
+  },
+  "$defs": {
+    "Formula": {
+      "type": "object",
+      "required": [
+        "idx",
+        "code",
+        "name",
+        "scale"
+      ],
+      "properties": {
+        "idx": {
+          "$ref": "common.schema.json#/$defs/FormulaIdx",
+          "description": "The index replies use in `values`."
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "The author's stable code."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name, for example Area."
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "description": "Unit shown after the value, for example m². Absent when the formula has none."
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6,
+          "description": "Decimal places the whole-number value stands for: 240 with scale 2 is 2.40."
+        }
+      },
+      "x-documented-members": true
+    },
+    "FormulaRule": {
+      "type": "object",
+      "required": [
+        "idx",
+        "kind",
+        "severity",
+        "message"
+      ],
+      "properties": {
+        "idx": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "External rule index: after the option rules and the number rules. Conflicts, reasons and notices name the rule by it."
+        },
+        "kind": {
+          "type": "string",
+          "x-known-values": [
+            "assert",
+            "requires",
+            "excludes"
+          ],
+          "description": "`assert`: the comparison must hold; `requires` / `excludes`: when it holds, `then` is required or excluded."
+        },
+        "severity": {
+          "type": "string",
+          "x-known-values": [
+            "error",
+            "warning",
+            "info"
+          ],
+          "description": "`error` rules restrict choices; `warning` and `info` only add notices."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "The sentence for the buyer."
+        },
+        "then": {
+          "$ref": "#/$defs/OptionRef",
+          "description": "The option a `requires` or `excludes` rule names."
+        },
+        "numbers": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "The number questions (by `idx`) the rule reads, directly or through formulas, sorted. Absent when it reads none. A conflict or notice of this rule can point the buyer to them (QA 2026-11-20)."
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "The single-choice features (by `idx`) whose options the rule reads through properties, sorted. Absent when it reads none."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Feature": {
+      "type": "object",
+      "required": [
+        "idx",
+        "code",
+        "name",
+        "kind",
+        "options",
+        "min_select",
+        "max_select",
+        "input",
+        "ranges",
+        "default_options",
+        "visible_when",
+        "group",
+        "ext"
+      ],
+      "properties": {
+        "idx": {
+          "$ref": "common.schema.json#/$defs/FeatureIdx"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/FeatureKind",
+          "description": "single_choice, multi_choice (any number of options between min_select and max_select) or boolean (a checkbox: options are [off, on])."
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/OptionIdx"
+          },
+          "description": "Option indexes in display order."
+        },
+        "min_select": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reserved (slice B). Null for single_choice."
+        },
+        "max_select": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reserved (slice B). Null for single_choice."
+        },
+        "input": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/InputSettings"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reserved (slice C). Null unless kind is number or text."
+        },
+        "ranges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Range"
+          },
+          "description": "Reserved (slice C). Empty in slice A."
+        },
+        "visible_when": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/Condition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Conditional visibility: null means always shown; otherwise the question is shown only when the trigger has one of the listed options."
+        },
+        "group": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reserved (display grouping). Null in this slice."
+        },
+        "ext": {
+          "$ref": "common.schema.json#/$defs/Ext"
+        },
+        "default_options": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 31,
+          "items": {
+            "$ref": "common.schema.json#/$defs/OptionIdx"
+          },
+          "description": "Options pre-selected when defaults are applied: at most one for single_choice and boolean (a boolean always lists its off or on option), several up to max_select for multi_choice, empty for none."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Option": {
+      "type": "object",
+      "required": [
+        "idx",
+        "feature_idx",
+        "code",
+        "name",
+        "image",
+        "bundle",
+        "ext"
+      ],
+      "properties": {
+        "idx": {
+          "$ref": "common.schema.json#/$defs/OptionIdx"
+        },
+        "feature_idx": {
+          "$ref": "common.schema.json#/$defs/FeatureIdx"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Image"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The option's picture, or null: a mirrored file (sha256, bytes, kind, alt)."
+        },
+        "bundle": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Bundle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reserved (nested bundles). Null in this slice."
+        },
+        "ext": {
+          "$ref": "common.schema.json#/$defs/Ext"
+        }
+      },
+      "x-documented-members": true
+    },
+    "Image": {
+      "$ref": "#/$defs/PictureFile",
+      "description": "An option picture: a mirrored file, fetched by its fingerprint from the asset route."
+    },
+    "InputSettings": {
+      "type": "object",
+      "required": [
+        "min",
+        "max",
+        "step",
+        "scale",
+        "unit",
+        "min_length",
+        "max_length"
+      ],
+      "properties": {
+        "min": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "step": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9,
+          "description": "Decimal places the integer value represents."
+        },
+        "unit": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min_length": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_length": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "x-documented-members": true
+    },
+    "Range": {
+      "type": "object",
+      "required": [
+        "option_idx",
+        "min",
+        "max",
+        "label"
+      ],
+      "properties": {
+        "option_idx": {
+          "$ref": "common.schema.json#/$defs/OptionIdx"
+        },
+        "min": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "x-documented-members": true
+    },
+    "OptionRef": {
+      "type": "object",
+      "required": [
+        "feature_idx",
+        "option_idx",
+        "feature_code",
+        "option_code"
+      ],
+      "properties": {
+        "feature_idx": {
+          "$ref": "common.schema.json#/$defs/FeatureIdx"
+        },
+        "option_idx": {
+          "$ref": "common.schema.json#/$defs/OptionIdx"
+        },
+        "feature_code": {
+          "type": "string"
+        },
+        "option_code": {
+          "type": "string"
+        }
+      },
+      "x-documented-members": true
+    },
+    "Rule": {
+      "type": "object",
+      "required": [
+        "idx",
+        "kind",
+        "if",
+        "then",
+        "severity",
+        "message",
+        "ext"
+      ],
+      "properties": {
+        "idx": {
+          "$ref": "common.schema.json#/$defs/RuleIdx"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/RuleKind"
+        },
+        "if": {
+          "$ref": "#/$defs/OptionRef"
+        },
+        "then": {
+          "$ref": "#/$defs/OptionRef"
+        },
+        "severity": {
+          "$ref": "common.schema.json#/$defs/Severity"
+        },
+        "message": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Plain-text explanation for the customer. Required (non-null) for warning and info; optional for error."
+        },
+        "ext": {
+          "$ref": "common.schema.json#/$defs/Ext"
+        }
+      },
+      "x-documented-members": true
+    },
+    "NumberRule": {
+      "type": "object",
+      "required": [
+        "idx",
+        "kind",
+        "severity",
+        "message",
+        "when",
+        "then",
+        "ext"
+      ],
+      "properties": {
+        "idx": {
+          "$ref": "common.schema.json#/$defs/RuleIdx"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/RuleKind"
+        },
+        "severity": {
+          "$ref": "common.schema.json#/$defs/Severity"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Plain-text explanation for the customer. Required for number rules of every severity."
+        },
+        "when": {
+          "type": "object",
+          "required": [
+            "number_idx",
+            "number_code",
+            "op",
+            "operand",
+            "value",
+            "relative"
+          ],
+          "properties": {
+            "number_idx": {
+              "$ref": "common.schema.json#/$defs/NumberIdx"
+            },
+            "number_code": {
+              "type": "string"
+            },
+            "op": {
+              "type": "string",
+              "x-known-values": [
+                "lt",
+                "le",
+                "gt",
+                "ge",
+                "eq",
+                "between"
+              ]
+            },
+            "operand": {
+              "type": "string",
+              "x-known-values": [
+                "value",
+                "min",
+                "max",
+                "default"
+              ]
+            },
+            "value": {
+              "type": "integer"
+            },
+            "value_hi": {
+              "type": "integer"
+            },
+            "relative": {
+              "type": "boolean"
+            }
+          },
+          "x-documented-members": true
+        },
+        "then": {
+          "$ref": "#/$defs/OptionRef"
+        },
+        "ext": {
+          "$ref": "common.schema.json#/$defs/Ext"
+        }
+      },
+      "x-documented-members": true
+    },
+    "PriceLine": {
+      "type": "object",
+      "required": [
+        "idx",
+        "code",
+        "name",
+        "kind",
+        "billing",
+        "period",
+        "tiers",
+        "ext"
+      ],
+      "properties": {
+        "idx": {
+          "$ref": "common.schema.json#/$defs/PriceLineIdx"
+        },
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/PriceLineKind"
+        },
+        "billing": {
+          "$ref": "common.schema.json#/$defs/BillingKind"
+        },
+        "period": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/BillingPeriod"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reserved. Null for one_time."
+        },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Tier"
+          },
+          "description": "Reserved (volume pricing). Empty in this slice."
+        },
+        "ext": {
+          "$ref": "common.schema.json#/$defs/Ext"
+        }
+      },
+      "x-documented-members": true
+    },
+    "Part": {
+      "type": "object",
+      "required": [
+        "idx",
+        "code",
+        "name"
+      ],
+      "properties": {
+        "idx": {
+          "$ref": "common.schema.json#/$defs/PartIdx"
+        },
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string",
+          "description": "Optional display unit of the part (1 to 20 characters, e.g. mm, pcs)."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Region": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "common.schema.json#/$defs/RegionCode"
+        }
+      },
+      "x-documented-members": true
+    },
+    "Currency": {
+      "type": "object",
+      "required": [
+        "code",
+        "decimals"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "common.schema.json#/$defs/CurrencyCode"
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "Digits after the decimal point of the minor unit (EUR 2, JPY 0)."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Bundle": {
+      "type": "object",
+      "required": [
+        "catalog_id",
+        "min_quantity",
+        "max_quantity"
+      ],
+      "properties": {
+        "catalog_id": {
+          "$ref": "common.schema.json#/$defs/CatalogId"
+        },
+        "min_quantity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_quantity": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "x-documented-members": true
+    },
+    "Question": {
+      "type": "object",
+      "required": [
+        "idx",
+        "code",
+        "name",
+        "answers"
+      ],
+      "properties": {
+        "idx": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Answer"
+          }
+        }
+      },
+      "x-documented-members": true
+    },
+    "Answer": {
+      "type": "object",
+      "required": [
+        "code",
+        "name",
+        "selects"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "selects": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Selection"
+          },
+          "description": "Technical selections this answer maps to."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Tier": {
+      "type": "object",
+      "required": [
+        "from_quantity",
+        "to_quantity"
+      ],
+      "properties": {
+        "from_quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "to_quantity": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "x-documented-members": true
+    },
+    "Visuals": {
+      "type": "object",
+      "description": "The pictures of a catalog: its media library and its combination views (a photograph chosen by a combination of answers). Present only for a catalog with pictures; a catalog without them publishes the document it always did. Resolve it with the resolver (npm @osnova-cpq/visual-resolver)..",
+      "required": [
+        "schema"
+      ],
+      "properties": {
+        "schema": {
+          "const": 2
+        },
+        "media": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "$ref": "#/$defs/VisualMediaItem"
+          },
+          "description": "Dense-indexed media table (0..N-1) referenced by combination views for this catalog version."
+        },
+        "combination_views": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/VisualCombinationView"
+          },
+          "description": "Views whose picture is chosen by option combination; shares the view idx space with views."
+        }
+      },
+      "x-documented-members": true
+    },
+    "VisualMediaItem": {
+      "description": "A media item in the catalog's media table: either verified bytes we host (ours) or an unverified external reference.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "sha256",
+            "format",
+            "bytes",
+            "alt"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ours"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "SHA-256 hex digest of the verified file bytes."
+            },
+            "format": {
+              "type": "string",
+              "x-known-values": [
+                "png",
+                "jpeg",
+                "webp",
+                "svg"
+              ],
+              "description": "Verified file format."
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "File size in bytes."
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "description": "Default alternative text."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "ref",
+            "alt"
+          ],
+          "properties": {
+            "kind": {
+              "const": "external"
+            },
+            "ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000,
+              "description": "External https URL or opaque identifier, returned verbatim."
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "description": "Default alternative text."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "not": {
+                "enum": [
+                  "ours",
+                  "external"
+                ]
+              }
+            }
+          },
+          "x-unknown-variant": true,
+          "description": "Forward-compatibility fallback for future media kinds."
+        }
+      ]
+    },
+    "VisualCombinationView": {
+      "type": "object",
+      "required": [
+        "idx",
+        "title",
+        "on_screen",
+        "on_quote",
+        "depends_on",
+        "slots"
+      ],
+      "properties": {
+        "idx": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "View index shared with views for tab order and layout default_view."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "on_screen": {
+          "type": "boolean"
+        },
+        "on_quote": {
+          "type": "boolean"
+        },
+        "alt_template": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "allow_blank": {
+          "type": "boolean"
+        },
+        "depends_on": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "External feature indexes this view depends on (at most 4)."
+        },
+        "slots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/VisualCombinationSlot"
+          },
+          "description": "Picture slots for this view (length 1 today; multiple stacked slots in a future release)."
+        }
+      },
+      "x-documented-members": true
+    },
+    "VisualCombinationSlot": {
+      "type": "object",
+      "required": [
+        "combinations"
+      ],
+      "properties": {
+        "base": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Dense index into visuals.media when no combination rule matches."
+        },
+        "combinations": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/VisualCombinationRule"
+          }
+        }
+      },
+      "x-documented-members": true
+    },
+    "VisualCombinationRule": {
+      "type": "object",
+      "required": [
+        "when",
+        "media"
+      ],
+      "properties": {
+        "when": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "description": "Sorted [feature_idx, option_idx] pairs that must all be selected."
+        },
+        "media": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Dense index into visuals.media."
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Optional alt override for this combination."
+        }
+      },
+      "x-documented-members": true
+    },
+    "Layout": {
+      "type": "object",
+      "description": "The wizard layout: ordered steps of sections of field groups of features, with a control hint per feature and a default view per step. Present only for a catalog whose authors wrote one; a catalog without it publishes the document it always did. Features the authors did not place are collected by the publisher in a last step with the id `other`. Clients without a layout draw one step with every feature in catalog order.",
+      "required": [
+        "steps"
+      ],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "$ref": "#/$defs/LayoutStep"
+          }
+        }
+      },
+      "x-documented-members": true
+    },
+    "LayoutStep": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "help",
+        "default_view",
+        "sections"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "help": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "default_view": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Index into visuals.views shown when the step is open."
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/LayoutSection"
+          }
+        }
+      },
+      "x-documented-members": true
+    },
+    "LayoutSection": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "help",
+        "groups"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "help": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/LayoutGroup"
+          }
+        }
+      },
+      "x-documented-members": true
+    },
+    "LayoutGroup": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "help",
+        "features"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "help": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "features": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/LayoutPlacement"
+          }
+        }
+      },
+      "x-documented-members": true
+    },
+    "LayoutPlacement": {
+      "type": "object",
+      "required": [
+        "feature_idx",
+        "control"
+      ],
+      "properties": {
+        "feature_idx": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/FeatureIdx"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The placed feature; null when the placement is a number question (`number_idx`)."
+        },
+        "control": {
+          "oneOf": [
+            {
+              "type": "string",
+              "x-known-values": [
+                "radio",
+                "dropdown",
+                "checkboxes",
+                "multiselect"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "radio or dropdown for single_choice; checkboxes or multiselect for multi_choice; null (or absent meaning) lets the client choose: below 5 options radio or checkboxes, from 5 dropdown or multiselect. A boolean is always one checkbox."
+        },
+        "number_idx": {
+          "$ref": "common.schema.json#/$defs/NumberIdx",
+          "description": "The placed number question; absent for a feature."
+        },
+        "text_idx": {
+          "$ref": "common.schema.json#/$defs/TextIdx",
+          "description": "The placed free-text question; absent for a feature or number question."
+        }
+      },
+      "x-documented-members": true
+    },
+    "TextQuestion": {
+      "type": "object",
+      "required": [
+        "idx",
+        "code",
+        "name",
+        "form",
+        "max_length",
+        "constraint",
+        "required",
+        "default",
+        "placeholder",
+        "help"
+      ],
+      "properties": {
+        "idx": {
+          "$ref": "common.schema.json#/$defs/TextIdx"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "form": {
+          "$ref": "common.schema.json#/$defs/TextForm"
+        },
+        "max_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "constraint": {
+          "$ref": "common.schema.json#/$defs/TextConstraint"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "default": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "placeholder": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "help": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visible_when": {
+          "$ref": "common.schema.json#/$defs/Condition",
+          "description": "Present only for a conditional text question: shown only when the trigger feature has one of the listed options."
+        }
+      },
+      "x-documented-members": true
+    },
+    "NumberQuestion": {
+      "type": "object",
+      "required": [
+        "idx",
+        "code",
+        "name",
+        "unit",
+        "scale",
+        "min",
+        "max",
+        "step",
+        "default",
+        "required",
+        "display",
+        "help",
+        "relative"
+      ],
+      "properties": {
+        "idx": {
+          "$ref": "common.schema.json#/$defs/NumberIdx"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 20
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9,
+          "description": "Decimal places the integer values stand for."
+        },
+        "min": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "default": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "display": {
+          "description": "A year is a scale-0 number shown without separators; a date is whole days since 1970-01-01; a time is whole minutes since midnight (0 to 1439). Dates and times have scale 0.",
+          "type": "string",
+          "x-known-values": [
+            "number",
+            "year",
+            "date",
+            "time"
+          ]
+        },
+        "help": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relative": {
+          "type": "boolean",
+          "description": "Date questions only: `min`, `max` and `default` are offsets in days from `today` instead of fixed days."
+        },
+        "visible_when": {
+          "$ref": "common.schema.json#/$defs/Condition",
+          "description": "Present only for a conditional number question: it is shown only when the trigger has one of the listed options."
+        }
+      },
+      "x-documented-members": true
+    },
+    "PictureFile": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "bytes",
+        "kind",
+        "alt"
+      ],
+      "description": "A picture the publisher fetched, inspected and mirrored. A reader fetches it from the public asset route by sha256, compares the SHA-256 of what it received, runs the inspector for kind, and uses the bytes only as an image source.",
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5242880
+        },
+        "kind": {
+          "type": "string",
+          "x-known-values": [
+            "png",
+            "jpeg",
+            "webp",
+            "svg"
+          ]
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "x-documented-members": true
+    },
+    "OrderPriceName": {
+      "type": "object",
+      "required": [
+        "idx",
+        "code",
+        "name"
+      ],
+      "properties": {
+        "idx": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31,
+          "description": "0-based index of the order price: the first member of a `lines` entry of an order section."
+        },
+        "code": {
+          "type": "string",
+          "description": "Stable code of the order price."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name shown on the order line of a quote."
+        }
+      },
+      "x-documented-members": true
+    },
+    "ProductDrawingBinding": {
+      "type": "object",
+      "description": "Where one input of the drawing comes from. Exactly one of `number`, `formula`, `feature`, `text` and `constant`; `options` goes only with `feature`.",
+      "properties": {
+        "number": {
+          "type": "string",
+          "description": "Code of a number question."
+        },
+        "formula": {
+          "type": "string",
+          "description": "Code of a shown formula."
+        },
+        "feature": {
+          "type": "string",
+          "description": "Code of a single-choice or checkbox feature."
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "For an option code of the feature, the value it stands for in the drawing; an option not listed stands for its own code."
+        },
+        "text": {
+          "type": "string",
+          "description": "Code of a text question."
+        },
+        "constant": {
+          "description": "A fixed value: a whole number, a text or true or false, as the input takes."
+        }
+      },
+      "x-documented-members": true
+    },
+    "ProductDrawingMapping": {
+      "type": "object",
+      "required": [
+        "kind",
+        "gen",
+        "bindings"
+      ],
+      "description": "A parametric drawing mapping: the product family, its generation and where each input comes from.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "The product family: `window` (windows and balcony blocks), `shade` (shutters, blinds, mosquito screens), `mirror` (LED mirrors), `door` (entrance, interior and concealed doors), `glazing` (balcony glazing and sliding systems) `shower` (shower enclosures and glass partitions), `countertop` (countertops, backsplashes and windowsills), `gate` (gates, wickets and fence sections), `canopy` (carports, pergolas and awnings), `wardrobe` (sliding-door wardrobes) or `kitchen` (straight and L-shaped kitchens)."
+        },
+        "gen": {
+          "type": "integer",
+          "description": "The generation of the family's description: 3 for `window`, 1 for `shade`, `mirror`, `door`, `glazing`, `shower`, `countertop`, `gate`, `canopy`, `wardrobe` and `kitchen`."
+        },
+        "bindings": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ProductDrawingBinding"
+          },
+          "description": "For each input of the family by its name (for example `w`, `h`, `sections`, `s1_opening`), where its value comes from. A client resolves it with the facts of the engine's reply (`@osnova-cpq/drawing`)."
+        }
+      },
+      "x-documented-members": true
+    }
+  },
+  "x-documented-members": true
+}

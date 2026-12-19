@@ -1,0 +1,7 @@
+{
+  "error": "UNSUPPORTED_VERSION",
+  "field": "v",
+  "supported": [
+    1
+  ]
+}

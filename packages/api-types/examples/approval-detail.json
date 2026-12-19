@@ -1,0 +1,18 @@
+{
+  "id": "6c15d778-a7b3-4659-9cac-2b04a6ee480c",
+  "state": "rejected",
+  "required_role": "approver",
+  "catalog_id": "3f2c4e1a-b07d-4c58-a61f-0a2b4d7c9e13",
+  "ruleset_version": "383da39d762feb0e8f594793bca84c19",
+  "currency": "EUR",
+  "net_total_minor": 320000,
+  "customer_name": "Example Ltd",
+  "created_at": "2026-12-10T09:00:00Z",
+  "expires_at": "2026-12-17T09:00:00Z",
+  "decided_at": "2026-12-10T11:30:00Z",
+  "decision_reason": "The discount is too deep for this account.",
+  "violations": [
+    { "rule": "MARGIN_BELOW_FLOOR", "limit": null, "actual": null, "role": "approver", "line": null },
+    { "rule": "LINE_DISCOUNT_ABOVE_LIMIT", "limit": 1000, "actual": 2000, "role": "approver", "line": 0 }
+  ]
+}

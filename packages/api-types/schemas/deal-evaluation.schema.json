@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DealEvaluation",
+  "description": "200 reply of POST /v1/deals/evaluate: the engine's price with the discounts applied, the margin and the verdict. Only editors, approvers and owners can ask; it carries cost and margin and so is never public.",
+  "type": "object",
+  "required": [
+    "list_total",
+    "discount_total",
+    "order_discount",
+    "net_total",
+    "lines",
+    "cost_total",
+    "margin_minor",
+    "margin_bps",
+    "line_depth_bps",
+    "order_depth_bps",
+    "within_policy",
+    "violations",
+    "required_role",
+    "input_hash"
+  ],
+  "properties": {
+    "list_total": {
+      "type": "integer"
+    },
+    "discount_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "order_discount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "net_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "idx",
+          "name",
+          "list",
+          "discount_bps",
+          "discount",
+          "net",
+          "cost"
+        ],
+        "properties": {
+          "idx": {
+            "$ref": "common.schema.json#/$defs/PriceLineIdx"
+          },
+          "name": {
+            "type": "string"
+          },
+          "list": {
+            "type": "integer"
+          },
+          "discount_bps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "discount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "net": {
+            "type": "integer"
+          },
+          "cost": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "x-documented-members": true
+      }
+    },
+    "cost_total": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "margin_minor": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "margin_bps": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Of the net price, rounded half up to a basis point."
+    },
+    "line_depth_bps": {
+      "type": "integer"
+    },
+    "order_depth_bps": {
+      "type": "integer"
+    },
+    "within_policy": {
+      "type": "boolean"
+    },
+    "violations": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Violation"
+      }
+    },
+    "required_role": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-known-values": [
+        "approver",
+        "owner"
+      ]
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "What an approval would be bound to."
+    }
+  },
+  "x-documented-members": true
+}

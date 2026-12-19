@@ -1,0 +1,394 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "roof",
+      "name": "Покриття",
+      "options": [
+        {
+          "code": "polycarbonate",
+          "name": "Полікарбонат",
+          "default": true
+        },
+        {
+          "code": "glass",
+          "name": "Загартоване скло"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Колір конструкції",
+      "options": [
+        {
+          "code": "anthracite",
+          "name": "Антрацит",
+          "default": true
+        },
+        {
+          "code": "brown",
+          "name": "Коричневий"
+        },
+        {
+          "code": "white",
+          "name": "Білий"
+        },
+        {
+          "code": "grey",
+          "name": "Сірий"
+        },
+        {
+          "code": "black",
+          "name": "Чорний"
+        }
+      ]
+    },
+    {
+      "code": "led",
+      "name": "Підсвітка",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без світильника",
+          "default": true
+        },
+        {
+          "code": "led",
+          "name": "LED-світильник"
+        }
+      ]
+    },
+    {
+      "code": "gutter",
+      "name": "Водостік",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без ринви",
+          "default": true
+        },
+        {
+          "code": "gutter",
+          "name": "Ринва з водостоком"
+        }
+      ]
+    },
+    {
+      "code": "snow",
+      "name": "Снігозатримувач",
+      "options": [
+        {
+          "code": "none",
+          "name": "Без снігозатримувача",
+          "default": true
+        },
+        {
+          "code": "snow",
+          "name": "Зі снігозатримувачем"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Ширина козирка",
+      "unit": "мм",
+      "min": 800,
+      "max": 3000,
+      "default": 1600
+    },
+    {
+      "code": "d",
+      "name": "Виліт від стіни",
+      "unit": "мм",
+      "min": 500,
+      "max": 1500,
+      "default": 900
+    },
+    {
+      "code": "h_front",
+      "name": "Висота під козирком спереду",
+      "unit": "мм",
+      "min": 2100,
+      "max": 3200,
+      "default": 2300
+    },
+    {
+      "code": "h_back",
+      "name": "Висота під козирком біля стіни",
+      "unit": "мм",
+      "min": 2100,
+      "max": 3500,
+      "default": 2500
+    },
+    {
+      "code": "tie_rise",
+      "name": "Кріплення тяг над покрівлею",
+      "unit": "мм",
+      "min": 200,
+      "max": 1200,
+      "default": 500
+    }
+  ],
+  "conditions": [],
+  "prices": [
+    {
+      "code": "p_ties",
+      "name": "Тяги та кронштейни козирка",
+      "kind": "fixed",
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "260000"
+      }
+    },
+    {
+      "code": "p_led",
+      "name": "LED-світильник під козирком",
+      "kind": "fixed",
+      "when": [
+        "led",
+        "led"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "390000"
+      }
+    },
+    {
+      "code": "p_gutter",
+      "name": "Ринва з водостоком",
+      "kind": "fixed",
+      "when": [
+        "gutter",
+        "gutter"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "340000"
+      }
+    },
+    {
+      "code": "p_snow",
+      "name": "Снігозатримувач",
+      "kind": "fixed",
+      "when": [
+        "snow",
+        "snow"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "180000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Розміри",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Розміри",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Розміри",
+                "features": [
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "d"
+                  },
+                  {
+                    "number": "h_front"
+                  },
+                  {
+                    "number": "h_back"
+                  },
+                  {
+                    "number": "tie_rise"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "frame",
+        "title": "Покриття та колір",
+        "sections": [
+          {
+            "id": "frame",
+            "title": "Покриття та колір",
+            "groups": [
+              {
+                "id": "frame",
+                "title": "Покриття та колір",
+                "features": [
+                  {
+                    "feature": "roof"
+                  },
+                  {
+                    "feature": "color"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "extras",
+        "title": "Додатково",
+        "sections": [
+          {
+            "id": "extras",
+            "title": "Додатково",
+            "groups": [
+              {
+                "id": "extras",
+                "title": "Додатково",
+                "features": [
+                  {
+                    "feature": "led"
+                  },
+                  {
+                    "feature": "gutter"
+                  },
+                  {
+                    "feature": "snow"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "roof",
+      "code": "min_slope",
+      "name": "Найменший ухил, %",
+      "values": {
+        "glass": "10",
+        "polycarbonate": "10"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Площа покрівлі в плані",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "w * d / 1000000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "d * roof.min_slope - (h_back - h_front) * 100",
+      "op": "le",
+      "right": "0",
+      "message": "Край біля стіни замалий: вода має стікати вперед з потрібним ухилом."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_polycarbonate",
+      "name": "Покрівля з каркасом: полікарбонат",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "polycarbonate"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "210000000000"
+      }
+    },
+    {
+      "code": "r_glass",
+      "name": "Покрівля з каркасом: загартоване скло",
+      "formula": "area_m2",
+      "when": [
+        "roof",
+        "glass"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "560000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Монтаж",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "350000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "canopy",
+    "gen": 1,
+    "bindings": {
+      "color": {
+        "feature": "color"
+      },
+      "d": {
+        "number": "d"
+      },
+      "drain": {
+        "constant": "front"
+      },
+      "h_back": {
+        "number": "h_back"
+      },
+      "h_front": {
+        "number": "h_front"
+      },
+      "roof": {
+        "feature": "roof"
+      },
+      "tie_rise": {
+        "number": "tie_rise"
+      },
+      "type": {
+        "constant": "awning_tie"
+      },
+      "w": {
+        "number": "w"
+      }
+    }
+  }
+}

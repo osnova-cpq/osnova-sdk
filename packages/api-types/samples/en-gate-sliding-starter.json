@@ -1,0 +1,752 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "product",
+      "name": "Fittings",
+      "options": [
+        {
+          "code": "plain",
+          "name": "Sliding gate",
+          "default": true
+        },
+        {
+          "code": "built",
+          "name": "Sliding gate with a wicket in the leaf"
+        },
+        {
+          "code": "beside",
+          "name": "Sliding gate with a wicket beside it"
+        }
+      ]
+    },
+    {
+      "code": "slide",
+      "name": "Slides towards (seen from the yard)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Left",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Right"
+        }
+      ]
+    },
+    {
+      "code": "infill",
+      "name": "Infill",
+      "options": [
+        {
+          "code": "slats",
+          "name": "Horizontal slats 100 mm",
+          "default": true
+        },
+        {
+          "code": "picket",
+          "name": "Vertical pickets 100 mm"
+        },
+        {
+          "code": "rancho",
+          "name": "Ranch: 150 mm boards"
+        },
+        {
+          "code": "corrugated",
+          "name": "Profiled sheet"
+        },
+        {
+          "code": "panel",
+          "name": "Solid panel"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Colour",
+      "options": [
+        {
+          "code": "anthracite",
+          "name": "Anthracite",
+          "default": true
+        },
+        {
+          "code": "brown",
+          "name": "Brown"
+        },
+        {
+          "code": "green",
+          "name": "Green"
+        },
+        {
+          "code": "grey",
+          "name": "Grey"
+        },
+        {
+          "code": "black",
+          "name": "Black"
+        }
+      ]
+    },
+    {
+      "code": "drive",
+      "name": "Drive",
+      "options": [
+        {
+          "code": "motor",
+          "name": "Electric motor",
+          "default": true
+        },
+        {
+          "code": "none",
+          "name": "No drive"
+        }
+      ]
+    },
+    {
+      "code": "hinge",
+      "name": "Wicket hinges (seen from the yard)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Left",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Right"
+        }
+      ]
+    },
+    {
+      "code": "swing",
+      "name": "Wicket opens",
+      "options": [
+        {
+          "code": "inward",
+          "name": "Into the yard",
+          "default": true
+        },
+        {
+          "code": "outward",
+          "name": "Onto the street"
+        }
+      ]
+    },
+    {
+      "code": "wicket_side",
+      "name": "Wicket beside the gate: at which post (seen from the yard)",
+      "options": [
+        {
+          "code": "right",
+          "name": "Right",
+          "default": true
+        },
+        {
+          "code": "left",
+          "name": "Left"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Opening width",
+      "unit": "mm",
+      "min": 2400,
+      "max": 6000,
+      "default": 4000
+    },
+    {
+      "code": "h",
+      "name": "Height from the ground to the top of the leaf",
+      "unit": "mm",
+      "min": 1500,
+      "max": 2500,
+      "default": 2000
+    },
+    {
+      "code": "counterweight",
+      "name": "Counterweight length",
+      "unit": "mm",
+      "min": 1000,
+      "max": 3000,
+      "default": 1800,
+      "help": "At least 40 % of the opening width."
+    },
+    {
+      "code": "free_run",
+      "name": "Free space along the fence from the edge of the opening",
+      "unit": "mm",
+      "min": 500,
+      "max": 20000,
+      "default": 6500,
+      "help": "How much room there is for the open gate."
+    },
+    {
+      "code": "wicket_w",
+      "name": "Wicket width",
+      "unit": "mm",
+      "min": 800,
+      "max": 1200,
+      "default": 900
+    },
+    {
+      "code": "wicket_h",
+      "name": "Wicket leaf height",
+      "unit": "mm",
+      "min": 1200,
+      "max": 2200,
+      "default": 1700
+    },
+    {
+      "code": "wicket_x",
+      "name": "Wicket: from the left edge of the opening (seen from the yard)",
+      "unit": "mm",
+      "min": 0,
+      "max": 5000,
+      "default": 500
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "number": "wicket_w"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "built"
+          ],
+          [
+            "product",
+            "beside"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "wicket_h"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "built"
+          ],
+          [
+            "product",
+            "beside"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "wicket_x"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "built"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "hinge"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "built"
+          ],
+          [
+            "product",
+            "beside"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "swing"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "built"
+          ],
+          [
+            "product",
+            "beside"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "wicket_side"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "beside"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_motor",
+      "name": "Electric motor",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "motor"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1450000"
+      }
+    },
+    {
+      "code": "p_built",
+      "name": "Wicket in the leaf",
+      "kind": "fixed",
+      "when": [
+        "product",
+        "built"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "850000"
+      }
+    },
+    {
+      "code": "p_beside",
+      "name": "Wicket beside the post",
+      "kind": "fixed",
+      "when": [
+        "product",
+        "beside"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1250000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Opening and sliding",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Opening and sliding",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Opening and sliding",
+                "features": [
+                  {
+                    "feature": "product"
+                  },
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "h"
+                  },
+                  {
+                    "feature": "slide"
+                  },
+                  {
+                    "number": "counterweight"
+                  },
+                  {
+                    "number": "free_run"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leaf",
+        "title": "Leaf and drive",
+        "sections": [
+          {
+            "id": "leaf",
+            "title": "Leaf and drive",
+            "groups": [
+              {
+                "id": "leaf",
+                "title": "Leaf and drive",
+                "features": [
+                  {
+                    "feature": "infill"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "drive"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wicket",
+        "title": "Wicket",
+        "sections": [
+          {
+            "id": "wicket",
+            "title": "Wicket",
+            "groups": [
+              {
+                "id": "wicket",
+                "title": "Wicket",
+                "features": [
+                  {
+                    "number": "wicket_w"
+                  },
+                  {
+                    "number": "wicket_h"
+                  },
+                  {
+                    "number": "wicket_x"
+                  },
+                  {
+                    "feature": "wicket_side"
+                  },
+                  {
+                    "feature": "hinge"
+                  },
+                  {
+                    "feature": "swing"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "product",
+      "code": "is_built",
+      "name": "Wicket in the leaf",
+      "values": {
+        "beside": "0",
+        "built": "1",
+        "plain": "0"
+      }
+    },
+    {
+      "feature": "product",
+      "code": "cw_pct",
+      "name": "Smallest counterweight, % of the opening",
+      "values": {
+        "beside": "40",
+        "built": "40",
+        "plain": "40"
+      }
+    },
+    {
+      "feature": "drive",
+      "code": "is_manual",
+      "name": "No drive",
+      "values": {
+        "motor": "0",
+        "none": "1"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Opening area",
+      "unit": "m²",
+      "scale": 2,
+      "expression": "w * h / 1000000",
+      "shown": true
+    },
+    {
+      "code": "run_need_mm",
+      "name": "Room needed to slide open",
+      "unit": "mm",
+      "expression": "w + 100 + counterweight",
+      "shown": true
+    },
+    {
+      "code": "leaf_len_m",
+      "name": "Full leaf length",
+      "unit": "m",
+      "scale": 2,
+      "expression": "(w + 100 + counterweight) / 1000",
+      "shown": true
+    },
+    {
+      "code": "foundation_mm",
+      "name": "Foundation length",
+      "unit": "mm",
+      "expression": "counterweight",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "w * product.cw_pct - counterweight * 100",
+      "op": "le",
+      "right": "0",
+      "message": "The counterweight must be at least 40 % of the opening width."
+    },
+    {
+      "left": "drive.is_manual * (w * h - 10000000)",
+      "op": "le",
+      "right": "0",
+      "message": "A gate with an opening over 10 m² comes only with a drive."
+    },
+    {
+      "left": "product.is_built * (60 - wicket_x)",
+      "op": "le",
+      "right": "0",
+      "message": "A wicket in the leaf cannot cover the frame: keep at least 60 mm away."
+    },
+    {
+      "left": "product.is_built * (wicket_x + wicket_w + 60 - w)",
+      "op": "le",
+      "right": "0",
+      "message": "The wicket in the leaf goes beyond the opening together with its frame."
+    },
+    {
+      "left": "product.is_built * (wicket_h + 220 - h)",
+      "op": "le",
+      "right": "0",
+      "message": "The wicket in the leaf is too high: the leaf needs its bottom and top beams."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "i_slats",
+      "name": "Leaf: horizontal slats 100 mm",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "slats"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "i_picket",
+      "name": "Leaf: vertical pickets 100 mm",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "picket"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "290000000000"
+      }
+    },
+    {
+      "code": "i_rancho",
+      "name": "Leaf: ranch: 150 mm boards",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "rancho"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "420000000000"
+      }
+    },
+    {
+      "code": "i_corrugated",
+      "name": "Leaf: profiled sheet",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "corrugated"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "220000000000"
+      }
+    },
+    {
+      "code": "i_panel",
+      "name": "Leaf: solid panel",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "panel"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "480000000000"
+      }
+    },
+    {
+      "code": "beam",
+      "name": "Carrying beam and carriages",
+      "formula": "leaf_len_m",
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "240000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Mounting",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "350000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "gate",
+    "gen": 1,
+    "bindings": {
+      "color": {
+        "feature": "color"
+      },
+      "counterweight": {
+        "number": "counterweight"
+      },
+      "drive": {
+        "feature": "drive"
+      },
+      "foundation_len": {
+        "formula": "foundation_mm"
+      },
+      "frame_w": {
+        "constant": 60
+      },
+      "free_run": {
+        "number": "free_run"
+      },
+      "gap": {
+        "feature": "infill",
+        "options": {
+          "corrugated": "0",
+          "panel": "0",
+          "picket": "40",
+          "rancho": "10",
+          "slats": "20"
+        }
+      },
+      "ground_gap": {
+        "constant": 100
+      },
+      "h": {
+        "number": "h"
+      },
+      "hinge": {
+        "feature": "hinge"
+      },
+      "infill": {
+        "feature": "infill"
+      },
+      "overlap": {
+        "constant": 100
+      },
+      "pillar_w": {
+        "constant": 100
+      },
+      "slat": {
+        "feature": "infill",
+        "options": {
+          "corrugated": "200",
+          "panel": "0",
+          "picket": "100",
+          "rancho": "150",
+          "slats": "100"
+        }
+      },
+      "slide": {
+        "feature": "slide"
+      },
+      "swing": {
+        "feature": "swing"
+      },
+      "type": {
+        "constant": "sliding"
+      },
+      "w": {
+        "number": "w"
+      },
+      "wicket": {
+        "feature": "product",
+        "options": {
+          "beside": "beside",
+          "built": "built_in",
+          "plain": "none"
+        }
+      },
+      "wicket_h": {
+        "number": "wicket_h"
+      },
+      "wicket_side": {
+        "feature": "wicket_side"
+      },
+      "wicket_w": {
+        "number": "wicket_w"
+      },
+      "wicket_x": {
+        "number": "wicket_x"
+      }
+    }
+  }
+}

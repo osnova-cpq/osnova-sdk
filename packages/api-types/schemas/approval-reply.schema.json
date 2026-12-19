@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ApprovalSubmitReply",
+  "description": "201 reply of POST /v1/approvals.",
+  "type": "object",
+  "required": [
+    "id",
+    "state",
+    "required_role",
+    "expires_at",
+    "input_hash"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Unique approval request UUID."
+    },
+    "state": {
+      "const": "pending",
+      "description": "Initial approval workflow state (`pending`)."
+    },
+    "required_role": {
+      "type": "string",
+      "description": "Minimum organization role required to approve (`approver` or `owner`).",
+      "x-known-values": [
+        "approver",
+        "owner"
+      ]
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 8601 UTC timestamp when the approval request expires, or null if non-expiring."
+    },
+    "input_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "32-hex-character hash binding the approval to the exact quote inputs."
+    }
+  },
+  "x-documented-members": true
+}

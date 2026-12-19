@@ -1,0 +1,747 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "preset",
+      "name": "Kitchen layout",
+      "options": [
+        {
+          "code": "straight_classic",
+          "name": "Straight classic (5 modules with a fridge)",
+          "default": true
+        },
+        {
+          "code": "straight_compact",
+          "name": "Straight compact (3 modules)"
+        },
+        {
+          "code": "l_left_classic",
+          "name": "L-shaped left (7 modules)"
+        },
+        {
+          "code": "l_right_classic",
+          "name": "L-shaped right (7 modules)"
+        }
+      ]
+    },
+    {
+      "code": "turn",
+      "name": "Turn of wing b (facing wall a)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Left",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Right"
+        }
+      ]
+    },
+    {
+      "code": "facade_series",
+      "name": "Front series",
+      "options": [
+        {
+          "code": "classic",
+          "name": "Classic (18 mm chipboard, modules up to 800 mm)"
+        },
+        {
+          "code": "mdf_matt",
+          "name": "Matt MDF (modules up to 900 mm)",
+          "default": true
+        },
+        {
+          "code": "acrylic",
+          "name": "Gloss acrylic (modules up to 900 mm)"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Front colour",
+      "options": [
+        {
+          "code": "white",
+          "name": "White",
+          "default": true
+        },
+        {
+          "code": "grey",
+          "name": "Grey"
+        },
+        {
+          "code": "oak",
+          "name": "Oak"
+        },
+        {
+          "code": "walnut",
+          "name": "Walnut"
+        },
+        {
+          "code": "graphite",
+          "name": "Graphite"
+        },
+        {
+          "code": "beige",
+          "name": "Beige"
+        }
+      ]
+    },
+    {
+      "code": "countertop_mat",
+      "name": "Worktop",
+      "options": [
+        {
+          "code": "hpl_38",
+          "name": "HPL laminate 38 mm",
+          "default": true
+        },
+        {
+          "code": "quartz_20",
+          "name": "Quartz 20 mm"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "a_len",
+      "name": "Wall a: length",
+      "unit": "mm",
+      "min": 2400,
+      "max": 6000,
+      "default": 3200
+    },
+    {
+      "code": "b_len",
+      "name": "Wall b: length (with the corner)",
+      "unit": "mm",
+      "min": 2400,
+      "max": 6000,
+      "default": 2600
+    },
+    {
+      "code": "plinth_h",
+      "name": "Plinth height",
+      "unit": "mm",
+      "min": 100,
+      "max": 150,
+      "default": 100
+    },
+    {
+      "code": "counter_h",
+      "name": "Worktop height from the floor",
+      "unit": "mm",
+      "min": 820,
+      "max": 920,
+      "default": 860
+    },
+    {
+      "code": "apron_h",
+      "name": "Splashback height",
+      "unit": "mm",
+      "min": 500,
+      "max": 700,
+      "default": 600
+    },
+    {
+      "code": "upper_h",
+      "name": "Wall cabinet height",
+      "unit": "mm",
+      "min": 600,
+      "max": 920,
+      "default": 720
+    },
+    {
+      "code": "ceiling_h",
+      "name": "Ceiling height",
+      "unit": "mm",
+      "min": 2400,
+      "max": 3500,
+      "default": 2700
+    },
+    {
+      "code": "m1_w",
+      "name": "Zone 1 (sink / cabinet): width",
+      "unit": "mm",
+      "min": 600,
+      "max": 800,
+      "default": 800
+    },
+    {
+      "code": "m2_w",
+      "name": "Zone 2 (drawers / work area): width",
+      "unit": "mm",
+      "min": 450,
+      "max": 800,
+      "default": 600
+    },
+    {
+      "code": "m3_w",
+      "name": "Zone 3 (hob / sink): width",
+      "unit": "mm",
+      "min": 600,
+      "max": 900,
+      "default": 600
+    },
+    {
+      "code": "m4_w",
+      "name": "Zone 4 (cabinet): width",
+      "unit": "mm",
+      "min": 450,
+      "max": 600,
+      "default": 600
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "preset",
+        "l_left_classic"
+      ],
+      "then": [
+        "turn",
+        "right"
+      ],
+      "message": "The left layout needs wing b turned to the left."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "preset",
+        "l_right_classic"
+      ],
+      "then": [
+        "turn",
+        "left"
+      ],
+      "message": "The right layout needs wing b turned to the right."
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "feature": "turn"
+      },
+      "when": {
+        "options": [
+          [
+            "preset",
+            "l_left_classic"
+          ],
+          [
+            "preset",
+            "l_right_classic"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "b_len"
+      },
+      "when": {
+        "options": [
+          [
+            "preset",
+            "l_left_classic"
+          ],
+          [
+            "preset",
+            "l_right_classic"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "m1_w"
+      },
+      "when": {
+        "options": [
+          [
+            "preset",
+            "straight_classic"
+          ],
+          [
+            "preset",
+            "straight_compact"
+          ],
+          [
+            "preset",
+            "l_right_classic"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "m4_w"
+      },
+      "when": {
+        "options": [
+          [
+            "preset",
+            "straight_classic"
+          ],
+          [
+            "preset",
+            "l_left_classic"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_l_corner_l",
+      "name": "Corner module and worktop joint",
+      "kind": "fixed",
+      "when": [
+        "preset",
+        "l_left_classic"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "650000"
+      }
+    },
+    {
+      "code": "p_l_corner_r",
+      "name": "Corner module and worktop joint",
+      "kind": "fixed",
+      "when": [
+        "preset",
+        "l_right_classic"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "650000"
+      }
+    },
+    {
+      "code": "p_quartz",
+      "name": "Quartz worktop surcharge",
+      "kind": "fixed",
+      "when": [
+        "countertop_mat",
+        "quartz_20"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1400000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "plan",
+        "title": "Layout",
+        "sections": [
+          {
+            "id": "plan",
+            "title": "Layout",
+            "groups": [
+              {
+                "id": "plan",
+                "title": "Layout",
+                "features": [
+                  {
+                    "feature": "preset"
+                  },
+                  {
+                    "feature": "turn"
+                  },
+                  {
+                    "number": "a_len"
+                  },
+                  {
+                    "number": "b_len"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "zones",
+        "title": "Zone widths",
+        "sections": [
+          {
+            "id": "zones",
+            "title": "Zone widths",
+            "groups": [
+              {
+                "id": "zones",
+                "title": "Zone widths",
+                "features": [
+                  {
+                    "number": "m1_w"
+                  },
+                  {
+                    "number": "m2_w"
+                  },
+                  {
+                    "number": "m3_w"
+                  },
+                  {
+                    "number": "m4_w"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heights",
+        "title": "Heights",
+        "sections": [
+          {
+            "id": "heights",
+            "title": "Heights",
+            "groups": [
+              {
+                "id": "heights",
+                "title": "Heights",
+                "features": [
+                  {
+                    "number": "plinth_h"
+                  },
+                  {
+                    "number": "counter_h"
+                  },
+                  {
+                    "number": "apron_h"
+                  },
+                  {
+                    "number": "upper_h"
+                  },
+                  {
+                    "number": "ceiling_h"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "title": "Materials",
+        "sections": [
+          {
+            "id": "finish",
+            "title": "Materials",
+            "groups": [
+              {
+                "id": "finish",
+                "title": "Materials",
+                "features": [
+                  {
+                    "feature": "facade_series"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "countertop_mat"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "preset",
+      "code": "extra_m",
+      "name": "Length of the extra modules, mm",
+      "values": {
+        "l_left_classic": "2800",
+        "l_right_classic": "2800",
+        "straight_classic": "600",
+        "straight_compact": "0"
+      }
+    },
+    {
+      "feature": "preset",
+      "code": "other_max",
+      "name": "Max. width of the other modules of wall a, mm",
+      "values": {
+        "l_left_classic": "1600",
+        "l_right_classic": "1800",
+        "straight_classic": "2000",
+        "straight_compact": "800"
+      }
+    },
+    {
+      "feature": "preset",
+      "code": "min_a",
+      "name": "Minimum length of wall a for the preset, mm",
+      "values": {
+        "l_left_classic": "2800",
+        "l_right_classic": "3000",
+        "straight_classic": "3200",
+        "straight_compact": "2400"
+      }
+    },
+    {
+      "feature": "facade_series",
+      "code": "max_w",
+      "name": "Largest module width of the series, mm",
+      "values": {
+        "acrylic": "900",
+        "classic": "800",
+        "mdf_matt": "900"
+      }
+    },
+    {
+      "feature": "facade_series",
+      "code": "min_work",
+      "name": "Smallest distance between the sink and the hob, mm",
+      "values": {
+        "acrylic": "600",
+        "classic": "450",
+        "mdf_matt": "450"
+      }
+    },
+    {
+      "feature": "facade_series",
+      "code": "top_gap",
+      "name": "Smallest gap to the ceiling, mm",
+      "values": {
+        "acrylic": "0",
+        "classic": "0",
+        "mdf_matt": "0"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "run_m",
+      "name": "Kitchen run length",
+      "unit": "m",
+      "scale": 2,
+      "expression": "(a_len + preset.extra_m) / 1000",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "counter_h + apron_h + upper_h + facade_series.top_gap - ceiling_h",
+      "op": "le",
+      "right": "0",
+      "message": "The worktop, splashback and wall cabinets together are higher than the ceiling."
+    },
+    {
+      "left": "m3_w - facade_series.max_w",
+      "op": "le",
+      "right": "0",
+      "message": "Zone 3 is wider than the chosen front series allows."
+    },
+    {
+      "left": "facade_series.min_work - m2_w",
+      "op": "le",
+      "right": "0",
+      "message": "The work area between the sink and the hob is too small for the chosen series."
+    },
+    {
+      "left": "preset.min_a - a_len",
+      "op": "le",
+      "right": "0",
+      "message": "Wall a is too short for the chosen layout."
+    },
+    {
+      "left": "m2_w + m3_w + preset.other_max - a_len",
+      "op": "le",
+      "right": "0",
+      "message": "The modules do not fit along wall a: lengthen wall a or narrow the zones."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "r_classic",
+      "name": "Kitchen, Classic series (chipboard)",
+      "formula": "run_m",
+      "when": [
+        "facade_series",
+        "classic"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "1250000000000"
+      }
+    },
+    {
+      "code": "r_mdf",
+      "name": "Kitchen, Matt MDF series",
+      "formula": "run_m",
+      "when": [
+        "facade_series",
+        "mdf_matt"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "1650000000000"
+      }
+    },
+    {
+      "code": "r_acrylic",
+      "name": "Kitchen, Gloss acrylic series",
+      "formula": "run_m",
+      "when": [
+        "facade_series",
+        "acrylic"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "2100000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Order delivery",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "200000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Kitchen installation",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "550000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "kitchen",
+    "gen": 1,
+    "bindings": {
+      "a_base": {
+        "feature": "preset",
+        "options": {
+          "l_left_classic": "corner:1000 sink drawers door",
+          "l_right_classic": "door drawers sink corner:1000",
+          "straight_classic": "sink drawers oven_hob door tall_fridge:600",
+          "straight_compact": "sink drawers oven_hob"
+        }
+      },
+      "a_len": {
+        "number": "a_len"
+      },
+      "a_upper": {
+        "feature": "preset",
+        "options": {
+          "l_left_classic": "corner:1000 door lift_up open_shelf",
+          "l_right_classic": "door lift_up open_shelf corner:1000",
+          "straight_classic": "door lift_up hood open_shelf",
+          "straight_compact": "door lift_up hood"
+        }
+      },
+      "apron_h": {
+        "number": "apron_h"
+      },
+      "b_base": {
+        "feature": "preset",
+        "options": {
+          "l_left_classic": "tall_fridge:600 oven_hob:600 door:600",
+          "l_right_classic": "door:600 oven_hob:600 tall_fridge:600",
+          "straight_classic": "none",
+          "straight_compact": "none"
+        }
+      },
+      "b_len": {
+        "number": "b_len"
+      },
+      "b_upper": {
+        "feature": "preset",
+        "options": {
+          "l_left_classic": "gap:600 hood:600 door:600",
+          "l_right_classic": "door:600 hood:600",
+          "straight_classic": "none",
+          "straight_compact": "none"
+        }
+      },
+      "ceiling_h": {
+        "number": "ceiling_h"
+      },
+      "color": {
+        "feature": "color"
+      },
+      "counter_h": {
+        "number": "counter_h"
+      },
+      "layout": {
+        "feature": "preset",
+        "options": {
+          "l_left_classic": "L",
+          "l_right_classic": "L",
+          "straight_classic": "straight",
+          "straight_compact": "straight"
+        }
+      },
+      "m1_w": {
+        "number": "m1_w"
+      },
+      "m2_w": {
+        "number": "m2_w"
+      },
+      "m3_w": {
+        "number": "m3_w"
+      },
+      "m4_w": {
+        "number": "m4_w"
+      },
+      "plinth_h": {
+        "number": "plinth_h"
+      },
+      "preset": {
+        "feature": "preset"
+      },
+      "turn": {
+        "feature": "turn"
+      },
+      "u1_w": {
+        "number": "m1_w"
+      },
+      "u2_w": {
+        "number": "m2_w"
+      },
+      "u3_w": {
+        "number": "m3_w"
+      },
+      "u4_w": {
+        "number": "m4_w"
+      },
+      "upper_h": {
+        "number": "upper_h"
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "staged_version": "0123456789abcdef0123456789abcdef",
+  "base_catalog": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+  "sample": {
+    "requested": 100,
+    "found": 42,
+    "replayed": 42,
+    "truncated": false,
+    "cutoff": "2026-05-16",
+    "next_cursor": null
+  },
+  "counts": {
+    "replayed": 42,
+    "unchanged": 30,
+    "changed": 10,
+    "now_invalid": 1,
+    "now_incomplete": 1,
+    "not_comparable": 0
+  },
+  "totals": {
+    "delta_minor": 15000,
+    "up": 8,
+    "down": 2,
+    "median_bps": 250,
+    "max_up": {
+      "quote": "00000000-0000-0000-0000-000000000001",
+      "number": "Q-2026-00012",
+      "delta_minor": 5000
+    },
+    "max_down": {
+      "quote": "00000000-0000-0000-0000-000000000002",
+      "number": "Q-2026-00005",
+      "delta_minor": -2000
+    }
+  },
+  "items": [
+    {
+      "quote": "00000000-0000-0000-0000-000000000001",
+      "number": "Q-2026-00012",
+      "issued_on": "2026-11-01",
+      "old_total": 100000,
+      "new_total": 105000,
+      "delta_minor": 5000,
+      "bps": 500,
+      "status": "changed",
+      "lines": [
+        {
+          "code": "BASE",
+          "name": "Base frame",
+          "delta_minor": 5000
+        }
+      ],
+      "reasons": []
+    }
+  ],
+  "lines": [
+    {
+      "code": "BASE",
+      "name": "Base frame",
+      "affected": 8,
+      "delta_minor": 12000
+    }
+  ]
+}

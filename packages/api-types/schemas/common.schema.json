@@ -1,0 +1,461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Osnova API: shared definitions",
+  "description": "Branded identifiers, closed code lists and small shapes shared by every contract. `x-brand` tells the type generator to emit an opaque type so that, for example, a FeatureIdx cannot be passed where an OptionIdx is expected.",
+  "$defs": {
+    "RulesetVersion": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "First 128 bits of the SHA-256 of the ruleset bytes, lowercase hex. Identifies exactly one ruleset and one catalog document.",
+      "x-brand": "RulesetVersion"
+    },
+    "CatalogId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Catalog identifier (lowercase UUID).",
+      "x-brand": "CatalogId"
+    },
+    "FeatureIdx": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "x-brand": "FeatureIdx"
+    },
+    "OptionIdx": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-brand": "OptionIdx"
+    },
+    "RuleIdx": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-brand": "RuleIdx"
+    },
+    "PartIdx": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "x-brand": "PartIdx"
+    },
+    "PriceLineIdx": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "x-brand": "PriceLineIdx"
+    },
+    "Selection": {
+      "type": "array",
+      "description": "[feature_idx, option_idx]",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/FeatureIdx"
+        },
+        {
+          "$ref": "#/$defs/OptionIdx"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "RegionCode": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]{1,8}$"
+    },
+    "CurrencyCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "RuleKind": {
+      "description": "requires(a, b): choosing a forces b. excludes(a, b): a and b never together.",
+      "type": "string",
+      "x-known-values": [
+        "requires",
+        "excludes"
+      ]
+    },
+    "FeatureKind": {
+      "description": "single_choice, multi_choice (several options between min_select and max_select) and boolean (a checkbox with exactly two options, off first) are emitted; number and text are reserved for a later slice, so adding them changes no schema. A new kind makes exhaustive consumers fail to compile.",
+      "type": "string",
+      "x-known-values": [
+        "single_choice",
+        "multi_choice",
+        "boolean",
+        "number",
+        "text"
+      ]
+    },
+    "PriceLineKind": {
+      "description": "tier_slab (whole quantity at the rate of its band), tier_range (each band's units at that band's rate) and block (included units plus overage) read the order quantity of the request. rate charges a rate per unit times the value of a formula. per_unit is reserved for slice C.",
+      "type": "string",
+      "x-known-values": [
+        "fixed",
+        "percent",
+        "sum",
+        "per_unit",
+        "tier_slab",
+        "tier_range",
+        "block",
+        "rate"
+      ]
+    },
+    "ReasonCode": {
+      "description": "Why an option is unavailable (or, for REQUIRED_BY_SELECTION and REQUIRED_BY_NUMBER, forced on). MAX_REACHED: a member of a multiple-choice feature is off because the maximum is already chosen. REQUIRED_BY_SELECTION: a member is certainly chosen because a chosen option requires it. EXCLUDED_BY_NUMBER: the option is not possible because a fired rule over a number, year, date or time question removes it (or requires another option of the same feature); rule is that rule and by_option is null. REQUIRED_BY_NUMBER: a multiple-choice member is certainly chosen because a fired rule over a number requires it. For both, by_feature is the option's own feature. EXCLUDED_BY_FORMULA: choosing the option would break a hard formula rule given the other answers; rule is that formula rule's index (after the option and number rules) and by_option is null. REQUIRED_BY_FORMULA: a multiple-choice member is certainly chosen because a formula rule requires it. New codes may be added; clients that switch exhaustively are told by their compiler.",
+      "type": "string",
+      "x-known-values": [
+        "EXCLUDED_BY_SELECTION",
+        "NO_COMPATIBLE_OPTION",
+        "MAX_REACHED",
+        "REQUIRED_BY_SELECTION",
+        "EXCLUDED_BY_NUMBER",
+        "REQUIRED_BY_NUMBER",
+        "EXCLUDED_BY_FORMULA",
+        "REQUIRED_BY_FORMULA"
+      ]
+    },
+    "ErrorCode": {
+      "type": "string",
+      "x-known-values": [
+        "MALFORMED_REQUEST",
+        "UNSUPPORTED_VERSION",
+        "REQUEST_TOO_LARGE",
+        "INDEX_OUT_OF_RANGE",
+        "QUANTITY_OUT_OF_RANGE",
+        "NUMBER_OUT_OF_RANGE",
+        "NUMBER_OFF_STEP",
+        "TODAY_REQUIRED",
+        "TEXT_TOO_LONG",
+        "TEXT_INVALID",
+        "DUPLICATE_SELECTION",
+        "ALTERNATIVES_INVALID",
+        "UNKNOWN_CONTEXT",
+        "UNKNOWN_RULESET",
+        "NO_CURRENT_VERSION",
+        "NO_PRICE_FOR_CONTEXT",
+        "RULESET_CORRUPT",
+        "BUDGET_EXCEEDED",
+        "RESPONSE_TOO_LARGE",
+        "INTERNAL",
+        "KEY_REQUIRED",
+        "KEY_INVALID",
+        "KEY_REVOKED",
+        "KEY_EXPIRED",
+        "KEY_KIND_NOT_ALLOWED",
+        "RATE_LIMITED",
+        "ACCESS_UNAVAILABLE"
+      ]
+    },
+    "Severity": {
+      "description": "error: hard block, restricts choices and prohibits finalizing. warning and info: advisory, never restrict or block. Ordered most to least severe.",
+      "type": "string",
+      "x-known-values": [
+        "error",
+        "warning",
+        "info"
+      ]
+    },
+    "BillingKind": {
+      "description": "Reserved: this slice emits one_time only.",
+      "type": "string",
+      "x-known-values": [
+        "one_time",
+        "recurring"
+      ]
+    },
+    "BillingPeriod": {
+      "description": "Reserved: recurring charge period.",
+      "type": "string",
+      "x-known-values": [
+        "month",
+        "quarter",
+        "year"
+      ]
+    },
+    "Ext": {
+      "type": "object",
+      "description": "Open extension object for custom business metadata. Keys MUST be namespaced as `vendor:name`; the engine ignores it and preserves it in the document. The one deliberate exception to closed objects.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9_.-]+$"
+      },
+      "additionalProperties": true
+    },
+    "Condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "feature_idx",
+            "options"
+          ],
+          "description": "Conditional visibility: the question is shown only when the trigger feature has at least one of the listed options chosen (or, with no choice and defaults on, as its default).",
+          "properties": {
+            "feature_idx": {
+              "$ref": "#/$defs/FeatureIdx",
+              "description": "Dense 0-based index of the trigger feature."
+            },
+            "options": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/OptionIdx"
+              },
+              "description": "Options of the trigger feature."
+            }
+          },
+          "x-documented-members": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "number_idx",
+            "range"
+          ],
+          "description": "Conditional visibility triggered by a number or date/time question: the question is shown only when the trigger number has an effective value in [lo, hi].",
+          "properties": {
+            "number_idx": {
+              "$ref": "#/$defs/NumberIdx",
+              "description": "Dense 0-based index of the trigger number question."
+            },
+            "range": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer"
+              },
+              "description": "Closed interval [lo, hi] in the question's scale (calendar days since 1970-01-01 for dates, minutes for times)."
+            },
+            "relative": {
+              "type": "boolean",
+              "description": "When true, bounds are offsets relative to today (date questions only). Defaults to false."
+            }
+          },
+          "x-documented-members": true
+        }
+      ]
+    },
+    "Discounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Discounts of a quote: a percentage per price line in whole basis points, then an optional flat amount off the order in minor units. A quote of several positions names the position of a line (`position`) and may discount order lines (`order_lines`). Nothing else is accepted; the server works out every figure.",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "maxItems": 5000,
+          "description": "Per-line percentage discounts keyed by 0-based price line index (and, on a quote of several positions, by position).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "idx",
+              "bps"
+            ],
+            "properties": {
+              "idx": {
+                "$ref": "#/$defs/PriceLineIdx",
+                "description": "0-based index of the price line in the evaluation reply."
+              },
+              "bps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000,
+                "description": "1000 is 10.00%. Never above the catalog's hard limit for the line."
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 199,
+                "description": "0-based position of a quote of several positions the line belongs to; absent means the first position."
+              }
+            }
+          }
+        },
+        "order_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minor units off the order after the line discounts."
+        },
+        "order_lines": {
+          "type": "array",
+          "maxItems": 256,
+          "description": "Percentage discounts on the order lines of a quote of several positions, keyed by 0-based order price index.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "idx",
+              "bps"
+            ],
+            "properties": {
+              "catalog_id": {
+                "$ref": "#/$defs/CatalogId",
+                "description": "The catalog whose order line this is, on a quote of several catalogs; absent means the quote's own catalog."
+              },
+              "idx": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255,
+                "description": "0-based index of the order price in the catalog document's order_prices."
+              },
+              "bps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000,
+                "description": "1000 is 10.00%. Never above the catalog's hard limit for the order line."
+              }
+            }
+          }
+        }
+      }
+    },
+    "Violation": {
+      "type": "object",
+      "required": [
+        "rule",
+        "limit",
+        "actual",
+        "role",
+        "line"
+      ],
+      "properties": {
+        "rule": {
+          "type": "string",
+          "description": "Deal-desk rule code that was breached.",
+          "x-known-values": [
+            "MARGIN_BELOW_FLOOR",
+            "LINE_DISCOUNT_ABOVE_LIMIT",
+            "ORDER_DISCOUNT_ABOVE_LIMIT",
+            "COST_UNKNOWN",
+            "UNCOSTED_REMAINDER",
+            "NET_ZERO"
+          ]
+        },
+        "limit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Configured policy threshold in basis points (for margin/discount rules) or null when not applicable."
+        },
+        "actual": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Observed value in basis points (for margin/discount rules) or null when not applicable."
+        },
+        "role": {
+          "type": "string",
+          "description": "Minimum role required to approve the violation (`approver` or `owner`).",
+          "x-known-values": [
+            "approver",
+            "owner"
+          ]
+        },
+        "line": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "0-based index of the offending price line, or null for order-level violations."
+        }
+      },
+      "x-documented-members": true
+    },
+    "NumberIdx": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "x-brand": "NumberIdx",
+      "description": "Dense index of a number question in the number space (not a feature index); at most 64 per catalog."
+    },
+    "NumberAnswer": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/NumberIdx"
+        },
+        {
+          "type": "integer",
+          "minimum": -1000000000000000,
+          "maximum": 1000000000000000
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[number_idx, value]: a whole number in the question's scale (value 25 with scale 1 is 2.5)."
+    },
+    "Today": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2932896,
+      "description": "The caller's calendar day: whole days since 1970-01-01 (day 0), no time zone. The engine never reads a clock; a catalog with relative date bounds or a lead-time price needs it (TODAY_REQUIRED otherwise)."
+    },
+    "TextIdx": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15,
+      "x-brand": "TextIdx",
+      "description": "Dense index of a free-text question in the text space (not a feature or number index); at most 16 per catalog."
+    },
+    "TextAnswer": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/TextIdx"
+        },
+        {
+          "type": "string",
+          "maxLength": 500
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[text_idx, value]: a buyer's answer to a free-text question."
+    },
+    "TextForm": {
+      "description": "Single-line (`short`, at most 200 characters, no line feeds) or multi-line (`long`, at most 500 characters, line feeds allowed).",
+      "type": "string",
+      "x-known-values": [
+        "short",
+        "long"
+      ]
+    },
+    "TextConstraint": {
+      "description": "Closed set of linear-time validation rules for free-text questions; authors cannot supply a regular expression.",
+      "type": "string",
+      "x-known-values": [
+        "none",
+        "alphanumeric",
+        "code",
+        "digits",
+        "email"
+      ]
+    },
+    "FormulaIdx": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "description": "Dense index of a formula of the catalog: the catalog document's `formulas[].idx`."
+    },
+    "FormulaValue": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/FormulaIdx"
+        },
+        {
+          "type": "integer",
+          "minimum": -1000000000000000000,
+          "maximum": 1000000000000000000,
+          "description": "The value as a whole number in the formula's `scale` (240 with scale 2 is 2.40); the unit is the formula's `unit`."
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[formula_idx, value]: the value of a shown formula."
+    }
+  }
+}

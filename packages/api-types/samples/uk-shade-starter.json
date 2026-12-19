@@ -1,0 +1,1703 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "product",
+      "name": "Виріб",
+      "options": [
+        {
+          "code": "roller_shutter",
+          "name": "Захисна ролета",
+          "default": true
+        },
+        {
+          "code": "roller_blind",
+          "name": "Тканинна ролета"
+        },
+        {
+          "code": "day_night",
+          "name": "Ролета день-ніч"
+        },
+        {
+          "code": "venetian",
+          "name": "Горизонтальні жалюзі"
+        },
+        {
+          "code": "mosquito_screen",
+          "name": "Москітна сітка"
+        }
+      ]
+    },
+    {
+      "code": "mount",
+      "name": "Монтаж",
+      "options": [
+        {
+          "code": "in_reveal",
+          "name": "У проріз",
+          "default": true
+        },
+        {
+          "code": "on_wall",
+          "name": "Накладний (на стіну)"
+        },
+        {
+          "code": "in_reveal_box_inside",
+          "name": "У проріз, короб кришкою всередину"
+        },
+        {
+          "code": "on_sash",
+          "name": "На стулку вікна"
+        }
+      ]
+    },
+    {
+      "code": "slat",
+      "name": "Ламель",
+      "options": [
+        {
+          "code": "slat_39",
+          "name": "Алюмінієва 39 мм",
+          "default": true
+        },
+        {
+          "code": "slat_45",
+          "name": "Алюмінієва 45 мм"
+        },
+        {
+          "code": "slat_55",
+          "name": "Алюмінієва 55 мм, посилена"
+        },
+        {
+          "code": "slat_25",
+          "name": "Ламель жалюзі 25 мм"
+        },
+        {
+          "code": "slat_none",
+          "name": "Без ламелей"
+        }
+      ]
+    },
+    {
+      "code": "box",
+      "name": "Короб або касета",
+      "options": [
+        {
+          "code": "box_137",
+          "name": "Короб 137 мм"
+        },
+        {
+          "code": "box_165",
+          "name": "Короб 165 мм",
+          "default": true
+        },
+        {
+          "code": "box_180",
+          "name": "Короб 180 мм"
+        },
+        {
+          "code": "box_205",
+          "name": "Короб 205 мм"
+        },
+        {
+          "code": "box_cassette",
+          "name": "Касета 50 мм"
+        },
+        {
+          "code": "box_none",
+          "name": "Без короба"
+        }
+      ]
+    },
+    {
+      "code": "guides",
+      "name": "Напрямні або рамка",
+      "options": [
+        {
+          "code": "guides_53",
+          "name": "Напрямні 53 мм",
+          "default": true
+        },
+        {
+          "code": "guides_20",
+          "name": "Бічні напрямні 20 мм"
+        },
+        {
+          "code": "guides_none",
+          "name": "Без напрямних"
+        },
+        {
+          "code": "frame_25",
+          "name": "Рамка сітки 25 мм"
+        }
+      ]
+    },
+    {
+      "code": "drive",
+      "name": "Керування",
+      "options": [
+        {
+          "code": "tape",
+          "name": "Стрічка",
+          "default": true
+        },
+        {
+          "code": "crank",
+          "name": "Кривошип"
+        },
+        {
+          "code": "motor",
+          "name": "Електропривід"
+        },
+        {
+          "code": "chain",
+          "name": "Ланцюжок"
+        },
+        {
+          "code": "spring",
+          "name": "Пружина"
+        },
+        {
+          "code": "none",
+          "name": "Без керування"
+        }
+      ]
+    },
+    {
+      "code": "side",
+      "name": "Бік керування (вигляд зсередини)",
+      "options": [
+        {
+          "code": "right",
+          "name": "Праворуч",
+          "default": true
+        },
+        {
+          "code": "left",
+          "name": "Ліворуч"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Колір",
+      "options": [
+        {
+          "code": "white",
+          "name": "Білий",
+          "default": true
+        },
+        {
+          "code": "grey",
+          "name": "Сірий"
+        },
+        {
+          "code": "brown",
+          "name": "Коричневий"
+        },
+        {
+          "code": "anthracite",
+          "name": "Антрацит"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "opening_width",
+      "name": "Ширина прорізу",
+      "unit": "мм",
+      "min": 500,
+      "max": 3000,
+      "default": 1500
+    },
+    {
+      "code": "opening_height",
+      "name": "Висота прорізу",
+      "unit": "мм",
+      "min": 500,
+      "max": 2800,
+      "default": 1400
+    }
+  ],
+  "rules": [
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "mount",
+        "on_sash"
+      ],
+      "message": "Захисна ролета: варіант «На стулку вікна» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "slat",
+        "slat_25"
+      ],
+      "message": "Захисна ролета: варіант «Ламель жалюзі 25 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "slat",
+        "slat_none"
+      ],
+      "message": "Захисна ролета: варіант «Без ламелей» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "box",
+        "box_cassette"
+      ],
+      "message": "Захисна ролета: варіант «Касета 50 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "box",
+        "box_none"
+      ],
+      "message": "Захисна ролета: варіант «Без короба» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "guides",
+        "guides_20"
+      ],
+      "message": "Захисна ролета: варіант «Бічні напрямні 20 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "guides",
+        "guides_none"
+      ],
+      "message": "Захисна ролета: варіант «Без напрямних» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "guides",
+        "frame_25"
+      ],
+      "message": "Захисна ролета: варіант «Рамка сітки 25 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "drive",
+        "chain"
+      ],
+      "message": "Захисна ролета: варіант «Ланцюжок» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "drive",
+        "spring"
+      ],
+      "message": "Захисна ролета: варіант «Пружина» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_shutter"
+      ],
+      "then": [
+        "drive",
+        "none"
+      ],
+      "message": "Захисна ролета: варіант «Без керування» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "mount",
+        "in_reveal_box_inside"
+      ],
+      "message": "Тканинна ролета: варіант «У проріз, короб кришкою всередину» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "slat",
+        "slat_39"
+      ],
+      "message": "Тканинна ролета: варіант «Алюмінієва 39 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "slat",
+        "slat_45"
+      ],
+      "message": "Тканинна ролета: варіант «Алюмінієва 45 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "slat",
+        "slat_55"
+      ],
+      "message": "Тканинна ролета: варіант «Алюмінієва 55 мм, посилена» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "slat",
+        "slat_25"
+      ],
+      "message": "Тканинна ролета: варіант «Ламель жалюзі 25 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "box",
+        "box_137"
+      ],
+      "message": "Тканинна ролета: варіант «Короб 137 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "box",
+        "box_165"
+      ],
+      "message": "Тканинна ролета: варіант «Короб 165 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "box",
+        "box_180"
+      ],
+      "message": "Тканинна ролета: варіант «Короб 180 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "box",
+        "box_205"
+      ],
+      "message": "Тканинна ролета: варіант «Короб 205 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "box",
+        "box_none"
+      ],
+      "message": "Тканинна ролета: варіант «Без короба» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "guides",
+        "guides_53"
+      ],
+      "message": "Тканинна ролета: варіант «Напрямні 53 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "guides",
+        "frame_25"
+      ],
+      "message": "Тканинна ролета: варіант «Рамка сітки 25 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "drive",
+        "tape"
+      ],
+      "message": "Тканинна ролета: варіант «Стрічка» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "drive",
+        "crank"
+      ],
+      "message": "Тканинна ролета: варіант «Кривошип» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "drive",
+        "motor"
+      ],
+      "message": "Тканинна ролета: варіант «Електропривід» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "roller_blind"
+      ],
+      "then": [
+        "drive",
+        "none"
+      ],
+      "message": "Тканинна ролета: варіант «Без керування» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "mount",
+        "in_reveal_box_inside"
+      ],
+      "message": "Ролета день-ніч: варіант «У проріз, короб кришкою всередину» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "slat",
+        "slat_39"
+      ],
+      "message": "Ролета день-ніч: варіант «Алюмінієва 39 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "slat",
+        "slat_45"
+      ],
+      "message": "Ролета день-ніч: варіант «Алюмінієва 45 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "slat",
+        "slat_55"
+      ],
+      "message": "Ролета день-ніч: варіант «Алюмінієва 55 мм, посилена» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "slat",
+        "slat_25"
+      ],
+      "message": "Ролета день-ніч: варіант «Ламель жалюзі 25 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "box",
+        "box_137"
+      ],
+      "message": "Ролета день-ніч: варіант «Короб 137 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "box",
+        "box_165"
+      ],
+      "message": "Ролета день-ніч: варіант «Короб 165 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "box",
+        "box_180"
+      ],
+      "message": "Ролета день-ніч: варіант «Короб 180 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "box",
+        "box_205"
+      ],
+      "message": "Ролета день-ніч: варіант «Короб 205 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "box",
+        "box_none"
+      ],
+      "message": "Ролета день-ніч: варіант «Без короба» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "guides",
+        "guides_53"
+      ],
+      "message": "Ролета день-ніч: варіант «Напрямні 53 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "guides",
+        "frame_25"
+      ],
+      "message": "Ролета день-ніч: варіант «Рамка сітки 25 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "drive",
+        "tape"
+      ],
+      "message": "Ролета день-ніч: варіант «Стрічка» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "drive",
+        "crank"
+      ],
+      "message": "Ролета день-ніч: варіант «Кривошип» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "drive",
+        "motor"
+      ],
+      "message": "Ролета день-ніч: варіант «Електропривід» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "drive",
+        "spring"
+      ],
+      "message": "Ролета день-ніч: варіант «Пружина» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "day_night"
+      ],
+      "then": [
+        "drive",
+        "none"
+      ],
+      "message": "Ролета день-ніч: варіант «Без керування» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "mount",
+        "in_reveal_box_inside"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «У проріз, короб кришкою всередину» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "slat",
+        "slat_39"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Алюмінієва 39 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "slat",
+        "slat_45"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Алюмінієва 45 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "slat",
+        "slat_55"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Алюмінієва 55 мм, посилена» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "slat",
+        "slat_none"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Без ламелей» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "box",
+        "box_137"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Короб 137 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "box",
+        "box_165"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Короб 165 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "box",
+        "box_180"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Короб 180 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "box",
+        "box_205"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Короб 205 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "box",
+        "box_none"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Без короба» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "guides",
+        "guides_53"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Напрямні 53 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "guides",
+        "guides_20"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Бічні напрямні 20 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "guides",
+        "frame_25"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Рамка сітки 25 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "drive",
+        "tape"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Стрічка» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "drive",
+        "motor"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Електропривід» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "drive",
+        "spring"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Пружина» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "venetian"
+      ],
+      "then": [
+        "drive",
+        "none"
+      ],
+      "message": "Горизонтальні жалюзі: варіант «Без керування» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "mount",
+        "on_wall"
+      ],
+      "message": "Москітна сітка: варіант «Накладний (на стіну)» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "mount",
+        "in_reveal_box_inside"
+      ],
+      "message": "Москітна сітка: варіант «У проріз, короб кришкою всередину» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "slat",
+        "slat_39"
+      ],
+      "message": "Москітна сітка: варіант «Алюмінієва 39 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "slat",
+        "slat_45"
+      ],
+      "message": "Москітна сітка: варіант «Алюмінієва 45 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "slat",
+        "slat_55"
+      ],
+      "message": "Москітна сітка: варіант «Алюмінієва 55 мм, посилена» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "slat",
+        "slat_25"
+      ],
+      "message": "Москітна сітка: варіант «Ламель жалюзі 25 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "box",
+        "box_137"
+      ],
+      "message": "Москітна сітка: варіант «Короб 137 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "box",
+        "box_165"
+      ],
+      "message": "Москітна сітка: варіант «Короб 165 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "box",
+        "box_180"
+      ],
+      "message": "Москітна сітка: варіант «Короб 180 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "box",
+        "box_205"
+      ],
+      "message": "Москітна сітка: варіант «Короб 205 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "box",
+        "box_cassette"
+      ],
+      "message": "Москітна сітка: варіант «Касета 50 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "guides",
+        "guides_53"
+      ],
+      "message": "Москітна сітка: варіант «Напрямні 53 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "guides",
+        "guides_20"
+      ],
+      "message": "Москітна сітка: варіант «Бічні напрямні 20 мм» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "guides",
+        "guides_none"
+      ],
+      "message": "Москітна сітка: варіант «Без напрямних» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "drive",
+        "tape"
+      ],
+      "message": "Москітна сітка: варіант «Стрічка» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "drive",
+        "crank"
+      ],
+      "message": "Москітна сітка: варіант «Кривошип» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "drive",
+        "motor"
+      ],
+      "message": "Москітна сітка: варіант «Електропривід» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "drive",
+        "chain"
+      ],
+      "message": "Москітна сітка: варіант «Ланцюжок» не застосовується."
+    },
+    {
+      "kind": "excludes",
+      "if": [
+        "product",
+        "mosquito_screen"
+      ],
+      "then": [
+        "drive",
+        "spring"
+      ],
+      "message": "Москітна сітка: варіант «Пружина» не застосовується."
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_box_137",
+      "name": "Короб 137 мм",
+      "kind": "fixed",
+      "when": [
+        "box",
+        "box_137"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "90000"
+      }
+    },
+    {
+      "code": "p_box_165",
+      "name": "Короб 165 мм",
+      "kind": "fixed",
+      "when": [
+        "box",
+        "box_165"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "110000"
+      }
+    },
+    {
+      "code": "p_box_180",
+      "name": "Короб 180 мм",
+      "kind": "fixed",
+      "when": [
+        "box",
+        "box_180"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "135000"
+      }
+    },
+    {
+      "code": "p_box_205",
+      "name": "Короб 205 мм",
+      "kind": "fixed",
+      "when": [
+        "box",
+        "box_205"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "170000"
+      }
+    },
+    {
+      "code": "p_slat_45",
+      "name": "Ламель 45 мм (доплата)",
+      "kind": "fixed",
+      "when": [
+        "slat",
+        "slat_45"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "40000"
+      }
+    },
+    {
+      "code": "p_slat_55",
+      "name": "Посилена ламель 55 мм (доплата)",
+      "kind": "fixed",
+      "when": [
+        "slat",
+        "slat_55"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "p_guides_20",
+      "name": "Бічні напрямні",
+      "kind": "fixed",
+      "when": [
+        "guides",
+        "guides_20"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "30000"
+      }
+    },
+    {
+      "code": "p_motor",
+      "name": "Електропривід",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "motor"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "390000"
+      }
+    },
+    {
+      "code": "p_crank",
+      "name": "Кривошипний привід",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "crank"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "120000"
+      }
+    },
+    {
+      "code": "p_spring",
+      "name": "Пружинний механізм",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "spring"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "25000"
+      }
+    },
+    {
+      "code": "p_color",
+      "name": "Кольорове виконання (антрацит)",
+      "kind": "fixed",
+      "when": [
+        "color",
+        "anthracite"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "60000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Виріб і розміри",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Виріб і розміри",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Виріб і розміри",
+                "features": [
+                  {
+                    "feature": "product"
+                  },
+                  {
+                    "feature": "mount"
+                  },
+                  {
+                    "number": "opening_width"
+                  },
+                  {
+                    "number": "opening_height"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "title": "Комплектація",
+        "sections": [
+          {
+            "id": "build",
+            "title": "Комплектація",
+            "groups": [
+              {
+                "id": "build",
+                "title": "Комплектація",
+                "features": [
+                  {
+                    "feature": "slat"
+                  },
+                  {
+                    "feature": "box"
+                  },
+                  {
+                    "feature": "guides"
+                  },
+                  {
+                    "feature": "color"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "drive",
+        "title": "Керування",
+        "sections": [
+          {
+            "id": "drive",
+            "title": "Керування",
+            "groups": [
+              {
+                "id": "drive",
+                "title": "Керування",
+                "features": [
+                  {
+                    "feature": "drive"
+                  },
+                  {
+                    "feature": "side"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "mount",
+      "code": "over_w",
+      "name": "Нахлест за ширину прорізу, мм",
+      "values": {
+        "in_reveal": "0",
+        "in_reveal_box_inside": "0",
+        "on_sash": "0",
+        "on_wall": "100"
+      }
+    },
+    {
+      "feature": "mount",
+      "code": "above",
+      "name": "Короб над прорізом",
+      "values": {
+        "in_reveal": "0",
+        "in_reveal_box_inside": "0",
+        "on_sash": "0",
+        "on_wall": "1"
+      }
+    },
+    {
+      "feature": "box",
+      "code": "mm",
+      "name": "Висота короба, мм",
+      "values": {
+        "box_137": "137",
+        "box_165": "165",
+        "box_180": "180",
+        "box_205": "205",
+        "box_cassette": "50",
+        "box_none": "0"
+      }
+    },
+    {
+      "feature": "slat",
+      "code": "kg_m2",
+      "name": "Вага полотна, кг/м²",
+      "scale": 1,
+      "values": {
+        "slat_25": "15",
+        "slat_39": "40",
+        "slat_45": "48",
+        "slat_55": "75",
+        "slat_none": "5"
+      }
+    },
+    {
+      "feature": "slat",
+      "code": "max_area",
+      "name": "Найбільша площа, м²",
+      "scale": 1,
+      "values": {
+        "slat_25": "45",
+        "slat_39": "60",
+        "slat_45": "80",
+        "slat_55": "120",
+        "slat_none": "60"
+      }
+    },
+    {
+      "feature": "drive",
+      "code": "max_kg",
+      "name": "Найбільша вага полотна, кг",
+      "values": {
+        "chain": "8",
+        "crank": "30",
+        "motor": "90",
+        "none": "100",
+        "spring": "5",
+        "tape": "15"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "product_w",
+      "name": "Ширина виробу",
+      "unit": "мм",
+      "expression": "opening_width + mount.over_w",
+      "shown": true
+    },
+    {
+      "code": "product_h",
+      "name": "Висота виробу з коробом",
+      "unit": "мм",
+      "expression": "opening_height + box.mm * mount.above",
+      "shown": true
+    },
+    {
+      "code": "area_m2",
+      "name": "Площа виробу",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "div(product_w * product_h, 1000000, 2, half_up)",
+      "shown": true
+    },
+    {
+      "code": "weight_kg",
+      "name": "Орієнтовна вага полотна",
+      "unit": "кг",
+      "scale": 1,
+      "expression": "round(area_m2 * slat.kg_m2, 1, half_up)",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "area_m2",
+      "op": "le",
+      "right": "slat.max_area",
+      "message": "Площа завелика для цієї ламелі або тканини. Зменште проріз або виберіть міцнішу ламель."
+    },
+    {
+      "left": "weight_kg",
+      "op": "le",
+      "right": "drive.max_kg",
+      "message": "Полотно заважке для цього керування. Виберіть інший привід."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "shutter_m2",
+      "name": "Полотно і напрямні захисної ролети",
+      "formula": "area_m2",
+      "when": [
+        "product",
+        "roller_shutter"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "260000000000"
+      }
+    },
+    {
+      "code": "blind_m2",
+      "name": "Тканинна ролета",
+      "formula": "area_m2",
+      "when": [
+        "product",
+        "roller_blind"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "95000000000"
+      }
+    },
+    {
+      "code": "day_night_m2",
+      "name": "Ролета день-ніч",
+      "formula": "area_m2",
+      "when": [
+        "product",
+        "day_night"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "125000000000"
+      }
+    },
+    {
+      "code": "venetian_m2",
+      "name": "Горизонтальні жалюзі",
+      "formula": "area_m2",
+      "when": [
+        "product",
+        "venetian"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "80000000000"
+      }
+    },
+    {
+      "code": "screen_m2",
+      "name": "Москітна сітка",
+      "formula": "area_m2",
+      "when": [
+        "product",
+        "mosquito_screen"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "55000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "60000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "shade",
+    "gen": 1,
+    "bindings": {
+      "box_h": {
+        "feature": "box",
+        "options": {
+          "box_137": "137",
+          "box_165": "165",
+          "box_180": "180",
+          "box_205": "205",
+          "box_cassette": "50",
+          "box_none": "0"
+        }
+      },
+      "color": {
+        "feature": "color"
+      },
+      "drive_side": {
+        "feature": "side"
+      },
+      "drive_type": {
+        "feature": "drive"
+      },
+      "guide_w": {
+        "feature": "guides",
+        "options": {
+          "frame_25": "25",
+          "guides_20": "20",
+          "guides_53": "53",
+          "guides_none": "0"
+        }
+      },
+      "h": {
+        "formula": "product_h"
+      },
+      "mount": {
+        "feature": "mount"
+      },
+      "opening_h": {
+        "number": "opening_height"
+      },
+      "opening_w": {
+        "number": "opening_width"
+      },
+      "slat_h": {
+        "feature": "slat",
+        "options": {
+          "slat_25": "25",
+          "slat_39": "39",
+          "slat_45": "45",
+          "slat_55": "55",
+          "slat_none": "0"
+        }
+      },
+      "type": {
+        "feature": "product"
+      },
+      "w": {
+        "formula": "product_w"
+      }
+    }
+  }
+}

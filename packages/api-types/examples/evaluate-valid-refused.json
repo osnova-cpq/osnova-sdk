@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "ruleset_version": "9f2c4e1ab07d3c58e61f0a2b4d7c9e13",
+  "status": "valid",
+  "complete": true,
+  "can_finalize": true,
+  "defaults_applied": [],
+  "notices": {
+    "entries": [],
+    "truncated": false
+  },
+  "nested": [],
+  "missing_numbers": [],
+  "bom": [],
+  "price": {
+    "currency": "EUR",
+    "quantity": 1,
+    "lines": [
+      [
+        0,
+        5000
+      ],
+      [
+        1,
+        1000
+      ]
+    ],
+    "total": 6000,
+    "recurring": []
+  },
+  "refused": {
+    "numbers": [
+      [
+        1,
+        "NUMBER_OUT_OF_RANGE"
+      ]
+    ]
+  }
+}

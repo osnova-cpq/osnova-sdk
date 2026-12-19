@@ -1,0 +1,752 @@
+{
+  "format": 1,
+  "currencies": [
+    "UAH"
+  ],
+  "regions": [
+    "UA"
+  ],
+  "features": [
+    {
+      "code": "product",
+      "name": "Комплектація",
+      "options": [
+        {
+          "code": "plain",
+          "name": "Відкатні ворота",
+          "default": true
+        },
+        {
+          "code": "built",
+          "name": "Відкатні ворота з хвірткою в полотні"
+        },
+        {
+          "code": "beside",
+          "name": "Відкатні ворота з хвірткою поруч"
+        }
+      ]
+    },
+    {
+      "code": "slide",
+      "name": "Куди відкочуються (з двору)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "infill",
+      "name": "Заповнення",
+      "options": [
+        {
+          "code": "slats",
+          "name": "Горизонтальні ламелі 100 мм",
+          "default": true
+        },
+        {
+          "code": "picket",
+          "name": "Вертикальний штахет 100 мм"
+        },
+        {
+          "code": "rancho",
+          "name": "Ранчо: дошка 150 мм"
+        },
+        {
+          "code": "corrugated",
+          "name": "Профлист"
+        },
+        {
+          "code": "panel",
+          "name": "Суцільна панель"
+        }
+      ]
+    },
+    {
+      "code": "color",
+      "name": "Колір",
+      "options": [
+        {
+          "code": "anthracite",
+          "name": "Антрацит",
+          "default": true
+        },
+        {
+          "code": "brown",
+          "name": "Коричневий"
+        },
+        {
+          "code": "green",
+          "name": "Зелений"
+        },
+        {
+          "code": "grey",
+          "name": "Сірий"
+        },
+        {
+          "code": "black",
+          "name": "Чорний"
+        }
+      ]
+    },
+    {
+      "code": "drive",
+      "name": "Привід",
+      "options": [
+        {
+          "code": "motor",
+          "name": "Електропривід",
+          "default": true
+        },
+        {
+          "code": "none",
+          "name": "Без приводу"
+        }
+      ]
+    },
+    {
+      "code": "hinge",
+      "name": "Петлі хвіртки (з двору)",
+      "options": [
+        {
+          "code": "left",
+          "name": "Ліворуч",
+          "default": true
+        },
+        {
+          "code": "right",
+          "name": "Праворуч"
+        }
+      ]
+    },
+    {
+      "code": "swing",
+      "name": "Хвіртка відчиняється",
+      "options": [
+        {
+          "code": "inward",
+          "name": "У двір",
+          "default": true
+        },
+        {
+          "code": "outward",
+          "name": "На вулицю"
+        }
+      ]
+    },
+    {
+      "code": "wicket_side",
+      "name": "Хвіртка поруч: за яким стовпом (з двору)",
+      "options": [
+        {
+          "code": "right",
+          "name": "Праворуч",
+          "default": true
+        },
+        {
+          "code": "left",
+          "name": "Ліворуч"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "code": "w",
+      "name": "Ширина отвору",
+      "unit": "мм",
+      "min": 2400,
+      "max": 6000,
+      "default": 4000
+    },
+    {
+      "code": "h",
+      "name": "Висота від землі до верху полотна",
+      "unit": "мм",
+      "min": 1500,
+      "max": 2500,
+      "default": 2000
+    },
+    {
+      "code": "counterweight",
+      "name": "Довжина противаги",
+      "unit": "мм",
+      "min": 1000,
+      "max": 3000,
+      "default": 1800,
+      "help": "Щонайменше 40 % ширини отвору."
+    },
+    {
+      "code": "free_run",
+      "name": "Вільне місце вздовж паркану від краю отвору",
+      "unit": "мм",
+      "min": 500,
+      "max": 20000,
+      "default": 6500,
+      "help": "Скільки місця є для відчинених воріт."
+    },
+    {
+      "code": "wicket_w",
+      "name": "Ширина хвіртки",
+      "unit": "мм",
+      "min": 800,
+      "max": 1200,
+      "default": 900
+    },
+    {
+      "code": "wicket_h",
+      "name": "Висота полотна хвіртки",
+      "unit": "мм",
+      "min": 1200,
+      "max": 2200,
+      "default": 1700
+    },
+    {
+      "code": "wicket_x",
+      "name": "Хвіртка: від лівого краю отвору (з двору)",
+      "unit": "мм",
+      "min": 0,
+      "max": 5000,
+      "default": 500
+    }
+  ],
+  "conditions": [
+    {
+      "target": {
+        "number": "wicket_w"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "built"
+          ],
+          [
+            "product",
+            "beside"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "wicket_h"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "built"
+          ],
+          [
+            "product",
+            "beside"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "number": "wicket_x"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "built"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "hinge"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "built"
+          ],
+          [
+            "product",
+            "beside"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "swing"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "built"
+          ],
+          [
+            "product",
+            "beside"
+          ]
+        ]
+      }
+    },
+    {
+      "target": {
+        "feature": "wicket_side"
+      },
+      "when": {
+        "options": [
+          [
+            "product",
+            "beside"
+          ]
+        ]
+      }
+    }
+  ],
+  "prices": [
+    {
+      "code": "p_motor",
+      "name": "Електропривід",
+      "kind": "fixed",
+      "when": [
+        "drive",
+        "motor"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1450000"
+      }
+    },
+    {
+      "code": "p_built",
+      "name": "Хвіртка в полотні",
+      "kind": "fixed",
+      "when": [
+        "product",
+        "built"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "850000"
+      }
+    },
+    {
+      "code": "p_beside",
+      "name": "Хвіртка поруч зі стовпом",
+      "kind": "fixed",
+      "when": [
+        "product",
+        "beside"
+      ],
+      "line": true,
+      "total_input": true,
+      "amounts": {
+        "UAH": "1250000"
+      }
+    }
+  ],
+  "layout": {
+    "steps": [
+      {
+        "id": "size",
+        "title": "Отвір і відкат",
+        "sections": [
+          {
+            "id": "size",
+            "title": "Отвір і відкат",
+            "groups": [
+              {
+                "id": "size",
+                "title": "Отвір і відкат",
+                "features": [
+                  {
+                    "feature": "product"
+                  },
+                  {
+                    "number": "w"
+                  },
+                  {
+                    "number": "h"
+                  },
+                  {
+                    "feature": "slide"
+                  },
+                  {
+                    "number": "counterweight"
+                  },
+                  {
+                    "number": "free_run"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leaf",
+        "title": "Полотно та привід",
+        "sections": [
+          {
+            "id": "leaf",
+            "title": "Полотно та привід",
+            "groups": [
+              {
+                "id": "leaf",
+                "title": "Полотно та привід",
+                "features": [
+                  {
+                    "feature": "infill"
+                  },
+                  {
+                    "feature": "color"
+                  },
+                  {
+                    "feature": "drive"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wicket",
+        "title": "Хвіртка",
+        "sections": [
+          {
+            "id": "wicket",
+            "title": "Хвіртка",
+            "groups": [
+              {
+                "id": "wicket",
+                "title": "Хвіртка",
+                "features": [
+                  {
+                    "number": "wicket_w"
+                  },
+                  {
+                    "number": "wicket_h"
+                  },
+                  {
+                    "number": "wicket_x"
+                  },
+                  {
+                    "feature": "wicket_side"
+                  },
+                  {
+                    "feature": "hinge"
+                  },
+                  {
+                    "feature": "swing"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "feature": "product",
+      "code": "is_built",
+      "name": "Хвіртка в полотні",
+      "values": {
+        "beside": "0",
+        "built": "1",
+        "plain": "0"
+      }
+    },
+    {
+      "feature": "product",
+      "code": "cw_pct",
+      "name": "Найменша противага, % отвору",
+      "values": {
+        "beside": "40",
+        "built": "40",
+        "plain": "40"
+      }
+    },
+    {
+      "feature": "drive",
+      "code": "is_manual",
+      "name": "Без приводу",
+      "values": {
+        "motor": "0",
+        "none": "1"
+      }
+    }
+  ],
+  "formulas": [
+    {
+      "code": "area_m2",
+      "name": "Площа отвору",
+      "unit": "м²",
+      "scale": 2,
+      "expression": "w * h / 1000000",
+      "shown": true
+    },
+    {
+      "code": "run_need_mm",
+      "name": "Потрібне місце на відкат",
+      "unit": "мм",
+      "expression": "w + 100 + counterweight",
+      "shown": true
+    },
+    {
+      "code": "leaf_len_m",
+      "name": "Повна довжина полотна",
+      "unit": "м",
+      "scale": 2,
+      "expression": "(w + 100 + counterweight) / 1000",
+      "shown": true
+    },
+    {
+      "code": "foundation_mm",
+      "name": "Довжина фундаменту",
+      "unit": "мм",
+      "expression": "counterweight",
+      "shown": true
+    }
+  ],
+  "formula_rules": [
+    {
+      "left": "w * product.cw_pct - counterweight * 100",
+      "op": "le",
+      "right": "0",
+      "message": "Противага має бути щонайменше 40 % ширини отвору."
+    },
+    {
+      "left": "drive.is_manual * (w * h - 10000000)",
+      "op": "le",
+      "right": "0",
+      "message": "Ворота з отвором понад 10 м² — лише з приводом."
+    },
+    {
+      "left": "product.is_built * (60 - wicket_x)",
+      "op": "le",
+      "right": "0",
+      "message": "Хвіртка в полотні не може накривати раму: відступіть щонайменше 60 мм."
+    },
+    {
+      "left": "product.is_built * (wicket_x + wicket_w + 60 - w)",
+      "op": "le",
+      "right": "0",
+      "message": "Хвіртка в полотні виходить за отвір разом із рамою."
+    },
+    {
+      "left": "product.is_built * (wicket_h + 220 - h)",
+      "op": "le",
+      "right": "0",
+      "message": "Хвіртка в полотні зависока: потрібні нижня й верхня балки полотна."
+    }
+  ],
+  "rate_prices": [
+    {
+      "code": "i_slats",
+      "name": "Полотно: горизонтальні ламелі 100 мм",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "slats"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "380000000000"
+      }
+    },
+    {
+      "code": "i_picket",
+      "name": "Полотно: вертикальний штахет 100 мм",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "picket"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "290000000000"
+      }
+    },
+    {
+      "code": "i_rancho",
+      "name": "Полотно: ранчо: дошка 150 мм",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "rancho"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "420000000000"
+      }
+    },
+    {
+      "code": "i_corrugated",
+      "name": "Полотно: профлист",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "corrugated"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "220000000000"
+      }
+    },
+    {
+      "code": "i_panel",
+      "name": "Полотно: суцільна панель",
+      "formula": "area_m2",
+      "when": [
+        "infill",
+        "panel"
+      ],
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "480000000000"
+      }
+    },
+    {
+      "code": "beam",
+      "name": "Несуча балка й каретки",
+      "formula": "leaf_len_m",
+      "line": true,
+      "total_input": true,
+      "rates": {
+        "UAH": "240000000000"
+      }
+    }
+  ],
+  "quantity_mode": "per_item",
+  "order_prices": [
+    {
+      "code": "delivery",
+      "name": "Доставка замовлення",
+      "kind": "fixed",
+      "amounts": {
+        "UAH": "150000000000"
+      }
+    },
+    {
+      "code": "install",
+      "name": "Монтаж",
+      "kind": "per_position",
+      "amounts": {
+        "UAH": "350000000000"
+      }
+    }
+  ],
+  "product_drawing": {
+    "kind": "gate",
+    "gen": 1,
+    "bindings": {
+      "color": {
+        "feature": "color"
+      },
+      "counterweight": {
+        "number": "counterweight"
+      },
+      "drive": {
+        "feature": "drive"
+      },
+      "foundation_len": {
+        "formula": "foundation_mm"
+      },
+      "frame_w": {
+        "constant": 60
+      },
+      "free_run": {
+        "number": "free_run"
+      },
+      "gap": {
+        "feature": "infill",
+        "options": {
+          "corrugated": "0",
+          "panel": "0",
+          "picket": "40",
+          "rancho": "10",
+          "slats": "20"
+        }
+      },
+      "ground_gap": {
+        "constant": 100
+      },
+      "h": {
+        "number": "h"
+      },
+      "hinge": {
+        "feature": "hinge"
+      },
+      "infill": {
+        "feature": "infill"
+      },
+      "overlap": {
+        "constant": 100
+      },
+      "pillar_w": {
+        "constant": 100
+      },
+      "slat": {
+        "feature": "infill",
+        "options": {
+          "corrugated": "200",
+          "panel": "0",
+          "picket": "100",
+          "rancho": "150",
+          "slats": "100"
+        }
+      },
+      "slide": {
+        "feature": "slide"
+      },
+      "swing": {
+        "feature": "swing"
+      },
+      "type": {
+        "constant": "sliding"
+      },
+      "w": {
+        "number": "w"
+      },
+      "wicket": {
+        "feature": "product",
+        "options": {
+          "beside": "beside",
+          "built": "built_in",
+          "plain": "none"
+        }
+      },
+      "wicket_h": {
+        "number": "wicket_h"
+      },
+      "wicket_side": {
+        "feature": "wicket_side"
+      },
+      "wicket_w": {
+        "number": "wicket_w"
+      },
+      "wicket_x": {
+        "number": "wicket_x"
+      }
+    }
+  }
+}

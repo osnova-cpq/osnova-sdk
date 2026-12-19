@@ -1,0 +1,12 @@
+{
+  "catalogs": [
+    {
+      "catalog_id": "e5000000-0000-4000-8000-0000000000c1",
+      "name": "Solar power plants",
+      "summary": "On-grid and hybrid plants for an installer: panels, inverters, LFP batteries, mounting, protection and installation.",
+      "version": "557e5c05a0ff07dd3a65f6a28d724df5",
+      "published_at": "2026-12-06T11:40:02Z"
+    }
+  ],
+  "truncated": false
+}
