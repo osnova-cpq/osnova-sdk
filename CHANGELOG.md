@@ -38,7 +38,7 @@ Each package follows [Semantic Versioning](https://semver.org/) tied to the `/v1
 
 ### 1.0.0
 
-- Initial public Apache-2.0 release (not yet published).
+- Initial public Apache-2.0 release.
 - `<osnova-configurator>` custom element: configure a catalog, see the price and the pictures, and send a quote request without an account, from one script tag. Shadow DOM, theming by CSS custom properties and `::part`, no cookies or storage, works under a strict Content-Security-Policy.
 - Events `osnova-change`, `osnova-complete`, `osnova-quote-requested` and `osnova-error`; English and Ukrainian.
 

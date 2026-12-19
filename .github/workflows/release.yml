@@ -19,21 +19,23 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      # every action by commit, never by a tag that can be moved: this job holds the OIDC token npm trusts
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '>=22.14.0 <23'
           registry-url: 'https://registry.npmjs.org'
 
-      # Trusted Publishing needs npm ^11.5.1; the one that comes with Node 22 is older
-      - name: Install npm ^11.5.1
-        run: npm install -g npm@^11.5.1
+      # Trusted Publishing needs npm >= 11.5.1; the one that comes with Node 22 is older
+      - name: Install npm 11.19.1
+        run: npm install -g npm@11.19.1
 
+      # the versions of package-lock.json, which build-mirror.mjs derives from the private repository's tested lock file
       - name: Install dependencies
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, 2026-11-15
