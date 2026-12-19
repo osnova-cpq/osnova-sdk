@@ -12,26 +12,20 @@ Each package follows [Semantic Versioning](https://semver.org/) tied to the `/v1
 
 ## @osnova-cpq/client
 
-### 1.2.0
-
-- Added `errorInfo(code)` (`{ retryable, docs }`, type `ErrorInfo`) and the matching `retryable` and `docs` fields on every
-  `OsnovaError`. Both come from the same dictionary as the MCP server's tool refusals, generated from the error reference
-  (`docs/public/reference/errors.md`): `retryable` says whether repeating the same request can help, `docs` is the path of
-  the code's row on the documentation site. The SDK's own codes (`NETWORK`, `ABORTED`, `CONTRACT_VIOLATION`, ...) link to
-  the page; only `NETWORK` is retryable. `messageFor` and `Message` are unchanged.
-- Fixed: `createOsnova` works in a browser without a `fetch` option. The global `fetch`, or the one passed in, was called
-  as a method of the transport, which browsers refuse ("Illegal invocation", reported as `NETWORK`).
-- Added the session option `explainAnswered`: `options[code].reasons` also says why an option cannot replace an answer or a
-  default. The engine gives no reasons inside a decided question, so the session sends follow-up requests.
-
-### 1.1.0
-
-- Added opt-in Ukrainian error message table at `@osnova-cpq/client/locales/uk` (`MESSAGES_UK`, `messageForUk`, `SUPPORTED_LANGUAGES`) while keeping the core `@osnova-cpq/client` bundle English-only and within its 15 KB size guard.
-
 ### 1.0.0
 
 - Initial public Apache-2.0 release targeting the `/v1/` HTTP contract.
 - Race-safe `Session` with monotonic sequencing, request cancellation, microtask batching, input debouncing, `Money` value object, and optional `@osnova-cpq/client/validate` entry.
+- Opt-in Ukrainian error message table at `@osnova-cpq/client/locales/uk` (`MESSAGES_UK`, `messageForUk`, `SUPPORTED_LANGUAGES`) while keeping the core `@osnova-cpq/client` bundle English-only and within its 15 KB size guard.
+- `errorInfo(code)` (`{ retryable, docs }`, type `ErrorInfo`) and the matching `retryable` and `docs` fields on every
+  `OsnovaError`. Both come from the same dictionary as the MCP server's tool refusals, generated from the error reference
+  (`docs/public/reference/errors.md`): `retryable` says whether repeating the same request can help, `docs` is the path of
+  the code's row on the documentation site. The SDK's own codes (`NETWORK`, `ABORTED`, `CONTRACT_VIOLATION`, ...) link to
+  the page; only `NETWORK` is retryable. `messageFor` and `Message` are unchanged.
+- `createOsnova` works in a browser without a `fetch` option: the global `fetch`, or the one passed in, is never called as a
+  method of the transport, which browsers refuse ("Illegal invocation").
+- The session option `explainAnswered`: `options[code].reasons` also says why an option cannot replace an answer or a
+  default. The engine gives no reasons inside a decided question, so the session sends follow-up requests.
 
 ## @osnova-cpq/client-react
 
