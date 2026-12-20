@@ -14,7 +14,7 @@ Every request is checked before anything happens: the signature of the raw body 
 
 ## Deploy
 
-You need Node 22, a Cloudflare account, and `npx wrangler login` done once. Work in a clone of the whole repository: `npm install` takes `@osnova-cpq/api-types`, which is not on npm yet, from the packages beside this folder.
+You need Node 22, a Cloudflare account, and `npx wrangler login` done once. Work in a clone of the whole repository: there this folder is a workspace, `npm install` takes `@osnova-cpq/api-types` from the packages beside it, and the tests read its examples. The folder's own `package-lock.json` is for a copy of this folder alone: `npm ci` there installs the versions it names, from npm.
 
 ```bash
 cd examples/crm-receiver
