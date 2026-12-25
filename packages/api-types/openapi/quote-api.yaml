@@ -24,7 +24,8 @@ paths:
       description: |
         Returns buyer quote requests belonging to the caller's organization, newest first, together with `new_count`
         (the count of unhandled `new` requests over the whole organization, not only this page), and `next_cursor` when more
-        requests follow. Authenticated by an organization member's access token (under row level
+        requests follow. `over_allowance_today` counts the requests received past the organization's daily allowance during
+        this UTC day; each such item carries `over_allowance: true`. Authenticated by an organization member's access token (under row level
         security) or an organization secret key allowed to issue quotes (`osn_sk_*`). Never returns cost or margin fields.
       parameters:
         - name: environment
@@ -75,9 +76,20 @@ paths:
       description: |
         Public route authenticated with an organization's publishable key (`Authorization: Bearer osn_pk_...`).
         IP rate-limited before key hashing or database access. The catalog must be released to publishable keys
-        (`storefront_released`), the configuration is re-evaluated by the solver and refused unless valid and complete,
-        and each organization has a daily request cap. Quote requests never count toward the monthly quote quota and
-        never return cost, margin, or internal policy figures.
+        (`storefront_released`), the configuration is re-evaluated by the solver and refused unless valid and complete.
+        Each organization has a daily allowance of requests: a request past it is stored and marked `over_allowance`. A much
+        higher daily ceiling refuses, and so, past the allowance only, does a request whose positions as stored take over
+        16 KB as JSON (429 `QUOTE_REQUEST_DAILY_LIMIT_REACHED` for both). Quote requests never count toward the monthly quote
+        quota and never return cost, margin, or internal policy figures.
+
+        **Retrying.** Send the same `Idempotency-Key` with the same body and a timeout or a lost reply stores one request: the
+        repeat answers 201 with the same `id` and `Idempotent-Replayed: true`. The same key with a different body is refused
+        (422 `IDEMPOTENCY_KEY_REUSED`). A key is remembered for 24 hours and belongs to the organization and the key's environment.
+
+        A version that another replaced 30 days ago or longer takes no new request (422 `PRICES_OUT_OF_DATE`); the repeat of a
+        stored request is still answered.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
       requestBody:
         required: true
         content:
@@ -90,6 +102,7 @@ paths:
           description: The quote request was validated and recorded.
           headers:
             X-Request-Id: { $ref: "#/components/headers/RequestId" }
+            Idempotent-Replayed: { $ref: "#/components/headers/IdempotentReplayed" }
           content:
             application/json:
               schema: { $ref: ../schemas/quote-request-create-reply.schema.json }
@@ -173,8 +186,8 @@ paths:
       operationId: listQuotes
       summary: List issued quotes of the caller's organization with cursor pagination and filters.
       description: |
-        Returns issued quotes belonging to the caller's organization, newest first (ordered by `issued_on` desc, `seq` desc).
-        Authenticated by an organization secret API key (`osn_sk_*`) or an organization member's session token. Never returns cost or margin fields.
+        Returns issued quotes of the caller's organization (of every organization of a signed-in member, unless `organization_id` names one), newest first (ordered by `issued_on` desc, `seq` desc).
+        Authenticated by an organization secret API key allowed to issue quotes (`osn_sk_*`) or an organization member's session token. Never returns cost or margin fields.
       parameters:
         - name: environment
           in: query
@@ -214,6 +227,11 @@ paths:
           required: false
           description: Maximum number of quotes to return per page (1 to 50, default 20).
           schema: { type: integer, minimum: 1, maximum: 50 }
+        - name: organization_id
+          in: query
+          required: false
+          description: UUID of one of the member's organizations. Without it a session token lists the quotes of all of them; one the member does not belong to gives an empty list. A secret key always reads its own organization and this is ignored.
+          schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
       responses:
         "200":
           description: A page of quotes matching the filters.
@@ -295,7 +313,7 @@ paths:
         Returns the issued quotes a seller should chase: the buyer has not answered, the quote has not expired, and either the buyer opened
         the quote page or the quote expires within `within_days` days. Only the latest revision of a quote is listed. The most recently
         opened quote comes first; quotes nobody opened come after the opened ones. It is the list of the Follow up view in the Admin UI.
-        Authenticated by an organization secret API key (`osn_sk_*`) or an organization member's session token; a member names the
+        Authenticated by an organization secret API key allowed to issue quotes (`osn_sk_*`) or an organization member's session token; a member names the
         organization in `organization_id`. Items are those of `GET /v1/quotes`; never cost or margin.
       parameters:
         - name: within_days
@@ -348,7 +366,7 @@ paths:
       description: |
         Counts the quote requests that came in a period and the quotes issued in it: how many were opened, accepted, sent back for changes or
         expired without an answer, and the median hours between those steps. A revised quote counts once, as its latest revision. It is the
-        funnel of the Follow up view in the Admin UI. Authenticated by an organization secret API key (`osn_sk_*`) or an organization
+        funnel of the Follow up view in the Admin UI. Authenticated by an organization secret API key allowed to issue quotes (`osn_sk_*`) or an organization
         member's session token; a member names the organization in `organization_id`. Counts and hours only: no amount, cost or margin.
       parameters:
         - name: from
@@ -849,7 +867,15 @@ paths:
       description: |
         Returns the canonical JSON representation of an issued quote belonging to the caller's organization, projecting positions,
         properties, order lines, and totals from the immutable R2 snapshot without cost or margin fields. Authenticated by an
-        organization secret key (`osn_sk_*`) or an organization member's session token.
+        organization secret key allowed to issue quotes (`osn_sk_*`) or an organization member's session token.
+        Numbers are unique within one organization: a number that two of a member's organizations have is refused with
+        `MALFORMED_REQUEST` (field `organization_id`) until `organization_id` names one, or the quote is read by its id.
+      parameters:
+        - name: organization_id
+          in: query
+          required: false
+          description: UUID of one of the member's organizations; a quote of another one is `NOT_FOUND`. A secret key always reads its own organization and this is ignored.
+          schema: { type: string, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" }
       responses:
         "200":
           description: The canonical quote JSON.
@@ -860,6 +886,7 @@ paths:
               schema: { $ref: ../schemas/quote.schema.json }
               examples:
                 canonical: { externalValue: "../examples/quote-canonical.json" }
+        "400": { $ref: "#/components/responses/Error" }
         "401": { $ref: "#/components/responses/Error" }
         "403": { $ref: "#/components/responses/Error" }
         "404": { $ref: "#/components/responses/Error" }
@@ -1089,7 +1116,8 @@ paths:
         Public route used by the buyer's page. Records the buyer's one answer to the quote (`accepted` or
         `changes_requested`, with an optional comment of up to 1,000 characters) in an append-only log the organization reads
         in the quote registry (`GET /v1/quotes`, status `accepted` or `changes_requested`). A second answer, or an answer to an
-        expired quote, is `409 QUOTE_RESPONSE_INVALID`. An acceptance names the version of the confirmation wording the buyer
+        expired quote, is `409 QUOTE_RESPONSE_INVALID`, and so is `accepted` for a quote that a revision replaced
+        (`changes_requested` is still recorded). An acceptance names the version of the confirmation wording the buyer
         ticked (`consent_version`, required for `accepted`, refused for `changes_requested`); it is stored with the quote's
         content hashes, and the reply returns them. No name, e-mail, company or address of the buyer is stored. Unknown, malformed, expired and revoked tokens return the same 404.
         The quote itself never changes.

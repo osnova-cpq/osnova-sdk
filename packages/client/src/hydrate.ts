@@ -3,11 +3,14 @@
 import type { EvaluateResponse, InvalidReply, NumberAnswer, Selection, ValidReply } from '@osnova-cpq/api-types'
 import type { Catalog } from './catalog'
 import { isoFromDays } from './dates'
-import { ContractError } from './errors'
+import { ContractError, outOfStep } from './errors'
 import {
+  featureCode,
   hydrateBom,
   hydrateTrace,
   mapReason,
+  optionCode,
+  resolvePriceLine,
 } from './hydrateHelpers'
 import type {
   Configuration,
@@ -48,26 +51,17 @@ export function hydrateConfiguration(
     )
   }
 
-  if (reply.v === undefined || reply.v === null) {
+  const absent = reply.v === undefined || reply.v === null
+    ? 'v'
+    : !reply.ruleset_version ? 'ruleset_version' : !reply.status ? 'status' : null
+  if (absent) {
     throw new ContractError(
-      "Missing required member 'v' in evaluate response: the engine and this SDK may be out of step."
-    )
-  }
-
-  if (!reply.ruleset_version) {
-    throw new ContractError(
-      "Missing required member 'ruleset_version' in evaluate response: the engine and this SDK may be out of step."
-    )
-  }
-
-  if (!reply.status) {
-    throw new ContractError(
-      "Missing required member 'status' in evaluate response: the engine and this SDK may be out of step."
+      `Missing required member '${absent}' in evaluate response: the engine and this SDK may be out of step.`
     )
   }
 
   if (reply.status === 'invalid') {
-    return hydrateInvalidReply(catalog, reply, requestSelections, questionErrors, droppedAnswers)
+    return blankConfiguration(catalog, reply, hydrateConflicts(catalog, reply), droppedAnswers)
   }
 
   if (reply.status === 'valid') {
@@ -83,14 +77,29 @@ export function hydrateConfiguration(
     return hydrateValidReply(catalog, reply, requestSelections, activeFinished, questionErrors, droppedAnswers, fallbackNames, requestNumbers)
   }
 
-  return hydrateErrorReply(catalog, reply, requestSelections, questionErrors, droppedAnswers)
+  return blankConfiguration(catalog, reply, [], droppedAnswers)
 }
 
-function hydrateErrorReply(
+/** The codes of the given indexes; an index the catalog does not have is left out. */
+const codesOf = (indexes: readonly number[] | undefined, entry: (idx: number) => { code: string } | undefined): string[] =>
+  (indexes ?? []).flatMap((idx) => entry(idx)?.code || [])
+
+/** The `hidden` or `missing` lists of a reply by code. */
+function named(catalog: Catalog, features?: number[], numbers?: number[], texts?: number[]): HydratedHidden & HydratedMissing {
+  const lists = {
+    features: codesOf(features, (idx) => catalog.featureByIdx(idx)),
+    numbers: codesOf(numbers, (idx) => catalog.numberByIdx(idx)),
+    texts: codesOf(texts, (idx) => catalog.textByIdx(idx)),
+  }
+  const all = new Set([...lists.features, ...lists.numbers, ...lists.texts])
+  return { ...lists, has: (code: string) => all.has(code) }
+}
+
+/** A reply with no domains (invalid, or a status this SDK does not know): every option open, nothing priced. */
+function blankConfiguration(
   catalog: Catalog,
   reply: any,
-  _requestSelections: Selection[],
-  _questionErrors: Record<string, { code: string; message: string }>,
+  conflicts: HydratedConflict[],
   droppedAnswers: string[],
 ): Configuration {
   const features: Record<string, HydratedFeature> = {}
@@ -138,10 +147,10 @@ function hydrateErrorReply(
     values: {},
     price: null,
     bom: [],
-    hidden: { features: [], numbers: [], texts: [], has: () => false },
-    missing: { features: [], numbers: [], texts: [], has: () => false },
+    hidden: named(catalog),
+    missing: named(catalog),
     notices: [],
-    conflicts: [],
+    conflicts,
     alternatives: {},
     usesToday: false,
     defaultsApplied: [],
@@ -173,21 +182,11 @@ function hydrateValidReply(
   const domainsByFeat = new Map<number, Set<number>>()
   if (reply.domains) {
     for (const [fi, optIndices] of reply.domains) {
-      const feat = catalog.featureByIdx(fi)
-      if (!feat) {
-        throw new ContractError(
-          `Unknown feature index ${fi} in domains: the engine and this SDK may be out of step.`,
-          new RangeError(`Feature index ${fi} not found in catalog`)
-        )
-      }
+      const feat = catalog.featureByIdx(fi) ?? outOfStep(`feature index ${fi} in domains`, `Feature index ${fi}`)
       const optSet = new Set<number>()
       for (const oi of optIndices) {
-        const opt = catalog.optionByIdx(oi)
-        if (!opt) {
-          throw new ContractError(
-            `Unknown option index ${oi} for feature "${feat.code}" (index ${fi}) in domains: the engine and this SDK may be out of step.`,
-            new RangeError(`Option index ${oi} not found in catalog`)
-          )
+        if (!catalog.optionByIdx(oi)) {
+          outOfStep(`option index ${oi} for feature "${feat.code}" (index ${fi}) in domains`, `Option index ${oi}`)
         }
         optSet.add(oi)
       }
@@ -202,13 +201,7 @@ function hydrateValidReply(
     ...((reply as any).numbers ? (reply as any).numbers.map((e: any) => (Array.isArray(e) ? e[0] : e)) : []),
   ]
   for (const ni of allNumberIndices) {
-    const num = catalog.numberByIdx(ni)
-    if (!num) {
-      throw new ContractError(
-        `Unknown number question index ${ni} in reply: the engine and this SDK may be out of step.`,
-        new RangeError(`Number index ${ni} not found in catalog`)
-      )
-    }
+    if (!catalog.numberByIdx(ni)) outOfStep(`number question index ${ni} in reply`, `Number index ${ni}`)
   }
 
   // Defensively validate texts indices
@@ -218,26 +211,14 @@ function hydrateValidReply(
     ...(reply.texts ? reply.texts.map(([ti]) => ti) : []),
   ]
   for (const ti of allTextIndices) {
-    const txt = catalog.textByIdx(ti)
-    if (!txt) {
-      throw new ContractError(
-        `Unknown text question index ${ti} in reply: the engine and this SDK may be out of step.`,
-        new RangeError(`Text index ${ti} not found in catalog`)
-      )
-    }
+    if (!catalog.textByIdx(ti)) outOfStep(`text question index ${ti} in reply`, `Text index ${ti}`)
   }
 
   // Defensively validate price lines indices
   if (reply.price?.lines) {
     for (const pl of reply.price.lines) {
       const idx = Array.isArray(pl) ? pl[0] : (pl as any).idx
-      const line = catalog.priceLineByIdx(idx)
-      if (!line) {
-        throw new ContractError(
-          `Unknown price line index ${idx} in reply: the engine and this SDK may be out of step.`,
-          new RangeError(`Price line index ${idx} not found in catalog`)
-        )
-      }
+      resolvePriceLine(catalog, idx)
     }
   }
 
@@ -383,13 +364,7 @@ function hydrateValidReply(
   const values: Record<string, HydratedValue> = {}
   const formulas = (catalog.document as { formulas?: { idx: number; code: string; name: string; unit?: string; scale: number }[] }).formulas ?? []
   for (const [idx, value] of (reply as { values?: [number, number][] }).values ?? []) {
-    const f = formulas.find((x) => x.idx === idx)
-    if (!f) {
-      throw new ContractError(
-        `Unknown formula index ${idx} in reply: the engine and this SDK may be out of step.`,
-        new RangeError(`Formula index ${idx} not found in catalog`),
-      )
-    }
+    const f = formulas.find((x) => x.idx === idx) ?? outOfStep(`formula index ${idx} in reply`, `Formula index ${idx}`)
     const text = formatScaled(value, f.scale)
     values[f.code] = { code: f.code, name: f.name, unit: f.unit, scale: f.scale, value, formatted: f.unit ? `${text} ${f.unit}` : text }
   }
@@ -455,43 +430,9 @@ function hydrateValidReply(
 
   const bom = hydrateBom(catalog, reply.bom)
 
-  // 8. Hydrate hidden
-  const hiddenFeatures = (reply.hidden?.features ?? [])
-    .map((idx) => catalog.featureByIdx(idx)?.code)
-    .filter((c): c is string => Boolean(c))
-  const hiddenNumbers = (reply.hidden?.numbers ?? [])
-    .map((idx) => catalog.numberByIdx(idx)?.code)
-    .filter((c): c is string => Boolean(c))
-  const hiddenTexts = (reply.hidden?.texts ?? [])
-    .map((idx) => catalog.textByIdx(idx)?.code)
-    .filter((c): c is string => Boolean(c))
-
-  const hiddenSet = new Set([...hiddenFeatures, ...hiddenNumbers, ...hiddenTexts])
-  const hidden: HydratedHidden = {
-    features: hiddenFeatures,
-    numbers: hiddenNumbers,
-    texts: hiddenTexts,
-    has: (code: string) => hiddenSet.has(code),
-  }
-
-  // 9. Hydrate missing
-  const missingFeatures = (reply.missing?.features ?? [])
-    .map((idx) => catalog.featureByIdx(idx)?.code)
-    .filter((c): c is string => Boolean(c))
-  const missingNumbers = (reply.missing_numbers ?? [])
-    .map((idx) => catalog.numberByIdx(idx)?.code)
-    .filter((c): c is string => Boolean(c))
-  const missingTexts = (reply.missing_texts ?? [])
-    .map((idx) => catalog.textByIdx(idx)?.code)
-    .filter((c): c is string => Boolean(c))
-
-  const missingSet = new Set([...missingFeatures, ...missingNumbers, ...missingTexts])
-  const missing: HydratedMissing = {
-    features: missingFeatures,
-    numbers: missingNumbers,
-    texts: missingTexts,
-    has: (code: string) => missingSet.has(code),
-  }
+  // 8. Hydrate hidden and missing
+  const hidden: HydratedHidden = named(catalog, reply.hidden?.features, reply.hidden?.numbers, reply.hidden?.texts)
+  const missing: HydratedMissing = named(catalog, reply.missing?.features, reply.missing_numbers, reply.missing_texts)
 
   // 10. Hydrate notices
   const notices: HydratedNotice[] = (reply.notices?.entries ?? []).map((n) => {
@@ -509,9 +450,7 @@ function hydrateValidReply(
       const feat = catalog.featureByIdx(alt.feature)
       if (!feat) continue
 
-      const availableOptions = alt.domain
-        .map((idx) => catalog.optionByIdx(idx)?.code)
-        .filter((c): c is string => Boolean(c))
+      const availableOptions = codesOf(alt.domain, (idx) => catalog.optionByIdx(idx))
 
       const reasonsByOpt: Record<string, HydratedReason[]> = {}
       for (const u of alt.entries) {
@@ -532,8 +471,8 @@ function hydrateValidReply(
 
   // 12. Defaults applied
   const defaultsApplied = (reply.defaults_applied ?? []).map(([fi, oi]) => ({
-    feature: catalog.featureByIdx(fi)?.code ?? `f_${fi}`,
-    option: catalog.optionByIdx(oi)?.code ?? `o_${oi}`,
+    feature: featureCode(catalog, fi),
+    option: optionCode(catalog, oi),
   }))
 
   return {
@@ -560,21 +499,16 @@ function hydrateValidReply(
   }
 }
 
-function hydrateInvalidReply(
-  catalog: Catalog,
-  reply: InvalidReply,
-  _requestSelections: Selection[],
-  _questionErrors: Record<string, { code: string; message: string }>,
-  droppedAnswers: string[],
-): Configuration {
-  const conflicts: HydratedConflict[] = reply.conflicts.map((c) => {
+function hydrateConflicts(catalog: Catalog, reply: InvalidReply): HydratedConflict[] {
+  const feature = (fi: number) => featureCode(catalog, fi)
+  return reply.conflicts.map((c) => {
     const selections = c.selections.map(([fi, oi]) => ({
-      feature: catalog.featureByIdx(fi)?.code ?? `f_${fi}`,
-      option: catalog.optionByIdx(oi)?.code ?? `o_${oi}`,
+      feature: feature(fi),
+      option: optionCode(catalog, oi),
     }))
 
-    const finished = c.finished?.map((fi) => catalog.featureByIdx(fi)?.code ?? `f_${fi}`)
-    const limits = c.limits?.map((fi) => catalog.featureByIdx(fi)?.code ?? `f_${fi}`)
+    const finished = c.finished?.map(feature)
+    const limits = c.limits?.map(feature)
 
     const rules = c.rules.map((rIdx) => {
       return {
@@ -583,73 +517,13 @@ function hydrateInvalidReply(
       }
     })
 
-    const emptyFeature = catalog.featureByIdx(c.empty_feature)?.code ?? `f_${c.empty_feature}`
-
     return {
       selections,
       finished,
       limits,
       rules,
-      emptyFeature,
+      emptyFeature: feature(c.empty_feature),
       truncated: c.truncated,
     }
   })
-
-  // Hydrate empty/default features map for invalid response
-  const features: Record<string, HydratedFeature> = {}
-  const featureList: HydratedFeature[] = []
-
-  for (const rawFeat of catalog.document.features) {
-    const catFeat = catalog.feature(rawFeat.code)
-    const options: Record<string, HydratedOption> = {}
-    const optionList: HydratedOption[] = []
-
-    for (const catOpt of catFeat?.options ?? []) {
-      const opt: HydratedOption = {
-        code: catOpt.code,
-        name: catOpt.name,
-        state: 'available',
-        reasons: [],
-        ...(catOpt.picture ? { picture: catOpt.picture } : {}),
-      }
-      options[catOpt.code] = opt
-      optionList.push(opt)
-    }
-
-    const feat: HydratedFeature = {
-      code: rawFeat.code,
-      name: rawFeat.name,
-      kind: rawFeat.kind,
-      options,
-      optionList,
-      selected: [],
-      isFinished: false,
-    }
-    features[rawFeat.code] = feat
-    featureList.push(feat)
-  }
-
-  return {
-    status: 'invalid',
-    complete: false,
-    canFinalize: false,
-    rulesetVersion: reply.ruleset_version,
-    features,
-    featureList,
-    numbers: {},
-    texts: {},
-    values: {},
-    price: null,
-    bom: [],
-    hidden: { features: [], numbers: [], texts: [], has: () => false },
-    missing: { features: [], numbers: [], texts: [], has: () => false },
-    notices: [],
-    conflicts,
-    alternatives: {},
-    usesToday: false,
-    defaultsApplied: [],
-    dropped: droppedAnswers,
-    raw: reply,
-  }
 }
-

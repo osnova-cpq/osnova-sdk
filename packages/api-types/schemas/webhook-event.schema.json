@@ -46,6 +46,7 @@
         "publish_id": { "type": "string", "description": "`catalog.published`: the publish attempt's id." },
         "published_at": { "type": "string", "format": "date-time" },
         "created_at": { "type": "string", "format": "date-time", "description": "`quote_request.created`: when the request was admitted." },
+        "over_allowance": { "type": "boolean", "description": "`quote_request.created`: true on the first request of a UTC day that came past the organization's daily allowance, absent otherwise. No further `quote_request.created` is sent that day; read the later requests with GET /v1/quote-requests." },
         "approval_request_id": { "type": "string", "description": "`approval.requested`, `approval.decided`: the approval request's id, as POST /v1/approvals returned it; read the rest with GET /v1/approvals/{id}." },
         "state": { "type": "string", "description": "`approval.requested`: `pending`; `approval.decided`: `approved`, `rejected` or `withdrawn`." },
         "required_role": { "type": "string", "description": "`approval.requested`, `approval.decided`: the role that may decide the request, `approver` or `owner`." },

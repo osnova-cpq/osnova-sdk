@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { define, OsnovaConfiguratorElement } from '../src/index'
+import { MEDIA_CSS } from '../src/media-styles'
 import { CSS } from '../src/styles'
 
 const ROOT = resolve(__dirname, '..')
@@ -77,6 +78,7 @@ describe('public contract and duplicate registration (Rule 280)', () => {
       'osnova-change',
       'osnova-complete',
       'osnova-error',
+      'osnova-exchange',
       'osnova-quote-requested',
     ])
     expect(ifaceKeys(eventsSrc, 'OsnovaChangeDetail')).toEqual(['complete', 'configuration', 'link'])
@@ -84,6 +86,7 @@ describe('public contract and duplicate registration (Rule 280)', () => {
     expect(ifaceKeys(eventsSrc, 'OsnovaQuoteRequestedDetail')).toEqual(['id'])
     expect(ifaceKeys(eventsSrc, 'OsnovaBasketChangeDetail')).toEqual(['positions', 'size', 'total'])
     expect(ifaceKeys(eventsSrc, 'OsnovaErrorDetail')).toEqual(['code', 'during', 'message', 'retryable', 'status'])
+    expect(ifaceKeys(eventsSrc, 'OsnovaExchangeDetail')).toEqual(['durationMs', 'error', 'reply', 'request', 'requestId', 'status'])
 
     const duringLine = /during:\s*([^\n]+)/.exec(eventsSrc)![1]!
     const duringValues = [...duringLine.matchAll(/'([^']+)'/g)].map((m) => m[1]!).sort()
@@ -91,7 +94,7 @@ describe('public contract and duplicate registration (Rule 280)', () => {
   })
 
   it('locks CSS custom properties', () => {
-    const vars = [...new Set([...CSS.matchAll(/--osnova-[a-z-]+/g)].map((m) => m[0]))].sort()
+    const vars = [...new Set([...`${CSS}${MEDIA_CSS}`.matchAll(/--osnova-[a-z-]+/g)].map((m) => m[0]))].sort()
     expect(vars).toEqual([
       '--osnova-color-accent',
       '--osnova-color-accent-text',
@@ -104,10 +107,11 @@ describe('public contract and duplicate registration (Rule 280)', () => {
       '--osnova-font',
       '--osnova-gap',
       '--osnova-radius',
+      '--osnova-sticky-top',
     ])
   })
 
-  it('locks exposed ::part() names to the same twelve in the DOM source', () => {
+  it('locks exposed ::part() names to the same fourteen in the DOM source', () => {
     const exposed = new Set<string>()
     for (const file of readdirSync(resolve(ROOT, 'src')).filter((f) => f.endsWith('.ts'))) {
       const src = readRepo(`../src/${file}`)
@@ -117,7 +121,7 @@ describe('public contract and duplicate registration (Rule 280)', () => {
       expect(literals.length, `${file} sets a part that is not a string literal`).toBe(all.length)
       for (const m of literals) for (const token of (m[1] ?? m[2])!.split(/\s+/)) exposed.add(token)
     }
-    const core = ['basket', 'button', 'drawing', 'form', 'picture', 'price', 'primary', 'question', 'root', 'step', 'stepper', 'total']
+    const core = ['basket', 'button', 'drawing', 'form', 'media', 'nav', 'picture', 'price', 'primary', 'question', 'root', 'step', 'stepper', 'total']
     expect([...exposed].sort()).toEqual(core)
   })
 })

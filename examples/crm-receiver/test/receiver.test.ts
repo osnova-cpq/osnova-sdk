@@ -122,6 +122,16 @@ describe('Telegram', () => {
     expect(calls[0]!.body.text).toContain('Відкрити в Osnova');
   });
 
+  it('says once the daily allowance is passed that later requests send no message', async () => {
+    const { deps, calls } = mockFetch({ 'api.telegram.org': () => ok({ ok: true }) });
+    const event = JSON.parse(EVENT) as { data: Record<string, unknown> };
+    const env = baseEnv(new MemoryKv(), { LANGUAGE: 'en' });
+    await handle(await signed(JSON.stringify({ ...event, id: crypto.randomUUID() })), env, deps);
+    await handle(await signed(JSON.stringify({ ...event, id: crypto.randomUUID(), data: { ...event.data, over_allowance: true } })), env, deps);
+    expect(calls[0]!.body.text).not.toContain('allowance');
+    expect(calls[1]!.body.text).toContain('later requests today send no message');
+  });
+
   it('turns quote.responded into a message with the customer and the total read from the quote', async () => {
     const quote = example('quote-canonical.json');
     const body = quoteBody('quote.responded', { quote_id: quote.id, number: quote.number, kind: 'accepted', buyer: { comment: 'Please call' } });
@@ -231,6 +241,19 @@ describe('KeyCRM', () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
+  it('sends no taxes when the prices include VAT, or the tax would count twice, and names VAT in the comment', async () => {
+    // 16000.00 - 800.00 + 1500.00 = 16700.00 as entered; VAT inside at 20% is 16700.00 x 20 / 120 = 2783.33
+    const inside = { ...quote, totals: { ...quote.totals, net_minor: 1391667, vat_minor: 278333, gross_minor: 1670000, prices_include_vat: true } };
+    const { deps, calls } = mockFetch({ '/v1/quotes/': () => ok(inside), '/order': () => ok({ id: 504, grand_total: 16700 }, 201) });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await handle(await signed(issued()), baseEnv(new MemoryKv()), deps);
+    const body = calls.find((c) => c.url.endsWith('/order'))!.body;
+    expect('taxes' in body).toBe(false);
+    expect(body.products.map((p: { price: number }) => p.price)).toEqual([16000, 1500]);
+    expect(body.manager_comment).toContain('\nPrices include VAT: 2\u00a0783.33 UAH\n');
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it('makes a revision a new record, by its own number, and one order per quote across event ids', async () => {
     const kv = new MemoryKv();
     const { deps, calls } = mockFetch({ '/v1/quotes/': () => ok(quote), '/order': () => ok({ id: 504, grand_total: 20040 }, 201) });
@@ -260,10 +283,168 @@ describe('KeyCRM', () => {
     expect(calls.filter((c) => c.url.endsWith('/order'))).toHaveLength(2);
   });
 
-  it('writes nothing without a KeyCRM key and source', async () => {
+  it('writes nothing without a CRM configured', async () => {
     const { deps, calls } = mockFetch({});
-    const res = await handle(await signed(issued()), baseEnv(new MemoryKv(), { KEYCRM_API_KEY: '' }), deps);
-    expect(await res.json()).toEqual({ status: 'ignored: KeyCRM is not set up' });
+    const res = await handle(await signed(issued()), baseEnv(new MemoryKv(), { KEYCRM_API_KEY: '', SALESDRIVE_API_KEY: '', SALESDRIVE_API_URL: '' }), deps);
+    expect(await res.json()).toEqual({ status: 'ignored: no CRM is set up' });
     expect(calls).toHaveLength(0);
+  });
+});
+
+describe('SalesDrive', () => {
+  const quote = example('quote-canonical.json');
+  const issued = () => quoteBody('quote.issued', { quote_id: quote.id, number: quote.number, status: 'issued', currency: 'UAH', total_minor: 1670000 });
+  const sdUrl = 'https://demo.salesdrive.me/api/orders';
+  const sdKey = 'sd-secret-api-key-123';
+  const sdEnv = (kv: MemoryKv, extra: Record<string, string> = {}) =>
+    baseEnv(kv, { KEYCRM_API_KEY: '', KEYCRM_SOURCE_ID: '', SALESDRIVE_API_URL: sdUrl, SALESDRIVE_API_KEY: sdKey, ...extra });
+
+  it('writes one order: fixed discounts, separate order and VAT lines, X-Api-Key header, no cost or margin fields', async () => {
+    const { deps, calls } = mockFetch({
+      '/v1/quotes/': () => ok(quote),
+      'salesdrive.me/api/orders': () => ok({ success: true, data: { orderId: 901, paymentAmount: 20040 } }, 201),
+    });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const res = await handle(await signed(issued()), sdEnv(new MemoryKv()), deps);
+    expect(await res.json()).toEqual({ status: 'salesdrive order created' });
+    const post = calls.find((c) => c.url.includes('salesdrive.me'))!;
+    expect(post.url).toBe(sdUrl);
+    expect((post.init!.headers as Record<string, string>)['x-api-key']).toBe(sdKey);
+    expect(post.body).toEqual({
+      getResultData: 1,
+      externalId: 'Q-2026-00012',
+      fName: 'TOV Sontse',
+      comment: 'Osnova quote Q-2026-00012 (revises Q-2026-00011), valid until 2026-12-25\nAddress: Kyiv, Peremohy Ave 10\nAdmin UI: https://admin.example.com/quotes',
+      products: [
+        { name: 'Kitchen window', price: 16000, discount: 800, amount: 1, description: 'Profile: 5-chamber; Width: 1200 mm; Quantity: 2' },
+        { name: 'Delivery', price: 1500, discount: 0, amount: 1 },
+        { name: 'VAT', price: 3340, discount: 0, amount: 1 },
+      ],
+    });
+    expect(JSON.stringify(post.body)).not.toMatch(/costPrice|purchased_price|margin|"cost"|"sku"/);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('sends order-level fixed discount and omits VAT line for a seller without VAT', async () => {
+    const plain = { ...quote, totals: { ...quote.totals, order_discount_minor: 25000, vat_minor: null, gross_minor: null, net_minor: 1645000 } };
+    const { deps, calls } = mockFetch({
+      '/v1/quotes/': () => ok(plain),
+      'salesdrive.me/api/orders': () => ok({ success: true, data: { orderId: 902, paymentAmount: 16450 } }, 201),
+    });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await handle(await signed(issued()), sdEnv(new MemoryKv()), deps);
+    const body = calls.find((c) => c.url.includes('salesdrive.me'))!.body;
+    expect(body.discount).toBe(250);
+    expect(body.products.some((p: { name: string }) => p.name === 'VAT')).toBe(false);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('omits the VAT line when the prices include VAT, or the tax would count twice, and names VAT in the comment', async () => {
+    const inside = { ...quote, totals: { ...quote.totals, net_minor: 1391667, vat_minor: 278333, gross_minor: 1670000, prices_include_vat: true } };
+    const { deps, calls } = mockFetch({
+      '/v1/quotes/': () => ok(inside),
+      'salesdrive.me/api/orders': () => ok({ success: true, data: { orderId: 903, paymentAmount: 16700 } }, 201),
+    });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await handle(await signed(issued()), sdEnv(new MemoryKv(), { LANGUAGE: 'uk' }), deps);
+    const body = calls.find((c) => c.url.includes('salesdrive.me'))!.body;
+    expect(body.products.map((p: { price: number }) => p.price)).toEqual([16000, 1500]);
+    expect(body.comment).toContain('\nЦіни з ПДВ, у тому числі ПДВ: 2\u00a0783.33 UAH\n');
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('logs salesdrive_total_mismatch when returned paymentAmount differs from the quote total', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { deps } = mockFetch({
+      '/v1/quotes/': () => ok(quote),
+      'salesdrive.me/api/orders': () => ok({ success: true, data: { orderId: 903, paymentAmount: '19900.00' } }, 201),
+    });
+    await handle(await signed(issued()), sdEnv(new MemoryKv()), deps);
+    expect(JSON.parse(warn.mock.calls[0]![0] as string)).toEqual({
+      event: 'salesdrive_total_mismatch',
+      quote: 'Q-2026-00012',
+      order: 903,
+      ours_minor: 2004000,
+      salesdrive_minor: 1990000,
+      currency: 'UAH',
+    });
+  });
+
+  it('deduplicates by quote number across event ids and sends revisions as new records', async () => {
+    const kv = new MemoryKv();
+    const { deps, calls } = mockFetch({
+      '/v1/quotes/': () => ok(quote),
+      'salesdrive.me/api/orders': () => ok({ success: true, data: { orderId: 904, paymentAmount: 20040 } }, 201),
+    });
+    await handle(await signed(issued()), sdEnv(kv), deps);
+    const dup = await handle(await signed(issued()), sdEnv(kv), deps);
+    expect(await dup.json()).toEqual({ status: 'duplicate order' });
+    expect(calls.filter((c) => c.url.includes('salesdrive.me'))).toHaveLength(1);
+
+    const revision = { ...quote, id: '9b1f2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5c', number: 'Q-2026-00013', replaces: 'Q-2026-00012' };
+    const second = mockFetch({
+      '/v1/quotes/': () => ok(revision),
+      'salesdrive.me/api/orders': () => ok({ success: true, data: { orderId: 905, paymentAmount: 20040 } }, 201),
+    });
+    await handle(await signed(quoteBody('quote.issued', { quote_id: revision.id, number: revision.number })), sdEnv(kv), second.deps);
+    expect(second.calls.find((c) => c.url.includes('salesdrive.me'))!.body.externalId).toBe('Q-2026-00013');
+  });
+
+  it('answers 503 with Retry-After on 429, never logs SALESDRIVE_API_KEY, and succeeds on retry', async () => {
+    const kv = new MemoryKv();
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    let limited = true;
+    const { deps, calls } = mockFetch({
+      '/v1/quotes/': () => ok(quote),
+      'salesdrive.me/api/orders': () =>
+        limited ? new Response('{}', { status: 429, headers: { 'retry-after': '15' } }) : ok({ success: true, data: { orderId: 906, paymentAmount: 20040 } }, 201),
+    });
+    const body = issued();
+    const res = await handle(await signed(body), sdEnv(kv), deps);
+    expect(res.status).toBe(503);
+    expect(res.headers.get('retry-after')).toBe('15');
+    expect(JSON.stringify(errors.mock.calls)).not.toContain(sdKey);
+    limited = false;
+    const retry = await handle(await signed(body, { id: JSON.parse(body).id }), sdEnv(kv), deps);
+    expect(retry.status).toBe(200);
+    expect(await retry.json()).toEqual({ status: 'salesdrive order created' });
+    expect(calls.filter((c) => c.url.includes('salesdrive.me'))).toHaveLength(2);
+  });
+
+  it('skips SalesDrive cleanly when SALESDRIVE_* vars are unset even when KeyCRM is enabled', async () => {
+    const { deps, calls } = mockFetch({
+      '/v1/quotes/': () => ok(quote),
+      '/order': () => ok({ id: 507, grand_total: 20040 }, 201),
+    });
+    const res = await handle(await signed(issued()), baseEnv(new MemoryKv()), deps);
+    expect(await res.json()).toEqual({ status: 'keycrm order created' });
+    expect(calls.some((c) => c.url.includes('salesdrive.me'))).toBe(false);
+  });
+
+  it('reads the quote once when both CRMs are enabled and skips KeyCRM on retry after SalesDrive 429', async () => {
+    const kv = new MemoryKv();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    let sdLimited = true;
+    const { deps, calls } = mockFetch({
+      '/v1/quotes/': () => ok(quote),
+      '/v1/order': () => ok({ id: 508, grand_total: 20040 }, 201),
+      'salesdrive.me/api/orders': () =>
+        sdLimited ? new Response('{}', { status: 429, headers: { 'retry-after': '10' } }) : ok({ success: true, data: { orderId: 907, paymentAmount: 20040 } }, 201),
+    });
+    const body = issued();
+    const bothEnv = baseEnv(kv, { SALESDRIVE_API_URL: sdUrl, SALESDRIVE_API_KEY: sdKey });
+    const first = await handle(await signed(body), bothEnv, deps);
+    expect(first.status).toBe(503);
+    expect(calls.filter((c) => c.url.includes('/v1/quotes/'))).toHaveLength(1);
+    expect(calls.filter((c) => c.url.endsWith('/order'))).toHaveLength(1);
+    expect(calls.filter((c) => c.url.includes('salesdrive.me'))).toHaveLength(1);
+
+    sdLimited = false;
+    const retry = await handle(await signed(body, { id: JSON.parse(body).id }), bothEnv, deps);
+    expect(retry.status).toBe(200);
+    expect(await retry.json()).toEqual({ status: 'salesdrive order created' });
+    // KeyCRM already succeeded before the retry, so it is not sent a second time
+    expect(calls.filter((c) => c.url.endsWith('/order'))).toHaveLength(1);
+    expect(calls.filter((c) => c.url.includes('salesdrive.me'))).toHaveLength(2);
   });
 });

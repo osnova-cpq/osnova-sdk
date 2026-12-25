@@ -60,7 +60,7 @@ pub fn check_manifest(input: &CheckInput) -> CheckOutput {
             bad!(
                 "VISUAL_LIMIT_EXCEEDED",
                 loc.clone(),
-                "A combination view depends on more than 4 features."
+                "A combination view depends on more than 5 features."
             );
         }
         let mut pic_count = 0usize;

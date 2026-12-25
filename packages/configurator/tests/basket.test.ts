@@ -112,6 +112,82 @@ describe('basket', () => {
     expect(el.shadowRoot!.querySelectorAll('[style], script').length).toBe(0)
     expect(s.calls.every((c) => c.init?.credentials === 'omit')).toBe(true)
   })
+
+  it('adds from any step without visiting Review, shows "N questions left", renames inline and steps quantity', async () => {
+    const s = stack()
+    const changes: any[] = []
+    const el = await mount(s, { basket: '1' }, (e) => {
+      e.basketLoader = loader
+      e.addEventListener('osnova-basket-change', (ev: any) => changes.push(ev.detail))
+    })
+    await settle(60)
+    // Incomplete -> button names remaining questions and jumps to first one
+    const mainBtn = () => $(el, '[data-focus="basket-main-action"]') as HTMLButtonElement
+    expect(mainBtn().textContent).toBe('3 questions left')
+    click(mainBtn())
+    await settle()
+
+    // Complete all questions without clicking Review
+    for (const code of ['small', 'steel', 'cover']) await pick(el, code)
+    expect(mainBtn().textContent).toBe('Add to basket')
+    click(mainBtn())
+    await settle(60)
+    expect(text(el)).toContain('Added to basket.')
+    expect($(el, '[data-focus="basket-open-drawer"]')?.textContent).toBe('Basket (1)')
+
+    // Open basket drawer from step 1, rename inline (0 extra /v1/orders/evaluate calls), and step quantity +
+    const ordersBefore = s.orders.length
+    click($(el, '[data-focus="basket-open-drawer"]') as HTMLElement)
+    await settle()
+    const nameInput = $(el, '[data-focus="basket-name-0"]') as HTMLInputElement
+    expect(nameInput).not.toBeNull()
+    type(nameInput, 'Kitchen')
+    expect(s.orders.length).toBe(ordersBefore)
+    expect(changes.at(-1).positions[0].label).toBe('Kitchen')
+
+    click($(el, 'button[aria-label="More of Kitchen"]') as HTMLElement)
+    await settle(40)
+    expect(s.orders.at(-1)!.positions[0].quantity).toBe(2)
+
+    // Edit in place shows editing banner and "Update position"
+    click($(el, '[data-position-edit="0"]') as HTMLElement)
+    await settle(40)
+    expect(text(el)).toContain('You are changing position 1.')
+    expect(mainBtn().textContent).toBe('Update position')
+  })
+
+  it('updates open basket dialog text live on locale switch and returns focus on close', async () => {
+    const s = stack()
+    const el = await mount(s, { basket: '1' }, (e) => { e.basketLoader = loader })
+    await settle(60)
+    for (const code of ['small', 'steel', 'cover']) await pick(el, code)
+    click($(el, '[data-focus="basket-main-action"]') as HTMLElement)
+    await settle(60)
+    const openBtn = () => $(el, '[data-focus="basket-open-drawer"]') as HTMLButtonElement
+    openBtn().focus()
+    click(openBtn())
+    await settle()
+    const dialog = $(el, 'dialog.basket-dialog') as HTMLDialogElement
+    expect(dialog).not.toBeNull()
+    expect(dialog.getAttribute('aria-label')).toBe('Your basket')
+
+    // Live locale switch translates header, close button, and body
+    el.setAttribute('locale', 'uk')
+    await settle()
+    expect(dialog.getAttribute('aria-label')).toBe('Ваш кошик')
+    expect(dialog.textContent).toContain('Ваш кошик')
+    expect(dialog.textContent).toContain('Закрити')
+
+    // Closing dialog returns focus to the basket drawer trigger button
+    const closeBtn = $$(el, 'dialog.basket-dialog button').find((b) => b.textContent === 'Закрити') as HTMLButtonElement
+    if (typeof dialog.close === 'function') {
+      click(closeBtn)
+    } else {
+      dialog.dispatchEvent(new Event('close'))
+    }
+    await settle()
+    expect(el.shadowRoot!.activeElement).toBe(openBtn())
+  })
 })
 
 describe('copy link', () => {

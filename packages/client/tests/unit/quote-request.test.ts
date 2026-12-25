@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AbortError, NetworkError } from '../../src/errors'
+import { QuoteError } from '../../src/quoteHttp'
 import { QuoteRequestError, requestQuote } from '../../src/quoteRequest'
 
 const SAMPLE_BODY = {
@@ -43,6 +44,23 @@ describe('@osnova-cpq/client/quote-request', () => {
       status: 'new',
       created_at: '2026-12-09T01:00:00Z',
     })
+  })
+
+  it('sends idempotencyKey as Idempotency-Key, and no header without one', async () => {
+    const seen: (string | undefined)[] = []
+    const send = (idempotencyKey?: string) =>
+      requestQuote(SAMPLE_BODY, {
+        quoteApiUrl: 'https://quotes.test',
+        apiKey: 'osn_pk_live_abc',
+        ...(idempotencyKey === undefined ? {} : { idempotencyKey }),
+        fetch: async (_input, init) => {
+          seen.push(((init?.headers ?? {}) as Record<string, string>)['idempotency-key'])
+          return new Response(JSON.stringify({ id: 'r', status: 'new', created_at: '2026-12-09T01:00:00Z' }), { status: 201 })
+        },
+      })
+    await send('order-4711')
+    await send()
+    expect(seen).toEqual(['order-4711', undefined])
   })
 
   it('surfaces structured QuoteRequestError with status, code, message, field, reason, retryAfter, requestId', async () => {
@@ -95,5 +113,19 @@ describe('@osnova-cpq/client/quote-request', () => {
         },
       }),
     ).rejects.toBeInstanceOf(NetworkError)
+  })
+
+  it('throws the shared quote error, and tells a broken reply from an unreadable one', async () => {
+    const send = (res: Response) =>
+      requestQuote(SAMPLE_BODY, { quoteApiUrl: 'https://quotes.test', apiKey: 'osn_pk_live_abc', fetch: async () => res })
+    const refused = await send(new Response('{"error":"NOT_FOUND"}', { status: 404 })).catch((e: unknown) => e)
+    expect(refused).toBeInstanceOf(QuoteRequestError)
+    expect(refused).toBeInstanceOf(QuoteError)
+    expect((refused as QuoteRequestError).name).toBe('QuoteRequestError')
+    const cut = new Response(new ReadableStream({ start: (c) => c.error(new TypeError('terminated')) }), { status: 201 })
+    await expect(send(cut)).rejects.toBeInstanceOf(NetworkError)
+    const page = await send(new Response('<html>Olena', { status: 201 })).catch((e: unknown) => e)
+    expect((page as Error).name).toBe('ContractError')
+    expect((page as Error).cause).toBeUndefined()
   })
 })

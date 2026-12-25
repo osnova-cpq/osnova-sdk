@@ -3,7 +3,8 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { runSourceCommand, type SourceDeps } from '../src/source'
+import { runCli } from '../src/index'
+import { parseRetryAfterMs, runSourceCommand, type SourceDeps } from '../src/source'
 
 const CATALOG = '37c00000-0000-4000-8000-000000000001'
 const SECRET = 'session-token-that-must-never-print'
@@ -11,6 +12,7 @@ const SOURCE = { regions: ['UA'], format: 1, currencies: ['UAH'] }
 
 function deps(responses: Array<(url: string, body: unknown) => unknown>, env: Record<string, string> = {}) {
   const out: string[] = []
+  const err: string[] = []
   const calls: Array<{ url: string; body: unknown; headers: Headers }> = []
   const fetch = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const url = String(input)
@@ -25,8 +27,9 @@ function deps(responses: Array<(url: string, body: unknown) => unknown>, env: Re
     fetch: fetch as unknown as typeof globalThis.fetch,
     env: { OSNOVA_SUPABASE_URL: 'http://127.0.0.1:54321', OSNOVA_ANON_KEY: 'anon', OSNOVA_SESSION: SECRET, ...env },
     log: (s) => out.push(s),
+    error: (s) => err.push(s),
   }
-  return { d, out, calls }
+  return { d, out, err, calls }
 }
 
 const dir = () => mkdtempSync(join(tmpdir(), 'osnova-src-'))
@@ -92,12 +95,13 @@ describe('osnova diff and push', () => {
     expect(readFileSync(f + '.revision', 'utf8')).toBe('9\n')
   })
 
-  it('problems and a stale revision exit 1 with pointer sentences; --revision overrides the sidecar', async () => {
+  it('problems and a stale revision exit 1 with pointer sentences on stderr; --revision overrides the sidecar', async () => {
     const f = join(dir(), 'catalog.json'); writeFileSync(f, JSON.stringify(SOURCE))
-    const { d, out, calls } = deps([() => result({ changed: false, problems: [{ code: 'SOURCE_STALE', pointer: '', message: 'The catalog changed since you exported it.' }] })])
+    const { d, out, err, calls } = deps([() => result({ changed: false, problems: [{ code: 'SOURCE_STALE', pointer: '', message: 'The catalog changed since you exported it.' }] })])
     expect(await runSourceCommand('push', { catalog: CATALOG, file: f, revision: '3' }, d)).toBe(1)
     expect((calls[0]!.body as { expected_revision: number }).expected_revision).toBe(3)
-    expect(out.join('\n')).toContain('SOURCE_STALE')
+    expect(out).toEqual([])
+    expect(err.join('\n')).toContain('SOURCE_STALE')
   })
 
   it('a refresh token is exchanged once; no token is ever printed', async () => {
@@ -111,6 +115,24 @@ describe('osnova diff and push', () => {
     expect(calls[0]!.body).toEqual({ refresh_token: 'refresh-token-secret' })
     expect(out.join('\n')).not.toContain(SECRET)
     expect(out.join('\n')).not.toContain('refresh-token-secret')
+  })
+
+  it('waiting for a check spends the refresh token once', async () => {
+    const attempt = (state: string) => () => [{ id: 'att', catalog_id: CATALOG, mode: 'check', state, version: null, result: null }]
+    const { d, calls } = deps([() => ({ access_token: SECRET }), () => 'att', attempt('queued'), attempt('succeeded')], { OSNOVA_SESSION: '', OSNOVA_REFRESH_TOKEN: 'refresh-token-secret' })
+    d.pause = async () => {}
+    expect(await runSourceCommand('check', { catalog: CATALOG }, d)).toBe(0)
+    expect(calls.filter((c) => c.url.includes('/auth/v1/token'))).toHaveLength(1)
+  })
+
+  it('a mistyped option stops the command before anything is sent', async () => {
+    const fetch = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('sent'))
+    const said = vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect(await runCli(['push', '--catalog', CATALOG, '--file', 'x.json', '--chek'])).toBe(2)
+    expect(await runCli(['publish', '--catalog', CATALOG, '--check'])).toBe(2)
+    expect(said.mock.calls.flat().join()).toContain('unknown option --chek')
+    expect(fetch).not.toHaveBeenCalled()
+    vi.restoreAllMocks()
   })
 
   it('usage and credential errors exit 2', async () => {
@@ -193,13 +215,14 @@ describe('OSNOVA_AUTHORING_KEY (Package S2 #4)', () => {
   })
 
   it('write-scoped key is refused publish and key is never printed on error', async () => {
-    const { d, out } = deps(
+    const { d, out, err } = deps(
       [() => new Response(JSON.stringify({ message: 'AUTHORING_KEY_SCOPE_INSUFFICIENT' }), { status: 400 })],
       { OSNOVA_SESSION: '', OSNOVA_AUTHORING_KEY: AK },
     )
     expect(await runSourceCommand('publish', { catalog: CATALOG }, d)).toBe(1)
-    expect(out.join('\n')).toContain('AUTHORING_KEY_SCOPE_INSUFFICIENT')
-    expect(out.join('\n')).not.toContain(AK)
+    expect(out).toEqual([])
+    expect(err.join('\n')).toContain('AUTHORING_KEY_SCOPE_INSUFFICIENT')
+    expect(err.join('\n')).not.toContain(AK)
   })
 
   it('failing control example rejects publish and check with authoring key and prints problem details (Package S4)', async () => {
@@ -220,7 +243,7 @@ describe('OSNOVA_AUTHORING_KEY (Package S2 #4)', () => {
         }],
       },
     }]
-    const { d, out } = deps(
+    const { d, out, err } = deps(
       [
         () => 'att-publish-ex',
         () => rejectedAttempt('publish'),
@@ -233,12 +256,13 @@ describe('OSNOVA_AUTHORING_KEY (Package S2 #4)', () => {
 
     expect(await runSourceCommand('publish', { catalog: CATALOG }, d)).toBe(1)
     expect(await runSourceCommand('check', { catalog: CATALOG }, d)).toBe(1)
-    expect(out.join('\n')).toContain('EXAMPLE_PRICE_MISMATCH (Base oak chair): Example "Base oak chair" expected total 450000 UAH (minor units), got 499000.')
-    expect(out.join('\n')).not.toContain(AK)
+    expect(out).toEqual([])
+    expect(err.join('\n')).toContain('EXAMPLE_PRICE_MISMATCH (Base oak chair): Example "Base oak chair" expected total 450000 UAH (minor units), got 499000.')
+    expect(err.join('\n')).not.toContain(AK)
   })
 
-  it('publish with example_warnings on rollback prints warnings and exits 0 (Package S4b)', async () => {
-    const { d, out } = deps(
+  it('publish with example_warnings on rollback prints warnings to stderr and exits 0 (Package S4b)', async () => {
+    const { d, out, err } = deps(
       [
         () => 'att-rb-warn',
         () => [{
@@ -265,7 +289,7 @@ describe('OSNOVA_AUTHORING_KEY (Package S2 #4)', () => {
 
     expect(await runSourceCommand('publish', { catalog: CATALOG }, d)).toBe(0)
     expect(out.join('\n')).toContain(`Published (version ${'a'.repeat(32)}).`)
-    expect(out.join('\n')).toContain('Warning: EXAMPLE_PRICE_MISMATCH (v2 price check): Example "v2 price check" expected total 12500 EUR (minor units), got 10500.')
+    expect(err.join('\n')).toContain('Warning: EXAMPLE_PRICE_MISMATCH (v2 price check): Example "v2 price check" expected total 12500 EUR (minor units), got 10500.')
   })
 
   it('session variables still work for check and publish', async () => {
@@ -278,5 +302,203 @@ describe('OSNOVA_AUTHORING_KEY (Package S2 #4)', () => {
     expect(calls[0]!.url).toBe('http://127.0.0.1:54321/rest/v1/rpc/request_publish')
     expect(calls[0]!.headers.get('authorization')).toBe(`Bearer ${SECRET}`)
     expect(calls[1]!.url).toContain('/rest/v1/publish_attempts?id=eq.att-sess-1')
+  })
+})
+
+describe('a publish asked for while another one runs', () => {
+  const row = (id: string, state: string, version: string | null = null) => () => [{ id, catalog_id: CATALOG, mode: 'publish', state, version, result: { problems: [] } }]
+  const run = async (responses: Array<() => unknown>, wait?: string) => {
+    const { d, out, err, calls } = deps(responses, { OSNOVA_AUTHORING_KEY: '' })
+    const code = await runSourceCommand('publish', { catalog: CATALOG, ...(wait ? { wait } : {}) }, { ...d, pause: async () => {} })
+    return { code, out, err, asked: calls.filter((c) => c.url.endsWith('request_publish')).length }
+  }
+  const [V1, V2] = ['1'.repeat(32), '2'.repeat(32)]
+
+  it('waits for the running one and publishes the draft as it is now', async () => {
+    const r = await run([() => 'old', row('old', 'running'), row('old', 'succeeded', V1), () => 'mine', row('mine', 'queued'), row('mine', 'succeeded', V2)])
+    expect(r).toEqual({ code: 0, asked: 2, out: [`Published (version ${V2}).`], err: [] })
+  })
+
+  it('reports the first one when it already had everything', async () => {
+    const r = await run([() => 'old', row('old', 'running'), row('old', 'succeeded', V1), () => 'mine', row('mine', 'unchanged', V1)])
+    expect(r).toEqual({ code: 0, asked: 2, out: [`Published (version ${V1}).`], err: [] })
+  })
+
+  it('does not call it published when the wait ends first', async () => {
+    const r = await run([() => 'old', row('old', 'running'), row('old', 'running')], '1')
+    expect(r.code).toBe(1)
+    expect(r.out).toEqual([])
+    expect(r.err.join()).toMatch(/already running \(attempt old\).*Run osnova publish again/)
+  })
+})
+
+it('a file that is not there is named on stderr, exits 1, and is not blamed on the address', async () => {
+  const file = join(dir(), 'missing.json')
+  const { d, out, err, calls } = deps([])
+  expect(await runSourceCommand('push', { catalog: CATALOG, file }, d)).toBe(1)
+  expect(out).toEqual([])
+  expect(err).toEqual([`${file} cannot be opened. Check the path.`])
+  expect(calls).toHaveLength(0)
+})
+
+describe('fetch timeouts and RFC 9110 retries', () => {
+  it('parses Retry-After delay-seconds and HTTP-date values, capping at maxMs', () => {
+    expect(parseRetryAfterMs('2')).toBe(2_000)
+    expect(parseRetryAfterMs('999', 30_000)).toBe(30_000)
+    expect(parseRetryAfterMs('0')).toBeUndefined()
+    expect(parseRetryAfterMs('not-a-date')).toBeUndefined()
+    const future = new Date(Date.now() + 5_000).toUTCString()
+    const parsed = parseRetryAfterMs(future, 30_000)
+    expect(parsed).toBeDefined()
+    expect(parsed!).toBeGreaterThan(0)
+    expect(parsed!).toBeLessThanOrEqual(6_000)
+  })
+
+  it('retries transient 429 with Retry-After and 503 with backoff on idempotent pull, diff, push --check, and readAttempt', async () => {
+    const f = join(dir(), 'catalog.json')
+    writeFileSync(f, JSON.stringify(SOURCE))
+    writeFileSync(f + '.revision', '1\n')
+    const pauses: number[] = []
+    const seenSignals: boolean[] = []
+
+    const queue: Array<() => Response | unknown> = [
+      // pull: 429 (Retry-After: 2) -> 200
+      () => new Response(JSON.stringify({ message: 'RATE_LIMITED' }), { status: 429, headers: { 'Retry-After': '2' } }),
+      () => ({ draft_revision: 2, source: SOURCE }),
+      // diff: 503 -> 503 -> 200
+      () => new Response(JSON.stringify({ message: 'UNAVAILABLE' }), { status: 503 }),
+      () => new Response(JSON.stringify({ message: 'UNAVAILABLE' }), { status: 503 }),
+      () => ({ written: false, changed: false, draft_revision: 2, added: [], changed_items: [], removed: [], reordered: [], problems: [] }),
+      // push --check: 502 -> 200
+      () => new Response(JSON.stringify({ message: 'BAD_GATEWAY' }), { status: 502 }),
+      () => ({ written: false, changed: false, draft_revision: 2, added: [], changed_items: [], removed: [], reordered: [], problems: [] }),
+      // check polling: request_publish (200) -> readAttempt 503 -> 429 (Retry-After: 1) -> 200
+      () => 'att-retry-1',
+      () => new Response(JSON.stringify({ message: 'UNAVAILABLE' }), { status: 503 }),
+      () => new Response(JSON.stringify({ message: 'RATE_LIMITED' }), { status: 429, headers: { 'Retry-After': '1' } }),
+      () => [{ id: 'att-retry-1', catalog_id: CATALOG, mode: 'check', state: 'succeeded', version: 'a'.repeat(32), result: { problems: [] } }],
+    ]
+
+    const out: string[] = []
+    const err: string[] = []
+    const d: SourceDeps = {
+      env: { OSNOVA_SUPABASE_URL: 'http://127.0.0.1:54321', OSNOVA_ANON_KEY: 'anon', OSNOVA_AUTHORING_KEY: 'osn_ak_test' },
+      fetch: (async (_url: string | URL | Request, init?: RequestInit) => {
+        seenSignals.push(init?.signal instanceof AbortSignal)
+        const next = queue.shift()!
+        const r = next()
+        return r instanceof Response ? r : new Response(JSON.stringify(r), { status: 200 })
+      }) as unknown as typeof fetch,
+      log: (s) => out.push(s),
+      error: (s) => err.push(s),
+      pause: async (ms) => { pauses.push(ms) },
+      retryBaseDelayMs: 100,
+    }
+
+    expect(await runSourceCommand('pull', { catalog: CATALOG, file: f }, d)).toBe(0)
+    expect(await runSourceCommand('diff', { catalog: CATALOG, file: f }, d)).toBe(0)
+    expect(await runSourceCommand('push', { catalog: CATALOG, file: f, check: true }, d)).toBe(0)
+    expect(await runSourceCommand('check', { catalog: CATALOG }, d)).toBe(0)
+    expect(seenSignals.every(Boolean)).toBe(true)
+    expect(pauses).toEqual([2_000, 100, 200, 100, 100, 1_000])
+    expect(err).toEqual([])
+  })
+
+  it('stops after 3 retries (4 attempts) on persistent 503 for pull', async () => {
+    const f = join(dir(), 'catalog.json')
+    let calls = 0
+    const pauses: number[] = []
+    const out: string[] = []
+    const err: string[] = []
+    const d: SourceDeps = {
+      env: { OSNOVA_SUPABASE_URL: 'http://127.0.0.1:54321', OSNOVA_ANON_KEY: 'anon', OSNOVA_AUTHORING_KEY: 'osn_ak_test' },
+      fetch: (async () => {
+        calls++
+        return new Response(JSON.stringify({ message: 'UNAVAILABLE' }), { status: 503 })
+      }) as unknown as typeof fetch,
+      log: (s) => out.push(s),
+      error: (s) => err.push(s),
+      pause: async (ms) => { pauses.push(ms) },
+      retryBaseDelayMs: 10,
+    }
+    expect(await runSourceCommand('pull', { catalog: CATALOG, file: f }, d)).toBe(1)
+    expect(calls).toBe(4)
+    expect(pauses).toEqual([10, 20, 40])
+    expect(out).toEqual([])
+  })
+
+  it('times out hung fetch calls and retries reads/polls, reporting TIMEOUT in --json when exhausted', async () => {
+    let calls = 0
+    const out: string[] = []
+    const err: string[] = []
+    const d: SourceDeps = {
+      env: { OSNOVA_SUPABASE_URL: 'http://127.0.0.1:54321', OSNOVA_ANON_KEY: 'anon', OSNOVA_AUTHORING_KEY: 'osn_ak_test' },
+      fetch: (async () => {
+        calls++
+        return new Promise<Response>(() => {})
+      }) as unknown as typeof fetch,
+      log: (s) => out.push(s),
+      error: (s) => err.push(s),
+      pause: async () => {},
+      timeoutMs: 15,
+      retryBaseDelayMs: 1,
+    }
+    expect(await runSourceCommand('pull', { catalog: CATALOG, file: join(dir(), 'c.json'), json: true }, d)).toBe(1)
+    expect(calls).toBe(4)
+    expect(out).toEqual([])
+    expect(JSON.parse(err[0]!)).toMatchObject({ error: { code: 'TIMEOUT' } })
+  })
+
+  it('never retries non-idempotent mutations (publish request, push write, refresh token) or HTTP 401', async () => {
+    const f = join(dir(), 'catalog.json')
+    writeFileSync(f, JSON.stringify(SOURCE))
+    writeFileSync(f + '.revision', '1\n')
+
+    for (const [label, fn] of [
+      ['request_publish 503', async (d: SourceDeps) => runSourceCommand('publish', { catalog: CATALOG }, d)],
+      ['push write 503', async (d: SourceDeps) => runSourceCommand('push', { catalog: CATALOG, file: f }, d)],
+    ] as const) {
+      let calls = 0
+      const d: SourceDeps = {
+        env: { OSNOVA_SUPABASE_URL: 'http://127.0.0.1:54321', OSNOVA_ANON_KEY: 'anon', OSNOVA_AUTHORING_KEY: 'osn_ak_test' },
+        fetch: (async () => {
+          calls++
+          return new Response(JSON.stringify({ message: 'UNAVAILABLE' }), { status: 503 })
+        }) as unknown as typeof fetch,
+        log: () => {},
+        error: () => {},
+        pause: async () => {},
+      }
+      expect(await fn(d), label).toBe(1)
+      expect(calls, label).toBe(1)
+    }
+
+    let refreshCalls = 0
+    const refreshDeps: SourceDeps = {
+      env: { OSNOVA_SUPABASE_URL: 'http://127.0.0.1:54321', OSNOVA_ANON_KEY: 'anon', OSNOVA_REFRESH_TOKEN: 'rt_once' },
+      fetch: (async () => {
+        refreshCalls++
+        return new Response(JSON.stringify({ message: 'UNAVAILABLE' }), { status: 503 })
+      }) as unknown as typeof fetch,
+      log: () => {},
+      error: () => {},
+      pause: async () => {},
+    }
+    expect(await runSourceCommand('pull', { catalog: CATALOG, file: f }, refreshDeps)).toBe(1)
+    expect(refreshCalls).toBe(1)
+
+    let authCalls = 0
+    const authDeps: SourceDeps = {
+      env: { OSNOVA_SUPABASE_URL: 'http://127.0.0.1:54321', OSNOVA_ANON_KEY: 'anon', OSNOVA_AUTHORING_KEY: 'osn_ak_bad' },
+      fetch: (async () => {
+        authCalls++
+        return new Response(JSON.stringify({ message: 'UNAUTHORIZED' }), { status: 401 })
+      }) as unknown as typeof fetch,
+      log: () => {},
+      error: () => {},
+      pause: async () => {},
+    }
+    expect(await runSourceCommand('pull', { catalog: CATALOG, file: f }, authDeps)).toBe(4)
+    expect(authCalls).toBe(1)
   })
 })

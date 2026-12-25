@@ -34,7 +34,7 @@ export interface SessionOptions {
   today?: number
   applyDefaults?: boolean
   /**
-   * Questions left without an answer on purpose (a `d=1` link, feature 044). Each request then fills the defaults of the other
+   * Questions left without an answer on purpose (a `d=1` link). Each request then fills the defaults of the other
    * visible questions without an answer (`fill_defaults`) and never of these while they stay unanswered and not hidden
    * (`left_empty`). Takes the place of `applyDefaults`.
    */
@@ -69,9 +69,51 @@ export interface AnswerOptions {
 interface Waiter {
   resolve: (config: Configuration) => void
   reject: (err: any) => void
-  signal?: AbortSignal | undefined
   cleanup?: () => void
 }
+
+// Module functions rather than private methods: the minifier shortens their names (rule 108, the core bundle budget).
+
+/**
+ * A caller's place in a waiting list. An abort ends its wait at once, whichever list has taken it over by then (debounce, batch,
+ * evaluation); it stays in that list, where settling it again does nothing.
+ */
+function waiterFor(signal: AbortSignal | undefined, resolve: Waiter['resolve'], reject: Waiter['reject']): Waiter {
+  const waiter: Waiter = { resolve, reject }
+  if (signal) {
+    const onAbort = () => {
+      waiter.cleanup?.()
+      reject(new AbortError())
+    }
+    waiter.cleanup = () => signal.removeEventListener('abort', onAbort)
+    signal.addEventListener('abort', onAbort)
+  }
+  return waiter
+}
+
+/** Ends each wait: with `err`, else with the configuration. */
+function settle(waiters: Waiter[], config: Configuration | null, err: unknown): void {
+  for (const w of waiters) {
+    try {
+      w.cleanup?.()
+    } catch {}
+    if (err) w.reject(err)
+    else if (config) w.resolve(config)
+  }
+}
+
+function checkFeature(catalog: Catalog, code: string): void {
+  if (!catalog.feature(code)) {
+    throw new InvalidAnswerError(`Feature "${code}" does not exist in catalog "${catalog.id}".`, code)
+  }
+}
+
+/** The dense indexes of the feature codes the catalog has. */
+const featureIdx = (catalog: Catalog, codes: Iterable<string>): FeatureIdx[] =>
+  Array.from(codes).flatMap((code) => {
+    const feat = catalog.feature(code)
+    return feat ? [feat.idx as FeatureIdx] : []
+  })
 
 function toOsnovaError(err: unknown): OsnovaError {
   if (err instanceof OsnovaError) {
@@ -138,9 +180,7 @@ export class Session {
       }
     }
     for (const code of options.initialFinished ?? []) {
-      if (!this.cat.feature(code)) {
-        throw new InvalidAnswerError(`Feature "${code}" does not exist in catalog "${this.cat.id}".`, code)
-      }
+      checkFeature(this.cat, code)
       this.done.add(code)
     }
   }
@@ -154,21 +194,11 @@ export class Session {
     const previousVersion = this.cat.version
     const dropped: string[] = []
     for (const [fCode, val] of Array.from(this.picks.entries())) {
-      const feat = newCatalog.feature(fCode)
-      if (!feat) {
-        this.picks.delete(fCode)
-        dropped.push(fCode)
-      } else if (typeof val === 'string') {
-        if (!newCatalog.option(fCode, val)) {
-          this.picks.delete(fCode)
-          dropped.push(fCode)
-        }
-      } else if (Array.isArray(val)) {
-        const kept = val.filter((opt) => newCatalog.option(fCode, opt) !== undefined)
-        if (kept.length !== val.length) dropped.push(fCode)
-        if (kept.length > 0) this.picks.set(fCode, kept)
-        else this.picks.delete(fCode)
-      }
+      const all = ([] as string[]).concat(val)
+      const kept = all.filter((opt) => newCatalog.option(fCode, opt) !== undefined)
+      if (!newCatalog.feature(fCode) || kept.length !== all.length) dropped.push(fCode)
+      if (!kept.length) this.picks.delete(fCode)
+      else if (Array.isArray(val)) this.picks.set(fCode, kept)
     }
     for (const fCode of Array.from(this.done)) {
       if (newCatalog.feature(fCode)?.kind !== 'multi_choice') {
@@ -204,23 +234,14 @@ export class Session {
     const feat = this.catalog.feature(code)
     if (feat) {
       if (value === null || value === undefined) return
-      if (Array.isArray(value)) {
-        for (const optCode of value) {
+      if (Array.isArray(value) || typeof value === 'string') {
+        for (const optCode of ([] as unknown[]).concat(value)) {
           if (typeof optCode !== 'string' || !this.catalog.option(code, optCode)) {
             throw new InvalidAnswerError(
               `Option "${optCode}" does not exist for feature "${code}".`,
               code
             )
           }
-        }
-        return
-      }
-      if (typeof value === 'string') {
-        if (!this.catalog.option(code, value)) {
-          throw new InvalidAnswerError(
-            `Option "${value}" does not exist for feature "${code}".`,
-            code
-          )
         }
         return
       }
@@ -269,27 +290,14 @@ export class Session {
   setAnswer(code: string, value: AnswerValue): void {
     this.validateAnswer(code, value)
 
-    if (this.catalog.feature(code)) {
-      if (value === null || value === undefined) {
-        this.picks.delete(code)
-      } else if (Array.isArray(value) || typeof value === 'string') {
-        this.picks.set(code, value)
-      }
-    } else if (this.catalog.number(code)) {
-      this.qErr.delete(code)
-      if (value === null || value === undefined) {
-        this.nums.delete(code)
-      } else if (typeof value === 'number') {
-        this.nums.set(code, value)
-      }
-    } else if (this.catalog.text(code)) {
-      this.qErr.delete(code)
-      if (value === null || value === undefined) {
-        this.textAns.delete(code)
-      } else if (typeof value === 'string') {
-        this.textAns.set(code, value)
-      }
-    }
+    const answered: Map<string, unknown> = this.catalog.feature(code)
+      ? this.picks
+      : this.catalog.number(code)
+        ? this.nums
+        : this.textAns
+    if (answered !== this.picks) this.qErr.delete(code)
+    if (value === null || value === undefined) answered.delete(code)
+    else answered.set(code, value)
   }
 
   async answer(answers: Record<string, AnswerValue>, options?: AnswerOptions): Promise<Configuration> {
@@ -315,23 +323,7 @@ export class Session {
       Object.assign(this.dAnswers, answers)
 
       return new Promise<Configuration>((resolve, reject) => {
-        const waiter: Waiter = { resolve, reject, signal: options?.signal }
-        if (options?.signal) {
-          const onAbort = () => {
-            const idx = this.dWaiters.indexOf(waiter)
-            if (idx >= 0) {
-              this.dWaiters.splice(idx, 1)
-              waiter.cleanup?.()
-              reject(new AbortError())
-            }
-          }
-          const cleanup = () => {
-            options.signal!.removeEventListener('abort', onAbort)
-          }
-          waiter.cleanup = cleanup
-          options.signal.addEventListener('abort', onAbort)
-        }
-        this.dWaiters.push(waiter)
+        this.dWaiters.push(waiterFor(options.signal, resolve, reject))
 
         this.dTimer = setTimeout(() => {
           const batch = this.dAnswers
@@ -340,7 +332,7 @@ export class Session {
           this.dWaiters = []
           this.dTimer = null
 
-          this.applyAnswers(batch, waiters).catch((err) => this.rejectAll(waiters, toOsnovaError(err)))
+          this.applyAnswers(batch, waiters).catch((err) => settle(waiters, null, toOsnovaError(err)))
         }, options.debounceMs)
       })
     }
@@ -358,22 +350,7 @@ export class Session {
     Object.assign(this.batch, flushedDebounceAnswers, answers)
 
     return new Promise<Configuration>((resolve, reject) => {
-      const waiter: Waiter = { resolve, reject, signal: options?.signal }
-      if (options?.signal) {
-        const onAbort = () => {
-          const idx = this.bWaiters.indexOf(waiter)
-          if (idx >= 0) {
-            this.bWaiters.splice(idx, 1)
-            waiter.cleanup?.()
-            reject(new AbortError())
-          }
-        }
-        const cleanup = () => {
-          options.signal!.removeEventListener('abort', onAbort)
-        }
-        waiter.cleanup = cleanup
-        options.signal.addEventListener('abort', onAbort)
-      }
+      const waiter = waiterFor(options?.signal, resolve, reject)
       this.bWaiters.push(...flushedDebounceWaiters, waiter)
 
       if (!this.bPromise) {
@@ -389,7 +366,7 @@ export class Session {
           } catch (err) {
             // An evaluation rejection reaches its waiters through settleAll, but a throw before the evaluation registered them
             // (or an evaluation refused up front) would leave them hanging: settle the batch here. Settling twice is harmless.
-            this.rejectAll(waiters, toOsnovaError(err))
+            settle(waiters, null, toOsnovaError(err))
           }
         })
       }
@@ -411,49 +388,30 @@ export class Session {
   }
 
   async finish(featureCode: string): Promise<Configuration> {
-    const feat = this.catalog.feature(featureCode)
-    if (!feat) {
-      return Promise.reject(
-        new InvalidAnswerError(
-          `Feature "${featureCode}" does not exist in catalog "${this.catalog.id}".`,
-          featureCode
-        )
-      )
-    }
+    checkFeature(this.catalog, featureCode)
     this.done.add(featureCode)
     return this.evaluate()
   }
 
   async unfinish(featureCode: string): Promise<Configuration> {
-    const feat = this.catalog.feature(featureCode)
-    if (!feat) {
-      return Promise.reject(
-        new InvalidAnswerError(
-          `Feature "${featureCode}" does not exist in catalog "${this.catalog.id}".`,
-          featureCode
-        )
-      )
-    }
+    checkFeature(this.catalog, featureCode)
     this.done.delete(featureCode)
     return this.evaluate()
   }
 
   async reset(featureCode?: string): Promise<Configuration> {
     if (featureCode !== undefined) {
-      const feat = this.catalog.feature(featureCode)
-      if (!feat) {
-        return Promise.reject(
-          new InvalidAnswerError(
-            `Feature "${featureCode}" does not exist in catalog "${this.catalog.id}".`,
-            featureCode
-          )
-        )
-      }
+      checkFeature(this.catalog, featureCode)
+      // an answer still waiting to be sent goes too, or it would come back
+      delete this.batch[featureCode]
+      delete this.dAnswers[featureCode]
       this.picks.delete(featureCode)
       this.done.delete(featureCode)
       this.qErr.delete(featureCode)
       return this.evaluate()
     }
+    this.batch = {}
+    this.dAnswers = {}
     this.picks.clear()
     this.nums.clear()
     this.textAns.clear()
@@ -478,14 +436,8 @@ export class Session {
     for (const [featCode, val] of this.picks.entries()) {
       const feat = this.catalog.feature(featCode)
       if (!feat) continue
-
-      if (Array.isArray(val)) {
-        for (const optCode of val) {
-          const opt = this.catalog.option(featCode, optCode)
-          if (opt) selections.push([feat.idx as FeatureIdx, opt.idx as OptionIdx])
-        }
-      } else {
-        const opt = this.catalog.option(featCode, val)
+      for (const optCode of ([] as string[]).concat(val)) {
+        const opt = this.catalog.option(featCode, optCode)
         if (opt) selections.push([feat.idx as FeatureIdx, opt.idx as OptionIdx])
       }
     }
@@ -506,46 +458,25 @@ export class Session {
       }
     }
 
-    const finished: FeatureIdx[] = []
-    for (const featCode of this.done) {
-      const feat = this.catalog.feature(featCode)
-      if (feat) {
-        finished.push(feat.idx as FeatureIdx)
-      }
-    }
+    const finished = featureIdx(this.catalog, this.done)
 
-    let wantItems: any[] = ['domains']
-    if (this.options.want) {
-      if (Array.isArray(this.options.want)) {
-        wantItems = [...this.options.want]
-      } else if (this.options.want === 'browse') {
-        wantItems = ['domains']
-      } else if (this.options.want === 'price') {
-        wantItems = ['domains', 'price']
-      } else if (this.options.want === 'explain') {
-        wantItems = ['domains', 'why']
-      } else if (this.options.want === 'full') {
-        wantItems = ['domains', 'price', 'why', 'price_detail']
-      }
-    }
+    const want = this.options.want
+    const wantItems: any[] = Array.isArray(want)
+      ? [...want]
+      : want === 'price'
+        ? ['domains', 'price']
+        : want === 'explain'
+          ? ['domains', 'why']
+          : want === 'full'
+            ? ['domains', 'price', 'why', 'price_detail']
+            : ['domains']
 
-    let alternativesFor: FeatureIdx[] | undefined
-    if (this.options.alternativesFor && this.options.alternativesFor.length > 0) {
-      alternativesFor = []
-      for (const code of this.options.alternativesFor) {
-        const feat = this.catalog.feature(code)
-        if (feat) {
-          alternativesFor.push(feat.idx as FeatureIdx)
-        }
-      }
-    }
+    const alternativesFor = featureIdx(this.catalog, this.options.alternativesFor ?? [])
 
-    const leftEmpty = this.options.leftEmpty
-      ?.filter((code) => !this.picks.get(code)?.length && !this.cfg?.hidden.has(code))
-      .flatMap((code) => {
-        const feat = this.catalog.feature(code)
-        return feat ? [feat.idx as FeatureIdx] : []
-      })
+    const unanswered = this.options.leftEmpty?.filter(
+      (code) => !this.picks.get(code)?.length && !this.cfg?.hidden.has(code),
+    )
+    const leftEmpty = unanswered && featureIdx(this.catalog, unanswered)
 
     const req: EvaluateRequest = {
       v: 1,
@@ -566,7 +497,7 @@ export class Session {
           ? { apply_defaults: this.options.applyDefaults }
           : {}),
       ...(wantItems.length > 0 ? { want: wantItems } : {}),
-      ...(alternativesFor && alternativesFor.length > 0 ? { alternatives_for: alternativesFor } : {}),
+      ...(alternativesFor.length > 0 ? { alternatives_for: alternativesFor } : {}),
     }
 
     return req
@@ -597,31 +528,14 @@ export class Session {
     this.ctl = controller
 
     return new Promise<Configuration>((resolve, reject) => {
-      const waiter: Waiter = { resolve, reject, signal: options?.signal }
-      if (options?.signal) {
-        const onAbort = () => {
-          const idx = this.waiters.indexOf(waiter)
-          if (idx >= 0) {
-            this.waiters.splice(idx, 1)
-            waiter.cleanup?.()
-            reject(new AbortError())
-          }
-        }
-        const cleanup = () => {
-          options.signal!.removeEventListener('abort', onAbort)
-        }
-        waiter.cleanup = cleanup
-        options.signal.addEventListener('abort', onAbort)
-      }
-
-      this.waiters.push(waiter)
+      this.waiters.push(waiterFor(options?.signal, resolve, reject))
       if (options?.additionalWaiters) {
         this.waiters.push(...options.additionalWaiters)
       }
 
       this.evaluateOnce(requestSeq, controller, 0).catch((err) => {
         if (requestSeq === this.seq) {
-          this.settleAll(null, toOsnovaError(err))
+          settle(this.waiters.splice(0), null, toOsnovaError(err))
         }
       })
     })
@@ -681,7 +595,7 @@ export class Session {
       }
 
       // Settle all pending waiters with this newest configuration (Item 1 & Item 2)
-      this.settleAll(this.cfg, null)
+      settle(this.waiters.splice(0), this.cfg, null)
     } catch (err: unknown) {
       // If this request was superseded by a newer one, drop the error completely (Item 2 & Item 3)
       if (requestSeq !== this.seq) {
@@ -691,49 +605,24 @@ export class Session {
       if (err instanceof AbortError) {
         // Only reject if session was destroyed or caller aborted
         if (this.dead) {
-          this.settleAll(null, err)
+          settle(this.waiters.splice(0), null, err)
         }
         return
       }
 
       // Isolate refused inputs (rules 75 & 95) with exact attribution (Item 4)
       if (err instanceof HttpError) {
-        if (err.code === 'NUMBER_OUT_OF_RANGE' || err.code === 'NUMBER_OFF_STEP') {
-          const match = /^numbers\[(\d+)\]$/.exec(err.field ?? '')
-          if (match) {
-            const pos = Number(match[1])
-            const failedEntry = req.numbers?.[pos]
-            if (failedEntry && resendCount < maxResends) {
-              const numIdx = failedEntry[0]
-              const numCode = this.catalog.numberByIdx(numIdx)?.code
-              if (numCode) {
-                this.qErr.set(numCode, {
-                  code: err.code,
-                  message: err.userMessage,
-                })
-                this.nums.delete(numCode)
-                return this.evaluateOnce(requestSeq, controller, resendCount + 1)
-              }
-            }
-          }
-        }
-
-        if (err.code === 'TEXT_TOO_LONG' || err.code === 'TEXT_INVALID') {
-          const match = /^texts\[(\d+)\]$/.exec(err.field ?? '')
-          if (match) {
-            const pos = Number(match[1])
-            const failedEntry = req.texts?.[pos]
-            if (failedEntry && resendCount < maxResends) {
-              const txtIdx = failedEntry[0]
-              const txtCode = this.catalog.textByIdx(txtIdx)?.code
-              if (txtCode) {
-                this.qErr.set(txtCode, {
-                  code: err.code,
-                  message: err.userMessage,
-                })
-                this.textAns.delete(txtCode)
-                return this.evaluateOnce(requestSeq, controller, resendCount + 1)
-              }
+        // each code is tied to its own list's field (rule 109)
+        const isNumber = err.code === 'NUMBER_OUT_OF_RANGE' || err.code === 'NUMBER_OFF_STEP'
+        if (isNumber || err.code === 'TEXT_TOO_LONG' || err.code === 'TEXT_INVALID') {
+          const match = (isNumber ? /^numbers\[(\d+)\]$/ : /^texts\[(\d+)\]$/).exec(err.field ?? '')
+          const failed = match && (isNumber ? req.numbers : req.texts)?.[Number(match[1])]
+          if (failed && resendCount < maxResends) {
+            const question = isNumber ? this.catalog.numberByIdx(failed[0]) : this.catalog.textByIdx(failed[0])
+            if (question) {
+              this.qErr.set(question.code, { code: err.code, message: err.userMessage })
+              ;(isNumber ? this.nums : this.textAns).delete(question.code)
+              return this.evaluateOnce(requestSeq, controller, resendCount + 1)
             }
           }
         }
@@ -755,7 +644,7 @@ export class Session {
             }
           } catch (rebaseErr) {
             if (rebaseErr instanceof AbortError) {
-              if (this.dead) this.settleAll(null, rebaseErr)
+              if (this.dead) settle(this.waiters.splice(0), null, rebaseErr)
               return
             }
           }
@@ -763,39 +652,10 @@ export class Session {
       }
 
       // Permanent failure on the latest request: convert to OsnovaError and reject all waiters
-      this.settleAll(null, toOsnovaError(err))
+      settle(this.waiters.splice(0), null, toOsnovaError(err))
       return
     } finally {
       this.flying = Math.max(0, this.flying - 1)
-    }
-  }
-
-  private rejectAll(waiters: Waiter[], err: unknown): void {
-    for (const w of waiters) {
-      if (w.cleanup) {
-        try {
-          w.cleanup()
-        } catch {}
-      }
-      w.reject(err)
-    }
-  }
-
-  private settleAll(config: Configuration | null, err: any): void {
-    const waiters = this.waiters
-    this.waiters = []
-
-    for (const w of waiters) {
-      if (w.cleanup) {
-        try {
-          w.cleanup()
-        } catch {}
-      }
-      if (err) {
-        w.reject(err)
-      } else if (config) {
-        w.resolve(config)
-      }
     }
   }
 
@@ -823,14 +683,7 @@ export class Session {
     this.bWaiters = []
     this.waiters = []
 
-    for (const w of allWaiters) {
-      if (w.cleanup) {
-        try {
-          w.cleanup()
-        } catch {}
-      }
-      w.reject(abortErr)
-    }
+    settle(allWaiters, null, abortErr)
 
     this.subs.clear()
   }

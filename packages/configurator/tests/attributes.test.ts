@@ -69,6 +69,14 @@ describe('attributes and properties', () => {
     expect(siblingUrl('not a url', 'quotes')).toBeNull()
   })
 
+  it('takes the pictures of the hosted service from their own domain, and only those', () => {
+    expect(siblingUrl('https://api.osnovacpq.com', 'assets')).toBe('https://assets.osnovacpqusercontent.com')
+    expect(siblingUrl('https://api.osnovacpq.com/', 'assets')).toBe('https://assets.osnovacpqusercontent.com')
+    expect(siblingUrl('https://api.osnovacpq.com', 'quotes')).toBe('https://quotes.osnovacpq.com')
+    expect(siblingUrl('https://api.staging.osnovacpq.com', 'assets')).toBe('https://assets.staging.osnovacpq.com')
+    expect(siblingUrl('https://api.osnovacpq.com.example.com', 'assets')).toBe('https://assets.osnovacpq.com.example.com')
+  })
+
   it('exposes the confirmed configuration and its link as properties', async () => {
     const s = stack()
     const el = await mount(s)

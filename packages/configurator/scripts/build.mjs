@@ -1,5 +1,5 @@
 // Builds the browser files into dist/: osnova-configurator.js (ESM, `<script type="module">`), osnova-configurator.classic.js (one
-// classic script, `<script src>`), visuals.js with visual_resolver_bg.wasm (loaded by either, only for a catalog with pictures) and drawing.js with drawing_bg.wasm
+// classic script, `<script src>`), media.js (the panel of pictures and drawings, loaded only for a catalog that has any), visuals.js with visual_resolver_bg.wasm (loaded by either, only for a catalog with pictures) and drawing.js with drawing_bg.wasm
 // (the parametric drawing engine, loaded only for a catalog with `product_drawing`) and basket.js (the basket, loaded only by a page with the `basket` attribute).
 // Then `layout` arranges the same files as the hosted address serves them (releases/, v<version>/, v<major>/; rule 296).
 import { createHash } from 'node:crypto'
@@ -16,11 +16,15 @@ const DIST = join(ROOT, 'dist')
 export const BUNDLE_FILES = [
   'osnova-configurator.classic.js',
   'osnova-configurator.js',
+  'media.js',
   'visuals.js',
   'visual_resolver_bg.wasm',
   'drawing.js',
   'drawing_bg.wasm',
   'basket.js',
+  'unblock.js',
+  'price-details.js',
+  'quote.js',
 ]
 const ENTRIES = ['osnova-configurator.js', 'osnova-configurator.classic.js']
 
@@ -57,7 +61,7 @@ export function layout(dist, version = JSON.parse(readFileSync(join(ROOT, 'packa
   return { release, major, pinned, integrity }
 }
 
-export const common = { bundle: true, minify: true, target: 'es2022', platform: 'browser', legalComments: 'none' }
+export const common = { bundle: true, minify: true, target: 'es2022', platform: 'browser', legalComments: 'none', define: { __OSNOVA_BUNDLE__: 'true' } }
 
 export async function buildAll({ write = true } = {}) {
   if (write) {
@@ -66,13 +70,17 @@ export async function buildAll({ write = true } = {}) {
   }
   const run = (extra) => build({ ...common, write, absWorkingDir: ROOT, logLevel: 'warning', ...extra })
   const esm = await run({ entryPoints: ['src/index.ts'], format: 'esm', outfile: 'dist/osnova-configurator.js' })
-  const classic = await run({ entryPoints: ['src/index.ts'], format: 'iife', outfile: 'dist/osnova-configurator.classic.js', define: { 'import.meta.url': '""' } })
+  const classic = await run({ entryPoints: ['src/index.ts'], format: 'iife', outfile: 'dist/osnova-configurator.classic.js', define: { __OSNOVA_BUNDLE__: 'true', 'import.meta.url': '""' } })
+  const media = await run({ entryPoints: ['src/media-entry.ts'], format: 'esm', outfile: 'dist/media.js' })
   const visuals = await run({ entryPoints: ['src/visuals-entry.ts'], format: 'esm', outfile: 'dist/visuals.js' })
   const drawing = await run({ entryPoints: ['src/drawing-entry.ts'], format: 'esm', outfile: 'dist/drawing.js' })
   const basket = await run({ entryPoints: ['src/basket-entry.ts'], format: 'esm', outfile: 'dist/basket.js' })
+  const unblock = await run({ entryPoints: ['src/unblock-entry.ts'], format: 'esm', outfile: 'dist/unblock.js' })
+  const priceDetails = await run({ entryPoints: ['src/price-details-entry.ts'], format: 'esm', outfile: 'dist/price-details.js' })
+  const quote = await run({ entryPoints: ['src/quote-entry.ts'], format: 'esm', outfile: 'dist/quote.js' })
   if (write) cpSync(join(ROOT, '..', 'drawing', 'npm', 'pkg', 'drawing_bg.wasm'), join(DIST, 'drawing_bg.wasm'))
   if (write) cpSync(join(ROOT, '..', 'visual-manifest', 'npm', 'pkg', 'visual_resolver_bg.wasm'), join(DIST, 'visual_resolver_bg.wasm'))
-  return { esm, classic, visuals, drawing, basket }
+  return { esm, classic, media, visuals, drawing, basket, unblock, priceDetails, quote }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

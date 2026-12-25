@@ -9,7 +9,7 @@ pub const MAX_VIEWS: usize = 50;
 /// The longest id an element of a drawing may have.
 pub const MAX_TARGET: usize = 200;
 pub const MAX_MEDIA_ITEMS: usize = 2_000;
-pub const MAX_COMBO_DEPENDENCIES: usize = 4;
+pub const MAX_COMBO_DEPENDENCIES: usize = 5;
 pub const MAX_COMBO_PICTURES: usize = 500;
 pub const MAX_SVG_BYTES: u64 = 5 * 1024 * 1024;
 pub const MAX_PNG_BYTES: u64 = 2 * 1024 * 1024;

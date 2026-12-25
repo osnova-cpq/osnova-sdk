@@ -1,7 +1,8 @@
 // Thin transport helper for anonymous buyer quote requests (POST /v1/quote-requests).
 // Transport only: zero pricing, validation, or completeness logic lives here (rule 2, rule 107).
 import type { QuoteRequestCreateReply, QuoteRequestCreateRequest } from '@osnova-cpq/api-types'
-import { AbortError, ContractError, HttpError, NetworkError } from './errors'
+import { ContractError } from './errors'
+import { QuoteError, readReply, send, type QuoteErrorDetails } from './quoteHttp'
 
 export type { QuoteRequestCreateReply, QuoteRequestCreateRequest }
 
@@ -48,27 +49,17 @@ export interface QuoteRequestOptions {
   fetch?: typeof fetch
   /** Optional abort signal. */
   signal?: AbortSignal
+  /**
+   * Sent as `Idempotency-Key`: 1 to 255 of `A-Z a-z 0-9 . _ : -`. Send the same key with the same body to retry after a lost
+   * reply, and the request is not stored twice; use a new key for a new request. The service remembers a key for 24 hours.
+   */
+  idempotencyKey?: string
 }
 
-export class QuoteRequestError extends HttpError {
-  readonly reason?: string | undefined
-  readonly position?: number | undefined
-  readonly retryAfter?: number | undefined
-  readonly requestId?: string | undefined
-
-  constructor(
-    status: number,
-    code: string,
-    userMessage?: string,
-    field?: string,
-    extra?: { reason?: string; position?: number; retryAfter?: number; requestId?: string },
-  ) {
-    super(status, code, userMessage, field)
+export class QuoteRequestError extends QuoteError {
+  constructor(status: number, code: string, userMessage?: string, field?: string, extra?: QuoteErrorDetails) {
+    super(status, code, userMessage, field, extra)
     this.name = 'QuoteRequestError'
-    this.reason = extra?.reason
-    this.position = extra?.position
-    this.retryAfter = extra?.retryAfter
-    this.requestId = extra?.requestId
   }
 }
 
@@ -87,55 +78,16 @@ export async function requestQuote(
     authorization: `Bearer ${options.apiKey}`,
   }
   if (options.language) headers['accept-language'] = options.language
+  if (options.idempotencyKey !== undefined) headers['idempotency-key'] = options.idempotencyKey
 
-  let res: Response
-  try {
-    res = await fetchFn(url, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(body),
-      ...(options.signal ? { signal: options.signal } : {}),
-    })
-  } catch (err) {
-    if (options.signal?.aborted || (err instanceof Error && err.name === 'AbortError')) {
-      throw new AbortError()
-    }
-    throw new NetworkError('Network request failed', err)
-  }
-
-  const requestId = res.headers.get('x-request-id') ?? undefined
-  const retryAfterRaw = res.headers.get('retry-after')
-  const retryAfter = retryAfterRaw !== null && /^\d+$/.test(retryAfterRaw) ? Number(retryAfterRaw) : undefined
-
-  let parsed: unknown
-  try {
-    parsed = await res.json()
-  } catch (err) {
-    if (!res.ok) {
-      throw new QuoteRequestError(res.status, 'HTTP_ERROR', undefined, undefined, {
-        ...(retryAfter === undefined ? {} : { retryAfter }),
-        ...(requestId === undefined ? {} : { requestId }),
-      })
-    }
-    throw new ContractError('Expected JSON response from /v1/quote-requests', err)
-  }
-
-  if (!res.ok) {
-    const e = (typeof parsed === 'object' && parsed !== null ? parsed : {}) as Record<string, unknown>
-    const code = typeof e['error'] === 'string' ? e['error'] : 'HTTP_ERROR'
-    const message = typeof e['message'] === 'string' ? e['message'] : undefined
-    const field = typeof e['field'] === 'string' ? e['field'] : undefined
-    const reason = typeof e['reason'] === 'string' ? e['reason'] : undefined
-    const position = typeof e['position'] === 'number' ? e['position'] : undefined
-    throw new QuoteRequestError(res.status, code, message, field, {
-      ...(reason === undefined ? {} : { reason }),
-      ...(position === undefined ? {} : { position }),
-      ...(retryAfter === undefined ? {} : { retryAfter }),
-      ...(requestId === undefined ? {} : { requestId }),
-    })
-  }
-
-  const obj = (typeof parsed === 'object' && parsed !== null ? parsed : {}) as Record<string, unknown>
+  const res = await send(
+    fetchFn,
+    url,
+    { method: 'POST', headers, body: JSON.stringify(body) },
+    options.signal,
+    QuoteRequestError,
+  )
+  const obj = await readReply(res, options.signal, '/v1/quote-requests')
   if (typeof obj['id'] !== 'string' || typeof obj['status'] !== 'string' || typeof obj['created_at'] !== 'string') {
     throw new ContractError('Malformed quote request reply')
   }

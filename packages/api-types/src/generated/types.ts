@@ -487,10 +487,17 @@ export type TextForm = 'short' | 'long' | Open
  */
 export type TextConstraint = 'none' | 'alphanumeric' | 'code' | 'digits' | 'email' | Open
 /**
+ * The payment stages printed on this quote, 2 to 4, whose percents add up to exactly 10000. Left out: the organization's default schedule, when it has one. null: no schedule on this quote. An approval covers the stages that would be printed. Amounts are never sent: the server works them out.
+ * 
+ * This interface was referenced by `ApiSchemas`'s JSON-Schema
+ * via the `definition` "PaymentScheduleRequest".
+ */
+export type PaymentScheduleRequest = (PaymentStage[] | null)
+/**
  * This interface was referenced by `ApiSchemas`'s JSON-Schema
  * via the `definition` "QuoteErrorCode".
  */
-export type QuoteErrorCode = 'MALFORMED_REQUEST' | 'UNAUTHENTICATED' | 'KEY_KIND_NOT_ALLOWED' | 'CATALOG_NOT_RELEASED' | 'PLAN_QUOTE_LIMIT_REACHED' | 'QUOTE_REQUEST_DAILY_LIMIT_REACHED' | 'QUOTE_REQUEST_CLOSED' | 'FORBIDDEN' | 'NOT_FOUND' | 'PAYLOAD_TOO_LARGE' | 'RATE_LIMITED' | 'CONFIGURATION_NOT_QUOTABLE' | 'ISSUER_DETAILS_MISSING' | 'LIMIT_EXCEEDED' | 'TEXT_NOT_SUPPORTED' | 'ISSUE_CONFLICT' | 'QUOTE_RESPONSE_INVALID' | 'IDEMPOTENCY_KEY_REUSED' | 'APPROVAL_NOT_NEEDED' | 'APPROVAL_REQUIRED' | 'APPROVAL_MISMATCH' | 'APPROVAL_EXPIRED' | 'APPROVAL_USED' | 'DISCOUNT_ABOVE_HARD_LIMIT' | 'DISCOUNT_INVALID' | 'ORDER_DISCOUNT_TOO_LARGE' | 'REASON_REQUIRED' | 'RETAIL_INVALID' | 'TODAY_INVALID' | 'VISUAL_UNAVAILABLE' | 'STORAGE_UNAVAILABLE' | 'QUOTE_ERASED' | 'SERVICE_UNAVAILABLE' | 'INTERNAL' | Open
+export type QuoteErrorCode = 'MALFORMED_REQUEST' | 'UNAUTHENTICATED' | 'KEY_KIND_NOT_ALLOWED' | 'CATALOG_NOT_RELEASED' | 'PLAN_QUOTE_LIMIT_REACHED' | 'QUOTE_REQUEST_DAILY_LIMIT_REACHED' | 'QUOTE_REQUEST_CLOSED' | 'FORBIDDEN' | 'NOT_FOUND' | 'PAYLOAD_TOO_LARGE' | 'RATE_LIMITED' | 'CONFIGURATION_NOT_QUOTABLE' | 'ISSUER_DETAILS_MISSING' | 'LIMIT_EXCEEDED' | 'TEXT_NOT_SUPPORTED' | 'ISSUE_CONFLICT' | 'QUOTE_RESPONSE_INVALID' | 'IDEMPOTENCY_KEY_REUSED' | 'APPROVAL_NOT_NEEDED' | 'APPROVAL_REQUIRED' | 'APPROVAL_MISMATCH' | 'APPROVAL_EXPIRED' | 'APPROVAL_USED' | 'PRICES_OUT_OF_DATE' | 'DISCOUNT_ABOVE_HARD_LIMIT' | 'DISCOUNT_INVALID' | 'ORDER_DISCOUNT_TOO_LARGE' | 'PRICE_TAX_MIXED' | 'REASON_REQUIRED' | 'RETAIL_INVALID' | 'TODAY_INVALID' | 'VISUAL_UNAVAILABLE' | 'STORAGE_UNAVAILABLE' | 'QUOTE_ERASED' | 'ACCESS_UNAVAILABLE' | 'SERVICE_UNAVAILABLE' | 'INTERNAL' | Open
 /**
  * An option named by its feature code and its own code.
  * 
@@ -1161,6 +1168,10 @@ product_drawing?: ProductDrawingMapping
  * Optional https:// URL template for the catalog's configurator, containing one {query} placeholder in its query string. Present only when set on the catalog.
  */
 configurator_url?: string
+/**
+ * Whether the catalog's prices include VAT. `excluded`: they do not, and a page that shows a buyer a price from this catalog says it is without VAT. `included`: they do, and such a page says it is with VAT. Absent: the seller has not stated it, and no label is added. Show the label only for a value you know; another value may be added later.
+ */
+price_tax?: 'excluded' | 'included' | Open
 }
 /**
  * This interface was referenced by `ApiSchemas`'s JSON-Schema
@@ -1446,7 +1457,7 @@ on_quote: boolean
 alt_template?: string
 allow_blank?: boolean
 /**
- * External feature indexes this view depends on (at most 4).
+ * External feature indexes this view depends on (at most 5).
  */
 depends_on: number[]
 /**
@@ -1785,6 +1796,10 @@ name: string
 address?: string
 }
 /**
+ * The language of the quote, its PDF and its buyer page. Default: the organization's setting. Catalog names stay as their author wrote them.
+ */
+language?: ("en" | "uk")
+/**
  * How long the offer is valid, counted from the issue date. Default: the organization's setting.
  */
 valid_days?: number
@@ -1801,6 +1816,7 @@ approval_request_id?: string
  * Optional buyer quote request UUID fulfilled by this quote. When present, the request is marked as quoted with the new quote.
  */
 quote_request_id?: string
+payment_schedule?: PaymentScheduleRequest
 /**
  * The positions of a quote of several configurations, 1 to 50 (printing at most 350 lines in all, counting price lines, 10 for each position with a drawing and the rows of text answers, else `LIMIT_EXCEEDED` on `positions`), of the quote's catalog and of other catalogs of the same organization (at most 8 catalogs in all, each position naming its own with `catalog_id` and `ruleset_version`). Each is priced by the engine of its catalog as a single-configuration quote is; the order section of each catalog covers that catalog's positions only. Use this or `request.selections`, never both.
  */
@@ -1845,6 +1861,22 @@ idx: number
  */
 bps: number
 }[]
+}
+/**
+ * One stage of a payment schedule, as a request names it.
+ * 
+ * This interface was referenced by `ApiSchemas`'s JSON-Schema
+ * via the `definition` "PaymentStage".
+ */
+export interface PaymentStage {
+/**
+ * When or why this part is paid, for example "Prepayment". One line of 1 to 60 characters with no leading or trailing white space, printed as written.
+ */
+label: string
+/**
+ * The share of what the buyer pays, in basis points (5000 is 50%).
+ */
+percent_bps: number
 }
 /**
  * One position of a quote: one configuration with its own quantity.
@@ -1992,6 +2024,10 @@ region: string
  * True once the buyer's data was erased (its term ended, or the seller erased it): customer.name is empty, positions and order_lines are empty, and the file addresses answer QUOTE_ERASED.
  */
 erased?: boolean
+/**
+ * The language the quote was issued in: answer the buyer in it. Absent on a quote whose buyer data was erased.
+ */
+language?: 'en' | 'uk' | Open
 /**
  * Customer details recorded on the quote.
  */
@@ -2183,6 +2219,10 @@ discount_minor: number
 net_minor: number
 }[]
 /**
+ * The payment stages the quote was issued with, in the order printed, in the quote's language. Present only when it has a payment schedule.
+ */
+payment_schedule?: PaymentStageAmount[]
+/**
  * Quote-wide totals in integer minor units of currency (never contains cost or margin).
  */
 totals: {
@@ -2214,6 +2254,10 @@ vat_minor: (number | null)
  * Gross total (net + VAT) in integer minor units for VAT-paying sellers, or null.
  */
 gross_minor: (number | null)
+/**
+ * Present and true when the catalog prices include VAT and the seller pays it: line and position amounts and discounts, list_minor, discount_minor and order_discount_minor are as entered, list minus discounts is gross_minor, and net_minor is gross_minor without the VAT.
+ */
+prices_include_vat?: boolean
 }
 /**
  * Relative path on the quote service to download the immutable PDF (/v1/quotes/{id}/pdf).
@@ -2227,6 +2271,26 @@ snapshot_hash: string
  * 32-character hex SHA-256 prefix of the immutable PDF object in R2.
  */
 pdf_hash: string
+}
+/**
+ * One payment stage with its amount.
+ * 
+ * This interface was referenced by `ApiSchemas`'s JSON-Schema
+ * via the `definition` "PaymentStageAmount".
+ */
+export interface PaymentStageAmount {
+/**
+ * When or why this part is paid; empty once the buyer's data of the quote is erased.
+ */
+label: string
+/**
+ * The share of what the buyer pays, in basis points (5000 is 50%).
+ */
+percent_bps: number
+/**
+ * The amount of the stage in integer minor units of the quote's currency. Every stage but the last is rounded down; the last takes what is left, so the stages add up exactly to gross_minor, or to net_minor when there is no VAT.
+ */
+amount_minor: number
 }
 /**
  * 200 reply of GET /v1/quotes: cursor-paged list of issued quotes belonging to the caller's organization.
@@ -2658,6 +2722,10 @@ environment?: 'live' | 'test' | Open
  * ISO 8601 UTC timestamp when the quote request was submitted.
  */
 created_at: string
+/**
+ * True for a live request received past the organization's daily allowance of quote requests (50 on std, 500 on raised, per UTC day). It is stored and handled like any other; past the allowance only the first request of a day is sent as a webhook.
+ */
+over_allowance?: boolean
 }
 /**
  * 200 reply of GET /v1/quote-requests: buyer quote requests belonging to the caller's organization, newest first, together with the count of unhandled (`new`) requests.
@@ -2670,6 +2738,10 @@ export interface QuoteRequestList {
  * Total number of unhandled (`new`) quote requests in the organization (integer count).
  */
 new_count: number
+/**
+ * Number of requests in this environment received past the daily allowance during the current UTC day, whatever their status (integer count, over the whole organization). Zero when the allowance was not passed.
+ */
+over_allowance_today?: number
 /**
  * Quote requests matching the optional status filter, newest first (up to `limit`, max 50).
  */
@@ -2838,6 +2910,10 @@ name: string
 address?: string
 }
 /**
+ * The language of the quote the approval is for. When named here, the approval covers that language only, and the issue must name the same. Default: the organization's setting.
+ */
+language?: ("en" | "uk")
+/**
  * How long the offer is valid, counted from the issue date. Default: the organization's setting.
  */
 valid_days?: number
@@ -2846,6 +2922,7 @@ valid_days?: number
  */
 replaces?: string
 discounts?: Discounts
+payment_schedule?: PaymentScheduleRequest
 /**
  * Business justification explaining why the policy exception is requested.
  */
@@ -3093,6 +3170,22 @@ list_total: number
 discount_total: number
 order_discount: number
 net_total: number
+/**
+ * Present and true when the seller pays VAT and the catalog prices include it: line and position amounts and discounts are as entered, list minus discounts is gross_minor, and net_total is without VAT.
+ */
+prices_include_vat?: boolean
+/**
+ * Present for a VAT payer: the VAT inside gross_minor, in integer minor units, whether the catalog prices include it or it is added on top.
+ */
+vat_minor?: number
+/**
+ * Present for a VAT payer: net_total with VAT, which is what the buyer pays, in integer minor units.
+ */
+gross_minor?: number
+/**
+ * The payment stages a quote issued with these inputs would print, with their amounts. Present only when it would have a payment schedule.
+ */
+payment_schedule?: PaymentStageAmount[]
 lines: {
 idx: PriceLineIdx
 name: string
@@ -3141,6 +3234,22 @@ order_discount: number
  * Net total after all discounts in integer minor units (matches the total a real quote would issue with).
  */
 net_total: number
+/**
+ * Present and true when the seller pays VAT and the catalog prices include it: line and position amounts and discounts are as entered, list minus discounts is gross_minor, and net_total is without VAT.
+ */
+prices_include_vat?: boolean
+/**
+ * Present for a VAT payer: the VAT inside gross_minor, in integer minor units, whether the catalog prices include it or it is added on top.
+ */
+vat_minor?: number
+/**
+ * Present for a VAT payer: net_total with VAT, which is what the buyer pays, in integer minor units.
+ */
+gross_minor?: number
+/**
+ * The payment stages a quote issued with these inputs would print, with their amounts. Present only when it would have a payment schedule.
+ */
+payment_schedule?: PaymentStageAmount[]
 /**
  * Priced lines with discounts applied in integer minor units (never contains cost).
  */
@@ -3826,6 +3935,11 @@ price_lists?: SourcePriceList[]
  * Optional https:// URL template for the catalog's configurator, containing one {query} placeholder as a whole query parameter (for example https://shop.example/c/acme?{query}). Printable ASCII only, up to 1,024 characters; the database and compiler enforce the full template rules (valid authority, no user info, no fragment, no other braces, and no colliding query parameter names).
  */
 configurator_url?: string
+/**
+ * Whether the catalog's prices include VAT: excluded means they do not, included means they do and the buyer pays exactly the price shown; pages that show a buyer a price say which. Absent: not stated, no page adds a label, and a quote treats the prices as excluded.
+ */
+price_tax?: ("excluded" | "included")
+exchange_rates?: SourceExchangeRates
 }
 /**
  * A feature (question with options), in the author's order.
@@ -4460,7 +4574,7 @@ alt_template?: string
  */
 allow_blank?: boolean
 /**
- * Feature codes the pictures depend on (1 to 4).
+ * Feature codes the pictures depend on (1 to 5).
  */
 depends_on?: string[]
 /**
@@ -4480,7 +4594,7 @@ export interface SourceCombinationPicture {
  */
 base?: boolean
 /**
- * Options that must all be chosen (1 to 4).
+ * Options that must all be chosen (1 to 5).
  */
 when?: SourceOptionRef[]
 media: SourceMedia
@@ -4852,6 +4966,42 @@ currency: string
 amount: string
 }
 /**
+ * This interface was referenced by `ApiSchemas`'s JSON-Schema
+ * via the `definition` "SourceExchangeRates".
+ */
+export interface SourceExchangeRates {
+/**
+ * How converted fixed amounts round: to the smallest unit of the sale currency (absent or minor) or to a whole unit. Rates per unit keep six decimals.
+ */
+rounding?: ("minor" | "whole")
+/**
+ * One entry per reference currency.
+ */
+rates?: SourceExchangeRate[]
+}
+/**
+ * This interface was referenced by `ApiSchemas`'s JSON-Schema
+ * via the `definition` "SourceExchangeRate".
+ */
+export interface SourceExchangeRate {
+/**
+ * A code of `currencies`.
+ */
+currency: string
+/**
+ * How much one unit of this currency is in the sale currency, from 0.000001 to 1000000.
+ */
+rate: string
+/**
+ * nbu: the National Bank of Ukraine's official rate; own: the seller's.
+ */
+source: ("nbu" | "own")
+/**
+ * The day of the rate, YYYY-MM-DD.
+ */
+date: string
+}
+/**
  * Reply of rpc/import_catalog_source: what the import added, changed, removed and reordered, and its problems. With problems nothing was written.
  * 
  * This interface was referenced by `ApiSchemas`'s JSON-Schema
@@ -5010,6 +5160,10 @@ name: string
  */
 address?: string
 }
+/**
+ * The language of the retail quote, its PDF and its buyer page. Default: the organization's setting. Refused with `document: purchase`.
+ */
+language?: ("en" | "uk")
 /**
  * How long the offer is valid, counted from the issue date. Default: the organization's setting.
  */
@@ -5191,6 +5345,10 @@ published_at?: string
  * `quote_request.created`: when the request was admitted.
  */
 created_at?: string
+/**
+ * `quote_request.created`: true on the first request of a UTC day that came past the organization's daily allowance, absent otherwise. No further `quote_request.created` is sent that day; read the later requests with GET /v1/quote-requests.
+ */
+over_allowance?: boolean
 /**
  * `approval.requested`, `approval.decided`: the approval request's id, as POST /v1/approvals returned it; read the rest with GET /v1/approvals/{id}.
  */

@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: Apache-2.0
+  Path (a): Single-tag HTML embed using <osnova-configurator>.
+  Replace the script origin, api URL, catalog id, and publishable key (osn_pk_...) with your own.
+  Never place a secret key (osn_sk_...) in a browser page.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Osnova Configurator Embed Starter</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem auto; max-width: 56rem; padding: 0 1rem; }
+    osnova-configurator { --osnova-color-accent: #0b5fff; --osnova-radius: 6px; }
+  </style>
+  <script src="https://embed.example.invalid/v1/osnova-configurator.classic.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Configure and request a quote</h1>
+    <osnova-configurator
+      catalog="e5000000-0000-4000-8000-0000000000c1"
+      key="osn_pk_replace_me"
+      api="https://api.example.invalid"
+      locale="en"></osnova-configurator>
+    <p id="status" aria-live="polite"></p>
+  </main>
+  <script>
+    const el = document.querySelector('osnova-configurator')
+    const status = document.getElementById('status')
+    if (el && location.search) el.setAttribute('link', location.search)
+    el?.addEventListener('osnova-change', (e) => {
+      status.textContent = e.detail.complete ? 'Configuration complete.' : 'Keep selecting options.'
+    })
+    el?.addEventListener('osnova-complete', (e) => {
+      status.textContent = e.detail.total ? `Ready to quote: ${e.detail.total.formatted}` : 'Ready to quote.'
+    })
+    el?.addEventListener('osnova-quote-requested', (e) => {
+      status.textContent = `Quote request submitted: ${e.detail.id}`
+    })
+    el?.addEventListener('osnova-error', (e) => {
+      status.textContent = `Error (${e.detail.during}): ${e.detail.message}`
+    })
+  </script>
+</body>
+</html>

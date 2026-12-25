@@ -12,7 +12,8 @@
     "packages/client-react",
     "packages/configurator",
     "packages/cli",
-    "examples/crm-receiver"
+    "examples/crm-receiver",
+    "examples/configurator-starter"
   ],
   "devDependencies": {
     "typescript": "~6.0"

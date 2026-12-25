@@ -1,4 +1,4 @@
-// Writes the package.json of @osnova-cpq/visual-resolver next to the wasm-pack output and copies README, LICENSE, NOTICE, CHANGELOG.
+// Writes the package.json of @osnova-cpq/visual-resolver next to the wasm-pack output and copies README, LICENSE, NOTICE, CHANGELOG, SECURITY.
 import { readFileSync, writeFileSync, copyFileSync, rmSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -53,6 +53,7 @@ const pkg = {
     'LICENSE',
     'NOTICE',
     'CHANGELOG.md',
+    'SECURITY.md',
   ],
   license: SDK_LICENSE,
   private: false,
@@ -62,7 +63,7 @@ copyFileSync(join(here, 'README.md'), join(here, 'pkg', 'README.md'))
 for (const entry of ['visual_resolver_web.js', 'visual_resolver_node.js', 'visual_resolver_entry.d.ts']) {
   copyFileSync(join(here, 'entry', entry), join(here, 'pkg', entry))
 }
-for (const docFile of ['LICENSE', 'NOTICE', 'CHANGELOG.md']) {
+for (const docFile of ['LICENSE', 'NOTICE', 'CHANGELOG.md', 'SECURITY.md']) {
   const src = join(repoRoot, docFile)
   if (existsSync(src)) {
     copyFileSync(src, join(here, 'pkg', docFile))

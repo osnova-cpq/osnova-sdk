@@ -47,6 +47,26 @@ if (linkGz > 2 * 1024) {
 }
 console.log('PASS: @osnova-cpq/client/link is within its 2 KB budget.')
 
+// The optional ./quotes entry (typed calls of the quote service, for a server) has its own budget (<= 6 KB min+gzip) and adds
+// nothing to the core.
+const quotes = await build({
+  entryPoints: ['src/quotes.ts'],
+  bundle: true,
+  minify: true,
+  write: false,
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
+  external: ['@osnova-cpq/api-types'],
+})
+const quotesGz = gzipSync(quotes.outputFiles[0].contents).length
+console.log(`@osnova-cpq/client/quotes bundle size: ${quotesGz} bytes (${(quotesGz / 1024).toFixed(2)} KB min+gzip)`)
+if (quotesGz > 6 * 1024) {
+  console.error('FAILED: @osnova-cpq/client/quotes exceeded its 6 KB budget')
+  process.exit(1)
+}
+console.log('PASS: @osnova-cpq/client/quotes is within its 6 KB budget.')
+
 // The optional ./resolve entry (shared greedy option resolver, Package P3) has its own budget (<= 3 KB min+gzip) and adds nothing to the core.
 const resolve = await build({
   entryPoints: ['src/resolve.ts'],

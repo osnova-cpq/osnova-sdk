@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { parseLink, toLink, type LinkState } from '@osnova-cpq/client/link'
 import numbersDoc from '../../api-types/examples/catalog-document-numbers.json' with { type: 'json' }
-import { API, CATALOG, KEY, QUOTES, mount, type Body, type Stack } from './helpers'
+import { API, CATALOG, KEY, QUOTES, mount, text, type Body, type Stack } from './helpers'
 
 afterEach(() => {
   document.body.replaceChildren()
@@ -91,9 +91,10 @@ describe('<osnova-configurator link="..."> round-trip', () => {
     const s = pinnedStack()
     const el = await mount(s, { catalog: CATALOG, key: KEY, api: API, quotes: QUOTES, link: query })
 
-    // Loaded the pinned version directly, not the current pointer
+    // Loaded the pinned version directly (not the current version's document), and notes a newer version is available
     expect(s.calls.some((c) => new URL(c.url).pathname === `/v1/catalog/${PINNED_VERSION}`)).toBe(true)
-    expect(s.calls.some((c) => new URL(c.url).pathname.startsWith('/v1/catalog/current/'))).toBe(false)
+    expect(s.calls.some((c) => new URL(c.url).pathname === `/v1/catalog/${CURRENT_VERSION}`)).toBe(false)
+    expect(text(el)).toContain('A newer version of this catalog was published.')
 
     // First /v1/evaluate request carries all fields from the link
     expect(s.evaluates).toHaveLength(1)
@@ -159,15 +160,15 @@ describe('<osnova-configurator link="..."> with d=1 (feature 044)', () => {
     expect(parseLink(el.currentLink).state.defaults).toBe(true)
   })
 
-  it('keeps apply_defaults for a link without d=1 and for a link of another version', async () => {
+  it('has every default filled for a link without d=1 and for a link of another version', async () => {
     const plain = pinnedStack()
     await mount(plain, { catalog: CATALOG, key: KEY, api: API, quotes: QUOTES, link: toLink(state({ defaults: false })) })
-    expect(plain.evaluates[0]!.apply_defaults).toBe(true)
-    expect(plain.evaluates[0]!.left_empty).toBeUndefined()
+    expect(plain.evaluates[0]!.fill_defaults).toBe(true)
+    expect(plain.evaluates[0]!.left_empty).toEqual([])
 
     const other = pinnedStack()
     await mount(other, { catalog: CATALOG, key: KEY, api: API, quotes: QUOTES, link: toLink(state({ version: 'c'.repeat(32) })) })
-    expect(other.evaluates[0]!.apply_defaults).toBe(true)
-    expect(other.evaluates[0]!.left_empty).toBeUndefined()
+    expect(other.evaluates[0]!.fill_defaults).toBe(true)
+    expect(other.evaluates[0]!.left_empty).toEqual([])
   })
 })

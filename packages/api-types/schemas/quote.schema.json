@@ -81,6 +81,11 @@
       "type": "boolean",
       "description": "True once the buyer's data was erased (its term ended, or the seller erased it): customer.name is empty, positions and order_lines are empty, and the file addresses answer QUOTE_ERASED."
     },
+    "language": {
+      "type": "string",
+      "x-known-values": ["en", "uk"],
+      "description": "The language the quote was issued in: answer the buyer in it. Absent on a quote whose buyer data was erased."
+    },
     "customer": {
       "type": "object",
       "description": "Customer details recorded on the quote.",
@@ -316,6 +321,13 @@
         "x-documented-members": true
       }
     },
+    "payment_schedule": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/PaymentStageAmount"
+      },
+      "description": "The payment stages the quote was issued with, in the order printed, in the quote's language. Present only when it has a payment schedule."
+    },
     "totals": {
       "type": "object",
       "description": "Quote-wide totals in integer minor units of currency (never contains cost or margin).",
@@ -349,6 +361,10 @@
         "gross_minor": {
           "type": ["integer", "null"],
           "description": "Gross total (net + VAT) in integer minor units for VAT-paying sellers, or null."
+        },
+        "prices_include_vat": {
+          "type": "boolean",
+          "description": "Present and true when the catalog prices include VAT and the seller pays it: line and position amounts and discounts, list_minor, discount_minor and order_discount_minor are as entered, list minus discounts is gross_minor, and net_minor is gross_minor without the VAT."
         }
       },
       "x-documented-members": true

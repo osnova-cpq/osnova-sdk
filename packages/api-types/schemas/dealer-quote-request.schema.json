@@ -122,6 +122,14 @@
         }
       }
     },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "uk"
+      ],
+      "description": "The language of the retail quote, its PDF and its buyer page. Default: the organization's setting. Refused with `document: purchase`."
+    },
     "valid_days": {
       "type": "integer",
       "minimum": 1,

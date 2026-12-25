@@ -98,6 +98,18 @@ describe('answers, availability and events', () => {
     await settle(50)
     expect(seen.length).toBeGreaterThan(0)
     expect(seen[0].during).toBe('evaluate')
+    expect(seen[0]).not.toHaveProperty('requestId')
     expect(text(el)).not.toContain('boom')
+  })
+
+  it.each(['load', 'evaluate'] as const)('osnova-error carries the x-request-id of the reply that failed (%s)', async (during) => {
+    const refusal = () => new Response(JSON.stringify({ error: 'MALFORMED_REQUEST', message: 'x' }), { status: 400, headers: { 'content-type': 'application/json', 'x-request-id': `req-${during}` } })
+    const s = stack({ evaluateResponse: refusal })
+    const scripted = s.fetch.getMockImplementation() as typeof fetch
+    if (during === 'load') s.fetch.mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => (String(input).includes('/v1/catalog/') ? refusal() : scripted(input, init)))
+    const seen: any[] = []
+    await mount(s, {}, (e) => e.addEventListener('osnova-error', (ev: any) => seen.push(ev.detail)))
+    await settle(50)
+    expect(seen[0]).toMatchObject({ during, status: 400, requestId: `req-${during}` })
   })
 })

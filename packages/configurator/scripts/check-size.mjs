@@ -13,8 +13,8 @@ const BUDGETS = Object.fromEntries(Object.entries(LIMITS).map(([k, v]) => [k, k 
 
 const out = await buildAll({ write: false })
 const gz = (r) => gzipSync(r.outputFiles[0].contents).length
-const sizes = { esm: gz(out.esm), classic: gz(out.classic), visuals: gz(out.visuals), drawing: gz(out.drawing), basket: gz(out.basket) }
-const names = { esm: 'osnova-configurator.js (ESM)', classic: 'osnova-configurator.classic.js', visuals: 'visuals.js (resolver glue)', drawing: 'drawing.js (drawing engine glue)', basket: 'basket.js (the basket)' }
+const sizes = { esm: gz(out.esm), classic: gz(out.classic), media: gz(out.media), visuals: gz(out.visuals), drawing: gz(out.drawing), basket: gz(out.basket), unblock: gz(out.unblock), priceDetails: gz(out.priceDetails), quote: gz(out.quote) }
+const names = { esm: 'osnova-configurator.js (ESM)', classic: 'osnova-configurator.classic.js', media: 'media.js (pictures and drawings)', visuals: 'visuals.js (resolver glue)', drawing: 'drawing.js (drawing engine glue)', basket: 'basket.js (the basket)', unblock: 'unblock.js (unblock option)', priceDetails: 'price-details.js (order charges and breakdown)', quote: 'quote.js (quote request form)' }
 
 let failed = false
 for (const key of Object.keys(sizes)) {

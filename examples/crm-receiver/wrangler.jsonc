@@ -3,7 +3,7 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-08-01",
   // Your own log lines only: without this Cloudflare also stores each request's URL and headers.
-  "observability": { "enabled": true, "redact_query_string": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "observability": { "enabled": true, "redact_query_string": true, "logs": { "enabled": true, "invocation_logs": false, "persist": false } },
   // The deployer's own KV namespace: the receiver remembers the ids of the events it has handled (Osnova delivers at least once).
   // Create it with `npx wrangler kv namespace create DEDUPE` and paste the id here.
   "kv_namespaces": [{ "binding": "DEDUPE", "id": "REPLACE_WITH_THE_ID_OF_YOUR_KV_NAMESPACE" }],
@@ -21,6 +21,8 @@
     "LANGUAGE": "uk",
     // KeyCRM: the id of the source your orders belong to (KeyCRM, Settings, Sources). Empty: no KeyCRM order is made.
     "KEYCRM_SOURCE_ID": "",
+    // SalesDrive: your order creation endpoint (for example https://<account>.salesdrive.me/api/orders). Empty: no SalesDrive order is made.
+    "SALESDRIVE_API_URL": "",
     // The digest: list quotes nobody opened when they expire within this many days (0 to 365).
     "FOLLOW_UP_DAYS": "7"
   }
@@ -29,4 +31,5 @@
   //   OSNOVA_SECRET_KEY      an osn_sk_ key of your organization, to read the quote's canonical JSON
   //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID  the bot and the manager chat
   //   KEYCRM_API_KEY         a KeyCRM API key
+  //   SALESDRIVE_API_KEY     a SalesDrive API key
 }

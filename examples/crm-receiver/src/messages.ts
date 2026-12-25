@@ -4,6 +4,7 @@ import type { Lang } from './env';
 export const MESSAGES: Record<Lang, Record<string, string>> = {
   en: {
     requestCreated: 'New quote request',
+    overAllowance: 'The daily allowance of requests is passed: later requests today send no message. See Requests.',
     quoteAccepted: 'The buyer accepted the quote',
     quoteChanges: 'The buyer asked for changes to the quote',
     approvalRequested: 'Approval requested',
@@ -24,6 +25,7 @@ export const MESSAGES: Record<Lang, Record<string, string>> = {
   },
   uk: {
     requestCreated: 'Новий запит на пропозицію',
+    overAllowance: 'Денну норму запитів перевищено: наступні запити сьогодні не надсилають повідомлень. Дивіться «Запити».',
     quoteAccepted: 'Покупець прийняв пропозицію',
     quoteChanges: 'Покупець просить змінити пропозицію',
     approvalRequested: 'Потрібне погодження',
@@ -44,7 +46,9 @@ export const MESSAGES: Record<Lang, Record<string, string>> = {
   },
 };
 
-export const KEYCRM_COMMENTS: Record<Lang, { quote: string; revises: string; validUntil: string; address: string; quantity: string; link: string }> = {
-  en: { quote: 'Osnova quote', revises: 'revises', validUntil: 'valid until', address: 'Address', quantity: 'Quantity', link: 'Admin UI' },
-  uk: { quote: 'Пропозиція Osnova', revises: 'замінює', validUntil: 'діє до', address: 'Адреса', quantity: 'Кількість', link: 'Адмін-панель' },
+export const KEYCRM_COMMENTS: Record<Lang, { quote: string; revises: string; validUntil: string; address: string; quantity: string; link: string; vat: string; vatIncluded: string }> = {
+  en: { quote: 'Osnova quote', revises: 'revises', validUntil: 'valid until', address: 'Address', quantity: 'Quantity', link: 'Admin UI', vat: 'VAT', vatIncluded: 'Prices include VAT' },
+  uk: { quote: 'Пропозиція Osnova', revises: 'замінює', validUntil: 'діє до', address: 'Адреса', quantity: 'Кількість', link: 'Адмін-панель', vat: 'ПДВ', vatIncluded: 'Ціни з ПДВ, у тому числі ПДВ' },
 };
+
+export const CRM_COMMENTS = KEYCRM_COMMENTS;

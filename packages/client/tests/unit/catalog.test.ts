@@ -29,7 +29,8 @@ describe('Catalog and CatalogManager (T012)', () => {
 
     // Second load with same version uses cache
     const catalog2 = await manager.get('rv-123')
-    expect(catalog2).toBe(catalog1)
+    expect(catalog2.document).toBe(catalog1.document)
+    expect(await manager.get('rv-123')).toBe(catalog2)
     expect(mockTransport.getCatalogWithEtag).toHaveBeenCalledTimes(1)
   })
 

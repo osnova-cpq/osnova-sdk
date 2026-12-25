@@ -108,6 +108,8 @@ describe('pictures', () => {
     const thumbs = $$(el, 'img[data-sha]') as HTMLImageElement[]
     expect(thumbs.length).toBeGreaterThan(0)
     expect(thumbs.every((t) => (t.getAttribute('src') ?? '').startsWith('blob:'))).toBe(true)
+    expect(thumbs.every((t) => t.classList.contains('opt-swatch'))).toBe(true)
+    expect(thumbs.every((t) => t.parentElement!.classList.contains('loaded'))).toBe(true)
     expect(s.calls.filter((c) => c.url.endsWith(`/v1/assets/${SHA}`)).length).toBe(1) // one fetch for the same fingerprint
   })
 

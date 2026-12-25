@@ -28,9 +28,11 @@ export function hasPictures(catalog: Catalog): boolean {
 export interface ViewTab {
   idx: number
   title: string
+  /** The author allows the view to have no picture for some choices. */
+  blank: boolean
 }
 export function onScreenViews(catalog: Catalog): ViewTab[] {
-  return (catalog.document.visuals?.combination_views ?? []).filter((v) => v.on_screen).map((v) => ({ idx: v.idx, title: v.title })).sort((a, b) => a.idx - b.idx)
+  return (catalog.document.visuals?.combination_views ?? []).filter((v) => v.on_screen).map((v) => ({ idx: v.idx, title: v.title, blank: Boolean(v.allow_blank) })).sort((a, b) => a.idx - b.idx)
 }
 
 export interface Drawn {
@@ -38,6 +40,15 @@ export interface Drawn {
   alt: string
   /** A plain failure: the page shows its own sentence, never the server's. */
   failed: boolean
+  /** The kind of a verified file of ours, which may be saved; an external picture has none. */
+  kind?: string
+}
+
+/** What the resolver gives for one view and the current choices. */
+export interface Resolved {
+  view: number
+  slots: { media: number; alt?: string }[]
+  alt?: string
 }
 
 export class Pictures {
@@ -97,35 +108,36 @@ export class Pictures {
     }
   }
 
-  /** The picture of one on-screen view for the chosen options (option indexes), as the resolver composes it. */
-  async view(selected: number[], view: number): Promise<Drawn | null> {
-    const visuals = this.catalog.document.visuals
-    if (!visuals) return null
+  /** What every view shows for the chosen options (option indexes), as the resolver composes it. Fetches no picture; throws when the
+   * resolver cannot be used. */
+  async resolve(selected: number[]): Promise<Resolved[]> {
+    const doc = this.catalog.document
+    const resolver = await this.resolverOnce()
+    const features = [...doc.features]
+      .sort((a, b) => a.idx - b.idx)
+      .map((f) => ({
+        code: f.code,
+        name: f.name,
+        kind: f.kind,
+        options: doc.options.filter((o) => o.feature_idx === f.idx).sort((a, b) => a.idx - b.idx).map((o) => ({ idx: o.idx, name: o.name })),
+      }))
+    const visuals = JSON.stringify(doc.visuals)
+    const text = resolver.resolve_with_alt ? resolver.resolve_with_alt(visuals, selected, JSON.stringify(features)) : resolver.resolve(visuals, selected)
+    return (JSON.parse(text) as { combination_views?: Resolved[] }).combination_views ?? []
+  }
+
+  /** The picture of one resolved view, fetched and checked; null when the view has none. */
+  async picture(cr: Resolved, title: string): Promise<Drawn | null> {
+    const slot = cr.slots[0]
+    const entry = slot ? this.catalog.document.visuals?.media?.[slot.media] : undefined
+    if (!slot || !entry) return null
+    const alt = slot.alt || cr.alt || entry.alt || title
+    if (entry.kind === 'external') return { url: entry.ref && entry.ref.startsWith('https://') ? entry.ref : null, alt, failed: false }
+    if (entry.kind !== 'ours' || !entry.sha256 || entry.bytes === undefined || !isKind(entry.format)) return null
     try {
-      const resolver = await this.resolverOnce()
-      const features = [...this.catalog.document.features]
-        .sort((a, b) => a.idx - b.idx)
-        .map((f) => ({
-          code: f.code,
-          name: f.name,
-          kind: f.kind,
-          options: this.catalog.document.options.filter((o) => o.feature_idx === f.idx).sort((a, b) => a.idx - b.idx).map((o) => ({ idx: o.idx, name: o.name })),
-        }))
-      const text = resolver.resolve_with_alt ? resolver.resolve_with_alt(JSON.stringify(visuals), selected, JSON.stringify(features)) : resolver.resolve(JSON.stringify(visuals), selected)
-      const resolution = JSON.parse(text) as { combination_views?: { view: number; slots: { media: number; alt?: string }[]; alt?: string }[] }
-      const cr = resolution.combination_views?.find((v) => v.view === view)
-      const def = visuals.combination_views?.find((v) => v.idx === view)
-      const slot = cr?.slots[0]
-      const entry = slot ? visuals.media?.[slot.media] : undefined
-      if (!cr || !def || !slot || !entry) return null
-      const alt = slot.alt || cr.alt || entry.alt || def.title
-      if (entry.kind === 'external') return { url: entry.ref && entry.ref.startsWith('https://') ? entry.ref : null, alt, failed: false }
-      if (entry.kind === 'ours' && entry.sha256 && entry.bytes !== undefined && isKind(entry.format)) {
-        return { url: await this.cached(entry.sha256, entry.bytes, entry.format), alt, failed: false }
-      }
-      return null
+      return { url: await this.cached(entry.sha256, entry.bytes, entry.format), alt, failed: false, kind: entry.format }
     } catch {
-      return { url: null, alt: '', failed: true }
+      return { url: null, alt, failed: true }
     }
   }
 

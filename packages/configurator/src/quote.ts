@@ -4,7 +4,7 @@
 import type { Catalog, Configuration, Session } from '@osnova-cpq/client'
 import { QuoteRequestError, requestQuote, type QuoteRequestPayload } from '@osnova-cpq/client/quote-request'
 import { settledParts } from './settled'
-import { errorSentence, type Lang } from './strings'
+import type { Lang } from './strings'
 
 export interface Buyer {
   name: string
@@ -58,19 +58,35 @@ export function quoteBody(catalogId: string, catalog: Catalog, session: Session,
   }
 }
 
-export type SendResult = { ok: true; id: string } | { ok: false; code: string; status: number; retryable: boolean; message: string; position?: number }
+/** One send as it was: its body and the retry key that went with it. */
+export interface Sent {
+  body: string
+  key: string
+}
+
+/** The same body keeps its key, so a second press after a lost reply stores one request; an edited one gets a new key. */
+export function retryFor(body: QuoteRequestPayload, last: Sent | null): Sent {
+  const text = JSON.stringify(body)
+  if (last?.body === text) return last
+  // `randomUUID` exists only on a secure page; the element may be embedded on a plain-http one
+  const key = globalThis.crypto.randomUUID?.() ?? Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('')
+  return { body: text, key }
+}
+
+export type SendResult = { ok: true; id: string } | { ok: false; code: string; status: number; retryable: boolean; message: string; position?: number; requestId?: string | undefined }
 
 export async function sendQuoteRequest(
   body: QuoteRequestPayload,
-  o: { quoteApiUrl: string; apiKey: string; lang: Lang; fetch?: typeof fetch },
+  o: { quoteApiUrl: string; apiKey: string; lang: Lang; fetch?: typeof fetch; idempotencyKey?: string; errorSentence: (code: string) => string },
 ): Promise<SendResult> {
   try {
-    const reply = await requestQuote(body, { quoteApiUrl: o.quoteApiUrl, apiKey: o.apiKey, language: o.lang, ...(o.fetch ? { fetch: o.fetch } : {}) })
+    const reply = await requestQuote(body, { quoteApiUrl: o.quoteApiUrl, apiKey: o.apiKey, language: o.lang, ...(o.fetch ? { fetch: o.fetch } : {}), ...(o.idempotencyKey ? { idempotencyKey: o.idempotencyKey } : {}) })
     return { ok: true, id: reply.id }
   } catch (e) {
-    const code = e instanceof QuoteRequestError ? e.code : (e as { code?: string })?.code === 'NETWORK' ? 'NETWORK' : 'INTERNAL'
-    const status = e instanceof QuoteRequestError ? e.status : 0
-    const position = e instanceof QuoteRequestError ? e.position : undefined
-    return { ok: false, code, status, retryable: code === 'NETWORK' || status >= 500 || status === 429, message: errorSentence(code, o.lang), ...(position === undefined ? {} : { position }) }
+    const refusal = e instanceof QuoteRequestError ? e : null
+    const code = refusal ? refusal.code : (e as { code?: string })?.code === 'NETWORK' ? 'NETWORK' : 'INTERNAL'
+    const status = refusal?.status ?? 0
+    const position = refusal?.position
+    return { ok: false, code, status, requestId: refusal?.requestId, retryable: code === 'NETWORK' || status >= 500 || status === 429, message: o.errorSentence(code), ...(position === undefined ? {} : { position }) }
   }
 }

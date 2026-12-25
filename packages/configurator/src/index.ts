@@ -2,7 +2,7 @@
 import { OsnovaConfiguratorElement, setScriptBase } from './element'
 
 export { OsnovaConfiguratorElement, siblingUrl } from './element'
-export type { OsnovaBasketChangeDetail, OsnovaChangeDetail, OsnovaCompleteDetail, OsnovaErrorDetail, OsnovaEventMap, OsnovaQuoteRequestedDetail } from './events'
+export type { OsnovaBasketChangeDetail, OsnovaChangeDetail, OsnovaCompleteDetail, OsnovaErrorDetail, OsnovaEventMap, OsnovaExchangeDetail, OsnovaQuoteRequestedDetail } from './events'
 export type { Resolver, ResolverLoader } from './visuals'
 
 /** Define the element under the default tag name, or under another one (as a subclass: a constructor registers only once). Safe to call twice. */

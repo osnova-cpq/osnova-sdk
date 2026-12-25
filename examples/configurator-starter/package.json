@@ -1,0 +1,29 @@
+{
+  "name": "osnova-configurator-starter",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Cloneable starter showing <osnova-configurator> single-tag HTML embed, React useConfigurator, and CLI/curl quickstart commands against a sample catalog JSON.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@osnova-cpq/client": "^1.0.0",
+    "@osnova-cpq/client-react": "^1.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.0",
+    "typescript": "~6.0",
+    "vitest": "^4.1.12"
+  }
+}

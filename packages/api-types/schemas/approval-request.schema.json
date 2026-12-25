@@ -115,6 +115,14 @@
         }
       }
     },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "uk"
+      ],
+      "description": "The language of the quote the approval is for. When named here, the approval covers that language only, and the issue must name the same. Default: the organization's setting."
+    },
     "valid_days": {
       "type": "integer",
       "minimum": 1,
@@ -129,6 +137,10 @@
     "discounts": {
       "$ref": "common.schema.json#/$defs/Discounts",
       "description": "Optional line and order discounts requiring approval."
+    },
+    "payment_schedule": {
+      "$ref": "common.schema.json#/$defs/PaymentScheduleRequest",
+      "description": "The payment stages of this quote; left out: the organization's default; null: none."
     },
     "reason": {
       "type": "string",

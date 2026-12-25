@@ -95,8 +95,9 @@ export function useConfigurator(
   const [error, setError] = useState<Error | null>(null)
   const [session, setSession] = useState<Session | null>(null)
 
+  // Set only by the effect below: the state still holds the destroyed session while a new one is on its way.
   const sessionRef = useRef<Session | null>(null)
-  sessionRef.current = session
+  const failedRef = useRef(false)
 
   const optionsRef = useRef(sessionOptions)
   optionsRef.current = sessionOptions
@@ -140,11 +141,14 @@ export function useConfigurator(
   useEffect(() => {
     let cancelled = false
     const abortController = new AbortController()
+    failedRef.current = false
+    setSession(null)
     setIsEvaluating(true)
     setError(null)
     setConfiguration(null)
 
     async function init() {
+      let early: Record<string, AnswerValue> = {}
       try {
         const from = linkRef.current
         const catalog = await client.catalog(from?.version ?? catalogId, abortController.signal)
@@ -158,7 +162,7 @@ export function useConfigurator(
         sessionRef.current = newSession
         setSession(newSession)
 
-        const early = earlyRef.current
+        early = earlyRef.current
         earlyRef.current = {}
         const initialConfig = Object.keys(early).length ? await newSession.answer(early) : await newSession.evaluate()
         if (cancelled) return
@@ -166,6 +170,8 @@ export function useConfigurator(
         deliver(initialConfig)
       } catch (err) {
         if (cancelled) return
+        failedRef.current = !sessionRef.current
+        settle(early)
         fail(err)
       }
     }
@@ -185,9 +191,9 @@ export function useConfigurator(
 
   const run = useCallback(
     (call: (s: Session) => Promise<Configuration>, answered: Record<string, AnswerValue> = {}) => {
-      setIsEvaluating(true)
       const s = sessionRef.current
       if (!s) return
+      setIsEvaluating(true)
       call(s)
         .then((cfg) => {
           settle(answered)
@@ -206,7 +212,8 @@ export function useConfigurator(
       setPending((prev) => ({ ...prev, ...answers }))
       if (!sessionRef.current) {
         earlyRef.current = { ...earlyRef.current, ...answers }
-        setIsEvaluating(true)
+        // a catalog that could not be loaded is not being evaluated
+        if (!failedRef.current) setIsEvaluating(true)
         return
       }
       run((s) => s.answer(answers, answerOpts), answers)

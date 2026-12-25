@@ -16,6 +16,9 @@ describe('size budgets', () => {
     expect(gz('visuals')).toBeLessThanOrEqual(BUDGETS.visuals)
     expect(gz('drawing')).toBeLessThanOrEqual(BUDGETS.drawing)
     expect(gz('basket')).toBeLessThanOrEqual(BUDGETS.basket)
+    expect(gz('unblock')).toBeLessThanOrEqual(BUDGETS.unblock)
+    expect(gz('priceDetails')).toBeLessThanOrEqual(BUDGETS.priceDetails)
+    expect(gz('quote')).toBeLessThanOrEqual(BUDGETS.quote)
   })
 
   it('`npm run check-size` passes, and fails when a build is over its budget', async () => {

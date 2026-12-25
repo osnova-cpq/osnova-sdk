@@ -110,3 +110,60 @@ describe('F7: abort stops waiting, it does not withdraw answers', () => {
     expect(session.toRequest().selections).toHaveLength(1)
   })
 })
+
+describe('an abort while the request is on the wire rejects that caller only', () => {
+  // replies only when told to, so the abort lands after the request was sent
+  const held = () => {
+    const replies: (() => void)[] = []
+    const post = vi.fn().mockImplementation(() => new Promise((resolve) => replies.push(() => resolve(reply()))))
+    const session = new Session(catalog, { post } as unknown as Transport, { region: 'EU', currency: 'EUR' })
+    return { post, session, replies }
+  }
+
+  it.each([
+    ['answer()', {}],
+    ['a debounced answer()', { debounceMs: 5 }],
+  ])('%s: rejects with AbortError at once, the other caller and the session get the reply', async (_name, options) => {
+    const { post, session, replies } = held()
+    const ctl = new AbortController()
+    const removed = vi.spyOn(ctl.signal, 'removeEventListener')
+    const aborted = settle(session.answer({ size: 'small' }, { ...options, signal: ctl.signal }))
+    const other = settle(session.answer({ material: 'steel' }, options))
+    await vi.waitFor(() => expect(post).toHaveBeenCalledTimes(1))
+
+    ctl.abort()
+    const r = await aborted
+    expect(r.state).toBe('rejected')
+    expect((r as any).error).toBeInstanceOf(AbortError)
+    expect(removed).toHaveBeenCalledTimes(1)
+    expect(post.mock.calls[0]![2].signal.aborted).toBe(false)
+
+    replies[0]!()
+    expect((await other).state).toBe('resolved')
+    expect(session.configuration).not.toBeNull()
+    expect(session.toRequest().selections).toHaveLength(2)
+  })
+
+  it('a debounced answer() that a later plain answer() took along', async () => {
+    const { post, session } = held()
+    const ctl = new AbortController()
+    const aborted = settle(session.answer({ size: 'small' }, { debounceMs: 1000, signal: ctl.signal }))
+    void session.answer({ material: 'steel' })
+    ctl.abort() // moved to the microtask batch, not sent yet
+    expect(((await aborted) as any).error).toBeInstanceOf(AbortError)
+    await vi.waitFor(() => expect(post).toHaveBeenCalledTimes(1))
+  })
+
+  it('an answer() superseded by a newer one, aborted while it waits for the newer reply', async () => {
+    const { post, session, replies } = held()
+    const ctl = new AbortController()
+    const aborted = settle(session.answer({ size: 'small' }, { signal: ctl.signal }))
+    await vi.waitFor(() => expect(post).toHaveBeenCalledTimes(1))
+    const newer = settle(session.answer({ material: 'steel' }))
+    await vi.waitFor(() => expect(post).toHaveBeenCalledTimes(2))
+    ctl.abort()
+    expect(((await aborted) as any).error).toBeInstanceOf(AbortError)
+    replies[1]!()
+    expect((await newer).state).toBe('resolved')
+  })
+})

@@ -40,8 +40,25 @@ export interface OsnovaErrorDetail {
   retryable: boolean
   /** HTTP status when the failure came from a service reply, else 0. */
   status: number
+  /** The `x-request-id` of the service reply that failed, for support: it leads to the service's log lines. Absent when no reply failed. */
+  requestId?: string
   /** Where it happened. */
   during: 'setup' | 'load' | 'evaluate' | 'quote' | 'drawing' | 'visuals'
+}
+
+export interface OsnovaExchangeDetail {
+  /** The JSON body sent to `/v1/evaluate` (never any key, token or header). */
+  request: Record<string, unknown>
+  /** The parsed JSON reply when HTTP 2xx, else null. */
+  reply: unknown | null
+  /** HTTP status code (0 on network error). */
+  status: number
+  /** Public error code when the reply failed, else null. */
+  error: string | null
+  /** The `x-request-id` header from the service reply, or null. */
+  requestId: string | null
+  /** Round-trip duration in milliseconds. */
+  durationMs: number
 }
 
 export interface OsnovaEventMap {
@@ -50,6 +67,7 @@ export interface OsnovaEventMap {
   'osnova-quote-requested': CustomEvent<OsnovaQuoteRequestedDetail>
   'osnova-basket-change': CustomEvent<OsnovaBasketChangeDetail>
   'osnova-error': CustomEvent<OsnovaErrorDetail>
+  'osnova-exchange': CustomEvent<OsnovaExchangeDetail>
 }
 
 declare global {

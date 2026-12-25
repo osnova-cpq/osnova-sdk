@@ -4,7 +4,7 @@ export const memory: WebAssembly.Memory;
 export const also_required_json: (a: number, b: number, c: number, d: number, e: number) => void;
 export const collect_facts_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
 export const engine_version: (a: number) => void;
-export const execute_drawing: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number) => void;
+export const execute_drawing: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number) => void;
 export const families_json: (a: number) => void;
 export const family_slots_json: (a: number, b: number, c: number) => void;
 export const render_window_desc: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => void;

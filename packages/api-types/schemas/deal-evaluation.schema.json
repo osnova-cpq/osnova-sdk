@@ -35,6 +35,27 @@
       "type": "integer",
       "minimum": 0
     },
+    "prices_include_vat": {
+      "type": "boolean",
+      "description": "Present and true when the seller pays VAT and the catalog prices include it: line and position amounts and discounts are as entered, list minus discounts is gross_minor, and net_total is without VAT."
+    },
+    "vat_minor": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Present for a VAT payer: the VAT inside gross_minor, in integer minor units, whether the catalog prices include it or it is added on top."
+    },
+    "gross_minor": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Present for a VAT payer: net_total with VAT, which is what the buyer pays, in integer minor units."
+    },
+    "payment_schedule": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/PaymentStageAmount"
+      },
+      "description": "The payment stages a quote issued with these inputs would print, with their amounts. Present only when it would have a payment schedule."
+    },
     "lines": {
       "type": "array",
       "items": {

@@ -1,6 +1,6 @@
 // HTTP transport layer: fetch pipeline, conditional caching, exponential backoff with jitter (FR-001, FR-008).
 import type { CatalogDocument } from '@osnova-cpq/api-types'
-import { AbortError, HttpError, NetworkError, RequestTooLargeError } from './errors'
+import { AbortError, ContractError, HttpError, NetworkError, RequestTooLargeError } from './errors'
 
 export interface RetryConfig {
   maxRetries?: number
@@ -54,8 +54,11 @@ export function retryAfterMs(header: string | null | undefined, max: number): nu
   return ms > 0 ? Math.min(max, ms) : undefined
 }
 
+/** A reply with its JSON body (undefined when there is none), read inside the attempt: a body that stalls times out too. */
+type Reply = [res: Response, body?: any]
+
 /** One attempt, bounded by `timeoutMs`; the caller's signal aborts it too. The timer is cleared on every exit. */
-function attempt(operation: (signal: AbortSignal) => Promise<Response>, signal: AbortSignal | undefined, timeoutMs: number): Promise<Response> {
+function attempt(operation: (signal: AbortSignal) => Promise<Reply>, signal: AbortSignal | undefined, timeoutMs: number): Promise<Reply> {
   const ctl = new AbortController()
   let timer: ReturnType<typeof setTimeout> | undefined
   // Started before the timer, so a fetch that throws at once leaves no timer behind.
@@ -76,24 +79,25 @@ function attempt(operation: (signal: AbortSignal) => Promise<Response>, signal: 
 /** Every call the SDK makes is idempotent (evaluate is stateless), so every call is retried. */
 async function retrying(
   t: Transport,
-  operation: (signal: AbortSignal) => Promise<Response>,
+  operation: (signal: AbortSignal) => Promise<Reply>,
   signal: AbortSignal | undefined,
   timeoutMs: number,
-): Promise<Response> {
+): Promise<Reply> {
   for (let n = 0; ; ) {
     if (signal?.aborted) throw new AbortError()
-    let res: Response | undefined
+    let reply: Reply | undefined
     let failure: unknown
     try {
-      res = await attempt(operation, signal, timeoutMs)
-      if (res.ok || res.status === 304) return res
+      reply = await attempt(operation, signal, timeoutMs)
+      if (reply[0].ok || reply[0].status === 304) return reply
     } catch (err: unknown) {
       if (err instanceof AbortError || (err instanceof Error && err.name === 'AbortError')) throw new AbortError()
       failure = err
     }
+    const res = reply?.[0]
     // Network failures, timeouts and transient statuses (408, 429, 500, 502, 503, 504) are retried; 409 and other 4xx never are.
     if (!(n < t.maxRetries && (!res || /^(408|429|50[0234])$/.test(`${res.status}`)))) {
-      if (res) return res
+      if (reply) return reply
       throw new NetworkError((failure as Error)?.message ?? String(failure))
     }
     n++
@@ -107,15 +111,13 @@ async function retrying(
 }
 
 /** The body of a 2xx reply, or the HttpError of any other. */
-async function json<T>(res: Response): Promise<T> {
-  if (res.ok) return (await res.json()) as T
-  let body: any
-  try {
-    body = await res.json()
-  } catch {
-    body = { error: res.status === 429 ? 'RATE_LIMITED' : 'INTERNAL' }
+function json<T>([res, body]: Reply): T {
+  if (res.ok) {
+    if (body === undefined) throw new ContractError('The reply is not JSON.')
+    return body as T
   }
-  throw new HttpError(res.status, body?.error ?? body?.code ?? 'INTERNAL', body?.message, body?.field)
+  body ??= { error: res.status === 429 ? 'RATE_LIMITED' : 'INTERNAL' }
+  throw new HttpError(res.status, body.error ?? body.code ?? 'INTERNAL', body.message, body.field, res.headers.get('x-request-id') ?? undefined)
 }
 
 export class Transport {
@@ -149,10 +151,19 @@ export class Transport {
     body?: string,
     signal?: AbortSignal,
     timeoutMs = this.timeoutMs,
-  ): Promise<Response> {
+  ): Promise<Reply> {
     const init = { method, body: body ?? null, headers: { accept: 'application/json', ...auth(this.apiKey, path), ...headers } }
     const url = `${this.baseUrl}${path.startsWith('/') ? '' : '/'}${path}`
-    return retrying(this, (s) => this.fetchFn(url, { ...init, signal: s }), signal, timeoutMs)
+    return retrying(this, async (s) => {
+      const res = await this.fetchFn(url, { ...init, signal: s })
+      if (res.status === 304) return [res]
+      try {
+        return [res, await res.json()]
+      } catch (e: any) {
+        if (e?.name !== 'SyntaxError') throw e
+        return [res]
+      }
+    }, signal, timeoutMs)
   }
 
   async get<T>(path: string, options?: RequestOptions): Promise<T> {
@@ -173,8 +184,9 @@ export class Transport {
     etag?: string,
     signal?: AbortSignal,
   ): Promise<{ notModified: boolean; data?: CatalogDocument; etag?: string | null }> {
-    const res = await this.send(path, 'GET', etag ? { 'if-none-match': etag } : undefined, undefined, signal)
+    const reply = await this.send(path, 'GET', etag ? { 'if-none-match': etag } : undefined, undefined, signal)
+    const [res] = reply
     if (res.status === 304) return { notModified: true }
-    return { notModified: false, data: await json<CatalogDocument>(res), etag: res.headers.get('etag') }
+    return { notModified: false, data: json<CatalogDocument>(reply), etag: res.headers.get('etag') }
   }
 }

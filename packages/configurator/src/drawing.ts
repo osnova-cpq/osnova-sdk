@@ -15,6 +15,8 @@ export interface DrawingEngine {
     includeSvg: boolean,
     viewFilter: string | null | undefined,
     embedMetadataInSvg: boolean,
+    /** `true`: only the product with its overall dimensions, cut to its own size; the whole sheet adds every other dimension, notes, header and legend. */
+    bare?: boolean,
   ): string
 }
 
@@ -49,6 +51,10 @@ export function hasDrawing(catalog: Catalog): boolean {
 export class Drawing {
   private engine: Promise<DrawingEngine> | null = null
   private url: string | null = null
+  /** The last drawing's sheet with every view on it, made only when the buyer saves it. */
+  private whole: (() => string | null) | null = null
+  /** The view on screen as a whole sheet, made only when the buyer enlarges it. */
+  private explained: (() => string | null) | null = null
   private disposed = false
 
   constructor(
@@ -86,7 +92,9 @@ export class Drawing {
     try {
       const engine = await this.engineOnce()
       const facts = engine.collect_facts_json(JSON.stringify(this.catalog.document), JSON.stringify(reply), JSON.stringify({ numbers, texts }))
-      const res = JSON.parse(engine.execute_drawing(JSON.stringify(mapping), facts, 'preview', lang, true, view || undefined, true)) as FamilyResult
+      const render = (one: string | undefined, bare: boolean) => JSON.parse(engine.execute_drawing(JSON.stringify(mapping), facts, 'preview', lang, true, one, true, bare)) as FamilyResult
+      // the small picture leaves the sheet's texts to the enlarged one, so the product itself is as large as it can be
+      const res = render(view || undefined, true)
       // a draw the page no longer waits for makes no URL, so it can never revoke the one on screen
       if (this.disposed || superseded()) return { status: 'failed' }
       if (res.status === 'incomplete') return { status: 'incomplete' }
@@ -96,11 +104,32 @@ export class Drawing {
         const url = URL.createObjectURL(new Blob([res.svg], { type: 'image/svg+xml' }))
         this.revoke()
         this.url = url
+        this.whole = () => render(undefined, false).svg ?? res.svg ?? null
+        this.explained = () => render(view || undefined, false).svg ?? null
         return { status: 'ready', url, alt: res.metadata?.alt_text ?? '' }
       }
       return { status: 'failed' }
     } catch {
       return { status: 'failed' }
+    }
+  }
+
+  /** The sheet to save: every view of the drawing on screen, as the storefront's downloads (rule 236). Leaves the shown image alone. */
+  sheet(): string | null {
+    try {
+      return this.whole?.() ?? null
+    } catch {
+      return null
+    }
+  }
+
+  /** The view on screen as a whole sheet (header and legend), for the enlarged picture; the caller revokes the URL. */
+  enlarged(): string | null {
+    try {
+      const svg = this.explained?.()
+      return svg ? URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })) : null
+    } catch {
+      return null
     }
   }
 

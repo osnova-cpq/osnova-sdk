@@ -418,6 +418,7 @@ const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 
 export class CatalogManager {
   private readonly cache = new Map<string, Catalog>()
+  private readonly docs = new Map<string, CatalogDocument>()
 
   constructor(
     readonly transport: Transport,
@@ -437,18 +438,21 @@ export class CatalogManager {
       version = pointer.version
     }
 
-    const cached = this.cache.get(version)
+    // a catalog read by id follows its current version, one read by version stays pinned: never one in place of the other
+    const key = `${catalogId ?? ''} ${version}`
+    const cached = this.cache.get(key)
     if (cached) {
       return cached
     }
 
-    const res = await this.transport.getCatalogWithEtag(`/v1/catalog/${encodeURIComponent(version)}`, undefined, signal)
-    if (!res.data) {
+    const data = this.docs.get(version) ?? (await this.transport.getCatalogWithEtag(`/v1/catalog/${encodeURIComponent(version)}`, undefined, signal)).data
+    if (!data) {
       throw new Error(`Failed to load catalog document for version ${version}`)
     }
 
-    const catalog = new Catalog(res.data, version, this.assetBaseUrl, catalogId, this.transport)
-    this.cache.set(version, catalog)
+    const catalog = new Catalog(data, version, this.assetBaseUrl, catalogId, this.transport)
+    this.docs.set(version, data)
+    this.cache.set(key, catalog)
     return catalog
   }
 }

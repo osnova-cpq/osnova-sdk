@@ -82,9 +82,11 @@ fn a_rule_naming_an_unknown_option_is_refused() {
 
 #[test]
 fn the_limits_are_enforced() {
-    // more than 4 dependent features
+    // five dependent features are accepted, a sixth is not
     let mut v = view(0, vec![slot(Some(0), &[])]);
     v.depends_on = vec![0, 1, 2, 3, 4];
+    assert!(codes(&input(vec![v.clone()], 1)).is_empty());
+    v.depends_on = vec![0, 1, 2, 3, 4, 5];
     assert_eq!(codes(&input(vec![v], 1)), vec!["VISUAL_LIMIT_EXCEEDED"]);
     // more than 500 pictures in one view
     let rules: Vec<(u32, u32)> = (0..501).map(|_| (1, 0)).collect();

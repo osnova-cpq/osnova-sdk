@@ -1,7 +1,17 @@
 // @vitest-environment jsdom
 import doc from '../../api-types/examples/catalog-document.json' with { type: 'json' }
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { $, click, mount, settle, stack, type Body, VERSION } from './helpers'
+
+async function waitForPanel(el: HTMLElement, key = 'material:plastic'): Promise<Element> {
+  let panel: Element | null = null
+  await vi.waitFor(() => {
+    panel = $(el, `[data-unblock-panel="${key}"]`)
+    expect(panel).not.toBeNull()
+    expect(panel?.getAttribute('role')).not.toBe('status')
+  })
+  return panel!
+}
 
 function unblockReply(req: Body): Body {
   const sel = new Map<number, number[]>()
@@ -66,13 +76,10 @@ describe('<osnova-configurator> unblock blocked option (Package P3)', () => {
 
     // Explicit click runs resolve (<= 3 calls) and displays plain-word patch + engine total
     click(btn!)
-    await settle(40)
+    const panel = await waitForPanel(el)
     expect(s.evaluates.length - evalsBefore).toBeLessThanOrEqual(3)
-
-    const panel = $(el, '[data-unblock-panel="material:plastic"]')
-    expect(panel).not.toBeNull()
-    expect(panel?.textContent).toContain('change Size to Large')
-    expect(panel?.textContent).toContain('New total:')
+    expect(panel.textContent).toContain('change Size to Large')
+    expect(panel.textContent).toContain('New total:')
 
     // Apply selects Plastic and switches Size to Large in a valid configuration
     const applyBtn = $(el, 'button[data-unblock-apply="material:plastic"]')
@@ -94,12 +101,11 @@ describe('<osnova-configurator> unblock blocked option (Package P3)', () => {
     await settle()
 
     click($(el, 'button[data-unblock="material:plastic"]')!)
-    await settle(40)
-    const panel = $(el, '[data-unblock-panel="material:plastic"]')
-    expect(panel?.textContent).toContain('change Size to Large')
-    expect(panel?.textContent).not.toContain('Extras')
+    const panel = await waitForPanel(el)
+    expect(panel.textContent).toContain('change Size to Large')
+    expect(panel.textContent).not.toContain('Extras')
     // incomplete: the engine gives no total, so none is shown
-    expect(panel?.textContent).not.toContain('New total:')
+    expect(panel.textContent).not.toContain('New total:')
 
     click($(el, 'button[data-unblock-apply="material:plastic"]')!)
     await settle(40)
@@ -116,8 +122,7 @@ describe('<osnova-configurator> unblock blocked option (Package P3)', () => {
     await settle()
 
     click($(el, 'button[data-unblock="material:plastic"]')!)
-    await settle(40)
-    expect($(el, '[data-unblock-panel="material:plastic"]')).not.toBeNull()
+    await waitForPanel(el)
 
     click($(el, 'button[data-unblock-cancel="material:plastic"]')!)
     await settle()
@@ -137,10 +142,8 @@ describe('<osnova-configurator> unblock blocked option (Package P3)', () => {
     const btn = $(el, 'button[data-unblock="material:plastic"]')
     expect(btn?.textContent).toBe('Як вибрати цей варіант?')
     click(btn!)
-    await settle(40)
-
-    const panel = $(el, '[data-unblock-panel="material:plastic"]')
-    expect(panel?.textContent).toContain('змінити «Size» на «Large»')
+    const panel = await waitForPanel(el)
+    expect(panel.textContent).toContain('змінити «Size» на «Large»')
     expect($(el, 'button[data-unblock-apply="material:plastic"]')?.textContent).toBe('Застосувати')
     expect($(el, 'button[data-unblock-cancel="material:plastic"]')?.textContent).toBe('Скасувати')
   })
@@ -170,10 +173,8 @@ describe('<osnova-configurator> unblock blocked option (Package P3)', () => {
     const btn = $(el, 'button[data-unblock="material:plastic"]')
     expect(btn).not.toBeNull()
     click(btn!)
-    await settle(40)
-
-    const panel = $(el, '[data-unblock-panel="material:plastic"]')
-    expect(panel?.textContent).toContain('To choose this option, change Width.')
+    const panel = await waitForPanel(el)
+    expect(panel.textContent).toContain('To choose this option, change Width.')
     expect($(el, 'button[data-unblock-apply="material:plastic"]')).toBeNull()
     expect(s.evaluates.length - evalsBefore).toBe(0)
   })

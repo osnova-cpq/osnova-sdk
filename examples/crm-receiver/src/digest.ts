@@ -1,21 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 // The optional daily digest: one Telegram message with the quotes to call today. It runs only when wrangler.jsonc has a cron trigger.
+import type { QuoteList } from '@osnova-cpq/api-types';
 import type { Deps, Env } from './env';
 import { MESSAGES } from './messages';
 import { displayAmount } from './money';
 import { escapeHtml, languageOf, sendTelegram } from './telegram';
 
-/** The members of one quote of GET /v1/quotes/follow-up (quote-list.schema.json) the digest reads. */
-interface FollowUpQuote {
-  number: string;
-  customer_name: string;
-  currency: string;
-  total_minor: number;
-  gross_minor?: number | null;
-  valid_until: string;
-  open_count?: number;
-  last_opened_at?: string | null;
-}
+/** The members of one quote of GET /v1/quotes/follow-up the digest reads. */
+type FollowUpQuote = Pick<
+  QuoteList['quotes'][number],
+  'number' | 'customer_name' | 'currency' | 'total_minor' | 'gross_minor' | 'valid_until' | 'open_count' | 'last_opened_at'
+>;
 
 const DEFAULT_DAYS = 7;
 const MAX_MESSAGE = 3800; // Telegram takes 4,096 characters

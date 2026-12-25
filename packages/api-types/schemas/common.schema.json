@@ -236,6 +236,63 @@
         }
       ]
     },
+    "PaymentScheduleRequest": {
+      "type": ["array", "null"],
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/PaymentStage"
+      },
+      "description": "The payment stages printed on this quote, 2 to 4, whose percents add up to exactly 10000. Left out: the organization's default schedule, when it has one. null: no schedule on this quote. An approval covers the stages that would be printed. Amounts are never sent: the server works them out."
+    },
+    "PaymentStage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "percent_bps"
+      ],
+      "description": "One stage of a payment schedule, as a request names it.",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "When or why this part is paid, for example \"Prepayment\". One line of 1 to 60 characters with no leading or trailing white space, printed as written."
+        },
+        "percent_bps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999,
+          "description": "The share of what the buyer pays, in basis points (5000 is 50%)."
+        }
+      }
+    },
+    "PaymentStageAmount": {
+      "type": "object",
+      "required": [
+        "label",
+        "percent_bps",
+        "amount_minor"
+      ],
+      "description": "One payment stage with its amount.",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "When or why this part is paid; empty once the buyer's data of the quote is erased."
+        },
+        "percent_bps": {
+          "type": "integer",
+          "description": "The share of what the buyer pays, in basis points (5000 is 50%)."
+        },
+        "amount_minor": {
+          "type": "integer",
+          "description": "The amount of the stage in integer minor units of the quote's currency. Every stage but the last is rounded down; the last takes what is left, so the stages add up exactly to gross_minor, or to net_minor when there is no VAT."
+        }
+      },
+      "x-documented-members": true
+    },
     "Discounts": {
       "type": "object",
       "additionalProperties": false,

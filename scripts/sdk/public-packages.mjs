@@ -70,6 +70,10 @@ export const PUBLIC_PACKAGES = [
         types: './dist/quoteRequest.d.ts',
         default: './dist/quote-request.js',
       },
+      './quotes': {
+        types: './dist/quotes.d.ts',
+        default: './dist/quotes.js',
+      },
       './resolve': {
         types: './dist/resolve.d.ts',
         default: './dist/resolve.js',

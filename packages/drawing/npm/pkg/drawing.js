@@ -114,6 +114,7 @@ export function engine_version() {
 /**
  * Execute the whole pipeline of the mapping's family (`bind -> describe -> validate -> scene -> render`) from the catalog
  * `DrawingMapping` JSON and normalized `Facts` JSON. Asking a window for its `inside` or `outside` view draws that side.
+ * `bare: true` gives only the product with its overall dimensions, cut to its own size; without the argument it is the whole sheet.
  * @param {string} mapping_json
  * @param {string} facts_json
  * @param {string} mode
@@ -121,9 +122,10 @@ export function engine_version() {
  * @param {boolean} include_svg
  * @param {string | null | undefined} view_filter
  * @param {boolean} embed_metadata_in_svg
+ * @param {boolean | null} [bare]
  * @returns {string}
  */
-export function execute_drawing(mapping_json, facts_json, mode, lang, include_svg, view_filter, embed_metadata_in_svg) {
+export function execute_drawing(mapping_json, facts_json, mode, lang, include_svg, view_filter, embed_metadata_in_svg, bare) {
     let deferred9_0;
     let deferred9_1;
     try {
@@ -150,7 +152,7 @@ export function execute_drawing(mapping_json, facts_json, mode, lang, include_sv
             if (ptr0) { wasm.__wbindgen_export3(ptr0, len0 * 1, 1); }
             throw e;
         }
-        wasm.execute_drawing(retptr, ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, val6, ptr4, len4, val7);
+        wasm.execute_drawing(retptr, ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, val6, ptr4, len4, val7, isLikeNone(bare) ? 0xFFFFFF : bare ? 1 : 0);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
         var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
         var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);

@@ -3,6 +3,7 @@ import { verifyWebhook } from '@osnova-cpq/api-types';
 import type { Deps, Env } from './env';
 import { pushOrder, RetryLater } from './keycrm';
 import { readQuote } from './quote';
+import { pushSalesdriveOrder } from './salesdrive';
 import { composeMessage, languageOf, sendTelegram, type WebhookEvent } from './telegram';
 
 const TOLERANCE_SECS = 300;
@@ -64,16 +65,34 @@ async function work(event: WebhookEvent, env: Env, deps: Deps): Promise<string> 
   if (event.environment !== (env.OSNOVA_ENVIRONMENT ?? 'live')) return 'ignored: other environment';
 
   if (event.type === 'quote.issued') {
-    if (!env.KEYCRM_API_KEY || !env.KEYCRM_SOURCE_ID) return 'ignored: KeyCRM is not set up';
+    const hasKeycrm = Boolean(env.KEYCRM_API_KEY && env.KEYCRM_SOURCE_ID);
+    const hasSalesdrive = Boolean(env.SALESDRIVE_API_KEY && env.SALESDRIVE_API_URL);
+    if (!hasKeycrm && !hasSalesdrive) return 'ignored: no CRM is set up';
     const quoteId = event.data.quote_id;
     if (typeof quoteId !== 'string') throw new Error('quote.issued without a quote_id');
     const quote = await readQuote(env, deps, quoteId);
-    // a second line of defence for a retry that follows a write whose answer was lost
-    const orderKey = `order:${quote.number}`;
-    if (await env.DEDUPE.get(orderKey)) return 'duplicate order';
-    const orderId = await pushOrder(quote, env, deps, languageOf(env));
-    await env.DEDUPE.put(orderKey, String(orderId), { expirationTtl: DONE_TTL_SECS });
-    return 'keycrm order created';
+    const lang = languageOf(env);
+    const created: string[] = [];
+    // separate idempotency keys per CRM so a retry after one succeeds only sends to the other
+    if (hasKeycrm) {
+      const orderKey = `order:${quote.number}`;
+      if (!(await env.DEDUPE.get(orderKey))) {
+        const orderId = await pushOrder(quote, env, deps, lang);
+        await env.DEDUPE.put(orderKey, String(orderId), { expirationTtl: DONE_TTL_SECS });
+        created.push('keycrm');
+      }
+    }
+    if (hasSalesdrive) {
+      const sdKey = `salesdrive:${quote.number}`;
+      if (!(await env.DEDUPE.get(sdKey))) {
+        const orderId = await pushSalesdriveOrder(quote, env, deps, lang);
+        await env.DEDUPE.put(sdKey, String(orderId), { expirationTtl: DONE_TTL_SECS });
+        created.push('salesdrive');
+      }
+    }
+    if (created.length === 0) return 'duplicate order';
+    if (created.length === 1) return `${created[0]} order created`;
+    return 'keycrm and salesdrive orders created';
   }
 
   if (event.type === 'quote_request.created' || event.type === 'quote.responded' || event.type === 'approval.requested') {

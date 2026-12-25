@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Host-API example (B8): built only from the documented public API of <osnova-configurator>.
+     Demonstrates B1 responsive layout, B2 always-reachable basket, B4 live link sync + goToStep + language switch + osnova-exchange,
+     and B6 named slots. Works under a strict Content-Security-Policy (no inline script, no inline style). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host API example — Osnova CPQ</title>
+  <link rel="stylesheet" href="host-app.css">
+  <script src="__SCRIPT__/osnova-configurator.classic.js"></script>
+</head>
+<body>
+  <main>
+    <header class="host-bar">
+      <h1>Host API example</h1>
+      <div class="host-controls">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-uk" aria-pressed="false">UK</button>
+        <button type="button" id="theme-toggle" aria-pressed="false">Dark</button>
+        <button type="button" id="jump-review">Review</button>
+      </div>
+    </header>
+    <osnova-configurator
+      id="cfg"
+      catalog="__CATALOG__"
+      key="__KEY__"
+      api="__API__"
+      assets="__ASSETS__"
+      quotes="__QUOTES__"
+      locale="en"
+      basket>
+      <section slot="after-questions" class="host-exchange" aria-label="Last exchange">
+        <h2>Last exchange</h2>
+        <p id="exchange-meta">Waiting for first reply…</p>
+        <pre id="exchange-body" tabindex="0" aria-label="Exchange JSON"></pre>
+      </section>
+    </osnova-configurator>
+  </main>
+  <script src="host-app.js"></script>
+</body>
+</html>

@@ -136,3 +136,19 @@ export function stepStatus(step: Step, config: Configuration | null, catalog: Ca
   if (all.includes('todo')) return 'todo'
   return 'done'
 }
+
+const MAX_ALTERNATIVES = 12
+
+/** Single-choice features on the open step that an error rule can restrict, up to 12 (mirrors ConfiguratorPage.probeFor). */
+export function probeFor(catalog: Catalog, step: string | null): string[] {
+  const steps = buildSteps(catalog, () => false)
+  const open = steps.find((s) => s.id === step) ?? steps[0]
+  if (!open) return []
+  const shown = new Set(questionsOf(open).filter((q) => q.kind === 'feature').map((q) => q.code))
+  const doc = catalog.document
+  const errors = doc.rules.filter((r) => r.severity === 'error')
+  const named = (idx: number) => errors.some((r) => !('if' in r) || !r.if || !('then' in r) || !r.then || r.if.feature_idx === idx || r.then.feature_idx === idx)
+  const hardFormula = ((doc as { formula_rules?: { severity: string }[] }).formula_rules ?? []).some((r) => r.severity === 'error')
+  const cands = doc.features.filter((f) => shown.has(f.code) && f.kind !== 'multi_choice' && f.options.length > 1 && (hardFormula || named(f.idx)))
+  return [...cands.filter((f) => named(f.idx)), ...cands.filter((f) => !named(f.idx))].slice(0, MAX_ALTERNATIVES).map((f) => f.code)
+}

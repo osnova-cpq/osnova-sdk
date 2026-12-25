@@ -368,3 +368,56 @@ describe('useConfigurator with a link', () => {
     expect(bodies[0]!['selections']).toEqual([[0, 1]])
   })
 })
+
+describe('answers around a change of session and a failure', () => {
+  const ID = 'c0000000-0000-0000-0000-000000000001'
+  const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status })
+  function setup(o: { catalog?: () => Promise<void>; evaluate?: () => Response } = {}) {
+    const bodies: any[] = []
+    const fetch = vi.fn(async (url: any, init?: RequestInit) => {
+      const u = String(url)
+      if (u.includes('/current/')) {
+        await o.catalog?.()
+        return json({ v: 1, catalog_id: ID, version: 'rv-test-1' })
+      }
+      if (u.includes('/v1/evaluate')) {
+        bodies.push(JSON.parse(String(init?.body)))
+        return o.evaluate?.() ?? json(sampleValidReply)
+      }
+      return json(sampleDoc)
+    })
+    return { bodies, client: createOsnova({ baseUrl: 'http://e.test', fetch: fetch as any, retry: { maxRetries: 0 } }) }
+  }
+
+  it('an answer given while a new session is on its way reaches that session', async () => {
+    let gate: Promise<void> | undefined
+    const { client, bodies } = setup({ catalog: async () => gate })
+    const { result, rerender } = renderHook(({ quantity }) => useConfigurator(client, { catalogId: ID, region: 'EU', currency: 'EUR', quantity }), { initialProps: { quantity: 1 } })
+    await waitFor(() => expect(result.current.configuration).not.toBeNull())
+    let open = () => {}
+    gate = new Promise((r) => (open = r))
+    rerender({ quantity: 2 })
+    expect(result.current.session).toBeNull()
+    act(() => result.current.answer({ size: 'small' }))
+    await act(async () => open())
+    await waitFor(() => expect(bodies.at(-1)).toMatchObject({ quantity: 2, selections: [[0, 0]] }))
+  })
+
+  it('an answer after a failed load does not look like work in progress', async () => {
+    const { client } = setup({ catalog: async () => { throw new Error('down') } })
+    const { result } = renderHook(() => useConfigurator(client, { catalogId: ID, region: 'EU', currency: 'EUR' }))
+    await waitFor(() => expect(result.current.error).not.toBeNull())
+    act(() => result.current.answer({ size: 'small' }))
+    expect(result.current.isEvaluating).toBe(false)
+    act(() => result.current.finish('extras'))
+    expect(result.current.isEvaluating).toBe(false)
+  })
+
+  it('early answers leave pending when the first evaluation is refused', async () => {
+    const { client } = setup({ evaluate: () => json({ error: 'INTERNAL' }, 500) })
+    const { result } = renderHook(() => useConfigurator(client, { catalogId: ID, region: 'EU', currency: 'EUR' }))
+    act(() => result.current.answer({ size: 'small' }))
+    await waitFor(() => expect(result.current.error).not.toBeNull())
+    expect(result.current.pending).toEqual({})
+  })
+})

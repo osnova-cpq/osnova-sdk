@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "features": [
+    {
+      "idx": 0,
+      "code": "size",
+      "name": "Size",
+      "kind": "single_choice",
+      "options": [
+        0,
+        1
+      ],
+      "min_select": null,
+      "max_select": null,
+      "input": null,
+      "ranges": [],
+      "visible_when": null,
+      "group": null,
+      "ext": {},
+      "default_options": [
+        0
+      ]
+    },
+    {
+      "idx": 1,
+      "code": "material",
+      "name": "Material",
+      "kind": "single_choice",
+      "options": [
+        2,
+        3
+      ],
+      "min_select": null,
+      "max_select": null,
+      "input": null,
+      "ranges": [],
+      "visible_when": null,
+      "group": null,
+      "ext": {},
+      "default_options": [
+        2
+      ]
+    },
+    {
+      "idx": 2,
+      "code": "extras",
+      "name": "Extras",
+      "kind": "multi_choice",
+      "options": [
+        4,
+        5,
+        6
+      ],
+      "min_select": 1,
+      "max_select": 2,
+      "input": null,
+      "ranges": [],
+      "default_options": [
+        4
+      ],
+      "visible_when": null,
+      "group": null,
+      "ext": {}
+    },
+    {
+      "idx": 3,
+      "code": "gift",
+      "name": "Gift wrap",
+      "kind": "boolean",
+      "options": [
+        7,
+        8
+      ],
+      "min_select": null,
+      "max_select": null,
+      "input": null,
+      "ranges": [],
+      "default_options": [
+        7
+      ],
+      "visible_when": null,
+      "group": null,
+      "ext": {}
+    }
+  ],
+  "options": [
+    {
+      "idx": 0,
+      "feature_idx": 0,
+      "code": "small",
+      "name": "Small",
+      "image": null,
+      "bundle": null,
+      "ext": {}
+    },
+    {
+      "idx": 1,
+      "feature_idx": 0,
+      "code": "large",
+      "name": "Large",
+      "image": {
+        "sha256": "7cef94d6f866c92a712f7ca6c1db54e71aabbd352e1784820f2313eaf90fac2d",
+        "bytes": 40960,
+        "kind": "jpeg",
+        "alt": "The large model, seen from the side"
+      },
+      "bundle": null,
+      "ext": {}
+    },
+    {
+      "idx": 2,
+      "feature_idx": 1,
+      "code": "steel",
+      "name": "Steel",
+      "image": null,
+      "bundle": null,
+      "ext": {}
+    },
+    {
+      "idx": 3,
+      "feature_idx": 1,
+      "code": "plastic",
+      "name": "Plastic",
+      "image": null,
+      "bundle": null,
+      "ext": {
+        "acme:lead-time-days": 14
+      }
+    },
+    {
+      "idx": 4,
+      "feature_idx": 2,
+      "code": "cover",
+      "name": "Cover",
+      "image": {
+        "sha256": "0b5248c1195a88f3f749de8f277955594f59abb175cdc5dbabaf21afd2569bb8",
+        "bytes": 40960,
+        "kind": "jpeg",
+        "alt": "A grey padded cover"
+      },
+      "bundle": null,
+      "ext": {}
+    },
+    {
+      "idx": 5,
+      "feature_idx": 2,
+      "code": "strap",
+      "name": "Strap",
+      "image": null,
+      "bundle": null,
+      "ext": {}
+    },
+    {
+      "idx": 6,
+      "feature_idx": 2,
+      "code": "lamp",
+      "name": "Lamp",
+      "image": null,
+      "bundle": null,
+      "ext": {}
+    },
+    {
+      "idx": 7,
+      "feature_idx": 3,
+      "code": "off",
+      "name": "No",
+      "image": null,
+      "bundle": null,
+      "ext": {}
+    },
+    {
+      "idx": 8,
+      "feature_idx": 3,
+      "code": "on",
+      "name": "Yes",
+      "image": null,
+      "bundle": null,
+      "ext": {}
+    }
+  ],
+  "rules": [
+    {
+      "idx": 0,
+      "kind": "requires",
+      "severity": "error",
+      "message": null,
+      "if": {
+        "feature_idx": 0,
+        "option_idx": 1,
+        "feature_code": "size",
+        "option_code": "large"
+      },
+      "then": {
+        "feature_idx": 1,
+        "option_idx": 2,
+        "feature_code": "material",
+        "option_code": "steel"
+      },
+      "ext": {}
+    },
+    {
+      "idx": 1,
+      "kind": "excludes",
+      "severity": "warning",
+      "message": "Large with plastic delays shipping by two weeks.",
+      "if": {
+        "feature_idx": 0,
+        "option_idx": 1,
+        "feature_code": "size",
+        "option_code": "large"
+      },
+      "then": {
+        "feature_idx": 1,
+        "option_idx": 3,
+        "feature_code": "material",
+        "option_code": "plastic"
+      },
+      "ext": {}
+    }
+  ],
+  "price_lines": [
+    {
+      "idx": 0,
+      "code": "base",
+      "name": "Base price",
+      "kind": "fixed",
+      "billing": "one_time",
+      "period": null,
+      "tiers": [],
+      "ext": {}
+    }
+  ],
+  "parts": [
+    {
+      "idx": 0,
+      "code": "BOLT",
+      "name": "Bolt"
+    }
+  ],
+  "regions": [
+    {
+      "code": "EU"
+    }
+  ],
+  "currencies": [
+    {
+      "code": "EUR",
+      "decimals": 2
+    }
+  ],
+  "questions": [],
+  "ext": {}
+}

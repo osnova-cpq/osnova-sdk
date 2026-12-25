@@ -147,6 +147,14 @@
     "configurator_url": {
       "type": "string",
       "description": "Optional https:// URL template for the catalog's configurator, containing one {query} placeholder in its query string. Present only when set on the catalog."
+    },
+    "price_tax": {
+      "type": "string",
+      "x-known-values": [
+        "excluded",
+        "included"
+      ],
+      "description": "Whether the catalog's prices include VAT. `excluded`: they do not, and a page that shows a buyer a price from this catalog says it is without VAT. `included`: they do, and such a page says it is with VAT. Absent: the seller has not stated it, and no label is added. Show the label only for a value you know; another value may be added later."
     }
   },
   "$defs": {
@@ -1056,12 +1064,12 @@
         },
         "depends_on": {
           "type": "array",
-          "maxItems": 4,
+          "maxItems": 5,
           "items": {
             "type": "integer",
             "minimum": 0
           },
-          "description": "External feature indexes this view depends on (at most 4)."
+          "description": "External feature indexes this view depends on (at most 5)."
         },
         "slots": {
           "type": "array",

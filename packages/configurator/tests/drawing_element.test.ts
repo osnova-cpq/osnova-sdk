@@ -12,15 +12,15 @@ const complete = (req: Record<string, any>) => ({ ...defaultReply(req), complete
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg"><rect width="4" height="4"/></svg>'
 const VIEWS = [{ id: 'front', label_en: 'Front', label_uk: 'Фасад' }, { id: 'plan', label_en: 'Plan', label_uk: 'План' }]
 
-type Call = { mode: string; lang: string; view: string | null | undefined }
+type Call = { mode: string; lang: string; view: string | null | undefined; bare?: boolean | undefined }
 
 function engine(result: (call: Call) => object = () => ({ status: 'ok', svg: SVG, metadata: { alt_text: 'A wardrobe', views: [{}] } })) {
   const calls: Call[] = []
   const e: DrawingEngine = {
     families_json: () => JSON.stringify([{ kind: 'wardrobe', v: 1, views: VIEWS }]),
     collect_facts_json: () => '{}',
-    execute_drawing: (_m, _f, mode, lang, _svg, view) => {
-      const c = { mode, lang, view }
+    execute_drawing: (_m, _f, mode, lang, _svg, view, _meta, bare) => {
+      const c = { mode, lang, view, bare }
       calls.push(c)
       return JSON.stringify(result(c))
     },
@@ -59,7 +59,7 @@ describe('parametric drawing', () => {
     expect(img.getAttribute('src')).toMatch(/^blob:/)
     expect(img.getAttribute('alt')).toBe('A wardrobe')
     expect($(el, 'figure.drawing')!.getAttribute('part')).toBe('drawing')
-    expect(el.shadowRoot!.querySelector('svg')).toBeNull()
+    expect(el.shadowRoot!.querySelector('svg:not(.btn > svg)')).toBeNull()
     expect(e.calls.length).toBeGreaterThan(0)
     expect(new Set(e.calls.map((c) => c.mode))).toEqual(new Set(['preview']))
   })
@@ -68,20 +68,20 @@ describe('parametric drawing', () => {
     const e = engine()
     const el = await mount(stack({ document: doc, reply: complete }), {}, (x) => { x.drawingLoader = async () => e })
     await settle(80)
-    const tabs = $$(el, 'figure.drawing .tab')
+    const tabs = $$(el, 'section.media .tab')
     expect(tabs.map((t) => t.textContent)).toEqual(['Front', 'Plan'])
     expect(e.calls.at(-1)!.view).toBe('front')
     click(tabs[1]!)
     await settle(40)
     expect(e.calls.at(-1)!.view).toBe('plan')
-    expect($$(el, 'figure.drawing .tab')[1]!.getAttribute('aria-pressed')).toBe('true')
+    expect($$(el, 'section.media .tab')[1]!.getAttribute('aria-pressed')).toBe('true')
   })
 
   it('revokes the blob URL it replaced and the last one when the element is removed', async () => {
     const e = engine()
     const el = await mount(stack({ document: doc, reply: complete }), {}, (x) => { x.drawingLoader = async () => e })
     await settle(80)
-    click($$(el, 'figure.drawing .tab')[1]!)
+    click($$(el, 'section.media .tab')[1]!)
     await settle(40)
     expect(revoked.length).toBeGreaterThan(0)
     const live = ($(el, 'figure.drawing img') as HTMLImageElement).getAttribute('src')!
@@ -101,6 +101,23 @@ describe('parametric drawing', () => {
     expect(text(el)).not.toContain('SECRET_CODE')
     expect(text(el)).not.toContain('internal text')
     expect($(el, 'figure.drawing img')).toBeNull()
+  })
+
+  it('asks for the bare drawing beside the questions and the whole sheet for the enlarged view, whose address goes when it closes', async () => {
+    const e = engine()
+    const el = await mount(stack({ document: doc, reply: complete }), {}, (x) => { x.drawingLoader = async () => e })
+    await settle(60)
+    expect(e.calls.map((c) => c.bare)).toEqual([true])
+    HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) { this.open = true }
+    const small = ($(el, 'figure.drawing img') as HTMLImageElement).getAttribute('src')
+    ;($(el, '[data-focus=media-enlarge]') as HTMLElement).click()
+    expect(e.calls.at(-1)).toMatchObject({ view: 'front', bare: false })
+    const dialog = $(el, 'dialog.zoom') as HTMLDialogElement
+    const large = dialog.querySelector('img')!.getAttribute('src')!
+    expect(large).not.toBe(small)
+    dialog.dispatchEvent(new Event('close'))
+    expect(revoked).toContain(large)
+    expect(revoked).not.toContain(small)
   })
 
   it('says the drawing could not be shown when the engine fails to load, and the questions still work', async () => {
@@ -153,7 +170,7 @@ describe('parametric drawing', () => {
     el.setAttribute('locale', 'uk')
     await settle(60)
     expect(e.calls.at(-1)!.lang).toBe('uk')
-    expect($$(el, 'figure.drawing .tab').map((t) => t.textContent)).toEqual(['Фасад', 'План'])
+    expect($$(el, 'section.media .tab').map((t) => t.textContent)).toEqual(['Фасад', 'План'])
     expect(s.evaluates.length).toBe(evaluates)
     expect($(el, 'figure.drawing')!.getAttribute('aria-label')).toBe('Креслення')
   })

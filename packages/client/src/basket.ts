@@ -80,17 +80,17 @@ export class Basket {
 
   private checkQuantity(quantity: number): void {
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1_000_000_000) {
-      throw new InvalidAnswerError('quantity', 'The quantity must be a whole number from 1 to 1,000,000,000.')
+      throw new InvalidAnswerError('The quantity must be a whole number from 1 to 1,000,000,000.', 'quantity')
     }
   }
 
   /** Add a configuration (answers by code) with a quantity; returns its index. Answers are checked like a session's. */
   add(answers: Record<string, AnswerValue>, quantity = 1, finished: string[] = []): number {
-    if (this.items.length >= MAX_POSITIONS) throw new InvalidAnswerError('positions', 'A quote has at most 50 positions.')
+    if (this.items.length >= MAX_POSITIONS) throw new InvalidAnswerError('A quote has at most 50 positions.', 'positions')
     this.checkQuantity(quantity)
     const probe = this.probe(answers)
     for (const code of finished) {
-      if (!probe.catalog.feature(code)) throw new InvalidAnswerError(code, `Unknown feature code "${code}".`)
+      if (!probe.catalog.feature(code)) throw new InvalidAnswerError(`Unknown feature code "${code}".`, code)
     }
     this.items.push({ answers: { ...answers }, quantity, finished: [...finished] })
     return this.items.length - 1
@@ -99,12 +99,12 @@ export class Basket {
   setQuantity(index: number, quantity: number): void {
     this.checkQuantity(quantity)
     const item = this.items[index]
-    if (item === undefined) throw new InvalidAnswerError('position', `There is no position ${index}.`)
+    if (item === undefined) throw new InvalidAnswerError(`There is no position ${index}.`, 'position')
     item.quantity = quantity
   }
 
   remove(index: number): void {
-    if (this.items[index] === undefined) throw new InvalidAnswerError('position', `There is no position ${index}.`)
+    if (this.items[index] === undefined) throw new InvalidAnswerError(`There is no position ${index}.`, 'position')
     this.items.splice(index, 1)
   }
 
@@ -150,7 +150,7 @@ export class Basket {
 
   /** Evaluate every position and the order section in one request; the answer is the engine's, hydrated. */
   async evaluate(options?: Pick<RequestOptions, 'signal'>): Promise<BasketEvaluation> {
-    if (this.items.length === 0) throw new InvalidAnswerError('positions', 'Add a position first.')
+    if (this.items.length === 0) throw new InvalidAnswerError('Add a position first.', 'positions')
     const req = this.toRequest()
     const reply = await this.transport.post<OrdersEvaluateResponse>('/v1/orders/evaluate', req, {
       maxBytes: MAX_BYTES,

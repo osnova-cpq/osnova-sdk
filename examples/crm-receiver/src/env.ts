@@ -22,6 +22,8 @@ export interface Env {
   KEYCRM_API_KEY?: string;
   KEYCRM_SOURCE_ID?: string;
   KEYCRM_API_URL?: string;
+  SALESDRIVE_API_KEY?: string;
+  SALESDRIVE_API_URL?: string;
 }
 
 /** What the handler needs from the platform; tests pass a mocked fetch and a fixed clock. */

@@ -107,7 +107,7 @@ describe('request a quote', () => {
   })
 
   it('keeps what the buyer typed and shows the Ukrainian sentence and next step when the quote Worker refuses', async () => {
-    const s = stack({ quote: () => new Response(JSON.stringify({ error: 'QUOTE_REQUEST_DAILY_LIMIT_REACHED', message: 'raw server text' }), { status: 429, headers: { 'content-type': 'application/json' } }) })
+    const s = stack({ quote: () => new Response(JSON.stringify({ error: 'QUOTE_REQUEST_DAILY_LIMIT_REACHED', message: 'raw server text' }), { status: 429, headers: { 'content-type': 'application/json', 'x-request-id': 'req-quote' } }) })
     const errs: any[] = []
     const el = await ready(s, { locale: 'uk' }, (e) => e.addEventListener('osnova-error', (ev: any) => errs.push(ev.detail)))
     toReview(el)
@@ -118,10 +118,37 @@ describe('request a quote', () => {
     fill(el, 'email', 'o@example.com')
     await send(el)
     expect(s.quoteRequests[0]!.headers.get('accept-language')).toBe('uk')
-    expect(text(el)).toContain('Магазин досяг денного ліміту запитів на комерційну пропозицію. Повторіть спробу завтра.')
+    expect(text(el)).toContain('Магазин досяг денного ліміту запитів на комерційну пропозицію. Зверніться до продавця напряму.')
     expect(text(el)).not.toContain('raw server text')
     expect(($(el, '[data-focus="buyer-name"]') as HTMLInputElement).value).toBe('Олена')
-    expect(errs.at(-1)).toMatchObject({ code: 'QUOTE_REQUEST_DAILY_LIMIT_REACHED', during: 'quote', status: 429, retryable: true })
+    expect(errs.at(-1)).toMatchObject({ code: 'QUOTE_REQUEST_DAILY_LIMIT_REACHED', during: 'quote', status: 429, retryable: true, requestId: 'req-quote' })
+  })
+
+  it('keeps the retry key while the request is unchanged, and takes a new one after an edit', async () => {
+    let fail = true
+    const s = stack({
+      quote: () =>
+        fail
+          ? new Response(JSON.stringify({ error: 'SERVICE_UNAVAILABLE', message: 'x' }), { status: 503, headers: { 'content-type': 'application/json' } })
+          : new Response(JSON.stringify({ id: 'qr-1', status: 'new', created_at: '2026-12-09T10:00:00Z' }), { status: 201, headers: { 'content-type': 'application/json' } }),
+    })
+    const el = await ready(s)
+    toReview(el)
+    await settle()
+    click(button(el, 'Request a quote'))
+    await settle()
+    fill(el, 'name', 'Olena')
+    fill(el, 'email', 'o@example.com')
+    await send(el)
+    await send(el)
+    fill(el, 'comment', 'Call first')
+    fail = false
+    await send(el)
+    const keys = s.quoteRequests.map((r) => r.headers.get('idempotency-key'))
+    expect(keys).toHaveLength(3)
+    expect(keys[0]).toMatch(/^[A-Za-z0-9._:-]{16,255}$/)
+    expect(keys[1]).toBe(keys[0])
+    expect(keys[2]).not.toBe(keys[0])
   })
 
   it('sends once when submitted twice in a row', async () => {

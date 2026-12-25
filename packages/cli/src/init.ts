@@ -2,7 +2,9 @@
 // Everything is checked before the first file is written, and no existing file is ever overwritten.
 import * as fs from 'node:fs'
 import * as path from 'node:path'
+import { parseArgs as nodeParseArgs } from 'node:util'
 import type { CatalogDocument } from '@osnova-cpq/api-types'
+import { UsageError, formatParseArgsError } from './errors'
 import {
   CONFIGURATOR_TSX,
   GITIGNORE,
@@ -39,13 +41,23 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const PUBLISHABLE_KEY = /^osn_pk_[A-Za-z0-9_-]+$/
 const CONTEXT_CODE = /^[A-Za-z0-9_-]+$/
 
-const FLAGS: Record<string, 'catalog' | 'baseUrl' | 'key' | 'lang'> = {
-  '--catalog': 'catalog',
-  '-c': 'catalog',
-  '--base-url': 'baseUrl',
-  '-u': 'baseUrl',
-  '--key': 'key',
-  '--lang': 'lang',
+const INIT_OPTIONS = {
+  help: { type: 'boolean', short: 'h' },
+  version: { type: 'boolean', short: 'V' },
+  catalog: { type: 'string', short: 'c' },
+  'base-url': { type: 'string', short: 'u' },
+  key: { type: 'string' },
+  lang: { type: 'string' },
+} as const
+
+export interface ParsedInitArgs {
+  help?: boolean | undefined
+  version?: boolean | undefined
+  catalog?: string | undefined
+  baseUrl?: string | undefined
+  key?: string | undefined
+  lang?: string | undefined
+  dir: string
 }
 
 export function projectFiles(p: Project): Record<string, string> {
@@ -73,24 +85,42 @@ export function projectFiles(p: Project): Record<string, string> {
 }
 
 // A refused value is never echoed: it may be a key typed in the wrong place.
-function parseInitArgs(args: string[]) {
-  const flags: Partial<Record<(typeof FLAGS)[string], string>> = {}
-  const folders: string[] = []
-  for (let i = 0; i < args.length; i++) {
-    const arg = args[i]!
-    if (!arg.startsWith('-')) {
-      folders.push(arg)
-      continue
-    }
-    const name = FLAGS[arg]
-    if (!name) throw new Error(`unknown option ${arg.split('=')[0]}`)
-    const value = args[++i]
-    if (!value || value.startsWith('-')) throw new Error(`${arg} needs a value`)
-    flags[name] = value
+export function parseInitArgs(args: string[]): ParsedInitArgs {
+  let values: {
+    help?: boolean | undefined
+    version?: boolean | undefined
+    catalog?: string | undefined
+    'base-url'?: string | undefined
+    key?: string | undefined
+    lang?: string | undefined
   }
-  if (folders.length > 1) throw new Error('only one folder can be named')
-  if (folders[0]?.startsWith('osn_')) throw new Error('the folder name looks like an API key; give a key with --key')
-  return { ...flags, dir: folders[0] ?? '.' }
+  let positionals: string[]
+  try {
+    const parsed = nodeParseArgs({
+      args,
+      options: INIT_OPTIONS,
+      strict: true,
+      allowPositionals: true,
+      tokens: true,
+    })
+    values = parsed.values
+    positionals = parsed.positionals
+  } catch (err) {
+    throw new UsageError(formatParseArgsError(err))
+  }
+  if (positionals.length > 1) throw new UsageError('only one folder can be named')
+  if (positionals[0]?.startsWith('osn_')) {
+    throw new UsageError('the folder name looks like an API key; give a key with --key')
+  }
+  return {
+    help: values.help,
+    version: values.version,
+    catalog: values.catalog,
+    baseUrl: values['base-url'],
+    key: values.key,
+    lang: values.lang,
+    dir: positionals[0] ?? '.',
+  }
 }
 
 function serviceAddress(raw: string): string {
@@ -102,7 +132,7 @@ function serviceAddress(raw: string): string {
   }
   const plain = url && !url.username && !url.password && !url.search && !url.hash && !/[$'"`#\\\s]/.test(url.href)
   if (!url || !plain || (url.protocol !== 'http:' && url.protocol !== 'https:')) {
-    throw new Error('the base URL must be a plain http or https address')
+    throw new UsageError('the base URL must be a plain http or https address')
   }
   return url.href.replace(/\/+$/, '')
 }
@@ -132,14 +162,14 @@ function firstCode(list: unknown): string | undefined {
 export async function runInit(args: string[], io: InitIo): Promise<void> {
   const options = parseInitArgs(args)
   const catalogId = options.catalog
-  if (!catalogId || !UUID.test(catalogId)) throw new Error('--catalog must be the catalog UUID')
+  if (!catalogId || !UUID.test(catalogId)) throw new UsageError('--catalog must be the catalog UUID')
   const lang = options.lang ?? 'en'
-  if (lang !== 'en' && lang !== 'uk') throw new Error('--lang must be en or uk')
+  if (lang !== 'en' && lang !== 'uk') throw new UsageError('--lang must be en or uk')
   const address = options.baseUrl ?? io.env.OSNOVA_BASE_URL
-  if (!address) throw new Error('--base-url (or OSNOVA_BASE_URL) is required')
+  if (!address) throw new UsageError('--base-url (or OSNOVA_BASE_URL) is required')
   const baseUrl = serviceAddress(address)
   if (options.key !== undefined && !PUBLISHABLE_KEY.test(options.key)) {
-    throw new Error('--key must be a publishable key (osn_pk_...); a secret key never belongs in a web page')
+    throw new UsageError('--key must be a publishable key (osn_pk_...); a secret key never belongs in a web page')
   }
   const fromEnv = io.env.OSNOVA_API_KEY
   const key = options.key ?? (fromEnv && PUBLISHABLE_KEY.test(fromEnv) ? fromEnv : undefined)

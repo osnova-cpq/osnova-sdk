@@ -544,3 +544,22 @@ describe('Transport: per-attempt timeout', () => {
     await assertion
   })
 })
+
+describe('the reply\'s x-request-id on HttpError', () => {
+  const failing = (headers: Record<string, string>) =>
+    new Transport({ baseUrl: 'http://127.0.0.1:8787', retry: { maxRetries: 0 }, fetch: vi.fn().mockImplementation(async () => json({ error: 'INTERNAL' }, 500, headers)) })
+
+  it('keeps it, from a POST, a GET and a catalog read', async () => {
+    const t = failing({ 'x-request-id': '0f8b7c1e-1111-4222-8333-444455556666' })
+    for (const call of [() => t.post('/v1/evaluate', { v: 1 }), () => t.get('/v1/catalogs'), () => t.getCatalogWithEtag('/v1/catalog/x')]) {
+      const err = await call().then(() => null, (e: unknown) => e)
+      expect(err).toBeInstanceOf(HttpError)
+      expect((err as HttpError).requestId).toBe('0f8b7c1e-1111-4222-8333-444455556666')
+    }
+  })
+
+  it('is absent when the reply has none', async () => {
+    const err = await failing({}).get('/v1/catalogs').then(() => null, (e: unknown) => e)
+    expect((err as HttpError).requestId).toBeUndefined()
+  })
+})

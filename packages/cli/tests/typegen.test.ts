@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process'
 import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import sampleDoc from '../../api-types/examples/catalog-document.json' with { type: 'json' }
 import sampleNumbersDoc from '../../api-types/examples/catalog-document-numbers.json' with { type: 'json' }
 import { generateCatalogTypes } from '../src/typegen'
@@ -68,4 +68,18 @@ describe('CLI typegen (T030)', () => {
       fs.rmSync(dir, { recursive: true, force: true })
     }
   }, 60_000)
+})
+
+it('orders codes the same on a machine set to any language', () => {
+  const native = String.prototype.localeCompare
+  // a Danish machine puts "aa" after "z" wherever the order is left to it
+  const spy = vi.spyOn(String.prototype, 'localeCompare').mockImplementation(function (this: string, b: string, l?: Intl.LocalesArgument) {
+    return native.call(this, b, (l as string | undefined) ?? 'da')
+  })
+  const doc = structuredClone(sampleDoc)
+  doc.features[0]!.code = 'zz'
+  doc.features[1]!.code = 'aa'
+  const out = generateCatalogTypes(doc as any)
+  spy.mockRestore()
+  expect(out.indexOf("'aa'")).toBeLessThan(out.indexOf("'zz'"))
 })

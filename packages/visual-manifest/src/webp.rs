@@ -57,8 +57,11 @@ fn walk(b: &[u8], r: &mut Inspection) -> Result<(), Problem> {
         };
         let id = &head[..4];
         let len = u32::from_le_bytes([head[4], head[5], head[6], head[7]]) as usize;
-        let padded = len + (len & 1);
-        let Some(end) = (pos + 8).checked_add(padded) else {
+        // checked: on wasm32 a length of 2^32 - 1 leaves no room for its padding byte
+        let Some(end) = len
+            .checked_add(len & 1)
+            .and_then(|padded| padded.checked_add(pos + 8))
+        else {
             return Err(bad("A part is too long."));
         };
         if end > b.len() {

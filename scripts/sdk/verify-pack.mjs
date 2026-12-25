@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 // Runs `npm pack --dry-run --json` in each package's staging directory and asserts
-// that only allowed files (dist/, bin/, schemas/, openapi/, README, LICENSE, NOTICE, CHANGELOG, package.json, or visual_resolver*) are included.
+// that only allowed files (dist/, bin/, schemas/, openapi/, README, LICENSE, NOTICE, CHANGELOG, SECURITY, package.json, or visual_resolver*) are included.
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { PUBLIC_PACKAGES } from './public-packages.mjs'
 
 const ALLOWED_BY_KEY = {
-  'api-types': /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|dist\/.+\.(js|d\.ts|cjs|d\.cts)|schemas\/.+\.json|openapi\/.+\.yaml)$/,
-  client: /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|dist\/.+\.(js|d\.ts))$/,
-  'client-react': /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|dist\/.+\.(js|d\.ts))$/,
-  configurator: /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|dist\/.+\.(js|d\.ts|wasm))$/,
-  cli: /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|bin\/osnova\.js|dist\/.+\.(js|d\.ts))$/,
-  'visual-resolver': /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|visual_resolver_bg\.wasm|visual_resolver(_web|_node)?\.js|visual_resolver(_entry)?\.d\.ts|visual_resolver_bg\.wasm\.d\.ts)$/,
+  'api-types': /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|SECURITY\.md|dist\/.+\.(js|d\.ts|cjs|d\.cts)|schemas\/.+\.json|openapi\/.+\.yaml)$/,
+  client: /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|SECURITY\.md|dist\/.+\.(js|d\.ts))$/,
+  'client-react': /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|SECURITY\.md|dist\/.+\.(js|d\.ts))$/,
+  configurator: /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|SECURITY\.md|dist\/.+\.(js|d\.ts|wasm))$/,
+  cli: /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|SECURITY\.md|bin\/osnova\.js|dist\/.+\.(js|d\.ts))$/,
+  'visual-resolver': /^(package\.json|README\.md|LICENSE|NOTICE|CHANGELOG\.md|SECURITY\.md|visual_resolver_bg\.wasm|visual_resolver(_web|_node)?\.js|visual_resolver(_entry)?\.d\.ts|visual_resolver_bg\.wasm\.d\.ts)$/,
 }
 
 const failures = []
@@ -37,7 +37,7 @@ for (const pkg of PUBLIC_PACKAGES) {
       failures.push(`${pkg.name}: unexpected packed file "${file}"`)
     }
   }
-  for (const reqFile of ['package.json', 'README.md', 'LICENSE', 'NOTICE', 'CHANGELOG.md']) {
+  for (const reqFile of ['package.json', 'README.md', 'LICENSE', 'NOTICE', 'CHANGELOG.md', 'SECURITY.md']) {
     if (!files.includes(reqFile)) {
       failures.push(`${pkg.name}: missing required file "${reqFile}"`)
     }

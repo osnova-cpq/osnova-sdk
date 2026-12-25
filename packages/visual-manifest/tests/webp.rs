@@ -137,3 +137,14 @@ fn damaged_files_are_refused() {
     assert!(codes(&[]).contains(&"VISUAL_WEBP_INVALID"));
     assert!(codes(b"GIF89a").contains(&"VISUAL_WEBP_INVALID"));
 }
+
+/// A part that claims 2^32 - 1 or 2^32 - 2 bytes is refused. On wasm32 the padded length used to wrap round to 0 and the slice
+/// after it panicked (the Admin UI and the npm package run this crate there).
+#[test]
+fn a_part_with_the_largest_length_is_refused() {
+    for len in [u32::MAX, u32::MAX - 1, u32::MAX - 20] {
+        let mut f = webp_lossy(800, 600);
+        f[16..20].copy_from_slice(&len.to_le_bytes());
+        assert_eq!(codes(&f), ["VISUAL_WEBP_INVALID"]);
+    }
+}

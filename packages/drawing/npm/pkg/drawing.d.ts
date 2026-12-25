@@ -21,8 +21,9 @@ export function engine_version(): string;
 /**
  * Execute the whole pipeline of the mapping's family (`bind -> describe -> validate -> scene -> render`) from the catalog
  * `DrawingMapping` JSON and normalized `Facts` JSON. Asking a window for its `inside` or `outside` view draws that side.
+ * `bare: true` gives only the product with its overall dimensions, cut to its own size; without the argument it is the whole sheet.
  */
-export function execute_drawing(mapping_json: string, facts_json: string, mode: string, lang: string, include_svg: boolean, view_filter: string | null | undefined, embed_metadata_in_svg: boolean): string;
+export function execute_drawing(mapping_json: string, facts_json: string, mode: string, lang: string, include_svg: boolean, view_filter: string | null | undefined, embed_metadata_in_svg: boolean, bare?: boolean | null): string;
 
 /**
  * Every family the engine draws: `kind`, generation, names and views.
@@ -46,7 +47,7 @@ export interface InitOutput {
     readonly also_required_json: (a: number, b: number, c: number, d: number, e: number) => void;
     readonly collect_facts_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
     readonly engine_version: (a: number) => void;
-    readonly execute_drawing: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number) => void;
+    readonly execute_drawing: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number) => void;
     readonly families_json: (a: number) => void;
     readonly family_slots_json: (a: number, b: number, c: number) => void;
     readonly render_window_desc: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => void;

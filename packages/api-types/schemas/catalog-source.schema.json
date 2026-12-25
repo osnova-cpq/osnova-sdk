@@ -174,6 +174,18 @@
       "maxLength": 1024,
       "pattern": "^https://[!-~]*\\{query\\}[!-~]*$",
       "description": "Optional https:// URL template for the catalog's configurator, containing one {query} placeholder as a whole query parameter (for example https://shop.example/c/acme?{query}). Printable ASCII only, up to 1,024 characters; the database and compiler enforce the full template rules (valid authority, no user info, no fragment, no other braces, and no colliding query parameter names)."
+    },
+    "price_tax": {
+      "type": "string",
+      "enum": [
+        "excluded",
+        "included"
+      ],
+      "description": "Whether the catalog's prices include VAT: excluded means they do not, included means they do and the buyer pays exactly the price shown; pages that show a buyer a price say which. Absent: not stated, no page adds a label, and a quote treats the prices as excluded."
+    },
+    "exchange_rates": {
+      "$ref": "#/$defs/SourceExchangeRates",
+      "description": "Reference currencies (amounts are entered in them, nobody buys in them): their rates and how converted amounts round. The publisher converts them into the one currency of `currencies` without a rate. Rates never reach the published catalog, the ruleset or a buyer. Absent: every currency is a sale currency."
     }
   },
   "$defs": {
@@ -1096,7 +1108,7 @@
           "items": {
             "$ref": "#/$defs/SourceOptionRef"
           },
-          "description": "Options that must all be chosen (1 to 4)."
+          "description": "Options that must all be chosen (1 to 5)."
         },
         "media": {
           "$ref": "#/$defs/SourceMedia",
@@ -1148,7 +1160,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Feature codes the pictures depend on (1 to 4)."
+          "description": "Feature codes the pictures depend on (1 to 5)."
         },
         "pictures": {
           "type": "array",
@@ -1572,6 +1584,64 @@
             "type": "string"
           },
           "description": "Codes of the price lines in this category; a line belongs to at most one category."
+        }
+      }
+    },
+    "SourceExchangeRates": {
+      "title": "SourceExchangeRates",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rounding": {
+          "type": "string",
+          "enum": [
+            "minor",
+            "whole"
+          ],
+          "description": "How converted fixed amounts round: to the smallest unit of the sale currency (absent or minor) or to a whole unit. Rates per unit keep six decimals."
+        },
+        "rates": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/SourceExchangeRate"
+          },
+          "description": "One entry per reference currency."
+        }
+      }
+    },
+    "SourceExchangeRate": {
+      "title": "SourceExchangeRate",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "rate",
+        "source",
+        "date"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "description": "A code of `currencies`."
+        },
+        "rate": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,6})?$",
+          "description": "How much one unit of this currency is in the sale currency, from 0.000001 to 1000000."
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "nbu",
+            "own"
+          ],
+          "description": "nbu: the National Bank of Ukraine's official rate; own: the seller's."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The day of the rate, YYYY-MM-DD."
         }
       }
     },

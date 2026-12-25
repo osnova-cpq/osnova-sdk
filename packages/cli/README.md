@@ -1,6 +1,6 @@
 # @osnova-cpq/cli
 
-CLI tooling for Osnova CPQ: a starter configurator (`osnova init`), deterministic TypeScript type generation (`osnova typegen`) and CI schema drift detection (`osnova check`).
+CLI tooling for Osnova CPQ: a starter configurator (`osnova init`), deterministic TypeScript type generation (`osnova typegen`), CI schema drift detection (`osnova check`), and a catalog kept as a file: `osnova pull`, `diff`, `push` and `publish`.
 
 ## Installation
 
@@ -33,6 +33,29 @@ Verify in CI that generated types match the catalog (exits `0` on sync, `1` on d
 ```bash
 npx @osnova-cpq/cli check --catalog ./catalog-document.json --file src/types/catalog.d.ts
 ```
+
+## Keep a catalog in version control
+
+Set `OSNOVA_SUPABASE_URL`, `OSNOVA_ANON_KEY` and `OSNOVA_AUTHORING_KEY` (an `osn_ak_...` key of the catalog, created by an owner), then:
+
+```bash
+npx @osnova-cpq/cli pull --catalog <catalog id> --file catalog.json
+npx @osnova-cpq/cli diff --catalog <catalog id> --file catalog.json
+npx @osnova-cpq/cli push --catalog <catalog id> --file catalog.json
+npx @osnova-cpq/cli check --catalog <catalog id>
+npx @osnova-cpq/cli publish --catalog <catalog id>
+```
+
+`diff` writes nothing, `push` replaces the draft, and `check` runs every check of a publish without storing anything.
+
+## Flags, streams, and exit codes
+
+- `-V`, `--version` prints the installed CLI version.
+- `--json` (on `typegen`, `check`, `pull`, `diff`, `push`, and `publish`) prints a single JSON object to `stdout` on success, or `{ "error": { "code", "message" } }` to `stderr` (with nothing on `stdout`) on failure.
+- Both `--flag value` and `--flag=value` are accepted; `--` ends option parsing. Unknown options are rejected without echoing values.
+- Errors, drift reports, validation problems, and warnings go to `stderr`. The CLI exits via `process.exitCode` so large piped output flushes cleanly.
+- Exit codes: `0` ok (in sync), `1` drift, validation, timeout, server, network, or I/O failure, `2` usage / bad arguments / invalid local JSON, `4` authentication refused (HTTP `401`).
+- Authoring requests time out after 30 s; idempotent reads and polls (`pull`, `diff`, `push --check`, status polling) retry up to 3 times on `429`, `5xx`, timeout, or network errors while honoring RFC 9110 `Retry-After`.
 
 ## Documentation & Agent Guide
 

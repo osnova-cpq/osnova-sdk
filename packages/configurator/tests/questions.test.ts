@@ -23,7 +23,7 @@ describe('steps from the catalog layout', () => {
     const s = stack({ document: numbers })
     const el = await mount(s)
     const steps = $$(el, 'button.step').map((b) => b.textContent)
-    expect(steps[0]).toContain('Size and material')
+    expect(steps[0]).toBe('Size and material') // the title alone, without a number
     expect(steps.at(-1)).toContain('Review')
     expect($$(el, 'button.step')[0]!.getAttribute('aria-current')).toBe('step')
     await go(el, 'Next')
@@ -90,7 +90,7 @@ describe('number, date and time questions', () => {
     type($(el, '#n-0') as HTMLInputElement, '9000')
     await settle(500)
     const t = text(el)
-    expect(t).toContain('That number is outside what this question allows.')
+    expect(t).toContain('Enter a value from 100 to 400 mm.')
     expect(t).not.toContain('raw server text')
     expect(t).not.toContain('NUMBER_OUT_OF_RANGE')
   })
@@ -120,7 +120,7 @@ describe('text questions', () => {
     expect(text(el)).toContain('5 of 24 characters')
     type($(el, '#t-0') as HTMLInputElement, 'Hello $')
     await settle(500)
-    expect(text(el)).toContain('That text is not accepted for this question')
+    expect(text(el)).toContain('Enter letters, digits and spaces (up to 24 characters).')
     expect($(el, '#t-1')!.tagName).toBe('TEXTAREA')
   })
 })
@@ -167,5 +167,38 @@ describe('multiple choices and the review step', () => {
     await settle()
     expect(text(el)).toContain('cannot go together')
     expect(text(el)).toContain('Size: Small')
+  })
+
+  it('A4: renders unit suffix beside number input, help text, default placeholder, blur flush, text constraint hint, and multi-choice limits', async () => {
+    const customDoc = structuredClone(numbers) as any
+    customDoc.numbers[0].help = 'Measure the clear opening.'
+    customDoc.numbers[0].default = 250
+    const s = stack({ document: customDoc })
+    const el = await mount(s)
+    for (let i = 0; i < 6 && !$(el, '#n-0'); i++) await go(el, 'Next')
+    // Multi-choice limits hint on Extras step
+    expect(text(el)).toContain('Choose 1 to 2.')
+    const input = $(el, '#n-0') as HTMLInputElement
+    expect(input.placeholder).toBe('250')
+    expect(text(el)).toContain('Measure the clear opening.')
+    expect($(el, '.unit')?.textContent).toBe('mm')
+    // Typing and blurring flushes immediately without waiting 300ms
+    type(input, '300')
+    input.dispatchEvent(new Event('blur'))
+    await settle(30)
+    expect(s.evaluates.at(-1)!.numbers).toEqual([[0, 300]])
+
+    // Text constraint hint + Ukrainian switch
+    const el2 = await mount(stack({ document: texts, reply: textsReply }), { locale: 'en' })
+    click($$(el2, 'input[type=checkbox]')[0] as HTMLElement)
+    await settle()
+    expect(text(el2)).toContain('Up to 24 characters (letters, digits and spaces).')
+    el2.setAttribute('locale', 'uk')
+    await settle()
+    expect(text(el2)).toContain('До 24 символів (літери, цифри та пробіли).')
+    expect(text(el2)).toContain('Якщо залишити порожнім, буде використано «Standard kerbside delivery».')
+    el.setAttribute('locale', 'uk')
+    await settle()
+    expect(text(el)).toContain('Виберіть від 1 до 2.')
   })
 })

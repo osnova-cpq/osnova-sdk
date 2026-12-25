@@ -25,17 +25,20 @@ export class OsnovaError extends Error {
 
 export class HttpError extends OsnovaError {
   readonly status: number
+  /** The `x-request-id` of the reply. Give it to support: it leads to the service's log lines. */
+  readonly requestId?: string | undefined
 
-  constructor(status: number, code: string, userMessage?: string, field?: string) {
+  constructor(status: number, code: string, userMessage?: string, field?: string, requestId?: string) {
     super(code, userMessage, field)
     this.name = 'HttpError'
     this.status = status
+    this.requestId = requestId
   }
 }
 
 export class NetworkError extends OsnovaError {
   constructor(message: string, cause?: unknown) {
-    super('NETWORK', messageFor('NETWORK').sentence)
+    super('NETWORK')
     this.name = 'NetworkError'
     this.cause = cause ?? message
   }
@@ -60,7 +63,7 @@ export class ContractError extends OsnovaError {
 
 export class AbortError extends OsnovaError {
   constructor() {
-    super('ABORTED', messageFor('ABORTED').sentence)
+    super('ABORTED')
     this.name = 'AbortError'
   }
 }
@@ -70,11 +73,19 @@ export class RequestTooLargeError extends OsnovaError {
   readonly limit: number
 
   constructor(bytes: number, limit: number) {
-    super('REQUEST_TOO_LARGE', messageFor('REQUEST_TOO_LARGE').sentence)
+    super('REQUEST_TOO_LARGE')
     this.name = 'RequestTooLargeError'
     this.bytes = bytes
     this.limit = limit
   }
+}
+
+/** A reply names an index the catalog does not have. */
+export function outOfStep(unknown: string, missing: string): never {
+  throw new ContractError(
+    `Unknown ${unknown}: the engine and this SDK may be out of step.`,
+    new RangeError(`${missing} not found in catalog`),
+  )
 }
 
 export class CurrencyMismatchError extends OsnovaError {

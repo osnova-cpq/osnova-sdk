@@ -1,30 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
+import type { Quote as ApiQuote } from '@osnova-cpq/api-types';
 import type { Deps, Env } from './env';
 
-export interface QuoteProperty { kind: string; name: string; value: string; unit?: string | null }
-export interface QuoteLine { name: string; list_minor: number; discount_bps?: number; discount_minor: number; net_minor: number }
-export interface QuotePosition {
-  index: number;
-  catalog_name: string;
-  label: string | null;
-  quantity: number;
-  properties: QuoteProperty[];
-  lines: QuoteLine[];
-  total_minor: number;
-}
-/** The members of the canonical Quote JSON (GET /v1/quotes/{id}, quote.schema.json) this receiver reads. */
-export interface Quote {
-  id: string;
-  number: string;
-  environment?: string;
-  currency: string;
-  customer: { name: string; address: string | null };
-  replaces: string | null;
-  valid_until: string;
-  positions: QuotePosition[];
-  order_lines: QuoteLine[];
-  totals: { currency: string; net_minor: number; order_discount_minor: number; vat_minor: number | null; gross_minor: number | null };
-}
+/**
+ * The canonical Quote JSON of GET /v1/quotes/{id}, as `@osnova-cpq/api-types` describes it. `totals.prices_include_vat` (the
+ * catalog prices include VAT: line amounts add up to `gross_minor`, so a CRM must not add the VAT again) is newer than
+ * api-types 1.0.0, which package.json still allows, so it is declared here too.
+ */
+export type Quote = ApiQuote & { totals: { prices_include_vat?: boolean } };
+export type QuoteLine = ApiQuote['positions'][number]['lines'][number] | ApiQuote['order_lines'][number];
 
 /** Reads the quote's canonical JSON with the deployer's own secret key; the key is sent to your Osnova quote service only. */
 export async function readQuote(env: Env, deps: Deps, quoteId: string): Promise<Quote> {

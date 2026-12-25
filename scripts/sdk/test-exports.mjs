@@ -2,9 +2,11 @@
 // The `exports` contract of the six public packages (SDK-PACK): every entry names `types` first and `default` (never `import`, which
 // Node's require(esm), from 22.12.0, does not follow), the client's staged subpaths are the ones its own package.json declares, and
 // the Node floor is the first version with require(esm) unflagged. Reads config.mjs and, when built, the resolver's package.json.
+// After stage-packages.mjs: no shipped .js or .d.ts file imports a package its manifest does not declare (SDK-TYPES).
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { createRequire, isBuiltin } from 'node:module'
+import { join, relative } from 'node:path'
 import { PUBLIC_PACKAGES, REPO_ROOT, SDK_NODE_ENGINE } from './public-packages.mjs'
 
 assert.equal(SDK_NODE_ENGINE, '>=22.12.0', 'the Node floor is the first release where require(esm) works without a flag')
@@ -54,3 +56,56 @@ if (react) {
   assert.ok(react.peerDependencies['@osnova-cpq/client'] && !react.dependencies['@osnova-cpq/client'], 'client-react takes @osnova-cpq/client as a peer, so an app holds one copy')
   assert.equal(react.peerDependencies.react, '^18.0.0 || ^19.0.0')
 }
+
+// Every specifier a shipped file imports is declared by its package: an app that installs that package alone would otherwise get
+// `any` types or ERR_MODULE_NOT_FOUND. The files are parsed, so the project templates the command line holds as strings do not count.
+const ts = createRequire(join(REPO_ROOT, 'packages', 'client', 'package.json'))('typescript')
+// an optional peer is declared only for the files of the entry that needs it; anywhere else an app may not have it
+const OPTIONAL_PEER_FILES = { '@osnova-cpq/client': ['dist/validate.js', 'dist/validate.d.ts'] }
+
+function specifiers(file) {
+  const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
+  const found = source.typeReferenceDirectives.map((d) => d.fileName)
+  const visit = (node) => {
+    let name
+    if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) name = node.moduleSpecifier
+    else if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)) name = node.argument.literal
+    else if (ts.isExternalModuleReference(node)) name = node.expression
+    else if (ts.isCallExpression(node)) {
+      const callee = node.expression
+      // esbuild's ESM output calls `__require` for a CommonJS dependency; `.text` is the unescaped name
+      if (callee.kind === ts.SyntaxKind.ImportKeyword || ['require', '__require'].includes(callee.text)) name = node.arguments[0]
+    }
+    if (name && ts.isStringLiteralLike(name)) found.push(name.text)
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  return found
+}
+
+const undeclared = []
+let scanned = 0
+for (const pkg of PUBLIC_PACKAGES) {
+  if (!existsSync(join(pkg.stageDir, 'package.json'))) {
+    assert.equal(pkg.kind, 'wasm', `${pkg.name} is not staged: run scripts/sdk/stage-packages.mjs first`)
+    continue
+  }
+  const manifest = JSON.parse(readFileSync(join(pkg.stageDir, 'package.json'), 'utf8'))
+  const optional = (dep) => manifest.peerDependenciesMeta?.[dep]?.optional === true
+  const always = new Set([manifest.name, ...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {}).filter((d) => !optional(d))])
+  for (const entry of readdirSync(pkg.stageDir, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !/\.([cm]?js|d\.[cm]?ts)$/.test(entry.name)) continue
+    const file = join(entry.parentPath, entry.name)
+    const path = relative(pkg.stageDir, file)
+    if (path.split(/[\\/]/).includes('node_modules')) continue
+    scanned++
+    for (const spec of specifiers(file)) {
+      if (spec.startsWith('.') || spec.startsWith('/') || isBuiltin(spec)) continue
+      const dep = spec.split('/').slice(0, spec.startsWith('@') ? 2 : 1).join('/')
+      if (always.has(dep) || (optional(dep) && OPTIONAL_PEER_FILES[manifest.name]?.includes(path))) continue
+      undeclared.push(`${manifest.name} ${path}: ${spec}`)
+    }
+  }
+}
+assert.deepEqual(undeclared, [], 'shipped files import packages their manifest does not declare')
+console.log(`PASS: the ${scanned} .js and .d.ts files of the staged packages import only what their manifests declare`)

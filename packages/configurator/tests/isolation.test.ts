@@ -59,7 +59,7 @@ describe('isolation (shadow DOM, no storage, no inline code or style)', () => {
       expect(CSS).toContain(prop)
     }
     const parts = new Set($$(el, '[part]').flatMap((n) => (n.getAttribute('part') ?? '').split(' ')))
-    const core = ['root', 'stepper', 'step', 'question', 'button', 'primary', 'price', 'total', 'picture', 'drawing', 'form', 'basket']
+    const core = ['root', 'stepper', 'step', 'question', 'button', 'primary', 'price', 'total', 'picture', 'drawing', 'form', 'basket', 'media', 'nav']
     for (const part of parts) expect(core).toContain(part)
     for (const part of ['root', 'question', 'price', 'total']) expect(parts.has(part)).toBe(true)
   })

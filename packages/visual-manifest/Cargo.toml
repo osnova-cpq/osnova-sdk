@@ -1,6 +1,6 @@
 [package]
 name = "visual-manifest"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 description = "Visual manifest of a catalog (feature 009): safe SVG/glTF/PNG inspection, consistency checks, deterministic resolution and application"
 publish = false

@@ -1,7 +1,7 @@
 // Reason, trace, and BOM hydration helpers.
 import type { TraceCause, TraceEntry, ValidReply } from '@osnova-cpq/api-types'
 import type { Catalog, CatalogPriceLine } from './catalog'
-import { ContractError } from './errors'
+import { outOfStep } from './errors'
 import { Money } from './money'
 import type {
   HydratedBomEntry,
@@ -12,30 +12,28 @@ import type {
   HydratedTraceEntryBase,
 } from './hydrateTypes'
 
+/** The code of a feature or option by its index, else a stand-in that still names the index. */
+export const featureCode = (catalog: Catalog, idx: number): string => catalog.featureByIdx(idx)?.code ?? `f_${idx}`
+export const optionCode = (catalog: Catalog, idx: number): string => catalog.optionByIdx(idx)?.code ?? `o_${idx}`
+
 export function mapReason(catalog: Catalog, feat: any, u: any): HydratedReason {
   const reasonKind = u.reason ?? u.kind
-  const byFeat = catalog.featureByIdx(u.by_feature)?.code ?? `f_${u.by_feature}`
-  const byOpt = u.by_option !== null && u.by_option !== undefined
-    ? catalog.optionByIdx(u.by_option)?.code ?? `o_${u.by_option}`
-    : null
+  const byFeat = featureCode(catalog, u.by_feature)
+  const byOption = u.by_option ?? null
+  const byOpt = byOption === null ? null : optionCode(catalog, byOption)
 
   switch (reasonKind) {
-    case 'EXCLUDED_BY_SELECTION': {
-      const optName = u.by_option !== null && u.by_option !== undefined ? catalog.optionByIdx(u.by_option)?.name : null
-      return {
-        kind: 'EXCLUDED_BY_SELECTION',
-        byFeature: byFeat,
-        byOption: byOpt,
-        message: optName ? `Not available with ${optName}.` : 'Not available with your other choices.',
-      }
-    }
+    case 'EXCLUDED_BY_SELECTION':
     case 'REQUIRED_BY_SELECTION': {
-      const optName = u.by_option !== null && u.by_option !== undefined ? catalog.optionByIdx(u.by_option)?.name : null
+      const optName = byOption === null ? null : catalog.optionByIdx(byOption)?.name
+      const excluded = reasonKind === 'EXCLUDED_BY_SELECTION'
       return {
-        kind: 'REQUIRED_BY_SELECTION',
+        kind: reasonKind,
         byFeature: byFeat,
         byOption: byOpt,
-        message: optName ? `Required by ${optName}.` : 'Required by your other choices.',
+        message: optName
+          ? `${excluded ? 'Not available with' : 'Required by'} ${optName}.`
+          : excluded ? 'Not available with your other choices.' : 'Required by your other choices.',
       }
     }
     case 'NO_COMPATIBLE_OPTION':
@@ -53,26 +51,15 @@ export function mapReason(catalog: Catalog, feat: any, u: any): HydratedReason {
           ? `You can choose at most ${feat.max_select}.`
           : 'The maximum has been reached.',
       }
-    case 'EXCLUDED_BY_NUMBER': {
-      const rule = u.rule !== null && u.rule !== undefined ? catalog.rule(u.rule) : undefined
-      const byNumber = rule && 'when' in rule ? rule.when.number_code : 'number'
-      const msg = rule?.message ?? 'Not available with your answers.'
-      return {
-        kind: 'EXCLUDED_BY_NUMBER',
-        byFeature: byFeat,
-        byNumber,
-        message: msg,
-      }
-    }
+    case 'EXCLUDED_BY_NUMBER':
     case 'REQUIRED_BY_NUMBER': {
       const rule = u.rule !== null && u.rule !== undefined ? catalog.rule(u.rule) : undefined
-      const byNumber = rule && 'when' in rule ? rule.when.number_code : 'number'
-      const msg = rule?.message ?? 'Required by your answers.'
       return {
-        kind: 'REQUIRED_BY_NUMBER',
+        kind: reasonKind,
         byFeature: byFeat,
-        byNumber,
-        message: msg,
+        byNumber: rule && 'when' in rule ? rule.when.number_code : 'number',
+        message: rule?.message
+          ?? (reasonKind === 'EXCLUDED_BY_NUMBER' ? 'Not available with your answers.' : 'Required by your answers.'),
       }
     }
     case 'EXCLUDED_BY_FORMULA':
@@ -96,26 +83,12 @@ export function mapReason(catalog: Catalog, feat: any, u: any): HydratedReason {
 }
 
 export function resolvePriceLine(catalog: Catalog, idx: number): CatalogPriceLine {
-  const pl = catalog.priceLineByIdx(idx)
-  if (!pl) {
-    throw new ContractError(
-      `Unknown price line index ${idx} in reply: the engine and this SDK may be out of step.`,
-      new RangeError(`Price line index ${idx} not found in catalog`),
-    )
-  }
-  return pl
+  return catalog.priceLineByIdx(idx) ?? outOfStep(`price line index ${idx} in reply`, `Price line index ${idx}`)
 }
 
 export function resolveNumberCode(catalog: Catalog, idx: number | undefined): string | undefined {
   if (idx === undefined) return undefined
-  const num = catalog.numberByIdx(idx)
-  if (!num) {
-    throw new ContractError(
-      `Unknown number question index ${idx} in reply: the engine and this SDK may be out of step.`,
-      new RangeError(`Number index ${idx} not found in catalog`),
-    )
-  }
-  return num.code
+  return (catalog.numberByIdx(idx) ?? outOfStep(`number question index ${idx} in reply`, `Number index ${idx}`)).code
 }
 
 export function hydrateTraceCause(catalog: Catalog, cause: TraceCause): HydratedTraceCause {
@@ -126,12 +99,7 @@ export function hydrateTraceCause(catalog: Catalog, cause: TraceCause): Hydrated
   const optIdx = (cause as { option: number }).option
   const opt = catalog.optionByIdx(optIdx)
   const feat = catalog.featureForOptionIdx(optIdx)
-  if (!opt || !feat) {
-    throw new ContractError(
-      `Unknown option index ${optIdx} in price trace cause: the engine and this SDK may be out of step.`,
-      new RangeError(`Option index ${optIdx} not found in catalog`),
-    )
-  }
+  if (!opt || !feat) outOfStep(`option index ${optIdx} in price trace cause`, `Option index ${optIdx}`)
   return {
     kind: 'option',
     feature: feat.code,
@@ -225,13 +193,7 @@ export function hydrateTrace(
 export function hydrateBom(catalog: Catalog, rawBom: ValidReply['bom']): HydratedBomEntry[] {
   if (!rawBom) return []
   return rawBom.map(([partIdx, quantity]) => {
-    const part = catalog.partByIdx(partIdx)
-    if (!part) {
-      throw new ContractError(
-        `Unknown part index ${partIdx} in reply: the engine and this SDK may be out of step.`,
-        new RangeError(`Part index ${partIdx} not found in catalog`),
-      )
-    }
+    const part = catalog.partByIdx(partIdx) ?? outOfStep(`part index ${partIdx} in reply`, `Part index ${partIdx}`)
     return {
       code: part.code,
       name: part.name,

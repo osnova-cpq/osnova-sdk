@@ -3,7 +3,7 @@
 // KeyCRM allows about 20 requests a minute per API key: one order is one request, and a 429 is answered 503 so Osnova retries later.
 import type { Deps, Env, Lang } from './env';
 import { KEYCRM_COMMENTS } from './messages';
-import { decimalToMinor, minorToNumber } from './money';
+import { decimalToMinor, displayAmount, minorToNumber } from './money';
 import type { Quote, QuoteLine } from './quote';
 
 export interface KeycrmProduct {
@@ -26,11 +26,15 @@ export interface KeycrmOrder {
 
 const sum = (lines: QuoteLine[], key: 'list_minor' | 'discount_minor'): number => lines.reduce((acc, l) => acc + l[key], 0);
 
+/** The VAT that the line amounts already hold, or null when it is added on top of them (or there is none). */
+export const vatInside = (quote: Quote): number | null => (quote.totals.prices_include_vat ? quote.totals.vat_minor : null);
+
 /**
  * The canonical quote as a KeyCRM order. The source_uuid is the quote number, so a revision (a new quote naming the old one) is a new
  * record. Each position is one non-catalogue line (no sku) with its answers as `properties`; the order's own lines (delivery,
- * installation) are separate lines so the CRM never discounts them; every discount is a fixed amount; the tax is the order's. There is
- * no `purchased_price`: cost and margin never leave Osnova (rule 43). Amounts are copied from the quote and only converted.
+ * installation) are separate lines so the CRM never discounts them; every discount is a fixed amount; the tax is the order's. When the
+ * prices include VAT (`totals.prices_include_vat`) the lines already hold it, so no `taxes` is sent (KeyCRM would count the VAT twice)
+ * and the comment names it instead. There is no `purchased_price`: cost and margin never leave Osnova (rule 43). Amounts are copied from the quote and only converted.
  */
 export function buildKeycrmOrder(quote: Quote, env: Pick<Env, 'KEYCRM_SOURCE_ID' | 'ADMIN_UI_URL'>, lang: Lang): KeycrmOrder {
   const c = quote.currency;
@@ -50,6 +54,7 @@ export function buildKeycrmOrder(quote: Quote, env: Pick<Env, 'KEYCRM_SOURCE_ID'
   }
   const note = [
     `${text.quote} ${quote.number}${quote.replaces ? ` (${text.revises} ${quote.replaces})` : ''}, ${text.validUntil} ${quote.valid_until}`,
+    vatInside(quote) === null ? null : `${text.vatIncluded}: ${displayAmount(vatInside(quote)!, c)}`,
     quote.customer.address ? `${text.address}: ${quote.customer.address}` : null,
     env.ADMIN_UI_URL ? `${text.link}: ${env.ADMIN_UI_URL.replace(/\/+$/, '')}/quotes` : null,
   ].filter((x): x is string => x !== null);
@@ -60,7 +65,7 @@ export function buildKeycrmOrder(quote: Quote, env: Pick<Env, 'KEYCRM_SOURCE_ID'
     manager_comment: note.join('\n'),
     products,
     ...(quote.totals.order_discount_minor > 0 ? { discount_amount: minorToNumber(quote.totals.order_discount_minor, c) } : {}),
-    ...(quote.totals.vat_minor !== null ? { taxes: minorToNumber(quote.totals.vat_minor, c) } : {}),
+    ...(quote.totals.vat_minor !== null && vatInside(quote) === null ? { taxes: minorToNumber(quote.totals.vat_minor, c) } : {}),
   };
 }
 
@@ -89,7 +94,7 @@ export async function pushOrder(quote: Quote, env: Env, deps: Deps, lang: Lang):
     if (theirs !== ours) {
       // KeyCRM may leave the tax out of grand_total (its documentation does not say): that is told apart from a real mismatch
       const net = quote.totals.net_minor;
-      console.warn(JSON.stringify({ event: theirs === net && quote.totals.vat_minor !== null ? 'keycrm_total_excludes_tax' : 'keycrm_total_mismatch', quote: quote.number, order: created.id, ours_minor: ours, keycrm_minor: theirs, currency: quote.currency }));
+      console.warn(JSON.stringify({ event: theirs === net && quote.totals.vat_minor !== null && vatInside(quote) === null ? 'keycrm_total_excludes_tax' : 'keycrm_total_mismatch', quote: quote.number, order: created.id, ours_minor: ours, keycrm_minor: theirs, currency: quote.currency }));
     }
   }
   return created.id;

@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 // @ts-expect-error the build script is plain JavaScript
 import { buildAll } from '../scripts/build.mjs'
 import { BasketUi } from '../src/basket'
+import { MediaUi } from '../src/media'
 
 const source = (file: string): string => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8')
 /** The member names of an exported interface: the lines at its first indentation level. */
@@ -21,13 +22,20 @@ describe('the interface between the script and its lazy files (rule 296)', () =>
       .flatMap((m) => m[1]!.split(',').map((part) => part.trim().split(/\s+as\s+/).at(-1)!)).filter(Boolean).sort()
     expect(exported('visuals')).toEqual(['load'])
     expect(exported('drawing')).toEqual(['load'])
+    expect(exported('media')).toEqual(['create'])
     expect(exported('basket')).toEqual(['create'])
   })
 
   it('the script gives basket.js the same host and calls the same things on it', () => {
-    expect(members('basket.ts', 'BasketHost')).toEqual(['catalog', 'config', 'el', 'fail', 'lang', 'money', 'render', 'restore', 'session', 't'])
+    expect(members('basket.ts', 'BasketHost')).toEqual(['catalog', 'config', 'el', 'fail', 'firstBlocking', 'goToQuestion', 'lang', 'money', 'redraw', 'render', 'restore', 'session', 't', 'vat'])
     const own = Object.getOwnPropertyNames(BasketUi.prototype)
-    for (const name of ['body', 'clear', 'dispose', 'panel', 'positions', 'refresh', 'refusal', 'size']) expect(own).toContain(name)
+    for (const name of ['body', 'clear', 'dispose', 'editingBanner', 'openDrawer', 'panel', 'positions', 'quickAdd', 'refresh', 'refusal', 'rename', 'size', 'summaryActions', 'syncCurrent']) expect(own).toContain(name)
+  })
+
+  it('the script gives media.js the same host and calls the same things on it', () => {
+    expect(members('media.ts', 'MediaHost')).toEqual(['answers', 'catalog', 'config', 'drawingLoader', 'failed', 'fetchFn', 'lang', 'redraw', 'resolverLoader', 'root', 'selected'])
+    const own = Object.getOwnPropertyNames(MediaUi.prototype)
+    for (const name of ['dispose', 'paint', 'panel', 'step']) expect(own).toContain(name)
   })
 
   it('the script calls the same functions of the picture resolver and the drawing engine', () => {

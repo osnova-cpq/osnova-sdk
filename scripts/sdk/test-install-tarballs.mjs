@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Packs all opened packages into tarballs, installs them into an empty temporary project
 // with zero workspace links, compiles consumer.ts under `tsc --strict`, and executes
-// one call per package against fixtures.
+// one call per package against fixtures. Before that, the client is installed alone, as the
+// quickstart installs it: what only shows up without its siblings beside it.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { PUBLIC_PACKAGES, REPO_ROOT, SDK_SCOPE } from './public-packages.mjs'
@@ -18,6 +19,160 @@ const npx = (args, opts = {}) => execFileSync('npx', ['--yes', ...args], { stdio
 function runOnNodeFloor(file, cwd) {
   if (process.versions.node === NODE_FLOOR) return execFileSync(process.execPath, [file], { cwd, stdio: 'inherit' })
   npx([`node@${NODE_FLOOR}`, file], { cwd })
+}
+
+/** Copies development tools from this repository into a consumer's node_modules, so they need no network. */
+function borrow(dir, deps) {
+  for (const dep of deps) {
+    const dest = join(dir, 'node_modules', dep)
+    if (existsSync(dest)) continue
+    const found = [REPO_ROOT, join(REPO_ROOT, 'packages', 'client-react'), join(REPO_ROOT, 'packages', 'client')]
+      .map((root) => join(root, 'node_modules', dep))
+      .find((c) => existsSync(c))
+    if (found) {
+      mkdirSync(join(dest, '..'), { recursive: true })
+      cpSync(found, dest, { recursive: true })
+    }
+  }
+}
+
+const json = (value) => JSON.stringify(value, null, 2) + '\n'
+const fixture = (name) => join(REPO_ROOT, 'packages', 'api-types', 'examples', name)
+
+/** Compiles `file` as NodeNext and as a bundler resolves it, each with skipLibCheck off and on, then runs it in Node. */
+function compileAndRun(dir, file) {
+  writeFileSync(
+    join(dir, 'tsconfig.json'),
+    json({
+      compilerOptions: { target: 'ES2022', module: 'NodeNext', moduleResolution: 'NodeNext', strict: true, types: ['node'], outDir: './out' },
+      files: [file],
+    })
+  )
+  const tsc = (...args) => execFileSync('node', [join(dir, 'node_modules', 'typescript', 'bin', 'tsc'), ...args], { cwd: dir, stdio: 'inherit' })
+  // off: a type that cannot be resolved is an error. On, as most apps have it: it is silently `any`, so only the probes catch it
+  for (const skipLibCheck of ['false', 'true']) {
+    tsc('--noEmit', '--skipLibCheck', skipLibCheck)
+    tsc('--noEmit', '--skipLibCheck', skipLibCheck, '--module', 'ESNext', '--moduleResolution', 'bundler')
+  }
+  tsc()
+  execFileSync('node', [join(dir, 'out', file.replace(/\.ts$/, '.js'))], { cwd: dir, stdio: 'inherit' })
+}
+
+/**
+ * The client installed alone (SDK-TYPES): every entry but ./validate has real types and loads with no other package, and
+ * ./validate works once @osnova-cpq/api-types is installed beside it.
+ */
+function testClientAlone(dir, clientTgz, apiTypesTgz) {
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(join(dir, 'package.json'), json({ name: 'osnova-client-alone', version: '1.0.0', private: true, type: 'module' }))
+  const install = (tgz) => {
+    execFileSync('npm', ['install', '--no-audit', '--no-fund', tgz], { cwd: dir, stdio: 'inherit' })
+  }
+  const installed = () => readdirSync(join(dir, 'node_modules')).filter((n) => !n.startsWith('.'))
+
+  install(clientTgz)
+  assert.deepEqual(installed(), [SDK_SCOPE], 'the client installs nothing else (no runtime dependency)')
+  assert.deepEqual(readdirSync(join(dir, 'node_modules', SDK_SCOPE)), ['client'], 'the client is alone')
+  borrow(dir, ['typescript', '@types/node', 'undici-types'])
+
+  // Each @ts-expect-error is an error only while the type is known: an `any` accepts the number and the unused directive fails
+  writeFileSync(
+    join(dir, 'alone.ts'),
+    `import assert from 'node:assert/strict'
+import { Money, type Catalog, type CatalogDocument, type Configuration, type EvaluateResponse, type RulesetVersion, type Session } from '${SDK_SCOPE}/client'
+import { daysFromIso, isoFromDays } from '${SDK_SCOPE}/client/dates'
+import { formatMoney } from '${SDK_SCOPE}/client/format'
+import { parseLink, toLink } from '${SDK_SCOPE}/client/link'
+import { messageForUk } from '${SDK_SCOPE}/client/locales/uk'
+import { requestQuote, type QuoteRequestCreateReply } from '${SDK_SCOPE}/client/quote-request'
+import { createQuotesClient, QuoteError, type Quote, type QuoteIssueRequest, type QuotesClient } from '${SDK_SCOPE}/client/quotes'
+import { resolveOption, type ResolveOptionParams } from '${SDK_SCOPE}/client/resolve'
+
+// @ts-expect-error
+export const response: EvaluateResponse = 1
+// @ts-expect-error
+export const version: RulesetVersion = 1
+// @ts-expect-error
+export const document: CatalogDocument = 1
+// @ts-expect-error
+export const documentOfCatalog: Catalog['document'] = 1
+// @ts-expect-error
+export const raw: Configuration['raw'] = 1
+// @ts-expect-error
+export const request: ReturnType<Session['toRequest']> = 1
+// @ts-expect-error
+export const reply: QuoteRequestCreateReply = 1
+// @ts-expect-error
+export const replyOfCall: Awaited<ReturnType<typeof requestQuote>> = 1
+// @ts-expect-error
+export const issueBody: QuoteIssueRequest = 1
+// @ts-expect-error
+export const stored: Quote = 1
+// @ts-expect-error
+export const issued: Awaited<ReturnType<QuotesClient['issue']>>['quote'] = 1
+// @ts-expect-error
+export const evaluated: Awaited<ReturnType<ResolveOptionParams['evaluate']>> = 1
+
+assert.equal(new Money(1999n, 'EUR').toString(), '19.99')
+assert.equal(isoFromDays(daysFromIso('2026-11-10')!), '2026-11-10')
+assert.ok(formatMoney(1999n, 'EUR', 'en').includes('19.99'))
+assert.equal(toLink(parseLink('s=0.1').state), 's=0.1')
+assert.ok(messageForUk('NETWORK').sentence.length > 0)
+assert.equal(typeof requestQuote, 'function')
+assert.equal(typeof resolveOption, 'function')
+assert.throws(() => createQuotesClient({ quoteApiUrl: 'https://quotes.example', secretKey: 'osn_pk_live_x' }), /publishable/)
+const refused = new QuoteError(422, 'CONFIGURATION_NOT_QUOTABLE', 'No.', 'positions', { position: 1 })
+assert.deepEqual([refused.status, refused.position, refused.retryable], [422, 1, false])
+console.log('PASS: @osnova-cpq/client alone: real types, and every entry but ./validate loads')
+`
+  )
+  compileAndRun(dir, 'alone.ts')
+
+  install(apiTypesTgz)
+  borrow(dir, ['typescript', '@types/node', 'undici-types']) // npm install prunes what it did not install
+  cpSync(fixture('evaluate-invalid.json'), join(dir, 'evaluate-response.json'))
+  cpSync(fixture('catalog-document.json'), join(dir, 'catalog-document.json'))
+  // the client carries its own copy of api-types' types: values of one must pass as the other, both ways
+  writeFileSync(
+    join(dir, 'validate.ts'),
+    `import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import type { CatalogDocument as ApiDocument, EvaluateRequest as ApiRequest, EvaluateResponse as ApiResponse, RulesetVersion as ApiVersion } from '${SDK_SCOPE}/api-types'
+import { Catalog, createOsnova, hydrateConfiguration, type EvaluateRequest, type EvaluateResponse, type RulesetVersion } from '${SDK_SCOPE}/client'
+import { parseCatalogDocument, parseEvaluateRequest, parseEvaluateResponse, type Parsed } from '${SDK_SCOPE}/client/validate'
+
+// @ts-expect-error
+export const parsedRequest: Parsed<EvaluateRequest> = 1
+// @ts-expect-error
+export const validated: ReturnType<typeof parseEvaluateResponse> = 1
+
+const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'))
+assert.equal(parseEvaluateRequest({}).ok, false)
+const document = parseCatalogDocument(read('./catalog-document.json'))
+const response = parseEvaluateResponse(read('./evaluate-response.json'))
+assert.ok(document.ok && response.ok)
+
+// api-types -> client
+const catalog = new Catalog(document.value, response.value.ruleset_version, 'https://assets.example')
+const fromApi: EvaluateResponse = response.value
+const version: RulesetVersion = response.value.ruleset_version
+assert.equal(hydrateConfiguration(catalog, response.value).status, response.value.status)
+
+// client -> api-types, with a request the client builds itself
+const osnova = createOsnova({ baseUrl: 'https://edge.example' })
+const built = new Catalog(document.value, response.value.ruleset_version, 'https://assets.example', undefined, osnova.transport)
+  .session({ region: 'EU', currency: 'EUR' })
+  .toRequest()
+const toApiRequest: ApiRequest = built
+const toApiReply: ApiResponse = fromApi
+const toApiVersion: ApiVersion = version
+const toApiDocument: ApiDocument = catalog.document
+assert.equal(parseEvaluateRequest(toApiRequest).ok, true)
+assert.ok(toApiReply && toApiVersion && toApiDocument)
+console.log('PASS: @osnova-cpq/client/validate beside @osnova-cpq/api-types')
+`
+  )
+  compileAndRun(dir, 'validate.ts')
 }
 
 const work = mkdtempSync(join(tmpdir(), 'osnova-tarball-install-'))
@@ -44,6 +199,10 @@ try {
     npx([PUBLINT, 'run', '--strict', tgz])
     npx([ATTW, tgz, '--profile', 'esm-only', '--no-emoji'])
   }
+
+  // 1c. The client alone
+  const tarball = (key) => tgzPaths[PUBLIC_PACKAGES.findIndex((p) => p.key === key)]
+  testClientAlone(join(work, 'client-alone'), tarball('client'), tarball('api-types'))
 
   // 2. Initialize empty consumer project (no workspace links)
   writeFileSync(
@@ -76,21 +235,7 @@ try {
   assert.deepEqual([dupes.add, dupes.remove, dupes.change].flat(), [], 'npm find-dupes finds nothing to deduplicate')
 
   // Ensure react/typescript/@types are available in consumer node_modules without hitting network
-  for (const dep of ['typescript', 'react', '@types/node', 'undici-types', '@types/react', 'csstype']) {
-    const dest = join(consumerDir, 'node_modules', dep)
-    if (!existsSync(dest)) {
-      const candidates = [
-        join(REPO_ROOT, 'node_modules', dep),
-        join(REPO_ROOT, 'packages', 'client-react', 'node_modules', dep),
-        join(REPO_ROOT, 'packages', 'client', 'node_modules', dep),
-      ]
-      const found = candidates.find((c) => existsSync(c))
-      if (found) {
-        mkdirSync(join(dest, '..'), { recursive: true })
-        cpSync(found, dest, { recursive: true })
-      }
-    }
-  }
+  borrow(consumerDir, ['typescript', 'react', '@types/node', 'undici-types', '@types/react', 'csstype'])
 
   // Copy fixtures
   const evalRespFixture = join(REPO_ROOT, 'packages', 'api-types', 'examples', 'evaluate-invalid.json')
@@ -185,7 +330,7 @@ const pkgDir = './node_modules/${SDK_SCOPE}/configurator'
 const manifest = JSON.parse(readFileSync(pkgDir + '/package.json', 'utf8')) as { exports: Record<string, unknown>; license: string; private: boolean }
 assert.equal(manifest.license, 'Apache-2.0')
 assert.ok(manifest.exports['.'] && manifest.exports['./classic'])
-for (const f of ['index.js', 'osnova-configurator.classic.js', 'visuals.js', 'visual_resolver_bg.wasm', 'index.d.ts']) {
+for (const f of ['index.js', 'osnova-configurator.classic.js', 'media.js', 'visuals.js', 'visual_resolver_bg.wasm', 'basket.js', 'index.d.ts']) {
   assert.ok(existsSync(pkgDir + '/dist/' + f), 'configurator dist/' + f + ' is in the tarball')
 }
 const esm = readFileSync(pkgDir + '/dist/index.js', 'utf8')

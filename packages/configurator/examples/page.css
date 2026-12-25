@@ -1,4 +1,5 @@
 body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 56rem; padding: 0 1rem; }
+osnova-configurator:not(:defined) { display: block; min-height: 520px; }
 osnova-configurator {
   --osnova-color-accent: #0b5fff;
   --osnova-radius: 6px;

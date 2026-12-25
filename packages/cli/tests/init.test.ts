@@ -182,7 +182,7 @@ describe('osnova init', () => {
     'osn_pk_',
   ])('refuses the key %j without printing it or writing anything', async (key) => {
     const dir = path.join(tmp, 'shop')
-    expect(await init(dir, '--key', key)).toBe(1)
+    expect(await init(dir, '--key', key)).toBe(2)
     expect(fs.existsSync(dir)).toBe(false)
     expect(seen).toEqual([])
     expect(output.join('\n')).toContain('--key')
@@ -205,11 +205,12 @@ describe('osnova init', () => {
     ['--lang without a value', () => [...ok(), '--lang']],
     ['--key without a value', () => [...ok(), '--key']],
     ['--key followed by another flag', () => ['--key', '--catalog', CATALOG, '--base-url', baseUrl]],
-    ['an unknown flag', () => [...ok(), '--key=osn_sk_topsecret']],
+    ['an unknown flag', () => [...ok(), '--bogus=osn_sk_topsecret']],
+    ['a secret key passed via --key=', () => [...ok(), '--key=osn_sk_topsecret']],
     ['a second positional', () => ['other', ...ok()]],
   ])('refuses %s and writes nothing', async (_what, args) => {
     const dir = path.join(tmp, 'shop')
-    expect(await runCli(['init', dir, ...args()])).toBe(1)
+    expect(await runCli(['init', dir, ...args()])).toBe(2)
     expect(fs.existsSync(dir)).toBe(false)
     expect(seen).toEqual([])
     expect(output.join('\n')).toMatch(/init/)

@@ -198,6 +198,10 @@
       "type": "string",
       "format": "date-time",
       "description": "ISO 8601 UTC timestamp when the quote request was submitted."
+    },
+    "over_allowance": {
+      "type": "boolean",
+      "description": "True for a live request received past the organization's daily allowance of quote requests (50 on std, 500 on raised, per UTC day). It is stored and handled like any other; past the allowance only the first request of a day is sent as a webhook."
     }
   },
   "x-documented-members": true

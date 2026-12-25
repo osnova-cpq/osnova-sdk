@@ -9,12 +9,22 @@ Typed, hydrated, race-safe client SDK for Osnova CPQ headless configurators.
 - **Strict Answer Validation**: Synchronous validation of all question answers via `InvalidAnswerError` (code `INVALID_ANSWER`). Number answers must strictly be safe integers in the question's scale (e.g. 25 for scale 1 where 25 means 2.5 mm; days from 1970-01-01 for dates; minutes from midnight for times). Floats like 2.5 are rejected before reaching the wire.
 - **Input Error Isolation**: Refused numbers (`NUMBER_OUT_OF_RANGE`, `NUMBER_OFF_STEP`) and texts (`TEXT_TOO_LONG`, `TEXT_INVALID`) are strictly and non-guessingly attributed to individual question field errors, with auto-resend bounded by the number of answers.
 - **Type-Safe Money**: `Money` class represents currencies and amounts as `bigint` minor units (or safe integer numbers) with deterministic grouping (`formatted`) and plain string formatting (`toString()`), with `CurrencyMismatchError` on cross-currency comparisons and zero client-side arithmetic.
-- **Lightweight**: Core bundle is ~9.8 KB min+gzip (budget <= 15 KB), 0 external runtime dependencies. Optional validation entry (`@osnova-cpq/client/validate`).
+- **Lightweight**: Core bundle within 15 KB min+gzip, 0 external runtime dependencies, TypeScript types included. Optional entries for quotes from a server (`@osnova-cpq/client/quotes`) and validation (`@osnova-cpq/client/validate`).
 
 ## Installation
 
 ```bash
 npm install @osnova-cpq/client
+```
+
+That is all the SDK and its types need. The optional validators of `@osnova-cpq/client/validate` also need `@osnova-cpq/api-types`, an optional peer dependency that npm does not install for you:
+
+```bash
+npm install @osnova-cpq/client @osnova-cpq/api-types
+```
+
+```typescript
+import { parseEvaluateResponse } from '@osnova-cpq/client/validate'
 ```
 
 ## Quickstart
@@ -53,6 +63,31 @@ const updatedConfig = await session.answer({
 console.log('Total Price:', updatedConfig.price?.total.formatted)
 ```
 
+## Quotes from a server (`@osnova-cpq/client/quotes`)
+
+Typed calls of the quote service for a server, or for a page where a person is signed in. Transport only: the request is sent as you give it, every figure is the service's.
+
+```typescript
+import { createQuotesClient, QuoteError } from '@osnova-cpq/client/quotes'
+
+const quotes = createQuotesClient({ quoteApiUrl: 'https://quotes.example.com', secretKey: process.env.OSNOVA_SECRET_KEY! })
+
+// body: QuoteIssueRequest. Make the key from your own record; the same key and body give the same quote.
+const { quote, replayed } = await quotes.issue(body, { idempotencyKey: 'order-1042' })
+const pdf = await quotes.pdf(quote.id) // Uint8Array
+const link = await quotes.createLink(quote.id, { expires_in_days: 14 })
+const buyerPage = `https://quotes.example.com${link.page_url}` // shown only once
+
+for await (const item of quotes.list({ status: 'accepted' })) console.log(item.number)
+```
+
+- Calls: `issue`, `get`, `list`, `listPage`, `pdf`, `createLink`, `revokeLink`, `listRequests`, `listRequestsPage`, `getRequest`, `dismissRequest`, `requestApproval`, `getApproval`. `pdf` and `createLink` take the quote's `id`, not its number.
+- Credentials: `secretKey` (an `osn_sk_` key allowed to issue quotes; refused where there is a DOM) or `accessToken` (a signed-in person). A publishable key is refused before any request.
+- `issue` needs an `idempotencyKey`; the service remembers it for 24 hours, and `replayed` says the quote already existed.
+- No call is retried, and no call has a time limit of its own: pass `signal: AbortSignal.timeout(ms)`.
+- A refusal is a `QuoteError` (`status`, `code`, `field`, `reason`, `position`, `violations`, `retryAfter`, `requestId`). Import the error classes from this entry: each optional entry carries its own copy, so `instanceof` against the core entry's classes is `false`.
+- Send the defaults the engine applied as ordinary `selections`: a quote takes no `apply_defaults`. A complete program: [Issue a quote](https://docs.osnovacpq.com/docs/build/guides/quotes).
+
 ## Wire-to-SDK Mapping Reference
 
 | Wire Property (`EvaluateResponse`) | Hydrated Property (`Configuration`) | Description |
@@ -80,7 +115,7 @@ All errors thrown by the SDK inherit from `OsnovaError`:
 | `InvalidMoneyError` | `INVALID_MONEY` | Thrown when constructing `Money` with non-integer or NaN minor amounts. |
 | `CurrencyMismatchError` | `CURRENCY_MISMATCH` | Thrown when comparing or equating `Money` instances with different currencies. |
 | `NetworkError` | `NETWORK` | Thrown when transport/fetch fails to reach the edge API. |
-| `HttpError` | *(HTTP status / wire code)* | Thrown when the edge API returns an unhandled HTTP error response. |
+| `HttpError` | *(HTTP status / wire code)* | Thrown when the edge API returns an unhandled HTTP error response. `status`, `code`, `field`, and `requestId` (the reply's `x-request-id`: send it to support; absent when the reply had none). |
 | `AbortError` | `ABORTED` | Thrown when a caller's `AbortSignal` aborts or when `session.destroy()` is invoked. Aborting stops waiting only: the answers stay in the session and the next evaluation sends them (use `unanswer` / `reset` to withdraw). |
 
 Every `OsnovaError` also carries `retryable` (repeating the same request can help: at once, after `Retry-After`, or later) and

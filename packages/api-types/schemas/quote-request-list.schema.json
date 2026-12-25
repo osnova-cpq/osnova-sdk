@@ -10,6 +10,11 @@
       "minimum": 0,
       "description": "Total number of unhandled (`new`) quote requests in the organization (integer count)."
     },
+    "over_allowance_today": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of requests in this environment received past the daily allowance during the current UTC day, whatever their status (integer count, over the whole organization). Zero when the allowance was not passed."
+    },
     "items": {
       "type": "array",
       "description": "Quote requests matching the optional status filter, newest first (up to `limit`, max 50).",

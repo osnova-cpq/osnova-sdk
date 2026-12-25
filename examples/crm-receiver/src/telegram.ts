@@ -47,6 +47,7 @@ export async function composeMessage(event: WebhookEvent, env: Env, deps: Deps):
       if (total !== null && currency) lines.push(`${t.total}: ${displayAmount(total, currency)}`);
       if (buyerBits.length > 0) lines.push(`${t.buyer}: ${escapeHtml(buyerBits.join(', '))}`);
       if (comment) lines.push(`${t.comment}: ${escapeHtml(comment)}`);
+      if (d.over_allowance === true) lines.push(`${t.overAllowance}`);
       const l = link(env, lang, '/quote-requests');
       if (l) lines.push(l);
       return lines.join('\n');

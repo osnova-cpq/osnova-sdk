@@ -95,6 +95,10 @@ export async function mount(s: Stack, attrs: Record<string, string> = {}, setup?
   await import('../src/index')
   const el = document.createElement('osnova-configurator') as any
   el.fetch = s.fetch
+  el.mediaLoader = () => import('../src/media-entry')
+  el.unblockLoader = () => import('../src/unblock-entry')
+  el.priceDetailsLoader = () => import('../src/price-details-entry')
+  el.quoteLoader = () => import('../src/quote-entry')
   const all = { catalog: CATALOG, key: KEY, api: API, quotes: QUOTES, locale: 'en', ...attrs }
   for (const [k, v] of Object.entries(all)) if (v !== '') el.setAttribute(k, v)
   setup?.(el)

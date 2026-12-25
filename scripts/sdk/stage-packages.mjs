@@ -3,7 +3,7 @@
 // repo package.json main/types/exports (so workspace apps continue importing ./src/*).
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative, sep } from 'node:path'
 import { PUBLIC_PACKAGES, REPO_ROOT, SDK_LICENSE, SDK_NODE_ENGINE, SDK_SCOPE, STAGING_ROOT } from './public-packages.mjs'
 
 function rewriteDtsRelativeImports(dir) {
@@ -19,6 +19,28 @@ function rewriteDtsRelativeImports(dir) {
       })
       if (rewritten !== src) writeFileSync(full, rewritten)
     }
+  }
+}
+
+/**
+ * The client's declarations name the types of api-types, which the client may not depend on (no runtime dependencies) and an app
+ * that installs it alone does not have: the types would silently be `any`. So the package carries its own copy of the generated
+ * types (one file of declarations only) and its .d.ts files import that. validate.d.ts keeps the real package: ./validate needs
+ * api-types at run time too. The brands are string literals, so values pass between the two copies.
+ */
+function bundleApiTypes(dist) {
+  const types = join(dist, 'generated', 'api-types.d.ts')
+  mkdirSync(dirname(types), { recursive: true })
+  cpSync(join(REPO_ROOT, 'packages', 'api-types', 'src', 'generated', 'types.ts'), types)
+  const specifier = new RegExp(`(from\\s+|import\\()(['"])${SDK_SCOPE}/api-types\\2`, 'g')
+  for (const entry of readdirSync(dist, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.d.ts') || entry.name === 'validate.d.ts') continue
+    const file = join(entry.parentPath, entry.name)
+    const path = relative(dirname(file), types).split(sep).join('/').replace(/\.d\.ts$/, '.js')
+    const local = path.startsWith('.') ? path : `./${path}`
+    const src = readFileSync(file, 'utf8')
+    const rewritten = src.replace(specifier, (_, pre, quote) => `${pre}${quote}${local}${quote}`)
+    if (rewritten !== src) writeFileSync(file, rewritten)
   }
 }
 
@@ -51,6 +73,7 @@ function stageTsOrCliPackage(pkg) {
     stdio: 'inherit',
   })
   rewriteDtsRelativeImports(join(stage, 'dist'))
+  if (pkg.key === 'client') bundleApiTypes(join(stage, 'dist'))
 
   // 2. Bundle ESM .js entries via esbuild (keeping external packages external)
   const esbuildBin = join(REPO_ROOT, 'node_modules', '.bin', 'esbuild')
@@ -132,6 +155,15 @@ function stageTsOrCliPackage(pkg) {
       `--outfile=${join(stage, 'dist', 'quote-request.js')}`,
     ])
     runEsbuild([
+      'src/quotes.ts',
+      '--bundle',
+      '--platform=neutral',
+      '--format=esm',
+      '--target=es2022',
+      `--external:${SDK_SCOPE}/api-types`,
+      `--outfile=${join(stage, 'dist', 'quotes.js')}`,
+    ])
+    runEsbuild([
       'src/resolve.ts',
       '--bundle',
       '--platform=neutral',
@@ -155,13 +187,13 @@ function stageTsOrCliPackage(pkg) {
     ])
   } else if (pkg.key === 'configurator') {
     // the element is a script-tag product: its own build (scripts/build.mjs) writes the ESM file, the classic-script file and the
-    // picture resolver's file with its Wasm; they ship as they are, side by side (visuals.js is found next to the script)
+    // picture resolver's file with its Wasm; they ship as they are, side by side (media.js, visuals.js and basket.js are found next to the script)
     execFileSync('node', ['scripts/build.mjs'], { cwd: pkgRoot, stdio: 'inherit' })
     const built = join(pkgRoot, 'dist')
     cpSync(join(built, 'osnova-configurator.js'), join(stage, 'dist', 'index.js'))
     // the classic file is a plain script that defines the element and exports nothing; the stub gives the subpath a type entry
     writeFileSync(join(stage, 'dist', 'osnova-configurator.classic.d.ts'), '// A classic script: it defines <osnova-configurator> and exports nothing.\nexport {}\n')
-    for (const f of ['osnova-configurator.classic.js', 'visuals.js', 'visual_resolver_bg.wasm']) cpSync(join(built, f), join(stage, 'dist', f))
+    for (const f of ['osnova-configurator.classic.js', 'media.js', 'visuals.js', 'visual_resolver_bg.wasm', 'basket.js']) cpSync(join(built, f), join(stage, 'dist', f))
   } else if (pkg.key === 'cli') {
     runEsbuild([
       'src/index.ts',
@@ -189,9 +221,9 @@ function stageTsOrCliPackage(pkg) {
     })
   }
 
-  // 4. Copy README.md, LICENSE, NOTICE, CHANGELOG.md
+  // 4. Copy README.md, LICENSE, NOTICE, CHANGELOG.md, SECURITY.md
   cpSync(join(pkgRoot, 'README.md'), join(stage, 'README.md'))
-  for (const rootDoc of ['LICENSE', 'NOTICE', 'CHANGELOG.md']) {
+  for (const rootDoc of ['LICENSE', 'NOTICE', 'CHANGELOG.md', 'SECURITY.md']) {
     cpSync(join(REPO_ROOT, rootDoc), join(stage, rootDoc))
   }
 
@@ -215,6 +247,7 @@ function stageTsOrCliPackage(pkg) {
     bugs: srcPkg.bugs,
     keywords: srcPkg.keywords,
     ...(rewriteInternalDeps(srcPkg.peerDependencies) ? { peerDependencies: rewriteInternalDeps(srcPkg.peerDependencies) } : {}),
+    ...(srcPkg.peerDependenciesMeta ? { peerDependenciesMeta: srcPkg.peerDependenciesMeta } : {}),
     ...(rewriteInternalDeps(srcPkg.dependencies) ? { dependencies: rewriteInternalDeps(srcPkg.dependencies) } : {}),
     files: [
       ...(pkg.bin ? ['bin'] : []),
@@ -224,6 +257,7 @@ function stageTsOrCliPackage(pkg) {
       'LICENSE',
       'NOTICE',
       'CHANGELOG.md',
+      'SECURITY.md',
     ],
   }
   writeFileSync(join(stage, 'package.json'), JSON.stringify(stagedPkg, null, 2) + '\n')

@@ -1,6 +1,6 @@
 {
   "name": "@osnova-cpq/configurator",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": false,
   "license": "Apache-2.0",
   "type": "module",
@@ -40,7 +40,7 @@
     "@osnova-cpq/visual-resolver": "file:../visual-manifest/npm/pkg",
     "@types/node": "^22.0.0",
     "esbuild": "^0.28.2",
-    "jsdom": "^26.0.0",
+    "jsdom": "^31.0.0",
     "typescript": "~6.0",
     "vitest": "^4.1.12"
   }

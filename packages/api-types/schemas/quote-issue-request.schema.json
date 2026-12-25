@@ -113,6 +113,14 @@
         }
       }
     },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "uk"
+      ],
+      "description": "The language of the quote, its PDF and its buyer page. Default: the organization's setting. Catalog names stay as their author wrote them."
+    },
     "valid_days": {
       "type": "integer",
       "minimum": 1,
@@ -137,6 +145,10 @@
       "type": "string",
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
       "description": "Optional buyer quote request UUID fulfilled by this quote. When present, the request is marked as quoted with the new quote."
+    },
+    "payment_schedule": {
+      "$ref": "common.schema.json#/$defs/PaymentScheduleRequest",
+      "description": "The payment stages of this quote; left out: the organization's default; null: none."
     },
     "positions": {
       "type": "array",
