@@ -330,7 +330,7 @@ const pkgDir = './node_modules/${SDK_SCOPE}/configurator'
 const manifest = JSON.parse(readFileSync(pkgDir + '/package.json', 'utf8')) as { exports: Record<string, unknown>; license: string; private: boolean }
 assert.equal(manifest.license, 'Apache-2.0')
 assert.ok(manifest.exports['.'] && manifest.exports['./classic'])
-for (const f of ['index.js', 'osnova-configurator.classic.js', 'media.js', 'visuals.js', 'visual_resolver_bg.wasm', 'basket.js', 'index.d.ts']) {
+for (const f of ['index.js', 'osnova-configurator.classic.js', 'media.js', 'visuals.js', 'visual_resolver_bg.wasm', 'drawing.js', 'drawing_bg.wasm', 'basket.js', 'unblock.js', 'price-details.js', 'quote.js', 'index.d.ts']) {
   assert.ok(existsSync(pkgDir + '/dist/' + f), 'configurator dist/' + f + ' is in the tarball')
 }
 const esm = readFileSync(pkgDir + '/dist/index.js', 'utf8')

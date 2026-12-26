@@ -187,13 +187,18 @@ function stageTsOrCliPackage(pkg) {
     ])
   } else if (pkg.key === 'configurator') {
     // the element is a script-tag product: its own build (scripts/build.mjs) writes the ESM file, the classic-script file and the
-    // picture resolver's file with its Wasm; they ship as they are, side by side (media.js, visuals.js and basket.js are found next to the script)
+    // picture resolver's file with its Wasm; every file of it ships as it is, side by side: the script loads the others from its own directory
     execFileSync('node', ['scripts/build.mjs'], { cwd: pkgRoot, stdio: 'inherit' })
     const built = join(pkgRoot, 'dist')
     cpSync(join(built, 'osnova-configurator.js'), join(stage, 'dist', 'index.js'))
     // the classic file is a plain script that defines the element and exports nothing; the stub gives the subpath a type entry
     writeFileSync(join(stage, 'dist', 'osnova-configurator.classic.d.ts'), '// A classic script: it defines <osnova-configurator> and exports nothing.\nexport {}\n')
-    for (const f of ['osnova-configurator.classic.js', 'media.js', 'visuals.js', 'visual_resolver_bg.wasm', 'basket.js']) cpSync(join(built, f), join(stage, 'dist', f))
+    // read from the build, never listed here: configurator 1.2.0 went out without the files added after the list was written
+    for (const f of readdirSync(built, { withFileTypes: true })) {
+      if (f.isFile() && /\.(js|wasm)$/.test(f.name) && f.name !== 'osnova-configurator.js') cpSync(join(built, f.name), join(stage, 'dist', f.name))
+    }
+    // the drawing engine's Wasm holds the glyphs of a font under the OFL, whose text goes with it
+    cpSync(join(REPO_ROOT, 'packages/drawing/npm/pkg/LICENSE-FONT.txt'), join(stage, 'dist', 'LICENSE-FONT.txt'))
   } else if (pkg.key === 'cli') {
     runEsbuild([
       'src/index.ts',

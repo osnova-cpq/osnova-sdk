@@ -82,6 +82,12 @@ Each package follows [Semantic Versioning](https://semver.org/) tied to the `/v1
 
 ## @osnova-cpq/configurator
 
+### 1.2.1
+
+- Fixed: the npm package holds every file the script loads. In 1.2.0 `quote.js`, `price-details.js`, `unblock.js` and the drawing engine
+  (`drawing.js` with its Wasm) were missing, so quote requests, the price breakdown, the help with an unavailable option and
+  drawings did not work from a copy of the package. The hosted script was not affected.
+
 ### 1.2.0
 
 - The price: order charges and the total in the quote, the price breakdown and how the price is made, the recommended retail
