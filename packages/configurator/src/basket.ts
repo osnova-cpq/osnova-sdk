@@ -2,7 +2,7 @@
 // `POST /v1/orders/evaluate` through the client SDK's `Basket`. This file is a separate download (`basket.js`), fetched only by a page that
 // sets `basket`. It adds nothing up and prices nothing: every position amount, order line and total is the engine's, drawn as given
 // (rules 2, 276); the positions live in memory only (rule 280, 95). It takes the client from the host, so it bundles none of it.
-import type { AnswerValue, Basket, BasketEvaluation, Catalog, Configuration, Money, Session } from '@osnova-cpq/client'
+import type { AnswerValue, Basket, BasketEvaluation, Catalog, Configuration, Money, OrdersEvaluateRequest, OrdersEvaluateResponse, Session } from '@osnova-cpq/client'
 import type { QuoteRequestPayload, QuoteRequestPositionPayload } from '@osnova-cpq/client/quote-request'
 import { basketStrings, questionsLeftText, sub, type BasketStrings } from './basket-strings'
 import { deviceToday } from '@osnova-cpq/client/dates'
@@ -34,6 +34,8 @@ export interface BasketHost {
   vat(): HTMLElement | null
   money(m: Money): string
   render(): void
+  /** Reuse an equivalent single-position `/v1/orders/evaluate` reply from `price-details.js` when present. */
+  cachedOrder?(req: OrdersEvaluateRequest): OrdersEvaluateResponse | null
   fail(e: unknown): void
 }
 
@@ -339,9 +341,14 @@ export class BasketUi {
       }, this.#items.length ? `${t.basketButton} (${this.#items.length})` : t.basketButton))
   }
 
-  /** The engine's numbers again, for a changed currency or region. */
+  /** The engine's numbers again, for a changed currency, region or transport. */
   refresh(): void {
-    if (this.#items.length) void this.#evaluate()
+    if (!this.#items.length) return
+    this.#eval = null
+    this.#priced = []
+    this.#pending = true
+    this.#emit()
+    void this.#evaluate()
   }
 
   #emit(): void {
@@ -368,7 +375,9 @@ export class BasketUi {
       const b = this.#newBasket()
       const items = [...this.#items]
       for (const it of items) b.add(it.answers, it.quantity, it.finished)
-      const ev = await b.evaluate()
+      const req = b.toRequest()
+      const cached = items.length === 1 ? this.#host.cachedOrder?.(req) : null
+      const ev = cached?.positions[0]?.reply && 'domains' in cached.positions[0].reply ? b.hydrate(cached, req) : await b.evaluate()
       if (token !== this.#token) return
       this.#eval = ev
       this.#priced = items
@@ -524,10 +533,10 @@ export class BasketUi {
           h('div', { class: 'qty-stepper' },
             h('button', { type: 'button', class: 'btn qty-btn', part: 'button', 'aria-label': sub(t.fewer, { name }), disabled: it.quantity <= 1, onclick: () => stepQty(-1) }, '−'),
             h('input', { type: 'text', 'data-focus': `basket-qty-${i}`, 'aria-label': `${m.quantity}: ${name}`, value: this.#typed.get(it) ?? String(it.quantity), ...(this.#bad.has(i) ? { 'aria-invalid': 'true' } : {}),
-              oninput: (e) => { this.#typed.set(it, (e.target as HTMLInputElement).value) },
-              onchange: (e) => this.#setQuantity(it, (e.target as HTMLInputElement).value),
+              oninput: (e) => { const cur = this.#items[i]; if (cur) this.#typed.set(cur, (e.target as HTMLInputElement).value) },
+              onchange: (e) => { const cur = this.#items[i]; if (cur) this.#setQuantity(cur, (e.target as HTMLInputElement).value) },
               // a field drawn again under the cursor sends no `change`; a field taken off the page by a redraw is not left
-              onblur: (e) => { setTimeout(() => { const text = this.#typed.get(it); if (text !== undefined && (e.target as Node).isConnected) this.#setQuantity(it, text) }) } }),
+              onblur: (e) => { setTimeout(() => { const cur = this.#items[i]; const text = cur ? this.#typed.get(cur) : undefined; if (cur && text !== undefined && (e.target as Node).isConnected) this.#setQuantity(cur, text) }) } }),
             h('button', { type: 'button', class: 'btn qty-btn', part: 'button', 'aria-label': sub(t.more, { name }), onclick: () => stepQty(1) }, '+')),
           h('button', { type: 'button', class: 'btn', part: 'button', 'data-position-edit': String(i), 'aria-label': `${t.edit}: ${name}`, onclick: () => this.#edit(i) }, t.edit),
           h('button', { type: 'button', class: 'btn', part: 'button', 'data-position-remove': String(i), 'aria-label': `${t.remove}: ${name}`, onclick: () => this.#remove(i) }, t.remove)),

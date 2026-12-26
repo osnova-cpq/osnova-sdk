@@ -1,6 +1,6 @@
 // Lazy price details bundle (`price-details.js`, rule 281): order charges (rule 176) and price breakdown & trace (rule 114).
 // Zero arithmetic in TypeScript: every line amount, detail and total comes verbatim from engine replies (rules 2, 56, 276).
-import type { Catalog, Configuration, HydratedPriceDetail, HydratedTraceEntry, Money, OrdersEvaluateResponse, Session } from '@osnova-cpq/client'
+import type { Catalog, Configuration, HydratedPriceDetail, HydratedTraceEntry, Money, OrdersEvaluateRequest, OrdersEvaluateResponse, Session } from '@osnova-cpq/client'
 import { deviceToday, hmFromMinutes } from '@osnova-cpq/client/dates'
 import { formatDate, formatMoney, formatNumber, formatPercent } from '@osnova-cpq/client/format'
 import { h, type Child } from './dom'
@@ -92,7 +92,7 @@ export class PriceDetailsUi {
   #timer: ReturnType<typeof setTimeout> | null = null
   #ctl: AbortController | null = null
   #scheduledKey = ''
-  #settled: { scope: string; key: string; section: OrderSection | null } | null = null
+  #settled: { scope: string; key: string; section: OrderSection | null; raw: OrdersEvaluateResponse | null } | null = null
   #disposed = false
 
   constructor(host: PriceDetailsHost) {
@@ -166,19 +166,28 @@ export class PriceDetailsUi {
         context: { region, currency },
         ...(today === undefined ? {} : { today }),
         positions: [JSON.parse(body)],
-        want: ['price'],
+        want: ['domains', 'price'],
       }
       void catalog.transport
         .post<OrdersEvaluateResponse>('/v1/orders/evaluate', payload, { signal: ctl.signal })
-        .then((reply) => (reply.order ?? null) as OrderSection | null)
-        .catch(() => null)
-        .then((section) => {
+        .then((reply) => ({ section: (reply.order ?? null) as OrderSection | null, raw: reply }))
+        .catch(() => ({ section: null as OrderSection | null, raw: null as OrdersEvaluateResponse | null }))
+        .then(({ section, raw }) => {
           if (this.#disposed || ctl.signal.aborted) return
           if (this.#scheduledKey === key) this.#scheduledKey = ''
-          this.#settled = { scope, key, section }
+          this.#settled = { scope, key, section, raw }
           this.#host.render()
         })
     }, DEBOUNCE_MS)
+  }
+
+  /** Returns the raw `/v1/orders/evaluate` reply when strictly equivalent to a single-item basket request. */
+  cachedOrder(req: OrdersEvaluateRequest): OrdersEvaluateResponse | null {
+    const raw = this.#settled?.raw
+    if (!raw || req.positions.length !== 1 || req.positions[0]?.quantity !== 1) return null
+    const scope = JSON.stringify([req.ruleset_version, req.context.region, req.context.currency])
+    const key = JSON.stringify([scope, req.today ?? null, JSON.stringify(req.positions[0])])
+    return key === this.#settled!.key ? raw : null
   }
 
   #cancel(): void {

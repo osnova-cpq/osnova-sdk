@@ -24,7 +24,7 @@ describe('typing', () => {
     for (const v of ['h', 'he', 'hel', 'hell', 'hello']) type(field(), v)
     await settle(40)
     expect(s.evaluates.length).toBe(before)
-    await settle(400)
+    await settle(680)
     expect(s.evaluates.length).toBe(before + 1)
     expect(field()).toBe(same)
     expect(el.shadowRoot!.activeElement).toBe(same)

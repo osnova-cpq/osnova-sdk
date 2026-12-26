@@ -112,6 +112,7 @@ export function openZoom(root: ShadowRoot, t: MediaStrings, image: { src: string
 
   dialog.addEventListener('close', () => { dialog.remove(); onClose() })
   root.append(dialog)
-  dialog.showModal()
+  if (typeof dialog.showModal === 'function') dialog.showModal()
+  else dialog.setAttribute('open', '')
   return dialog
 }

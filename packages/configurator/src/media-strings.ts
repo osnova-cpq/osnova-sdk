@@ -1,5 +1,5 @@
 // The sentences of the picture and drawing panel, in English and Ukrainian (rule 277). Only media.js imports this file, so a catalog
-// without pictures and drawings never downloads them. The wording is the storefront's for the same thing.
+// without pictures and drawings never downloads them.
 import type { Lang } from './strings'
 
 export interface MediaStrings {
@@ -18,7 +18,6 @@ export interface MediaStrings {
   enlargePicture: string
   enlargeDrawing: string
   download: string
-  downloadPicture: string
   downloadSvg: string
   downloadPng: string
   downloadFailed: string
@@ -44,7 +43,6 @@ const en: MediaStrings = {
   enlargePicture: 'Enlarge picture',
   enlargeDrawing: 'Enlarge drawing',
   download: 'Download',
-  downloadPicture: 'Download picture',
   downloadSvg: 'Download drawing, SVG',
   downloadPng: 'Download drawing, PNG',
   downloadFailed: 'Could not prepare the file right now.',
@@ -70,7 +68,6 @@ const uk: MediaStrings = {
   enlargePicture: 'Збільшити зображення',
   enlargeDrawing: 'Збільшити креслення',
   download: 'Завантажити',
-  downloadPicture: 'Завантажити зображення',
   downloadSvg: 'Завантажити креслення, SVG',
   downloadPng: 'Завантажити креслення, PNG',
   downloadFailed: 'Не вдалося підготувати файл зараз.',

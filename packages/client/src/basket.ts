@@ -148,14 +148,8 @@ export class Basket {
     }
   }
 
-  /** Evaluate every position and the order section in one request; the answer is the engine's, hydrated. */
-  async evaluate(options?: Pick<RequestOptions, 'signal'>): Promise<BasketEvaluation> {
-    if (this.items.length === 0) throw new InvalidAnswerError('Add a position first.', 'positions')
-    const req = this.toRequest()
-    const reply = await this.transport.post<OrdersEvaluateResponse>('/v1/orders/evaluate', req, {
-      maxBytes: MAX_BYTES,
-      ...(options?.signal ? { signal: options.signal } : {}),
-    })
+  /** Hydrate a raw `/v1/orders/evaluate` reply matching `toRequest()` without sending a network request. */
+  hydrate(reply: OrdersEvaluateResponse, req: OrdersEvaluateRequest = this.toRequest()): BasketEvaluation {
     if (!reply || !Array.isArray(reply.positions) || reply.positions.length !== this.items.length) {
       throw new ContractError('Invalid orders reply: the positions do not match the request. The engine and this SDK may be out of step.', new TypeError('positions'))
     }
@@ -184,5 +178,16 @@ export class Basket {
       }
     }
     return out
+  }
+
+  /** Evaluate every position and the order section in one request; the answer is the engine's, hydrated. */
+  async evaluate(options?: Pick<RequestOptions, 'signal'>): Promise<BasketEvaluation> {
+    if (this.items.length === 0) throw new InvalidAnswerError('Add a position first.', 'positions')
+    const req = this.toRequest()
+    const reply = await this.transport.post<OrdersEvaluateResponse>('/v1/orders/evaluate', req, {
+      maxBytes: MAX_BYTES,
+      ...(options?.signal ? { signal: options.signal } : {}),
+    })
+    return this.hydrate(reply, req)
   }
 }

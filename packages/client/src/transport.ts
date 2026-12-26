@@ -57,12 +57,24 @@ export function retryAfterMs(header: string | null | undefined, max: number): nu
 /** A reply with its JSON body (undefined when there is none), read inside the attempt: a body that stalls times out too. */
 type Reply = [res: Response, body?: any]
 
+/** Safari < 17.4 and older WebViews lack AbortSignal.any. */
+function anySignal(a: AbortSignal, b: AbortSignal): { signal: AbortSignal; done: () => void } {
+  if (typeof AbortSignal.any === 'function') return { signal: AbortSignal.any([a, b]), done: () => {} }
+  const c = new AbortController()
+  const on = () => c.abort(a.aborted ? a.reason : b.reason)
+  if (a.aborted || b.aborted) { on(); return { signal: c.signal, done: () => {} } }
+  a.addEventListener('abort', on, { once: true })
+  b.addEventListener('abort', on, { once: true })
+  return { signal: c.signal, done: () => { a.removeEventListener('abort', on); b.removeEventListener('abort', on) } }
+}
+
 /** One attempt, bounded by `timeoutMs`; the caller's signal aborts it too. The timer is cleared on every exit. */
 function attempt(operation: (signal: AbortSignal) => Promise<Reply>, signal: AbortSignal | undefined, timeoutMs: number): Promise<Reply> {
   const ctl = new AbortController()
   let timer: ReturnType<typeof setTimeout> | undefined
+  const link = signal ? anySignal(signal, ctl.signal) : null
   // Started before the timer, so a fetch that throws at once leaves no timer behind.
-  const pending = operation(signal ? AbortSignal.any([signal, ctl.signal]) : ctl.signal)
+  const pending = operation(link ? link.signal : ctl.signal)
   // Raced, so a fetch that ignores its signal still times out; the race also handles that fetch's late rejection.
   const timedOut = new Promise<never>((_, reject) => {
     // 0, Infinity and anything past setTimeout's range: no timeout
@@ -73,7 +85,7 @@ function attempt(operation: (signal: AbortSignal) => Promise<Reply>, signal: Abo
       }, timeoutMs)
     }
   })
-  return Promise.race([pending, timedOut]).finally(() => clearTimeout(timer))
+  return Promise.race([pending, timedOut]).finally(() => { clearTimeout(timer); link?.done() })
 }
 
 /** Every call the SDK makes is idempotent (evaluate is stateless), so every call is retried. */

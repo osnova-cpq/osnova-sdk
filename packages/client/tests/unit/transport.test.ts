@@ -563,3 +563,30 @@ describe('the reply\'s x-request-id on HttpError', () => {
     expect((err as HttpError).requestId).toBeUndefined()
   })
 })
+
+describe('AbortSignal.any fallback', () => {
+  it('combines caller signal and timeout when AbortSignal.any is unavailable', async () => {
+    vi.useFakeTimers()
+    const hangingFetch = () =>
+      vi.fn().mockImplementation((_u: string, init?: RequestInit) =>
+        new Promise<Response>((_res, rej) => init?.signal?.addEventListener('abort', () => rej(new DOMException('aborted', 'AbortError')))),
+      )
+    const orig = AbortSignal.any
+    Object.defineProperty(AbortSignal, 'any', { value: undefined, configurable: true, writable: true })
+    try {
+      const controller = new AbortController()
+      const t = new Transport({ baseUrl: 'http://api.test', fetch: hangingFetch(), timeoutMs: 5000, retry: { maxRetries: 0 } })
+      const p = expect(t.get('/v1/catalogs', { signal: controller.signal })).rejects.toThrow(AbortError)
+      await vi.advanceTimersByTimeAsync(10)
+      controller.abort()
+      await p
+
+      const t2 = new Transport({ baseUrl: 'http://api.test', fetch: hangingFetch(), timeoutMs: 25, retry: { maxRetries: 0 } })
+      const p2 = expect(t2.get('/v1/catalogs', { signal: new AbortController().signal })).rejects.toThrow(NetworkError)
+      await vi.advanceTimersByTimeAsync(25)
+      await p2
+    } finally {
+      Object.defineProperty(AbortSignal, 'any', { value: orig, configurable: true, writable: true })
+    }
+  })
+})

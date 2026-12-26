@@ -152,6 +152,18 @@ describe('evaluating', () => {
     broken.basket.add({ size: 'large' })
     await expect(broken.basket.evaluate()).rejects.toThrow(ContractError)
   })
+
+  it('hydrates a matching raw reply without calling transport.post', () => {
+    const post = vi.fn()
+    const { basket } = setup(post)
+    basket.add({ size: 'small' }, 3)
+    basket.add({ size: 'large' })
+    const out = basket.hydrate(evaluated() as any)
+    expect(post).not.toHaveBeenCalled()
+    expect(out.status).toBe('valid')
+    expect(out.order?.kind).toBe('priced')
+    if (out.order?.kind === 'priced') expect(out.order.total.formatted).toBe('6,459.00')
+  })
 })
 
 describe('the transport', () => {

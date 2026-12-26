@@ -471,7 +471,7 @@ export const packageJson = (name: string) =>
       type: 'module',
       scripts: { dev: 'vite', build: 'tsc --noEmit && vite build', preview: 'vite preview', typecheck: 'tsc --noEmit' },
       dependencies: {
-        '@osnova-cpq/client': '^1.1.0',
+        '@osnova-cpq/client': '^1.1.1',
         '@osnova-cpq/client-react': '^1.0.1',
         react: '^19.3.1',
         'react-dom': '^19.3.1',

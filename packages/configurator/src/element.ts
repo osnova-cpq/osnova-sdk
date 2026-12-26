@@ -26,7 +26,8 @@ const REVIEW = 'review'
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 /** A sentence made when it is drawn, so it follows the language. */
 type Say = () => string
-const DEBOUNCE_MS = 300
+const NUMBER_DEBOUNCE_MS = 750
+const TEXT_DEBOUNCE_MS = 600
 /** From this width of the element (not of the window) the price and the pictures stand beside the questions. */
 const WIDE_PX = 720
 const ATTRIBUTES = ['catalog', 'key', 'api', 'assets', 'quotes', 'locale', 'currency', 'region', 'link', 'quantity', 'basket'] as const
@@ -124,8 +125,7 @@ export class OsnovaConfiguratorElement extends HTMLElement {
   #step: string | null = null
   #wasComplete = false
   #lastLink = ''
-  /** Questions a `d=1` link left without an answer on purpose: no default fills them (feature 044, as the storefront does). */
-  /** Questions left without an answer on purpose; the engine fills the defaults of every other one (`fill_defaults`). */
+  /** Questions left without an answer on purpose; the engine fills the defaults of every other one (`fill_defaults`, feature 044). */
   #leftEmpty: string[] = []
   #answers: Record<string, AnswerValue> = {}
   #finished = new Set<string>()
@@ -165,6 +165,7 @@ export class OsnovaConfiguratorElement extends HTMLElement {
   #stepperOpen = false
   /** The other options of the step just opened are being asked for: none is called unavailable before the answer. */
   #probing = false
+  #keepAlts = false
   #stepSeen: string | null | undefined
   /** The last valid reply: an invalid one says nothing about the answers, and what the buyer sees must not vanish with it. */
   #valid: Configuration | null = null
@@ -177,6 +178,13 @@ export class OsnovaConfiguratorElement extends HTMLElement {
   constructor() {
     super()
     this.#root = this.attachShadow({ mode: 'open', delegatesFocus: true })
+    this.#root.addEventListener('mousedown', (e) => {
+      const t = e.target
+      if (!(t instanceof Element) || !t.closest('button,summary')) return
+      const cur = this.#root.activeElement ?? (document.activeElement !== this ? document.activeElement : null)
+      if (cur instanceof HTMLElement && cur.matches('input,textarea,select')) cur.blur()
+      e.preventDefault()
+    }, true)
     applyStyles(this.#root, CSS)
     this.#view = document.createElement('div')
     this.#view.className = 'root'
@@ -311,6 +319,10 @@ export class OsnovaConfiguratorElement extends HTMLElement {
     this.#osnova = osnova
     const next = new Catalog(old.document, old.version, old.assetBaseUrl, old.id, osnova.transport)
     this.#catalog = next
+    // clear the previous session's prices and exchange immediately so another person's figures never stay on screen
+    if (this.#config) this.#config = { ...this.#config, price: null }
+    if (this.#valid) this.#valid = { ...this.#valid, price: null }
+    this.#lastExchange = null
     // what holds the old transport, or is still loading for the old catalog, is made again
     this.#dropPriceDetails()
     if (this.#media === 'loading') this.#media = null
@@ -365,6 +377,7 @@ export class OsnovaConfiguratorElement extends HTMLElement {
 
   disconnectedCallback(): void {
     this.#connected = false
+    if (this.#resolveAfter !== null) { clearTimeout(this.#resolveAfter); this.#resolveAfter = null }
     this.#sizes?.disconnect()
     const vv = window.visualViewport
     if (vv) {
@@ -675,6 +688,7 @@ export class OsnovaConfiguratorElement extends HTMLElement {
   #mediaHost(catalog: Catalog): MediaHost {
     const el = this
     return {
+      el,
       root: el.#root,
       catalog,
       get lang() { return el.#lang },
@@ -828,6 +842,7 @@ export class OsnovaConfiguratorElement extends HTMLElement {
         return { count: Math.max(keys.length, blocking.length > 0 ? 1 : 0), firstCode: keys[0] ?? null }
       },
       vat: () => el.#vat(),
+      cachedOrder: (req) => el.#pd?.cachedOrder(req) ?? null,
       restore: (answers, finished) => {
         el.#answers = { ...answers }
         el.#finished = new Set(finished)
@@ -992,11 +1007,11 @@ export class OsnovaConfiguratorElement extends HTMLElement {
     if (this.#session.catalog !== this.#catalog) this.#adopt(this.#session.catalog)
     if (cfg.status === 'valid') {
       this.#valid = cfg
-      Object.assign(this.#alts, cfg.alternatives)
+      this.#alts = this.#keepAlts ? { ...this.#alts, ...cfg.alternatives } : { ...cfg.alternatives }
     }
+    this.#keepAlts = false
     this.#pd?.sync()
     this.#bm?.syncCurrent()
-    if (cfg.complete && cfg.canFinalize && this.#takesQuotes() && !this.#qf && !this.#qfLoading) this.#loadQuote(false)
     this.#copied = 0
     // the session delivers only the answer to the newest choices, so none of them is waiting any more
     this.#pending.clear()
@@ -1044,6 +1059,7 @@ export class OsnovaConfiguratorElement extends HTMLElement {
     this.#unblockUi?.clear()
     this.#unblockFailedKey = null
     this.#stale = true
+    this.#keepAlts = false
     this.#alts = {}
     this.#pd?.sync()
     if (value === null || value === undefined) delete this.#answers[code]
@@ -1094,6 +1110,7 @@ export class OsnovaConfiguratorElement extends HTMLElement {
       batch[entry.question] = val
     }
     this.#stale = true
+    this.#keepAlts = false
     this.#alts = {}
     this.#pd?.sync()
     if (this.#catalog) {
@@ -1107,6 +1124,10 @@ export class OsnovaConfiguratorElement extends HTMLElement {
   }
 
   #choose(code: string, option: string): void {
+    if (!this.#stale && !this.#pending.has(code) && this.#config?.status === 'valid' && !this.#config.missing.features.includes(code)) {
+      const cur = this.#chosen(code)
+      if (cur.length === 1 && cur[0] === option) return
+    }
     this.#pending.set(code, option)
     this.#render()
     this.#send(code, option)
@@ -1151,17 +1172,17 @@ export class OsnovaConfiguratorElement extends HTMLElement {
     ;(on ? session.finish(code) : session.unfinish(code)).catch((e) => this.#evaluateFailed(e, session))
   }
 
-  #numberInput(code: string, text: string, debounceMs = DEBOUNCE_MS, fromBlur = false): void {
+  #numberInput(code: string, text: string, debounceMs = NUMBER_DEBOUNCE_MS, fromBlur = false): void {
     const catalog = this.#catalog
     const q = catalog?.number(code)
     if (!q) return
     if (fromBlur && (this.#drawing || !this.#dirtyDrafts.has(code))) return
     this.#drafts.set(code, text)
-    if (debounceMs > 0) this.#dirtyDrafts.add(code)
-    else this.#dirtyDrafts.delete(code)
     if (text.trim() === '') {
+      const had = this.#answers[code] !== undefined || this.#dirtyDrafts.has(code) || this.#problems.has(code) || Boolean(this.#config?.numbers[code]?.error)
       this.#problems.delete(code)
       this.#dirtyDrafts.delete(code)
+      if (!had) return
       this.#send(code, null)
       return
     }
@@ -1181,16 +1202,22 @@ export class OsnovaConfiguratorElement extends HTMLElement {
       this.#render()
       return
     }
+    const unchanged = !this.#dirtyDrafts.has(code) && !this.#stale && this.#config?.numbers[code]?.value === value && !this.#config?.numbers[code]?.error
     this.#problems.delete(code)
+    if (unchanged) return
+    if (debounceMs > 0) this.#dirtyDrafts.add(code)
+    else this.#dirtyDrafts.delete(code)
     this.#send(code, value, debounceMs)
   }
 
-  #textInput(code: string, text: string, debounceMs = DEBOUNCE_MS, fromBlur = false): void {
+  #textInput(code: string, text: string, debounceMs = TEXT_DEBOUNCE_MS, fromBlur = false): void {
     if (fromBlur && (this.#drawing || !this.#dirtyDrafts.has(code))) return
     this.#drafts.set(code, text)
+    const val = text === '' ? null : text
+    if (!this.#dirtyDrafts.has(code) && !this.#stale && (this.#config?.texts[code]?.value ?? null) === val && !this.#config?.texts[code]?.error) return
     if (debounceMs > 0) this.#dirtyDrafts.add(code)
     else this.#dirtyDrafts.delete(code)
-    this.#send(code, text === '' ? null : text, debounceMs)
+    this.#send(code, val, debounceMs)
     this.#render()
   }
 
@@ -1234,6 +1261,7 @@ export class OsnovaConfiguratorElement extends HTMLElement {
     if (this.#catalog && session && this.#probing) {
       const needed = this.#activeProbes(this.#catalog, step)
       for (const c of needed) this.#coveredProbes.add(c)
+      this.#keepAlts = true
       session.options.alternativesFor = needed
       void session.evaluate().catch((e) => this.#evaluateFailed(e, session))
     }
@@ -1392,7 +1420,9 @@ export class OsnovaConfiguratorElement extends HTMLElement {
     const warnHere = currentStep && this.#warnedStep === current && stepProblems.length > 0
     const nextItem = items[index + 1]
     const nextLabel = index === items.length - 2 ? t.review : t.next
-    const body = current === REVIEW
+    // before the first reply nobody knows which questions apply: none is drawn, so none is pushed away by those the reply adds
+    const waiting = !this.#config && current !== REVIEW
+    const body = waiting ? h('div', { class: 'questions waiting', 'aria-busy': 'true' }) : current === REVIEW
       ? this.#reviewBody(steps)
       : h('div', { class: 'questions' },
           warnHere ? this.#issueSummary(stepProblems, reachable, 'problems', true) : null,
@@ -1407,7 +1437,7 @@ export class OsnovaConfiguratorElement extends HTMLElement {
     const last = index >= items.length - 1
     const blockingCount = allIssues.filter(isBlocking).length
     const charged = Boolean(this.#pd?.hasPositiveCharges) && blockingCount === 0
-    const heading = h('h2', { tabindex: '-1', 'data-focus': 'top' }, current === REVIEW ? t.reviewTitle : (steps[index]?.title || t.price))
+    const heading = h('h2', { 'tabindex': '-1', 'data-focus': 'top' }, current === REVIEW ? t.reviewTitle : (steps[index]?.title || t.price))
     const onNext = () => {
       if (!nextItem) return
       if (stepProblems.length && this.#warnedStep !== current) {
@@ -1468,8 +1498,8 @@ export class OsnovaConfiguratorElement extends HTMLElement {
       this.#banner ? h('p', { role: 'alert', class: 'error' }, this.#banner()) : null,
       // a narrow element puts the product first and the price last, in the order they are read; the way on stays at the bottom of the screen
       wide
-        ? h('div', { class: 'layout wide' }, h('div', { class: 'main' }, heading, h('slot', { name: 'before-questions' }), body, nav, warnNote, h('slot', { name: 'after-questions' })), h('aside', { class: 'aside' }, media, price, statusPanel))
-        : h('div', { class: 'layout narrow' }, media, h('div', { class: 'main' }, heading, h('slot', { name: 'before-questions' }), body, h('slot', { name: 'after-questions' })), price, statusPanel, nav, warnNote),
+        ? h('div', { class: 'layout wide' }, h('div', { class: 'main' }, heading, h('slot', { name: 'before-questions' }), body, waiting ? null : nav, warnNote, waiting ? null : h('slot', { name: 'after-questions' })), h('aside', { class: 'aside' }, media, price, statusPanel))
+        : h('div', { class: 'layout narrow' }, media, h('div', { class: 'main' }, heading, h('slot', { name: 'before-questions' }), body, waiting ? null : h('slot', { name: 'after-questions' })), price, statusPanel, nav, warnNote),
       statusLive,
     ].filter((n): n is HTMLElement => n !== null)
   }
@@ -1606,10 +1636,11 @@ export class OsnovaConfiguratorElement extends HTMLElement {
     const hasProblem = Boolean(localProblem) || qIssues.some((i) => i.kind === 'number' || i.kind === 'conflict')
     const range = display === 'number' || display === 'year' ? (q.min !== undefined && q.max !== undefined ? fill(q.step && q.step !== 1 ? t.numberRangeStep : t.numberRange, { min: formatScaled(q.min, q.scale), max: formatScaled(q.max, q.scale), unit: q.unit ? ` ${q.unit}` : '', step: formatScaled(q.step ?? 1, q.scale) }) : '') : ''
     const status = statusOf({ kind: 'number', code }, this.#config, catalog)
+    const v = (e: Event) => (e.target as HTMLInputElement).value
     return h('div', { class: 'question', part: 'question', 'data-status': status, 'data-q': code, tabindex: '-1' },
       h('label', { class: 'field', for: id }, h('span', {}, q.name, q.required ? '' : ` (${t.optional})`),
         h('span', { class: 'row' },
-          h('input', { id, 'data-focus': id, type: display === 'date' ? 'date' : display === 'time' ? 'time' : 'text', ...(display === 'number' || display === 'year' ? { inputmode: q.scale > 0 ? 'decimal' : 'numeric' } : {}), ...(placeholder !== undefined ? { placeholder } : {}), value: shown, ...(hasProblem ? { 'aria-invalid': 'true' } : {}), 'aria-describedby': `${id}-msg`, oninput: (e) => this.#numberInput(code, (e.target as HTMLInputElement).value), onblur: (e) => this.#numberInput(code, (e.target as HTMLInputElement).value, 0, true) }),
+          h('input', { id, 'data-focus': id, type: display === 'date' ? 'date' : display === 'time' ? 'time' : 'text', ...(display === 'number' || display === 'year' ? { inputmode: q.scale > 0 ? 'decimal' : 'numeric' } : {}), ...(placeholder !== undefined ? { placeholder } : {}), value: shown, ...(hasProblem ? { 'aria-invalid': 'true' } : {}), 'aria-describedby': `${id}-msg`, oninput: (e) => this.#numberInput(code, v(e), (e as InputEvent).inputType === 'insertFromPaste' ? 0 : NUMBER_DEBOUNCE_MS), onkeydown: (e) => { if ((e as KeyboardEvent).key === 'Enter') this.#numberInput(code, v(e), 0) }, onblur: (e) => this.#numberInput(code, v(e), 0, true) }),
           q.unit ? h('span', { class: 'unit', 'aria-hidden': 'true' }, q.unit) : null)),
       h('div', { id: `${id}-msg` }, rawNum?.help ? h('p', { class: 'help' }, rawNum.help) : null, range ? h('p', { class: 'hint' }, range + (q.unit && display !== 'number' ? ` ${q.unit}` : '')) : null, localProblem ? h('p', { class: 'error', role: 'alert' }, localProblem) : null, ...this.#issueNodes(qIssues, id)))
   }
@@ -1625,7 +1656,7 @@ export class OsnovaConfiguratorElement extends HTMLElement {
     const id = `t-${q.idx}`
     const rangeHint = textLimitText(q.maxLength, constraintLabel(q.constraintKind, q.form, this.#lang), q.defaultValue, this.#lang)
     const placeholder = q.placeholder ?? (q.defaultValue || undefined)
-    const common = { id, 'data-focus': id, ...(placeholder ? { placeholder } : {}), 'aria-describedby': `${id}-msg`, ...(hasProblem ? { 'aria-invalid': 'true' } : {}), oninput: (e: Event) => this.#textInput(code, (e.target as HTMLInputElement).value), onblur: (e: Event) => this.#textInput(code, (e.target as HTMLInputElement).value, 0, true) }
+    const common = { id, 'data-focus': id, ...(placeholder ? { placeholder } : {}), 'aria-describedby': `${id}-msg`, ...(hasProblem ? { 'aria-invalid': 'true' } : {}), oninput: (e: Event) => this.#textInput(code, (e.target as HTMLInputElement).value), ...(control === 'input' ? { onkeydown: (e: Event) => { if ((e as KeyboardEvent).key === 'Enter') this.#textInput(code, (e.target as HTMLInputElement).value, 0) } } : {}), onblur: (e: Event) => this.#textInput(code, (e.target as HTMLInputElement).value, 0, true) }
     const field = control === 'textarea' ? h('textarea', { ...common }, shown) : h('input', { ...common, type: 'text', value: shown })
     const status = statusOf({ kind: 'text', code, control }, this.#config, catalog)
     return h('div', { class: 'question', part: 'question', 'data-status': status, 'data-q': code, tabindex: '-1' },

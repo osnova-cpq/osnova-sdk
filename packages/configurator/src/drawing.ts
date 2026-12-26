@@ -114,7 +114,7 @@ export class Drawing {
     }
   }
 
-  /** The sheet to save: every view of the drawing on screen, as the storefront's downloads (rule 236). Leaves the shown image alone. */
+  /** The sheet to save: every view of the drawing on screen (rule 278). Leaves the shown image alone. */
   sheet(): string | null {
     try {
       return this.whole?.() ?? null

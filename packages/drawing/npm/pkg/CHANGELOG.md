@@ -27,6 +27,11 @@ Each package follows [Semantic Versioning](https://semver.org/) tied to the `/v1
 
 ## @osnova-cpq/client
 
+### 1.1.1
+
+- Added `Basket.hydrate(reply, req)` so callers with an equivalent `/v1/orders/evaluate` reply reuse it without repeating the request.
+- Added an `anySignal()` listener fallback in transport for browsers without `AbortSignal.any()` (Safari `< 17.4` and older WebViews).
+
 ### 1.1.0
 
 - New optional entry `@osnova-cpq/client/quotes`, for a server: `createQuotesClient` issues a quote (with an idempotency
@@ -81,6 +86,22 @@ Each package follows [Semantic Versioning](https://semver.org/) tied to the `/v1
 - `useConfigurator` React hook (`react >= 18` peer dependency) with StrictMode-safe lifecycle and optimistic `pending` state.
 
 ## @osnova-cpq/configurator
+
+### 1.3.0
+
+- Added cancelable, bubbling, composed `osnova-download` event (`{ filename, mimeType, blob }`) before the `<a download>` fallback so native WebViews (`WKWebView`, Android `WebView`, React Native) can intercept a drawing's file.
+- Changed: only a drawing can be downloaded (SVG or PNG). A picture the shop provided is shown and enlarged, without a download button.
+- Fewer redundant requests: number debounce raised to 750 ms and text to 600 ms (paste and `Enter` flush immediately), unchanged/empty inputs skip evaluation, quote form loads lazily on Review instead of prefetching on step 1, and adding the first basket position reuses an equivalent `price-details.js` `/v1/orders/evaluate` reply.
+- Better cross-browser and WebView resilience: four-side `env(safe-area-inset-*)` padding, `vh` before `dvh`, solid color fallbacks before `color-mix()`, `open` attribute fallback when `dialog.showModal` is missing, `>= 44px` coarse-pointer option/tab targets, `minmax(0, 1fr)` / `overflow-wrap: anywhere` fixes for long unbreakable names at 320 px, sticky media specificity fix (`.narrow>.panel.media`) in short landscape viewports, and clearing `#resolveAfter` / media timers on disconnect.
+- Fixed: inline basket rename no longer breaks subsequent quantity edits by stale item closure.
+- Fixed: clicking a `<button>` or `<summary>` inside the `delegatesFocus: true` shadow root on WebKit when no control is focused no longer jumps focus upward and swallows the click.
+
+### 1.2.2
+
+- Fixed: `refresh()` clears the previous session's price, recommended price, `lastExchange` and basket total immediately before re-evaluating, so one person's prices never stay visible after another person signs in, after sign-out, or when the refresh fails.
+- Fixed: refused numbers and texts are sent with `set_aside_refused: true` so the engine reports them in a single evaluation request instead of HTTP 400 + resend (via `@osnova-cpq/client`).
+- Fixed: before the engine's first reply the number questions stood alone and the others pushed them down; now the questions appear together.
+- Fixed: a step-probe reply arriving while an answer is pending no longer keeps stale alternatives for features restricted by the next reply.
 
 ### 1.2.1
 

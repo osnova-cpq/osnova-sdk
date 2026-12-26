@@ -1,5 +1,4 @@
-// Sentences for the lazy `price-details.js` bundle (rule 277): order charges (A1) and price breakdown/trace (A2).
-// Exact storefront wording (OrderChargesNote.tsx, PricePanel.tsx, wizard/strings.ts, i18n/nouns.ts).
+// Sentences for the lazy `price-details.js` bundle (rule 277): order charges and price breakdown/trace.
 export type Lang = 'en' | 'uk'
 
 export interface PriceDetailsStrings {

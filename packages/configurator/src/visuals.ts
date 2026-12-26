@@ -1,4 +1,4 @@
-// Pictures (rule 57 of the storefront, rule 278 here): an option picture or a combination view is fetched from the asset Worker
+// Pictures (rules 57, 278): an option picture or a combination view is fetched from the asset Worker
 // by its SHA-256, compared with the catalog's, accepted by the resolver's own inspector, and only then drawn, as an <img> from a
 // blob URL. Nothing else is ever drawn from the network. The resolver is Wasm and is loaded only when the catalog has pictures.
 import type { Catalog } from '@osnova-cpq/client'
@@ -40,8 +40,6 @@ export interface Drawn {
   alt: string
   /** A plain failure: the page shows its own sentence, never the server's. */
   failed: boolean
-  /** The kind of a verified file of ours, which may be saved; an external picture has none. */
-  kind?: string
 }
 
 /** What the resolver gives for one view and the current choices. */
@@ -135,7 +133,7 @@ export class Pictures {
     if (entry.kind === 'external') return { url: entry.ref && entry.ref.startsWith('https://') ? entry.ref : null, alt, failed: false }
     if (entry.kind !== 'ours' || !entry.sha256 || entry.bytes === undefined || !isKind(entry.format)) return null
     try {
-      return { url: await this.cached(entry.sha256, entry.bytes, entry.format), alt, failed: false, kind: entry.format }
+      return { url: await this.cached(entry.sha256, entry.bytes, entry.format), alt, failed: false }
     } catch {
       return { url: null, alt, failed: true }
     }

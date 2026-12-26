@@ -1,5 +1,5 @@
 // The element's sentences, English and Ukrainian (rule 277). Interface words only: every availability reason, price and
-// refusal comes from the engine; here they are only worded. Error sentences follow the storefront's table (rule 58): a plain
+// refusal comes from the engine; here they are only worded. Error sentences follow rule 58: a plain
 // sentence plus what to do next, never a raw code, field path or server text.
 import { messageFor } from '@osnova-cpq/client'
 import { messageForUk } from '@osnova-cpq/client/locales/uk'
@@ -36,7 +36,6 @@ export interface Strings {
   currency: string
   region: string
   missingTitle: string
-  conflictTitle: string
   conflictList: string
   conflictNone: string
   needsAttention: string
@@ -116,7 +115,6 @@ const en: Strings = {
   currency: 'Currency',
   region: 'Region',
   missingTitle: 'Still to answer',
-  conflictTitle: 'These choices cannot go together',
   conflictList: 'These choices cannot go together: {names}.',
   conflictNone: 'This catalog has no valid configuration at all.',
   needsAttention: 'Needs your attention',
@@ -196,7 +194,6 @@ const uk: Strings = {
   currency: 'Валюта',
   region: 'Регіон',
   missingTitle: 'Ще потрібно відповісти',
-  conflictTitle: 'Ці варіанти є несумісними',
   conflictList: 'Ці варіанти є несумісними: {names}.',
   conflictNone: 'У цьому каталозі немає жодної допустимої конфігурації.',
   needsAttention: 'Потребує уваги',

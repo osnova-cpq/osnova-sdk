@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import visuals from '../../api-types/examples/catalog-document-visuals.json' with { type: 'json' }
-import { fileName, sheetPixels } from '../src/download'
+import { sheetPixels } from '../src/download'
 import type { DrawingEngine } from '../src/drawing'
 import { MEDIA_CSS } from '../src/media-styles'
 import { CSS } from '../src/styles'
@@ -234,17 +234,35 @@ describe('the panel of pictures and drawings', () => {
     expect(el.shadowRoot!.activeElement?.getAttribute('data-focus')).toBe('media-enlarge')
   })
 
-  it('saves the verified picture under its own title, and offers no download of an external one', async () => {
+  it('emits cancelable osnova-download with the blob of a drawing, and skips <a download> when prevented', async () => {
+    const e = engine()
+    const { el: el2 } = await open(catalog((d) => { delete d.visuals }), e)
+    const svgDownloads: { filename: string; mimeType: string; text: string }[] = []
+    el2.addEventListener('osnova-download', (ev: Event) => {
+      const ce = ev as CustomEvent<{ filename: string; mimeType: string; blob: Blob }>
+      expect([ce.bubbles, ce.composed, ce.cancelable]).toEqual([true, true, true])
+      ce.preventDefault()
+      svgDownloads.push({ filename: ce.detail.filename, mimeType: ce.detail.mimeType, text: String(ce.detail.blob.size) })
+    })
+    click(button(el2, 'Download drawing, SVG'))
+    await settle()
+    expect(saved).toEqual([])
+    expect(svgDownloads).toHaveLength(1)
+    expect(svgDownloads[0]).toMatchObject({ filename: 'drawing-front.svg', mimeType: 'image/svg+xml;charset=utf-8' })
+    expect(Number(svgDownloads[0]!.text)).toBeGreaterThan(0)
+  })
+
+  it("offers no download of the owner's picture, its own or an external one, and still enlarges it", async () => {
     const { el } = await open()
-    const src = ($(el, 'figure img') as HTMLImageElement).src
-    const title = catalog().visuals.combination_views[0].title
-    click(button(el, 'Download picture'))
-    expect(saved).toEqual([{ href: src, name: fileName(title, 'svg') }])
+    const files = () => el.shadowRoot!.querySelectorAll('[part~=media] .tools [data-focus]')
+    expect([...files()].map((b) => b.getAttribute('data-focus'))).toEqual(['media-enlarge'])
     pick(el, 'large') // the fixture's second picture is on another server
     await settle(60)
     expect(($(el, 'figure img') as HTMLImageElement).src).toMatch(/^https:/)
-    expect(button(el, 'Download picture')).toBeUndefined()
-    expect(button(el, 'Enlarge picture')).toBeDefined()
+    expect([...files()].map((b) => b.getAttribute('data-focus'))).toEqual(['media-enlarge'])
+    click(button(el, 'Enlarge picture'))
+    expect($(el, 'dialog')?.querySelector('a,[download],[aria-label*="ownload"]')).toBeNull()
+    expect(saved).toEqual([])
   })
 
   it('saves the whole preview sheet as SVG and leaves the drawing on screen alone', async () => {
@@ -357,11 +375,9 @@ describe('the review step', () => {
 })
 
 describe('files', () => {
-  it('gives a sheet its 300 DPI size and a picture a safe name', () => {
+  it('gives a sheet its 300 DPI size', () => {
     expect(sheetPixels(SHEET)).toEqual([2362, 1654])
     expect(sheetPixels('<svg/>')).toEqual([2000, 1400])
-    expect(fileName('Колір: двері / фасад. ', 'jpeg')).toBe('Колір-двері-фасад.jpg')
-    expect(fileName('///', 'png')).toBe('picture.png')
   })
 })
 
@@ -369,10 +385,10 @@ describe('media geometry reservation (CLS)', () => {
   it('gives the frame one height before, during and after a picture, without contain:size', () => {
     expect(MEDIA_CSS).toMatch(/\.media figure\{[^}]*aspect-ratio:4\/3/)
     expect(MEDIA_CSS).toMatch(/\.media figure img\{[^}]*height:100%;min-height:0;object-fit:contain/)
-    expect(MEDIA_CSS).toContain('.narrow .media figure{aspect-ratio:auto;height:30dvh;min-height:7rem}')
+    expect(MEDIA_CSS).toContain('.narrow .media figure{aspect-ratio:auto;height:30vh;height:30dvh;min-height:7rem}')
     // the panel before media.js has drawn it keeps the same frame, and room for the row of names
     expect(CSS).toContain('.media:empty::before{content:"";aspect-ratio:4/3;margin-bottom:2.75rem}')
-    expect(CSS).toContain('.narrow>.media:empty::before{aspect-ratio:auto;height:30dvh;min-height:7rem}')
+    expect(CSS).toContain('.narrow>.media:empty::before{aspect-ratio:auto;height:30vh;height:30dvh;min-height:7rem}')
     for (const css of [CSS, MEDIA_CSS]) {
       expect(css).not.toMatch(/contain\s*:\s*[^;]*\bsize\b/)
       expect(css).not.toMatch(/content-visibility\s*:\s*auto/)

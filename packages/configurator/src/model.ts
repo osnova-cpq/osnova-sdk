@@ -1,6 +1,6 @@
 // The wizard's shape, read from the catalog document's layout (or one step with every question when there is none), with the
 // questions the engine says do not apply left out. Display structure only: no rule, price or availability is decided here
-// (rules 2, 56). The derivation follows apps/storefront/src/wizard/layout.ts on the same document.
+// (rules 2, 56, 276). Derived directly from the catalog document on @osnova-cpq/client types.
 import type { Catalog, Configuration } from '@osnova-cpq/client'
 
 export type Control = 'radio' | 'segmented' | 'dropdown' | 'checkboxes' | 'checkbox'

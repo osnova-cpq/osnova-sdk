@@ -223,3 +223,20 @@ it('a link whose version cannot be read for a moment is not opened without its c
   expect(s.evaluates).toHaveLength(0)
   expect($(el, '[role=alert]')).not.toBeNull()
 })
+
+describe('before the first reply', () => {
+  it('draws no question, so none is pushed away by those the reply adds', async () => {
+    const s = stack()
+    const open = hold(s, '/v1/evaluate')
+    const mounting = mount(s)
+    await new Promise((r) => setTimeout(r, 60))
+    const el = document.querySelector('osnova-configurator') as HTMLElement
+    expect($(el, '.waiting')).not.toBeNull()
+    expect($$(el, '[data-q]')).toHaveLength(0)
+    open()
+    await mounting
+    await settle()
+    expect($(el, '.waiting')).toBeNull()
+    expect($$(el, '[data-q]').length).toBeGreaterThan(0)
+  })
+})

@@ -49,4 +49,31 @@ describe('Refused answer isolation (T020)', () => {
     // Called twice: 1st failed, 2nd auto-resent without refused answer
     expect(callCount).toBe(2)
   })
+
+  it('sends set_aside_refused: true with leftEmpty and maps reply.refused in one request', async () => {
+    const post = vi.fn().mockResolvedValue({
+      v: 1,
+      ruleset_version: 'rv-numbers',
+      status: 'valid',
+      complete: false,
+      can_finalize: false,
+      domains: [],
+      defaults_applied: [],
+      notices: { entries: [], truncated: false },
+      nested: [],
+      refused: { numbers: [[0, 'NUMBER_OUT_OF_RANGE']] },
+    })
+    const session = new Session(catalog, { post } as unknown as Transport, {
+      region: 'EU',
+      currency: 'EUR',
+      leftEmpty: [],
+    })
+
+    const config = await session.answer({ width: 9999 })
+
+    expect(post).toHaveBeenCalledTimes(1)
+    expect(post.mock.calls[0]![1].fill_defaults).toBe(true)
+    expect(post.mock.calls[0]![1].set_aside_refused).toBe(true)
+    expect(config.numbers['width']?.error?.code).toBe('NUMBER_OUT_OF_RANGE')
+  })
 })

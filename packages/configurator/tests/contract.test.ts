@@ -77,12 +77,14 @@ describe('public contract and duplicate registration (Rule 280)', () => {
       'osnova-basket-change',
       'osnova-change',
       'osnova-complete',
+      'osnova-download',
       'osnova-error',
       'osnova-exchange',
       'osnova-quote-requested',
     ])
     expect(ifaceKeys(eventsSrc, 'OsnovaChangeDetail')).toEqual(['complete', 'configuration', 'link'])
     expect(ifaceKeys(eventsSrc, 'OsnovaCompleteDetail')).toEqual(['configuration', 'link', 'total'])
+    expect(ifaceKeys(eventsSrc, 'OsnovaDownloadDetail')).toEqual(['blob', 'filename', 'mimeType'])
     expect(ifaceKeys(eventsSrc, 'OsnovaQuoteRequestedDetail')).toEqual(['id'])
     expect(ifaceKeys(eventsSrc, 'OsnovaBasketChangeDetail')).toEqual(['positions', 'size', 'total'])
     expect(ifaceKeys(eventsSrc, 'OsnovaErrorDetail')).toEqual(['code', 'during', 'message', 'retryable', 'status'])

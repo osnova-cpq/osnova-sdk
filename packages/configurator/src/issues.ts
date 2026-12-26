@@ -1,4 +1,4 @@
-// Port of apps/storefront/src/wizard/issues.ts and conflictText onto @osnova-cpq/client types (rule 64).
+// Issue extraction and conflict text built on @osnova-cpq/client types (rule 276).
 // Reads the engine reply and catalog document only; decides nothing about what is possible (rules 2, 56, 276).
 import type { Catalog, Configuration } from '@osnova-cpq/client'
 import { formatScaled } from '@osnova-cpq/client'

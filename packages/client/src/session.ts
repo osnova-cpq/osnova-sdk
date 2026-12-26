@@ -23,6 +23,7 @@ import {
 } from './errors'
 import { explainAnswered } from './explain'
 import { hydrateConfiguration, type Configuration } from './hydrate'
+import { messageFor } from './messages'
 import type { Transport } from './transport'
 
 export type WantPreset = 'browse' | 'price' | 'explain' | 'full'
@@ -492,7 +493,7 @@ export class Session {
       ...(this.options.quantity !== undefined ? { quantity: this.options.quantity } : {}),
       ...(this.options.today !== undefined ? { today: this.options.today } : {}),
       ...(leftEmpty
-        ? { fill_defaults: true, left_empty: leftEmpty }
+        ? { fill_defaults: true, left_empty: leftEmpty, set_aside_refused: true }
         : this.options.applyDefaults !== undefined
           ? { apply_defaults: this.options.applyDefaults }
           : {}),
@@ -564,6 +565,18 @@ export class Session {
       const questionErrorsObj: Record<string, { code: string; message: string }> = {}
       for (const [k, v] of this.qErr.entries()) {
         questionErrorsObj[k] = v
+      }
+      if (reply.refused?.numbers) {
+        for (const [idx, code] of reply.refused.numbers) {
+          const q = this.catalog.numberByIdx(idx)
+          if (q) questionErrorsObj[q.code] = { code, message: messageFor(code).sentence }
+        }
+      }
+      if (reply.refused?.texts) {
+        for (const [idx, code] of reply.refused.texts) {
+          const q = this.catalog.textByIdx(idx)
+          if (q) questionErrorsObj[q.code] = { code, message: messageFor(code).sentence }
+        }
       }
 
       const config = hydrateConfiguration(

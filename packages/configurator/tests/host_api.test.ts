@@ -161,4 +161,98 @@ describe('Host API (B4)', () => {
       expect(slot!.assignedNodes().map((n) => n.textContent)).toEqual([`slot:${name}`])
     }
   })
+
+  it('clears previous price, recommended price and lastExchange immediately on refresh() so another person never sees them', async () => {
+    const dealerReply = () =>
+      json({
+        v: 1,
+        ruleset_version: VERSION,
+        status: 'valid',
+        complete: true,
+        can_finalize: true,
+        domains: [[0, [0, 1]], [1, [2, 3]], [2, [4, 5, 6]], [3, [7, 8]]],
+        chosen: [],
+        defaults_applied: [],
+        notices: { entries: [], truncated: false },
+        nested: [],
+        hidden: { features: [], numbers: [] },
+        missing: { features: [], truncated: false },
+        price: { currency: 'EUR', lines: [[0, 77_700]], total: 77_700, recommended: { lines: [[0, 120_000]], total: 120_000 }, recurring: [] },
+      })
+    const el = await mount(stack({ document: STEPPED, evaluateResponse: dealerReply }))
+    await settle(40)
+    expect(el.shadowRoot!.textContent).toContain('Your price')
+    expect(el.shadowRoot!.textContent).toContain('777')
+    expect(el.lastExchange).not.toBeNull()
+
+    // Swap to a fetch that stays pending (simulating sign-out / switching user)
+    let resolveNext!: (r: Response) => void
+    el.fetch = vi.fn(() => new Promise<Response>((res) => { resolveNext = res }))
+    el.refresh()
+    expect(el.configuration?.price).toBeNull()
+    expect(el.lastExchange).toBeNull()
+    expect(el.shadowRoot!.textContent).not.toContain('777')
+    expect(el.shadowRoot!.textContent).not.toContain('Your price')
+    expect(el.shadowRoot!.textContent).not.toContain('Recommended retail price')
+
+    // Even if the next request fails, the previous person's prices stay cleared
+    resolveNext(json({ error: 'UNAUTHENTICATED' }, 401))
+    await settle(40)
+    expect(el.configuration?.price).toBeNull()
+    expect(el.shadowRoot!.textContent).not.toContain('777')
+    expect(el.shadowRoot!.textContent).not.toContain('Your price')
+  })
+
+  it('clears previous basket total immediately on refresh() when basket has items', async () => {
+    const s = stack({
+      document: STEPPED,
+      evaluateResponse: () =>
+        json({
+          v: 1,
+          ruleset_version: VERSION,
+          status: 'valid',
+          complete: true,
+          can_finalize: true,
+          domains: [[0, [0, 1]], [1, [2, 3]], [2, [4, 5, 6]], [3, [7, 8]]],
+          chosen: [[0, [0]], [1, [2]], [2, [4]], [3, [7]]],
+          defaults_applied: [],
+          notices: { entries: [], truncated: false },
+          nested: [],
+          hidden: { features: [], numbers: [] },
+          missing: { features: [], truncated: false },
+          price: { currency: 'EUR', lines: [[0, 50_000]], total: 50_000, recurring: [] },
+        }),
+    })
+    const el = await mount(s, { basket: '1' }, (e) => { e.basketLoader = () => import('../src/basket') })
+    await settle(60)
+    click($(el, '[data-focus="basket-main-action"]')!)
+    await settle(60)
+    const totals: (string | null)[] = []
+    el.addEventListener('osnova-basket-change', (ev: Event) => {
+      totals.push((ev as CustomEvent<{ total: { minor: string } | null }>).detail.total?.minor ?? null)
+    })
+    let resolveOrders!: (r: Response) => void
+    el.fetch = vi.fn((input) => {
+      if (String(input).includes('/v1/orders/evaluate')) return new Promise<Response>((res) => { resolveOrders = res })
+      return Promise.resolve(json({
+        v: 1,
+        ruleset_version: VERSION,
+        status: 'valid',
+        complete: true,
+        can_finalize: true,
+        domains: [[0, [0, 1]], [1, [2, 3]], [2, [4, 5, 6]], [3, [7, 8]]],
+        chosen: [[0, [0]], [1, [2]], [2, [4]], [3, [7]]],
+        defaults_applied: [],
+        notices: { entries: [], truncated: false },
+        nested: [],
+        hidden: { features: [], numbers: [] },
+        missing: { features: [], truncated: false },
+        price: { currency: 'EUR', lines: [[0, 40_000]], total: 40_000, recurring: [] },
+      }))
+    })
+    el.refresh()
+    expect(totals[0]).toBeNull()
+    resolveOrders!(json({ v: 1, ruleset_version: VERSION, positions: [], order: { subtotal: 40_000, lines: [], total: 40_000 } }))
+    await settle(40)
+  })
 })

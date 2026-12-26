@@ -1,18 +1,14 @@
-// Saving what the panel shows (rule 278): the buyer's browser makes the file, nothing is sent anywhere. Follows
+// Saving the drawing the panel shows (rule 278; the owner's pictures are never offered as files): the buyer's browser makes the file, nothing is sent anywhere. Follows
 // apps/storefront/src/drawing/export.ts: a drawing's PNG is 300 DPI of its own sheet. No `fetch` of a blob: URL (a strict connect-src refuses it).
 
-/** The link is never put into the page, so its click reaches no listener of the page. */
-export function save(url: string, name: string): void {
+/** Dispatches cancelable `osnova-download` so a WebView host can save the blob natively; falls back to `<a download>`. */
+export function saveBlob(blob: Blob, name: string, el?: HTMLElement): void {
+  if (el && !el.dispatchEvent(new CustomEvent('osnova-download', { detail: { filename: name, mimeType: blob.type || 'application/octet-stream', blob }, bubbles: true, composed: true, cancelable: true }))) return
   const a = document.createElement('a')
-  a.href = url
+  a.href = URL.createObjectURL(blob)
   a.download = name
   a.click()
-}
-
-export function saveBlob(blob: Blob, name: string): void {
-  const url = URL.createObjectURL(blob)
-  save(url, name)
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
 
 export const svgBlob = (svg: string): Blob => new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })
@@ -45,10 +41,4 @@ export async function pngOf(svg: string): Promise<Blob> {
   } finally {
     URL.revokeObjectURL(url)
   }
-}
-
-/** A file name made of the picture's own title, without what file systems refuse. */
-export function fileName(title: string, kind: string): string {
-  const name = title.replace(/[\p{Cc}\\/:*?"<>|]+/gu, ' ').trim().replace(/[\s.]+/g, '-').slice(0, 80).replace(/^-+|-+$/g, '')
-  return `${name || 'picture'}.${kind === 'jpeg' ? 'jpg' : kind}`
 }

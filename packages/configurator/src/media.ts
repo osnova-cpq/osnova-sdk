@@ -1,10 +1,10 @@
 // The product in one panel (rule 278): the author's pictures first, then the views of the parametric drawing, one at a time, with the
-// enlarged view, the downloads and a button that minimises it. It follows apps/storefront/src/media. This file is a separate download
+// enlarged view, the downloads and a button that minimises it. This file is a separate download
 // (`media.js`), fetched only for a catalog with a picture or a drawing. It decides nothing about the product: which picture belongs to
 // the choices is the resolver's answer and what the drawing shows is the drawing engine's (rules 2, 276).
 import type { AnswerValue, Catalog, Configuration } from '@osnova-cpq/client'
 import { h, type Child } from './dom'
-import { fileName, pngOf, save, saveBlob, svgBlob } from './download'
+import { pngOf, saveBlob, svgBlob } from './download'
 import { Drawing, hasDrawing, type DrawingLoader, type DrawingState, type DrawingView } from './drawing'
 import { MEDIA_CSS } from './media-styles'
 import { mediaStrings, type MediaStrings } from './media-strings'
@@ -14,6 +14,7 @@ import { hasPictures, onScreenViews, Pictures, type Drawn, type Resolved, type R
 import { openZoom } from './zoom'
 
 export interface MediaHost {
+  readonly el: HTMLElement
   readonly root: ShadowRoot
   readonly catalog: Catalog
   readonly lang: Lang
@@ -82,6 +83,7 @@ export class MediaUi {
   #centred: string | undefined
   readonly #resized = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => this.#fit())
   #hold: ReturnType<typeof setTimeout> | undefined
+  #dvTimer: ReturnType<typeof setTimeout> | undefined
   #late = false
   #wanted: string | null = null
   #step = ''
@@ -113,7 +115,7 @@ export class MediaUi {
         })
       }
       this.#lv = load
-      if (onScreenViews(host.catalog).length) setTimeout(load, 3000)
+      if (onScreenViews(host.catalog).length) this.#dvTimer = setTimeout(load, 3000)
       else load()
     }
   }
@@ -123,7 +125,7 @@ export class MediaUi {
   /** The panel: one node for the element's whole life, so a redraw of the questions never reloads the image. */
   panel(): HTMLElement { return this.#section }
 
-  /** Opening a step that names a view shows it; a step without one leaves the buyer's view alone (rule 69 of the storefront). */
+  /** Opening a step that names a view shows it; a step without one leaves the buyer's view alone (rule 278). */
   step(id: string, defaultView: number | null | undefined): void {
     if (id === this.#step) return
     this.#step = id
@@ -158,6 +160,8 @@ export class MediaUi {
 
   dispose(): void {
     this.#disposed = true
+    clearTimeout(this.#hold)
+    clearTimeout(this.#dvTimer)
     this.#resized?.disconnect()
     this.#dialog?.close()
     this.#pictures?.dispose()
@@ -208,14 +212,14 @@ export class MediaUi {
     const settled = key === this.#figure.key || (r !== null && !cr)
     if (r && settled) this.#lv?.()
     const d = this.#figure.view === view && (cr || !r) ? this.#figure.drawn : null
-    this.#fill(tabs, active, d?.url ? { src: d.url, alt: d.alt, ...(d.kind ? { kind: d.kind } : {}) } : null, d?.failed ? t.pictureFailed : '', !settled)
+    this.#fill(tabs, active, d?.url ? { src: d.url, alt: d.alt } : null, d?.failed ? t.pictureFailed : '', !settled)
   }
 
   #showDrawing(tabs: Tab[], active: Tab, view: string): void {
     const t = this.#t
     const cfg = this.#host.config()
     if (this.#views === 'failed') return this.#fill(tabs, active, null, t.drawingFailed, false)
-    // the engine is asked only about a settled, complete configuration (as the storefront does)
+    // the engine is asked only about a settled, complete configuration
     if (!cfg || cfg.status !== 'valid' || !cfg.complete) {
       this.#asked.drawn = ''
       return this.#fill(tabs, active, null, t.drawingPending, false)
@@ -236,7 +240,7 @@ export class MediaUi {
     }
     const settled = key === this.#drawn.key
     const state = settled || this.#drawn.view === view ? this.#drawn.state : null
-    if (state?.status === 'ready') return this.#fill(tabs, active, { src: state.url, alt: state.alt, kind: 'drawing' }, '', !settled)
+    if (state?.status === 'ready') return this.#fill(tabs, active, { src: state.url, alt: state.alt }, '', !settled)
     const says = { incomplete: t.drawingIncomplete, invalid: t.drawingInvalid, absent: t.drawingAbsent, failed: t.drawingFailed }
     this.#fill(tabs, active, null, settled && state ? says[state.status] : '', !settled)
   }
@@ -266,9 +270,9 @@ export class MediaUi {
     return { numbers, texts }
   }
 
-  #fill(tabs: Tab[], active: Tab | null, image: { src: string; alt: string; kind?: string } | null, says: string, busy: boolean): void {
+  #fill(tabs: Tab[], active: Tab | null, image: { src: string; alt: string } | null, says: string, busy: boolean): void {
     const { lang, root } = this.#host
-    const key = JSON.stringify([tabs, active, image, says, busy, lang, this.#minimised, this.#saveFailed])
+    const key = JSON.stringify([tabs, active, image?.src, image?.alt, says, busy, lang, this.#minimised, this.#saveFailed])
     if (key === this.#filled) return
     // most pictures are ready within a frame or two: the name and the picture change together, without an empty frame between them
     if (!image && busy && !says && !this.#late && this.#section.querySelector('figure img')) {
@@ -328,7 +332,8 @@ export class MediaUi {
             ? [h('details', { class: 'files', onclick: (e) => { if ((e.target as Element).closest('button')) (e.currentTarget as HTMLDetailsElement).open = false } },
                 h('summary', { class: 'btn', 'data-focus': 'media-files', 'aria-label': t.download, title: t.download }, icon('download')),
                 h('div', { class: 'files-menu' }, button('media-svg', 'SVG', t.downloadSvg, () => void this.#save(active, 'svg')), button('media-png', 'PNG', t.downloadPng, () => void this.#save(active, 'png'))))]
-            : image.kind ? [button('media-save', icon('download'), t.downloadPicture, () => save(image.src, fileName(active.title, image.kind as string)))] : []),
+            // the owner's pictures are only shown and enlarged, never offered as a file
+            : []),
           button('media-enlarge', icon('enlarge'), drawing ? t.enlargeDrawing : t.enlargePicture, enlarge),
         ]
       : []
@@ -356,7 +361,7 @@ export class MediaUi {
     try {
       const svg = this.#drawing?.sheet()
       if (svg) {
-        saveBlob(kind === 'svg' ? svgBlob(svg) : await pngOf(svg), `${tab.key.replace('dview', 'drawing')}.${kind}`)
+        saveBlob(kind === 'svg' ? svgBlob(svg) : await pngOf(svg), `${tab.key.replace('dview', 'drawing')}.${kind}`, this.#host.el)
         ok = true
       }
     } catch {

@@ -96,7 +96,7 @@ export const basketStrings = (lang: Lang): BasketStrings => (lang === 'uk' ? uk 
 export const sub = (text: string, values: Record<string, string | number>): string => text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ''))
 
 const ukPlurals = new Intl.PluralRules('uk')
-/** Matches apps/storefront/src/i18n/nouns.ts QUESTIONS_LEFT. */
+/** Ukrainian/English plural forms for remaining unanswered questions. */
 export function questionsLeftText(n: number, lang: Lang): string {
   if (lang === 'uk') {
     const c = ukPlurals.select(n)

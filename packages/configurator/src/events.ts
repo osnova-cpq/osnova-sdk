@@ -61,6 +61,15 @@ export interface OsnovaExchangeDetail {
   durationMs: number
 }
 
+export interface OsnovaDownloadDetail {
+  /** Suggested file name (sanitized). */
+  filename: string
+  /** MIME type of the blob (e.g. `image/svg+xml`, `image/png`, `image/jpeg`). */
+  mimeType: string
+  /** Verified file bytes to save or pass to a native host bridge. */
+  blob: Blob
+}
+
 export interface OsnovaEventMap {
   'osnova-change': CustomEvent<OsnovaChangeDetail>
   'osnova-complete': CustomEvent<OsnovaCompleteDetail>
@@ -68,6 +77,7 @@ export interface OsnovaEventMap {
   'osnova-basket-change': CustomEvent<OsnovaBasketChangeDetail>
   'osnova-error': CustomEvent<OsnovaErrorDetail>
   'osnova-exchange': CustomEvent<OsnovaExchangeDetail>
+  'osnova-download': CustomEvent<OsnovaDownloadDetail>
 }
 
 declare global {

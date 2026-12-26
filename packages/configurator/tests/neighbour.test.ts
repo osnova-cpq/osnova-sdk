@@ -27,13 +27,13 @@ describe('the interface between the script and its lazy files (rule 296)', () =>
   })
 
   it('the script gives basket.js the same host and calls the same things on it', () => {
-    expect(members('basket.ts', 'BasketHost')).toEqual(['catalog', 'config', 'el', 'fail', 'firstBlocking', 'goToQuestion', 'lang', 'money', 'redraw', 'render', 'restore', 'session', 't', 'vat'])
+    expect(members('basket.ts', 'BasketHost')).toEqual(['cachedOrder', 'catalog', 'config', 'el', 'fail', 'firstBlocking', 'goToQuestion', 'lang', 'money', 'redraw', 'render', 'restore', 'session', 't', 'vat'])
     const own = Object.getOwnPropertyNames(BasketUi.prototype)
     for (const name of ['body', 'clear', 'dispose', 'editingBanner', 'openDrawer', 'panel', 'positions', 'quickAdd', 'refresh', 'refusal', 'rename', 'size', 'summaryActions', 'syncCurrent']) expect(own).toContain(name)
   })
 
   it('the script gives media.js the same host and calls the same things on it', () => {
-    expect(members('media.ts', 'MediaHost')).toEqual(['answers', 'catalog', 'config', 'drawingLoader', 'failed', 'fetchFn', 'lang', 'redraw', 'resolverLoader', 'root', 'selected'])
+    expect(members('media.ts', 'MediaHost')).toEqual(['answers', 'catalog', 'config', 'drawingLoader', 'el', 'failed', 'fetchFn', 'lang', 'redraw', 'resolverLoader', 'root', 'selected'])
     const own = Object.getOwnPropertyNames(MediaUi.prototype)
     for (const name of ['dispose', 'paint', 'panel', 'step']) expect(own).toContain(name)
   })

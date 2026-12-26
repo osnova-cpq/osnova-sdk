@@ -53,7 +53,7 @@ describe('number, date and time questions', () => {
     const el = await open(s)
     type($(el, '#n-0') as HTMLInputElement, '250')
     expect(s.evaluates.every((r) => !(r.numbers ?? []).length)).toBe(true)
-    await settle(450)
+    await settle(820)
     expect(s.evaluates.at(-1)!.numbers).toEqual([[0, 250]])
   })
 
@@ -78,7 +78,7 @@ describe('number, date and time questions', () => {
     const time = $(el, '#n-3') as HTMLInputElement
     expect(time.type).toBe('time')
     type(time, '09:30')
-    await settle(450)
+    await settle(820)
     const sent = s.evaluates.at(-1)!
     expect(sent.numbers).toEqual(expect.arrayContaining([[2, 20833], [3, 570]]))
     expect(sent.today).toBeTypeOf('number')
@@ -88,7 +88,7 @@ describe('number, date and time questions', () => {
     const s = stack({ document: numbers, evaluateResponse: (b) => ((b.numbers ?? []).some((n: [number, number]) => n[0] === 0 && n[1] > 400) ? refuse('NUMBER_OUT_OF_RANGE', 'numbers[0]') : null) })
     const el = await open(s)
     type($(el, '#n-0') as HTMLInputElement, '9000')
-    await settle(500)
+    await settle(850)
     const t = text(el)
     expect(t).toContain('Enter a value from 100 to 400 mm.')
     expect(t).not.toContain('raw server text')
@@ -115,11 +115,11 @@ describe('text questions', () => {
     click($$(el, 'input[type=checkbox]')[0] as HTMLElement) // engraving on: the engine then shows the text questions
     await settle()
     type($(el, '#t-0') as HTMLInputElement, 'Hello')
-    await settle(450)
+    await settle(680)
     expect(s.evaluates.at(-1)!.texts).toEqual([[0, 'Hello']])
     expect(text(el)).toContain('5 of 24 characters')
     type($(el, '#t-0') as HTMLInputElement, 'Hello $')
-    await settle(500)
+    await settle(700)
     expect(text(el)).toContain('Enter letters, digits and spaces (up to 24 characters).')
     expect($(el, '#t-1')!.tagName).toBe('TEXTAREA')
   })
